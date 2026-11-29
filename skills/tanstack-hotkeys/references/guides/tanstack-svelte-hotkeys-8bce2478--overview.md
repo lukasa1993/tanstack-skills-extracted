@@ -1,6 +1,6 @@
 # Svelte Hotkeys — Overview
 
-[Guide and prerequisites](./tanstack-svelte-hotkeys-8bce2478.md) · Published skill · `@tanstack/svelte-hotkeys@0.27.0`.
+[Guide and prerequisites](./tanstack-svelte-hotkeys-8bce2478.md) · Published skill · `@tanstack/svelte-hotkeys@0.27.1`.
 
 # TanStack Hotkeys in Svelte
 

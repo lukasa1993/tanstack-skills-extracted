@@ -98,9 +98,9 @@
       "kind": "atomic",
       "theme": "ssr-build-tooling",
       "package": "@tanstack/router-plugin",
-      "version": "1.169.0",
+      "version": "1.170.0",
       "sourcePath": "router-plugin",
-      "sha256": "2ace6997f7eed07722d1b159a39a88fa59d113a2762d11afc1f74c1b5934f274"
+      "sha256": "ffd2f3d0b7b32728110da7964f265d3e30cb227e64010d740eacd1bf24f69d7b"
     },
     {
       "id": "tanstack-virtual-file-routes",

@@ -1,6 +1,6 @@
 # Formatting Display — Label physical keys for the user's keyboard
 
-[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-formatting-display-md-c1379339.md) · Release-matched documentation · `@tanstack/hotkeys@0.38.0`.
+[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-formatting-display-md-c1379339.md) · Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
 
 ## Label physical keys for the user's keyboard
 

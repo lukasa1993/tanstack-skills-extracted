@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-hotkeys-core"></a>
 
-Published skill · `@tanstack/hotkeys@0.38.0`.
+Published skill · `@tanstack/hotkeys@0.39.0`.
 
 [Topic index](../foundations.md) · [Source provenance](../SOURCES.md)
 

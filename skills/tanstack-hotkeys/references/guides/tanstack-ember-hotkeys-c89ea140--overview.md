@@ -1,6 +1,6 @@
 # Ember Hotkeys — Overview
 
-[Guide and prerequisites](./tanstack-ember-hotkeys-c89ea140.md) · Published skill · `@tanstack/ember-hotkeys@0.16.0`.
+[Guide and prerequisites](./tanstack-ember-hotkeys-c89ea140.md) · Published skill · `@tanstack/ember-hotkeys@0.16.1`.
 
 # TanStack Hotkeys in Ember
 

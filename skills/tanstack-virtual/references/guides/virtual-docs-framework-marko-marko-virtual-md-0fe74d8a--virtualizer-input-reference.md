@@ -1,6 +1,6 @@
 # Marko Virtual — `<virtualizer>` input reference
 
-[Guide and prerequisites](./virtual-docs-framework-marko-marko-virtual-md-0fe74d8a.md) · Release-matched documentation · `@tanstack/virtual-core@3.19.13`.
+[Guide and prerequisites](./virtual-docs-framework-marko-marko-virtual-md-0fe74d8a.md) · Release-matched documentation · `@tanstack/virtual-core@3.19.14`.
 
 ## `<virtualizer>` input reference
 
@@ -17,7 +17,7 @@
 | `scrollPaddingEnd` | `number` | — | Scroll padding for `scrollToIndex` |
 | `gap` | `number` | — | Gap between items in px |
 | `lanes` | `number` | `1` | Lanes for masonry layouts |
-| `initialOffset` | `number \| (() => number)` | — | Scroll offset (px) for the server slice — server-render at a scroll position (deep link / restore). Element only; see [SSR](./virtual-docs-framework-marko-marko-virtual-md-0fe74d8a.md#ssr) |
+| `initialOffset` | `number \| ((instance: Virtualizer) => number)` | — | Scroll offset (px) for the server slice — server-render at a scroll position (deep link / restore). Element only; see [SSR](./virtual-docs-framework-marko-marko-virtual-md-0fe74d8a.md#ssr) |
 | `initialRect` | `{ width: number; height: number }` | — | Viewport hint for a server-rendered slice (SSR). When set, the server paints the initial visible rows; omit for client-only fill. See [SSR](./virtual-docs-framework-marko-marko-virtual-md-0fe74d8a.md#ssr). |
 | `getItemKey` | `(index: number) => number \| string \| bigint` | the index | Stable per-item identity so cached measurements survive reorder |
 | `rangeExtractor` | `(range: Range) => number[]` | `defaultRangeExtractor` | Hook over the visible range: force extra indexes (e.g. a pinned sticky header) into the rendered window. Compose with `defaultRangeExtractor` from `@tanstack/virtual-core` |

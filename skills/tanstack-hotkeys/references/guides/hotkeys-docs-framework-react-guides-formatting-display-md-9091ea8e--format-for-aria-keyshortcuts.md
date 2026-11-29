@@ -1,6 +1,6 @@
 # Formatting Display — Format for `aria-keyshortcuts`
 
-[Guide and prerequisites](./hotkeys-docs-framework-react-guides-formatting-display-md-9091ea8e.md) · Release-matched documentation · `@tanstack/hotkeys@0.38.0`.
+[Guide and prerequisites](./hotkeys-docs-framework-react-guides-formatting-display-md-9091ea8e.md) · Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
 
 ## Format for `aria-keyshortcuts`
 

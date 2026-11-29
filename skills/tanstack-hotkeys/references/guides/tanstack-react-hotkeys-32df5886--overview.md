@@ -1,6 +1,6 @@
 # React Hotkeys — Overview
 
-[Guide and prerequisites](./tanstack-react-hotkeys-32df5886.md) · Published skill · `@tanstack/react-hotkeys@0.29.0`.
+[Guide and prerequisites](./tanstack-react-hotkeys-32df5886.md) · Published skill · `@tanstack/react-hotkeys@0.29.1`.
 
 # TanStack Hotkeys in React
 

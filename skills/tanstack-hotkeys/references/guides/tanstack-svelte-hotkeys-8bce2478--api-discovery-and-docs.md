@@ -1,6 +1,6 @@
 # Svelte Hotkeys — API discovery and docs
 
-[Guide and prerequisites](./tanstack-svelte-hotkeys-8bce2478.md) · Published skill · `@tanstack/svelte-hotkeys@0.27.0`.
+[Guide and prerequisites](./tanstack-svelte-hotkeys-8bce2478.md) · Published skill · `@tanstack/svelte-hotkeys@0.27.1`.
 
 ## API discovery and docs
 

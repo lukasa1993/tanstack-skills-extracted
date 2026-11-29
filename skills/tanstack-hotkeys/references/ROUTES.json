@@ -12,7 +12,7 @@
         "alpine"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-alpine-guides-accessibility-md-5823d5ab.md",
       "sourcePath": "docs/framework/alpine/guides/accessibility.md",
       "bytes": 10211,
@@ -36,7 +36,7 @@
         "alpine"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-alpine-guides-app-hotkeys-md-06d36fd9.md",
       "sourcePath": "docs/framework/alpine/guides/app-hotkeys.md",
       "bytes": 11392,
@@ -60,7 +60,7 @@
         "alpine"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-alpine-guides-cheat-sheet-ui-helpers-md-c2bc3613.md",
       "sourcePath": "docs/framework/alpine/guides/cheat-sheet-ui-helpers.md",
       "bytes": 10744,
@@ -84,7 +84,7 @@
         "alpine"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-alpine-guides-custom-hotkey-recording-md-c4d635ad.md",
       "sourcePath": "docs/framework/alpine/guides/custom-hotkey-recording.md",
       "bytes": 2011,
@@ -108,7 +108,7 @@
         {
           "title": "Keys the recorder handles",
           "file": "references/guides/hotkeys-docs-framework-alpine-guides-custom-hotkey-recording-md-c4d635ad--keys-the-recorder-handles.md",
-          "bytes": 2752
+          "bytes": 3071
         },
         {
           "title": "Validate and check conflicts",
@@ -123,7 +123,7 @@
         {
           "title": "Recorder options",
           "file": "references/guides/hotkeys-docs-framework-alpine-guides-custom-hotkey-recording-md-c4d635ad--recorder-options.md",
-          "bytes": 2852
+          "bytes": 2958
         },
         {
           "title": "Migrating from v0.9 and earlier",
@@ -143,7 +143,7 @@
         "alpine"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-alpine-guides-formatting-display-md-c1379339.md",
       "sourcePath": "docs/framework/alpine/guides/formatting-display.md",
       "bytes": 2225,
@@ -212,7 +212,7 @@
         "alpine"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-alpine-guides-held-key-state-helpers-md-45f4cbc6.md",
       "sourcePath": "docs/framework/alpine/guides/held-key-state-helpers.md",
       "bytes": 5998,
@@ -236,7 +236,7 @@
         "alpine"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-alpine-guides-hotkey-hints-md-91910f46.md",
       "sourcePath": "docs/framework/alpine/guides/hotkey-hints.md",
       "bytes": 5546,
@@ -260,7 +260,7 @@
         "alpine"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-alpine-guides-hotkey-manager-md-37a873d6.md",
       "sourcePath": "docs/framework/alpine/guides/hotkey-manager.md",
       "bytes": 8861,
@@ -284,7 +284,7 @@
         "alpine"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-alpine-guides-hotkeys-md-baac02c3.md",
       "sourcePath": "docs/framework/alpine/guides/hotkeys.md",
       "bytes": 2002,
@@ -348,7 +348,7 @@
         "alpine"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-alpine-guides-key-lock-state-md-a59f061c.md",
       "sourcePath": "docs/framework/alpine/guides/key-lock-state.md",
       "bytes": 9976,
@@ -372,7 +372,7 @@
         "alpine"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-alpine-guides-keyboard-layouts-md-7e67b106.md",
       "sourcePath": "docs/framework/alpine/guides/keyboard-layouts.md",
       "bytes": 6066,
@@ -396,7 +396,7 @@
         "alpine"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-alpine-guides-sequences-md-037f4bfb.md",
       "sourcePath": "docs/framework/alpine/guides/sequences.md",
       "bytes": 13017,
@@ -420,7 +420,7 @@
         "alpine"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-alpine-guides-testing-md-5b795433.md",
       "sourcePath": "docs/framework/alpine/guides/testing.md",
       "bytes": 5013,
@@ -444,7 +444,7 @@
         "alpine"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-alpine-quick-start-md-3845b066.md",
       "sourcePath": "docs/framework/alpine/quick-start.md",
       "bytes": 13680,
@@ -468,7 +468,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-guides-accessibility-md-63e1477f.md",
       "sourcePath": "docs/framework/ember/guides/accessibility.md",
       "bytes": 10119,
@@ -492,7 +492,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-guides-app-hotkeys-md-c66d9482.md",
       "sourcePath": "docs/framework/ember/guides/app-hotkeys.md",
       "bytes": 11484,
@@ -516,7 +516,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-guides-cheat-sheet-ui-helpers-md-5bcba5e0.md",
       "sourcePath": "docs/framework/ember/guides/cheat-sheet-ui-helpers.md",
       "bytes": 11236,
@@ -540,7 +540,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd.md",
       "sourcePath": "docs/framework/ember/guides/custom-hotkey-recording.md",
       "bytes": 1918,
@@ -564,7 +564,7 @@
         {
           "title": "Keys the recorder handles",
           "file": "references/guides/hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd--keys-the-recorder-handles.md",
-          "bytes": 3451
+          "bytes": 3873
         },
         {
           "title": "Validate and check conflicts",
@@ -579,7 +579,7 @@
         {
           "title": "Recorder options",
           "file": "references/guides/hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd--recorder-options.md",
-          "bytes": 2947
+          "bytes": 3053
         },
         {
           "title": "Migrating from v0.8 and earlier",
@@ -599,7 +599,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-guides-formatting-display-md-6723570e.md",
       "sourcePath": "docs/framework/ember/guides/formatting-display.md",
       "bytes": 2198,
@@ -668,7 +668,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-guides-held-key-state-helpers-md-100a9cec.md",
       "sourcePath": "docs/framework/ember/guides/held-key-state-helpers.md",
       "bytes": 5767,
@@ -692,7 +692,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-guides-hotkey-hints-md-12a744d3.md",
       "sourcePath": "docs/framework/ember/guides/hotkey-hints.md",
       "bytes": 5691,
@@ -716,7 +716,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-guides-hotkey-manager-md-124cc37b.md",
       "sourcePath": "docs/framework/ember/guides/hotkey-manager.md",
       "bytes": 8686,
@@ -740,7 +740,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5.md",
       "sourcePath": "docs/framework/ember/guides/hotkeys.md",
       "bytes": 1956,
@@ -804,7 +804,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-guides-key-lock-state-md-096f3d16.md",
       "sourcePath": "docs/framework/ember/guides/key-lock-state.md",
       "bytes": 9392,
@@ -828,7 +828,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-guides-keyboard-layouts-md-6c92481b.md",
       "sourcePath": "docs/framework/ember/guides/keyboard-layouts.md",
       "bytes": 5769,
@@ -852,7 +852,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-guides-sequences-md-0637d856.md",
       "sourcePath": "docs/framework/ember/guides/sequences.md",
       "bytes": 13286,
@@ -876,7 +876,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-guides-ssr-md-78704d49.md",
       "sourcePath": "docs/framework/ember/guides/ssr.md",
       "bytes": 6486,
@@ -900,7 +900,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-guides-testing-md-db143563.md",
       "sourcePath": "docs/framework/ember/guides/testing.md",
       "bytes": 5060,
@@ -924,7 +924,7 @@
         "ember"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-ember-quick-start-md-d5e4889e.md",
       "sourcePath": "docs/framework/ember/quick-start.md",
       "bytes": 11871,
@@ -948,7 +948,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-accessibility-md-283ada15.md",
       "sourcePath": "docs/framework/octane/guides/accessibility.md",
       "bytes": 10191,
@@ -972,7 +972,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-app-hotkeys-md-ade4f49f.md",
       "sourcePath": "docs/framework/octane/guides/app-hotkeys.md",
       "bytes": 9579,
@@ -996,7 +996,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-cheat-sheet-ui-helpers-md-3e802195.md",
       "sourcePath": "docs/framework/octane/guides/cheat-sheet-ui-helpers.md",
       "bytes": 9154,
@@ -1020,7 +1020,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md-b8f4a757.md",
       "sourcePath": "docs/framework/octane/guides/custom-hotkey-recording.md",
       "bytes": 1726,
@@ -1044,7 +1044,7 @@
         {
           "title": "Keys the recorder handles",
           "file": "references/guides/hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md-b8f4a757--keys-the-recorder-handles.md",
-          "bytes": 2776
+          "bytes": 3207
         },
         {
           "title": "Validate and check conflicts",
@@ -1059,7 +1059,7 @@
         {
           "title": "Recorder options",
           "file": "references/guides/hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md-b8f4a757--recorder-options.md",
-          "bytes": 2398
+          "bytes": 2503
         }
       ],
       "examples": []
@@ -1074,7 +1074,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-formatting-display-md-13293bb7.md",
       "sourcePath": "docs/framework/octane/guides/formatting-display.md",
       "bytes": 2210,
@@ -1143,7 +1143,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-held-key-state-helpers-md-8f82c6a9.md",
       "sourcePath": "docs/framework/octane/guides/held-key-state-helpers.md",
       "bytes": 4745,
@@ -1167,7 +1167,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-hotkey-hints-md-9965291c.md",
       "sourcePath": "docs/framework/octane/guides/hotkey-hints.md",
       "bytes": 4816,
@@ -1191,7 +1191,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-hotkey-manager-md-1ee89e7f.md",
       "sourcePath": "docs/framework/octane/guides/hotkey-manager.md",
       "bytes": 8205,
@@ -1215,7 +1215,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md-886d843a.md",
       "sourcePath": "docs/framework/octane/guides/hotkeys-provider-and-scopes.md",
       "bytes": 12335,
@@ -1239,7 +1239,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md",
       "sourcePath": "docs/framework/octane/guides/hotkeys.md",
       "bytes": 2032,
@@ -1303,7 +1303,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-key-lock-state-md-eb873088.md",
       "sourcePath": "docs/framework/octane/guides/key-lock-state.md",
       "bytes": 9056,
@@ -1327,7 +1327,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-keyboard-layouts-md-68141efd.md",
       "sourcePath": "docs/framework/octane/guides/keyboard-layouts.md",
       "bytes": 5276,
@@ -1351,7 +1351,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-sequences-md-dc8f8bbf.md",
       "sourcePath": "docs/framework/octane/guides/sequences.md",
       "bytes": 10960,
@@ -1375,7 +1375,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-ssr-md-afdbc3de.md",
       "sourcePath": "docs/framework/octane/guides/ssr.md",
       "bytes": 8752,
@@ -1399,7 +1399,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-guides-testing-md-9e3a4256.md",
       "sourcePath": "docs/framework/octane/guides/testing.md",
       "bytes": 4664,
@@ -1423,7 +1423,7 @@
         "octane"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-octane-quick-start-md-ecf7a027.md",
       "sourcePath": "docs/framework/octane/quick-start.md",
       "bytes": 10628,
@@ -1445,7 +1445,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/alpine-hotkeys",
-      "version": "0.17.0",
+      "version": "0.17.1",
       "file": "references/guides/tanstack-alpine-hotkeys-b9b64077.md",
       "sourcePath": "alpine-hotkeys",
       "bytes": 856,
@@ -1487,7 +1487,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/angular-hotkeys",
-      "version": "0.27.0",
+      "version": "0.27.1",
       "file": "references/guides/tanstack-angular-hotkeys-aae98366.md",
       "sourcePath": "angular-hotkeys",
       "bytes": 1028,
@@ -1534,7 +1534,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ember-hotkeys",
-      "version": "0.16.0",
+      "version": "0.16.1",
       "file": "references/guides/tanstack-ember-hotkeys-c89ea140.md",
       "sourcePath": "ember-hotkeys",
       "bytes": 848,
@@ -1576,7 +1576,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/tanstack-hotkeys-app-hotkeys-62e73124.md",
       "sourcePath": "app-hotkeys",
       "bytes": 3627,
@@ -1603,7 +1603,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/tanstack-hotkeys-core-62518e1a.md",
       "sourcePath": "hotkeys-core",
       "bytes": 12138,
@@ -1625,7 +1625,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/lit-hotkeys",
-      "version": "0.29.0",
+      "version": "0.29.1",
       "file": "references/guides/tanstack-lit-hotkeys-f7e7a513.md",
       "sourcePath": "lit-hotkeys",
       "bytes": 832,
@@ -1667,7 +1667,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/octane-hotkeys",
-      "version": "0.17.0",
+      "version": "0.17.1",
       "file": "references/guides/tanstack-octane-hotkeys-a0fade91.md",
       "sourcePath": "octane-hotkeys",
       "bytes": 12443,
@@ -1694,7 +1694,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/preact-hotkeys",
-      "version": "0.26.0",
+      "version": "0.26.1",
       "file": "references/guides/tanstack-preact-hotkeys-d76f076a.md",
       "sourcePath": "preact-hotkeys",
       "bytes": 1019,
@@ -1741,7 +1741,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/react-hotkeys",
-      "version": "0.29.0",
+      "version": "0.29.1",
       "file": "references/guides/tanstack-react-hotkeys-32df5886.md",
       "sourcePath": "react-hotkeys",
       "bytes": 1010,
@@ -1788,7 +1788,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/solid-hotkeys",
-      "version": "0.28.0",
+      "version": "0.28.1",
       "file": "references/guides/tanstack-solid-hotkeys-a9ad9600.md",
       "sourcePath": "solid-hotkeys",
       "bytes": 848,
@@ -1830,7 +1830,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/svelte-hotkeys",
-      "version": "0.27.0",
+      "version": "0.27.1",
       "file": "references/guides/tanstack-svelte-hotkeys-8bce2478.md",
       "sourcePath": "svelte-hotkeys",
       "bytes": 856,
@@ -1872,7 +1872,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/vue-hotkeys",
-      "version": "0.27.0",
+      "version": "0.27.1",
       "file": "references/guides/tanstack-vue-hotkeys-ef953b39.md",
       "sourcePath": "vue-hotkeys",
       "bytes": 832,
@@ -1914,7 +1914,7 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-agent-skills-md-6db6b33b.md",
       "sourcePath": "docs/agent-skills.md",
       "bytes": 6036,
@@ -1936,7 +1936,7 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-devtools-md-3036b65e.md",
       "sourcePath": "docs/devtools.md",
       "bytes": 11226,
@@ -1958,7 +1958,7 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-installation-md-bb05b3dc.md",
       "sourcePath": "docs/installation.md",
       "bytes": 6999,
@@ -1980,7 +1980,7 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-overview-md-64fd9600.md",
       "sourcePath": "docs/overview.md",
       "bytes": 7129,
@@ -2004,7 +2004,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-accessibility-md-61963ba5.md",
       "sourcePath": "docs/framework/react/guides/accessibility.md",
       "bytes": 10198,
@@ -2028,7 +2028,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-app-hotkeys-md-211e92b7.md",
       "sourcePath": "docs/framework/react/guides/app-hotkeys.md",
       "bytes": 9925,
@@ -2052,7 +2052,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-cheat-sheet-ui-helpers-md-5cace2b3.md",
       "sourcePath": "docs/framework/react/guides/cheat-sheet-ui-helpers.md",
       "bytes": 9221,
@@ -2076,7 +2076,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-custom-hotkey-recording-md-376391c6.md",
       "sourcePath": "docs/framework/react/guides/custom-hotkey-recording.md",
       "bytes": 1717,
@@ -2100,7 +2100,7 @@
         {
           "title": "Keys the recorder handles",
           "file": "references/guides/hotkeys-docs-framework-react-guides-custom-hotkey-recording-md-376391c6--keys-the-recorder-handles.md",
-          "bytes": 2792
+          "bytes": 3223
         },
         {
           "title": "Validate and check conflicts",
@@ -2115,7 +2115,7 @@
         {
           "title": "Recorder options",
           "file": "references/guides/hotkeys-docs-framework-react-guides-custom-hotkey-recording-md-376391c6--recorder-options.md",
-          "bytes": 2392
+          "bytes": 2497
         }
       ],
       "examples": []
@@ -2130,7 +2130,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-formatting-display-md-9091ea8e.md",
       "sourcePath": "docs/framework/react/guides/formatting-display.md",
       "bytes": 2198,
@@ -2199,7 +2199,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-held-key-state-helpers-md-0d45a2d9.md",
       "sourcePath": "docs/framework/react/guides/held-key-state-helpers.md",
       "bytes": 4504,
@@ -2223,7 +2223,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-hotkey-hints-md-abc64c12.md",
       "sourcePath": "docs/framework/react/guides/hotkey-hints.md",
       "bytes": 4822,
@@ -2247,7 +2247,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-hotkey-manager-md-8041d892.md",
       "sourcePath": "docs/framework/react/guides/hotkey-manager.md",
       "bytes": 8038,
@@ -2271,7 +2271,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-hotkeys-provider-and-scopes-md-bdb950e6.md",
       "sourcePath": "docs/framework/react/guides/hotkeys-provider-and-scopes.md",
       "bytes": 12817,
@@ -2295,7 +2295,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-hotkeys-md-88956014.md",
       "sourcePath": "docs/framework/react/guides/hotkeys.md",
       "bytes": 1995,
@@ -2359,7 +2359,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-key-lock-state-md-7315230e.md",
       "sourcePath": "docs/framework/react/guides/key-lock-state.md",
       "bytes": 8830,
@@ -2383,7 +2383,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-keyboard-layouts-md-3f63f616.md",
       "sourcePath": "docs/framework/react/guides/keyboard-layouts.md",
       "bytes": 5213,
@@ -2407,7 +2407,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-sequences-md-00eadae7.md",
       "sourcePath": "docs/framework/react/guides/sequences.md",
       "bytes": 10988,
@@ -2431,7 +2431,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-ssr-md-35086cce.md",
       "sourcePath": "docs/framework/react/guides/ssr.md",
       "bytes": 9855,
@@ -2455,7 +2455,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-guides-testing-md-c07f1983.md",
       "sourcePath": "docs/framework/react/guides/testing.md",
       "bytes": 3971,
@@ -2479,7 +2479,7 @@
         "react"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-react-quick-start-md-56a91190.md",
       "sourcePath": "docs/framework/react/quick-start.md",
       "bytes": 10137,
@@ -2503,7 +2503,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-accessibility-md-48d09c9d.md",
       "sourcePath": "docs/framework/preact/guides/accessibility.md",
       "bytes": 10229,
@@ -2527,7 +2527,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-app-hotkeys-md-426d55b2.md",
       "sourcePath": "docs/framework/preact/guides/app-hotkeys.md",
       "bytes": 9647,
@@ -2551,7 +2551,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-cheat-sheet-ui-helpers-md-0544b194.md",
       "sourcePath": "docs/framework/preact/guides/cheat-sheet-ui-helpers.md",
       "bytes": 9250,
@@ -2575,7 +2575,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-custom-hotkey-recording-md-816282c2.md",
       "sourcePath": "docs/framework/preact/guides/custom-hotkey-recording.md",
       "bytes": 1726,
@@ -2599,7 +2599,7 @@
         {
           "title": "Keys the recorder handles",
           "file": "references/guides/hotkeys-docs-framework-preact-guides-custom-hotkey-recording-md-816282c2--keys-the-recorder-handles.md",
-          "bytes": 2793
+          "bytes": 3224
         },
         {
           "title": "Validate and check conflicts",
@@ -2614,7 +2614,7 @@
         {
           "title": "Recorder options",
           "file": "references/guides/hotkeys-docs-framework-preact-guides-custom-hotkey-recording-md-816282c2--recorder-options.md",
-          "bytes": 2398
+          "bytes": 2503
         }
       ],
       "examples": []
@@ -2629,7 +2629,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-formatting-display-md-817c4c0d.md",
       "sourcePath": "docs/framework/preact/guides/formatting-display.md",
       "bytes": 2210,
@@ -2698,7 +2698,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-held-key-state-helpers-md-4ba7e38b.md",
       "sourcePath": "docs/framework/preact/guides/held-key-state-helpers.md",
       "bytes": 4517,
@@ -2722,7 +2722,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-hotkey-hints-md-8045d200.md",
       "sourcePath": "docs/framework/preact/guides/hotkey-hints.md",
       "bytes": 4841,
@@ -2746,7 +2746,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-hotkey-manager-md-60f997b1.md",
       "sourcePath": "docs/framework/preact/guides/hotkey-manager.md",
       "bytes": 8302,
@@ -2770,7 +2770,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-hotkeys-provider-and-scopes-md-830bfdea.md",
       "sourcePath": "docs/framework/preact/guides/hotkeys-provider-and-scopes.md",
       "bytes": 12559,
@@ -2794,7 +2794,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-hotkeys-md-c4606a30.md",
       "sourcePath": "docs/framework/preact/guides/hotkeys.md",
       "bytes": 2006,
@@ -2858,7 +2858,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-key-lock-state-md-7b74664c.md",
       "sourcePath": "docs/framework/preact/guides/key-lock-state.md",
       "bytes": 8841,
@@ -2882,7 +2882,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-keyboard-layouts-md-023c2fea.md",
       "sourcePath": "docs/framework/preact/guides/keyboard-layouts.md",
       "bytes": 5220,
@@ -2906,7 +2906,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-sequences-md-71b8fd79.md",
       "sourcePath": "docs/framework/preact/guides/sequences.md",
       "bytes": 11005,
@@ -2930,7 +2930,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-ssr-md-41b38694.md",
       "sourcePath": "docs/framework/preact/guides/ssr.md",
       "bytes": 9064,
@@ -2954,7 +2954,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-guides-testing-md-81c90c35.md",
       "sourcePath": "docs/framework/preact/guides/testing.md",
       "bytes": 4310,
@@ -2978,7 +2978,7 @@
         "preact"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-preact-quick-start-md-9cac7afa.md",
       "sourcePath": "docs/framework/preact/quick-start.md",
       "bytes": 10183,
@@ -3002,7 +3002,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-accessibility-md-c8945730.md",
       "sourcePath": "docs/framework/solid/guides/accessibility.md",
       "bytes": 10410,
@@ -3026,7 +3026,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-app-hotkeys-md-acd9069d.md",
       "sourcePath": "docs/framework/solid/guides/app-hotkeys.md",
       "bytes": 10131,
@@ -3050,7 +3050,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-cheat-sheet-ui-helpers-md-db8cc71d.md",
       "sourcePath": "docs/framework/solid/guides/cheat-sheet-ui-helpers.md",
       "bytes": 10226,
@@ -3074,7 +3074,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-custom-hotkey-recording-md-bc85dc89.md",
       "sourcePath": "docs/framework/solid/guides/custom-hotkey-recording.md",
       "bytes": 1717,
@@ -3098,7 +3098,7 @@
         {
           "title": "Keys the recorder handles",
           "file": "references/guides/hotkeys-docs-framework-solid-guides-custom-hotkey-recording-md-bc85dc89--keys-the-recorder-handles.md",
-          "bytes": 2696
+          "bytes": 3122
         },
         {
           "title": "Validate and check conflicts",
@@ -3113,7 +3113,7 @@
         {
           "title": "Recorder options",
           "file": "references/guides/hotkeys-docs-framework-solid-guides-custom-hotkey-recording-md-bc85dc89--recorder-options.md",
-          "bytes": 2411
+          "bytes": 2516
         }
       ],
       "examples": []
@@ -3128,7 +3128,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-formatting-display-md-fadfd537.md",
       "sourcePath": "docs/framework/solid/guides/formatting-display.md",
       "bytes": 2198,
@@ -3197,7 +3197,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-held-key-state-helpers-md-67746d38.md",
       "sourcePath": "docs/framework/solid/guides/held-key-state-helpers.md",
       "bytes": 5156,
@@ -3221,7 +3221,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-hotkey-hints-md-49dc3efa.md",
       "sourcePath": "docs/framework/solid/guides/hotkey-hints.md",
       "bytes": 5178,
@@ -3245,7 +3245,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-hotkey-manager-md-d1ae34aa.md",
       "sourcePath": "docs/framework/solid/guides/hotkey-manager.md",
       "bytes": 8591,
@@ -3269,7 +3269,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-hotkeys-provider-and-scopes-md-aa492c2f.md",
       "sourcePath": "docs/framework/solid/guides/hotkeys-provider-and-scopes.md",
       "bytes": 12839,
@@ -3293,7 +3293,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-hotkeys-md-56136a55.md",
       "sourcePath": "docs/framework/solid/guides/hotkeys.md",
       "bytes": 2032,
@@ -3357,7 +3357,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-key-lock-state-md-6f4ae185.md",
       "sourcePath": "docs/framework/solid/guides/key-lock-state.md",
       "bytes": 9171,
@@ -3381,7 +3381,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-keyboard-layouts-md-9cc5d7a6.md",
       "sourcePath": "docs/framework/solid/guides/keyboard-layouts.md",
       "bytes": 5245,
@@ -3405,7 +3405,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-sequences-md-ea3dff4a.md",
       "sourcePath": "docs/framework/solid/guides/sequences.md",
       "bytes": 11169,
@@ -3429,7 +3429,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-ssr-md-d6a11382.md",
       "sourcePath": "docs/framework/solid/guides/ssr.md",
       "bytes": 9346,
@@ -3453,7 +3453,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-guides-testing-md-81642277.md",
       "sourcePath": "docs/framework/solid/guides/testing.md",
       "bytes": 4355,
@@ -3477,7 +3477,7 @@
         "solid"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-solid-quick-start-md-cfbf152e.md",
       "sourcePath": "docs/framework/solid/quick-start.md",
       "bytes": 10199,
@@ -3501,7 +3501,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-accessibility-md-5d8cdb45.md",
       "sourcePath": "docs/framework/svelte/guides/accessibility.md",
       "bytes": 10293,
@@ -3525,7 +3525,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-app-hotkeys-md-bdf9b10d.md",
       "sourcePath": "docs/framework/svelte/guides/app-hotkeys.md",
       "bytes": 10490,
@@ -3549,7 +3549,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-cheat-sheet-ui-helpers-md-95cb1921.md",
       "sourcePath": "docs/framework/svelte/guides/cheat-sheet-ui-helpers.md",
       "bytes": 9380,
@@ -3573,7 +3573,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-custom-hotkey-recording-md-3971f427.md",
       "sourcePath": "docs/framework/svelte/guides/custom-hotkey-recording.md",
       "bytes": 1726,
@@ -3597,7 +3597,7 @@
         {
           "title": "Keys the recorder handles",
           "file": "references/guides/hotkeys-docs-framework-svelte-guides-custom-hotkey-recording-md-3971f427--keys-the-recorder-handles.md",
-          "bytes": 2811
+          "bytes": 3228
         },
         {
           "title": "Validate and check conflicts",
@@ -3612,7 +3612,7 @@
         {
           "title": "Recorder options",
           "file": "references/guides/hotkeys-docs-framework-svelte-guides-custom-hotkey-recording-md-3971f427--recorder-options.md",
-          "bytes": 2800
+          "bytes": 2905
         }
       ],
       "examples": []
@@ -3627,7 +3627,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-formatting-display-md-505d4885.md",
       "sourcePath": "docs/framework/svelte/guides/formatting-display.md",
       "bytes": 2210,
@@ -3696,7 +3696,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-held-key-state-helpers-md-878bc5cb.md",
       "sourcePath": "docs/framework/svelte/guides/held-key-state-helpers.md",
       "bytes": 4861,
@@ -3720,7 +3720,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-hotkey-hints-md-3d366fbe.md",
       "sourcePath": "docs/framework/svelte/guides/hotkey-hints.md",
       "bytes": 5146,
@@ -3744,7 +3744,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-hotkey-manager-md-b315025c.md",
       "sourcePath": "docs/framework/svelte/guides/hotkey-manager.md",
       "bytes": 8788,
@@ -3768,7 +3768,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-hotkeys-provider-and-scopes-md-e8237f03.md",
       "sourcePath": "docs/framework/svelte/guides/hotkeys-provider-and-scopes.md",
       "bytes": 13712,
@@ -3792,7 +3792,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-hotkeys-md-cb786a5b.md",
       "sourcePath": "docs/framework/svelte/guides/hotkeys.md",
       "bytes": 1967,
@@ -3856,7 +3856,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-key-lock-state-md-5dde03c4.md",
       "sourcePath": "docs/framework/svelte/guides/key-lock-state.md",
       "bytes": 9228,
@@ -3880,7 +3880,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-keyboard-layouts-md-a33262ea.md",
       "sourcePath": "docs/framework/svelte/guides/keyboard-layouts.md",
       "bytes": 5574,
@@ -3904,7 +3904,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-sequences-md-05bb86f7.md",
       "sourcePath": "docs/framework/svelte/guides/sequences.md",
       "bytes": 12286,
@@ -3928,7 +3928,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-ssr-md-7ec58d3e.md",
       "sourcePath": "docs/framework/svelte/guides/ssr.md",
       "bytes": 7936,
@@ -3952,7 +3952,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-guides-testing-md-6ac89090.md",
       "sourcePath": "docs/framework/svelte/guides/testing.md",
       "bytes": 4661,
@@ -3976,7 +3976,7 @@
         "svelte"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-svelte-quick-start-md-6ea8096f.md",
       "sourcePath": "docs/framework/svelte/quick-start.md",
       "bytes": 10763,
@@ -4000,7 +4000,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-accessibility-md-1f6185d7.md",
       "sourcePath": "docs/framework/vue/guides/accessibility.md",
       "bytes": 10399,
@@ -4024,7 +4024,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-app-hotkeys-md-a950ea41.md",
       "sourcePath": "docs/framework/vue/guides/app-hotkeys.md",
       "bytes": 10537,
@@ -4048,7 +4048,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md-fb272afb.md",
       "sourcePath": "docs/framework/vue/guides/cheat-sheet-ui-helpers.md",
       "bytes": 9497,
@@ -4072,7 +4072,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132.md",
       "sourcePath": "docs/framework/vue/guides/custom-hotkey-recording.md",
       "bytes": 1699,
@@ -4096,7 +4096,7 @@
         {
           "title": "Keys the recorder handles",
           "file": "references/guides/hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132--keys-the-recorder-handles.md",
-          "bytes": 2924
+          "bytes": 3356
         },
         {
           "title": "Validate and check conflicts",
@@ -4111,7 +4111,7 @@
         {
           "title": "Recorder options",
           "file": "references/guides/hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132--recorder-options.md",
-          "bytes": 2755
+          "bytes": 2860
         }
       ],
       "examples": []
@@ -4126,7 +4126,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-formatting-display-md-60ef242e.md",
       "sourcePath": "docs/framework/vue/guides/formatting-display.md",
       "bytes": 2174,
@@ -4195,7 +4195,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-held-key-state-helpers-md-c74aa1be.md",
       "sourcePath": "docs/framework/vue/guides/held-key-state-helpers.md",
       "bytes": 4776,
@@ -4219,7 +4219,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-hotkey-hints-md-bd147de8.md",
       "sourcePath": "docs/framework/vue/guides/hotkey-hints.md",
       "bytes": 5166,
@@ -4243,7 +4243,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-hotkey-manager-md-0dad2837.md",
       "sourcePath": "docs/framework/vue/guides/hotkey-manager.md",
       "bytes": 8690,
@@ -4267,7 +4267,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md",
       "sourcePath": "docs/framework/vue/guides/hotkeys-provider-and-scopes.md",
       "bytes": 2746,
@@ -4351,7 +4351,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md",
       "sourcePath": "docs/framework/vue/guides/hotkeys.md",
       "bytes": 1934,
@@ -4415,7 +4415,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-key-lock-state-md-85cd38f6.md",
       "sourcePath": "docs/framework/vue/guides/key-lock-state.md",
       "bytes": 8977,
@@ -4439,7 +4439,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-keyboard-layouts-md-d2fcb108.md",
       "sourcePath": "docs/framework/vue/guides/keyboard-layouts.md",
       "bytes": 5445,
@@ -4463,7 +4463,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-sequences-md-9eb4426e.md",
       "sourcePath": "docs/framework/vue/guides/sequences.md",
       "bytes": 12147,
@@ -4487,7 +4487,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-ssr-md-5b06541c.md",
       "sourcePath": "docs/framework/vue/guides/ssr.md",
       "bytes": 10184,
@@ -4511,7 +4511,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-guides-testing-md-003301b8.md",
       "sourcePath": "docs/framework/vue/guides/testing.md",
       "bytes": 4502,
@@ -4535,7 +4535,7 @@
         "vue"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-vue-quick-start-md-468563f0.md",
       "sourcePath": "docs/framework/vue/quick-start.md",
       "bytes": 10778,
@@ -4559,7 +4559,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-accessibility-md-acf0aad2.md",
       "sourcePath": "docs/framework/angular/guides/accessibility.md",
       "bytes": 11087,
@@ -4583,7 +4583,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-app-hotkeys-md-81139047.md",
       "sourcePath": "docs/framework/angular/guides/app-hotkeys.md",
       "bytes": 10810,
@@ -4607,7 +4607,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-cheat-sheet-ui-helpers-md-725426f1.md",
       "sourcePath": "docs/framework/angular/guides/cheat-sheet-ui-helpers.md",
       "bytes": 10244,
@@ -4631,7 +4631,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-custom-hotkey-recording-md-580c3d9c.md",
       "sourcePath": "docs/framework/angular/guides/custom-hotkey-recording.md",
       "bytes": 1735,
@@ -4655,7 +4655,7 @@
         {
           "title": "Keys the recorder handles",
           "file": "references/guides/hotkeys-docs-framework-angular-guides-custom-hotkey-recording-md-580c3d9c--keys-the-recorder-handles.md",
-          "bytes": 2943
+          "bytes": 3381
         },
         {
           "title": "Validate and check conflicts",
@@ -4670,7 +4670,7 @@
         {
           "title": "Recorder options",
           "file": "references/guides/hotkeys-docs-framework-angular-guides-custom-hotkey-recording-md-580c3d9c--recorder-options.md",
-          "bytes": 2799
+          "bytes": 2904
         }
       ],
       "examples": []
@@ -4685,7 +4685,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-formatting-display-md-31421e77.md",
       "sourcePath": "docs/framework/angular/guides/formatting-display.md",
       "bytes": 2249,
@@ -4754,7 +4754,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-held-key-state-helpers-md-6b5f521d.md",
       "sourcePath": "docs/framework/angular/guides/held-key-state-helpers.md",
       "bytes": 5339,
@@ -4778,7 +4778,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-hotkey-hints-md-7e437993.md",
       "sourcePath": "docs/framework/angular/guides/hotkey-hints.md",
       "bytes": 5634,
@@ -4802,7 +4802,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-hotkey-manager-md-190fe5ab.md",
       "sourcePath": "docs/framework/angular/guides/hotkey-manager.md",
       "bytes": 8904,
@@ -4826,7 +4826,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-hotkeys-md-defb12a7.md",
       "sourcePath": "docs/framework/angular/guides/hotkeys.md",
       "bytes": 1978,
@@ -4890,7 +4890,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-key-lock-state-md-8154f4e2.md",
       "sourcePath": "docs/framework/angular/guides/key-lock-state.md",
       "bytes": 9876,
@@ -4914,7 +4914,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-keyboard-layouts-md-864b9422.md",
       "sourcePath": "docs/framework/angular/guides/keyboard-layouts.md",
       "bytes": 5460,
@@ -4938,7 +4938,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-provide-hotkeys-and-scopes-md-76a674a1.md",
       "sourcePath": "docs/framework/angular/guides/provide-hotkeys-and-scopes.md",
       "bytes": 2857,
@@ -5022,7 +5022,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-sequences-md-58c19666.md",
       "sourcePath": "docs/framework/angular/guides/sequences.md",
       "bytes": 12845,
@@ -5046,7 +5046,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-ssr-md-05bcc1b5.md",
       "sourcePath": "docs/framework/angular/guides/ssr.md",
       "bytes": 7627,
@@ -5070,7 +5070,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-guides-testing-md-86587138.md",
       "sourcePath": "docs/framework/angular/guides/testing.md",
       "bytes": 4707,
@@ -5094,7 +5094,7 @@
         "angular"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-angular-quick-start-md-4845adfe.md",
       "sourcePath": "docs/framework/angular/quick-start.md",
       "bytes": 12024,
@@ -5118,7 +5118,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-guides-accessibility-md-fbdd0cf1.md",
       "sourcePath": "docs/framework/lit/guides/accessibility.md",
       "bytes": 10021,
@@ -5142,7 +5142,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-guides-app-hotkeys-md-6d116aa2.md",
       "sourcePath": "docs/framework/lit/guides/app-hotkeys.md",
       "bytes": 10798,
@@ -5166,7 +5166,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-guides-cheat-sheet-ui-helpers-md-a557e5c4.md",
       "sourcePath": "docs/framework/lit/guides/cheat-sheet-ui-helpers.md",
       "bytes": 10685,
@@ -5190,7 +5190,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md-7d47b3ce.md",
       "sourcePath": "docs/framework/lit/guides/custom-hotkey-recording.md",
       "bytes": 1699,
@@ -5214,7 +5214,7 @@
         {
           "title": "Keys the recorder handles",
           "file": "references/guides/hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md-7d47b3ce--keys-the-recorder-handles.md",
-          "bytes": 3121
+          "bytes": 3724
         },
         {
           "title": "Validate and check conflicts",
@@ -5229,7 +5229,7 @@
         {
           "title": "Recorder options",
           "file": "references/guides/hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md-7d47b3ce--recorder-options.md",
-          "bytes": 2705
+          "bytes": 2811
         }
       ],
       "examples": []
@@ -5244,7 +5244,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-guides-formatting-display-md-6f8642f5.md",
       "sourcePath": "docs/framework/lit/guides/formatting-display.md",
       "bytes": 2171,
@@ -5313,7 +5313,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-guides-held-key-state-helpers-md-613e44c6.md",
       "sourcePath": "docs/framework/lit/guides/held-key-state-helpers.md",
       "bytes": 6041,
@@ -5337,7 +5337,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-guides-hotkey-hints-md-581ca99a.md",
       "sourcePath": "docs/framework/lit/guides/hotkey-hints.md",
       "bytes": 5891,
@@ -5361,7 +5361,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-guides-hotkey-manager-md-506c8dcc.md",
       "sourcePath": "docs/framework/lit/guides/hotkey-manager.md",
       "bytes": 8626,
@@ -5385,7 +5385,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md",
       "sourcePath": "docs/framework/lit/guides/hotkeys.md",
       "bytes": 1934,
@@ -5449,7 +5449,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-guides-key-lock-state-md-d52456d3.md",
       "sourcePath": "docs/framework/lit/guides/key-lock-state.md",
       "bytes": 10001,
@@ -5473,7 +5473,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-guides-keyboard-layouts-md-03534b14.md",
       "sourcePath": "docs/framework/lit/guides/keyboard-layouts.md",
       "bytes": 5508,
@@ -5497,7 +5497,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-guides-sequences-md-8de222df.md",
       "sourcePath": "docs/framework/lit/guides/sequences.md",
       "bytes": 12581,
@@ -5521,7 +5521,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-guides-ssr-md-92c130bb.md",
       "sourcePath": "docs/framework/lit/guides/ssr.md",
       "bytes": 4103,
@@ -5545,7 +5545,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-guides-testing-md-1e7f8a93.md",
       "sourcePath": "docs/framework/lit/guides/testing.md",
       "bytes": 5114,
@@ -5569,7 +5569,7 @@
         "lit"
       ],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-framework-lit-quick-start-md-e9425977.md",
       "sourcePath": "docs/framework/lit/quick-start.md",
       "bytes": 12032,
@@ -5591,7 +5591,7 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/hotkeys",
-      "version": "0.38.0",
+      "version": "0.39.0",
       "file": "references/guides/hotkeys-docs-guides-sensible-defaults-md-d1106b45.md",
       "sourcePath": "docs/guides/sensible-defaults.md",
       "bytes": 5092,

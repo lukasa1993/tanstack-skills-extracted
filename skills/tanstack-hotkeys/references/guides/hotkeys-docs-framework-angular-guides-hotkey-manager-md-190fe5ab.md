@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-angular-guides-hotkey-manager-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.38.0`.
+Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
 
 [Topic index](../framework-angular.md) · [Source provenance](../SOURCES.md)
 
@@ -165,4 +165,4 @@ The matcher tracks its own progress. `getProgress()` returns the number of steps
 
 For resetting `HotkeyManager` and `KeyStateTracker` between tests and pinning the platform, see [Testing](./hotkeys-docs-framework-angular-guides-testing-md-86587138.md#source-hotkeys-docs-framework-angular-guides-testing-md).
 
-See the [`HotkeyManager` reference](https://github.com/TanStack/hotkeys/blob/a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a/docs/reference/classes/HotkeyManager.md) for the full method list.
+See the [`HotkeyManager` reference](https://github.com/TanStack/hotkeys/blob/c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b/docs/reference/classes/HotkeyManager.md) for the full method list.

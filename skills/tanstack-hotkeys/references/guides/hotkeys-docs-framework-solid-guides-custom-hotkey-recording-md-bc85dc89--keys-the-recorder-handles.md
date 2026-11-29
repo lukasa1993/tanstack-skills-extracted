@@ -1,6 +1,6 @@
 # Custom Hotkey Recording — Keys the recorder handles
 
-[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-custom-hotkey-recording-md-bc85dc89.md) · Release-matched documentation · `@tanstack/hotkeys@0.38.0`.
+[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-custom-hotkey-recording-md-bc85dc89.md) · Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
 
 ## Keys the recorder handles
 
@@ -15,6 +15,8 @@
 
 The recorder also cancels and calls `onCancel` when the window loses focus, such as when the user switches apps or tabs, opens browser devtools, or clicks into an iframe. Set `cancelOnBlur: false` to keep recording. While debugging with devtools open, Chrome's **Rendering > Emulate a focused page** setting keeps the page focused.
 
+To record in another window, such as a Picture-in-Picture window that holds the recorder's button, pass that window or its document as `target`. The recorder reads `target` when recording starts, listens only in that window, and cancels when that window loses focus or closes. A closed window doesn't start recording.
+
 A click elsewhere on the page doesn't cancel, because the recorder doesn't know which element is your recorder. To cancel on a click outside it, listen for `pointerdown` while recording. Don't rely on the button's `blur` event: Safari and Firefox on macOS don't focus a button when it is clicked.
 
 ```tsx
@@ -25,8 +27,10 @@ createEffect(recorder.isRecording, (recording) => {
   const onPointerDown = (event: PointerEvent) => {
     if (!button?.contains(event.target as Node)) recorder.cancelRecording()
   }
-  document.addEventListener('pointerdown', onPointerDown, true)
-  return () => document.removeEventListener('pointerdown', onPointerDown, true)
+  // The button's document, which can be a Picture-in-Picture window
+  const doc = button?.ownerDocument ?? document
+  doc.addEventListener('pointerdown', onPointerDown, true)
+  return () => doc.removeEventListener('pointerdown', onPointerDown, true)
 })
 
 // <button ref={button} onClick={recorder.startRecording}>...</button>

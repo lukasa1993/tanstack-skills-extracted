@@ -1,6 +1,6 @@
 # Preact Hotkeys — Pitfalls
 
-[Guide and prerequisites](./tanstack-preact-hotkeys-d76f076a.md) · Published skill · `@tanstack/preact-hotkeys@0.26.0`.
+[Guide and prerequisites](./tanstack-preact-hotkeys-d76f076a.md) · Published skill · `@tanstack/preact-hotkeys@0.26.1`.
 
 ## Pitfalls
 

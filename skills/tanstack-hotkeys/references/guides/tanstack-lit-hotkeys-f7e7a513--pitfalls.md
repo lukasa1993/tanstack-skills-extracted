@@ -1,6 +1,6 @@
 # Lit Hotkeys — Pitfalls
 
-[Guide and prerequisites](./tanstack-lit-hotkeys-f7e7a513.md) · Published skill · `@tanstack/lit-hotkeys@0.29.0`.
+[Guide and prerequisites](./tanstack-lit-hotkeys-f7e7a513.md) · Published skill · `@tanstack/lit-hotkeys@0.29.1`.
 
 ## Pitfalls
 

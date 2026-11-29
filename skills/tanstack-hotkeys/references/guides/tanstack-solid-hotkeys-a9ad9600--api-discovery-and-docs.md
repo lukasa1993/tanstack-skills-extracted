@@ -1,6 +1,6 @@
 # Solid Hotkeys — API discovery and docs
 
-[Guide and prerequisites](./tanstack-solid-hotkeys-a9ad9600.md) · Published skill · `@tanstack/solid-hotkeys@0.28.0`.
+[Guide and prerequisites](./tanstack-solid-hotkeys-a9ad9600.md) · Published skill · `@tanstack/solid-hotkeys@0.28.1`.
 
 ## API discovery and docs
 

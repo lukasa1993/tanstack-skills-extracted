@@ -71,9 +71,9 @@
       "kind": "atomic",
       "theme": "deployment-rendering",
       "package": "@tanstack/react-start",
-      "version": "1.169.7",
+      "version": "1.170.0",
       "sourcePath": "server-components",
-      "sha256": "f44456380be417abb3fcd1333ca47991f150a72e8c078b85f63fedc5b4fca798"
+      "sha256": "36b78e10ace7a1b57f4936112cd916b82c74e649c89ff3233a676e3a7623aded"
     },
     {
       "id": "tanstack-start-client-core-start-core-deployment",
@@ -89,36 +89,36 @@
       "kind": "atomic",
       "theme": "framework-react",
       "package": "@tanstack/react-start",
-      "version": "1.169.7",
+      "version": "1.170.0",
       "sourcePath": "react-start",
-      "sha256": "b91da76d0a8d94083c005a2b129c339eeedaeaf8d7d35746ddd0c1f9e6eb214a"
+      "sha256": "0fe4d7b8ed66e5b2a387b3c3a4e35fdac60423be3b698128c4378091f7ee24d3"
     },
     {
       "id": "tanstack-react-start-lifecycle-migrate-from-nextjs",
       "kind": "atomic",
       "theme": "framework-react",
       "package": "@tanstack/react-start",
-      "version": "1.169.7",
+      "version": "1.170.0",
       "sourcePath": "migrate-from-nextjs",
-      "sha256": "e2498a34d652894fe92440cfe91931ec6f1fd005e60422a5c7bfb6131e3737a5"
+      "sha256": "4ba72bd48ef83193e629384482237646ad1518b3b7621060b7398bbba4e2a414"
     },
     {
       "id": "tanstack-solid-start",
       "kind": "atomic",
       "theme": "framework-solid",
       "package": "@tanstack/solid-start",
-      "version": "1.169.7",
+      "version": "1.170.0",
       "sourcePath": "solid-start",
-      "sha256": "ce989d8c2c9e5755ad33f29038bcdedec7d72105d81f28c735e279fb5c6ca5f2"
+      "sha256": "ff511aa31e338bc78dc47f22e7658cb7690b8163a4acd8c6a399842bbc8dd09c"
     },
     {
       "id": "tanstack-vue-start",
       "kind": "atomic",
       "theme": "framework-vue",
       "package": "@tanstack/vue-start",
-      "version": "1.169.7",
+      "version": "1.170.0",
       "sourcePath": "vue-start",
-      "sha256": "d541579c1bb67f7e0cdf35f4441edee486628a10f32b0b1794978c409bc0f335"
+      "sha256": "5c23009d99f34a9ffc85c114215242f0ee4522e987cf7888b80bd9a3e543d0d4"
     },
     {
       "id": "tanstack-router-core",
@@ -215,9 +215,9 @@
       "kind": "atomic",
       "theme": "router-ssr-tooling-adapters",
       "package": "@tanstack/router-plugin",
-      "version": "1.169.0",
+      "version": "1.170.0",
       "sourcePath": "router-plugin",
-      "sha256": "2ace6997f7eed07722d1b159a39a88fa59d113a2762d11afc1f74c1b5934f274"
+      "sha256": "ffd2f3d0b7b32728110da7964f265d3e30cb227e64010d740eacd1bf24f69d7b"
     },
     {
       "id": "tanstack-solid-router",

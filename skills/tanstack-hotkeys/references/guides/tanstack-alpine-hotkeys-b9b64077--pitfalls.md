@@ -1,6 +1,6 @@
 # Alpine Hotkeys — Pitfalls
 
-[Guide and prerequisites](./tanstack-alpine-hotkeys-b9b64077.md) · Published skill · `@tanstack/alpine-hotkeys@0.17.0`.
+[Guide and prerequisites](./tanstack-alpine-hotkeys-b9b64077.md) · Published skill · `@tanstack/alpine-hotkeys@0.17.1`.
 
 ## Pitfalls
 

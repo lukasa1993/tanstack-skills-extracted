@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-preact-guides-custom-hotkey-recording-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.38.0`.
+Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
 
 [Topic index](../framework-preact.md) · [Source provenance](../SOURCES.md)
 
@@ -13,7 +13,7 @@ Read the overview or setup when it is a prerequisite, then the section needed fo
 - [Overview](./hotkeys-docs-framework-preact-guides-custom-hotkey-recording-md-816282c2--overview.md) — 1 KiB
 - [Record a chord](./hotkeys-docs-framework-preact-guides-custom-hotkey-recording-md-816282c2--record-a-chord.md) — 3 KiB
 - [Record a sequence](./hotkeys-docs-framework-preact-guides-custom-hotkey-recording-md-816282c2--record-a-sequence.md) — 2 KiB
-- [Keys the recorder handles](./hotkeys-docs-framework-preact-guides-custom-hotkey-recording-md-816282c2--keys-the-recorder-handles.md) — 3 KiB
+- [Keys the recorder handles](./hotkeys-docs-framework-preact-guides-custom-hotkey-recording-md-816282c2--keys-the-recorder-handles.md) — 4 KiB
 - [Validate and check conflicts](./hotkeys-docs-framework-preact-guides-custom-hotkey-recording-md-816282c2--validate-and-check-conflicts.md) — 5 KiB
 - [Build a shortcut settings screen](./hotkeys-docs-framework-preact-guides-custom-hotkey-recording-md-816282c2--build-a-shortcut-settings-screen.md) — 3 KiB
 - [Recorder options](./hotkeys-docs-framework-preact-guides-custom-hotkey-recording-md-816282c2--recorder-options.md) — 3 KiB

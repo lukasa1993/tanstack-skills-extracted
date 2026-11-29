@@ -1,6 +1,6 @@
 # Preact Hotkeys — API discovery and docs
 
-[Guide and prerequisites](./tanstack-preact-hotkeys-d76f076a.md) · Published skill · `@tanstack/preact-hotkeys@0.26.0`.
+[Guide and prerequisites](./tanstack-preact-hotkeys-d76f076a.md) · Published skill · `@tanstack/preact-hotkeys@0.26.1`.
 
 ## API discovery and docs
 

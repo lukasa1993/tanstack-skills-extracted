@@ -1,6 +1,6 @@
 # Vue Hotkeys — Pitfalls
 
-[Guide and prerequisites](./tanstack-vue-hotkeys-ef953b39.md) · Published skill · `@tanstack/vue-hotkeys@0.27.0`.
+[Guide and prerequisites](./tanstack-vue-hotkeys-ef953b39.md) · Published skill · `@tanstack/vue-hotkeys@0.27.1`.
 
 ## Pitfalls
 

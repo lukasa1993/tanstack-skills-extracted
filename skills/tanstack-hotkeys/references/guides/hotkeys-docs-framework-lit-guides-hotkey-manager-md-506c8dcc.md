@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-lit-guides-hotkey-manager-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.38.0`.
+Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 
@@ -161,4 +161,4 @@ The matcher tracks its own progress. `getProgress()` returns the number of steps
 
 To reset `HotkeyManager` and `KeyStateTracker` between tests and pin the platform, see [Testing](./hotkeys-docs-framework-lit-guides-testing-md-1e7f8a93.md#source-hotkeys-docs-framework-lit-guides-testing-md).
 
-The [`HotkeyManager` reference](https://github.com/TanStack/hotkeys/blob/a3fc3ae3a058631dfe821a04edf4cf0cce49fb0a/docs/reference/classes/HotkeyManager.md) lists every method.
+The [`HotkeyManager` reference](https://github.com/TanStack/hotkeys/blob/c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b/docs/reference/classes/HotkeyManager.md) lists every method.
