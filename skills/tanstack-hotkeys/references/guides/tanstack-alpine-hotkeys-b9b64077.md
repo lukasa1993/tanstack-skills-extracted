@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-alpine-hotkeys"></a>
 
-Published skill · `@tanstack/alpine-hotkeys@0.17.1`.
+Published skill · `@tanstack/alpine-hotkeys@0.17.5`.
 
 [Topic index](../foundations.md) · [Source provenance](../SOURCES.md)
 

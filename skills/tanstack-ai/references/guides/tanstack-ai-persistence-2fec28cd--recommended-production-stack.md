@@ -1,6 +1,6 @@
 # Ai Persistence — Recommended production stack
 
-[Guide and prerequisites](./tanstack-ai-persistence-2fec28cd.md) · Published skill · `@tanstack/ai-persistence@1.1.0`.
+[Guide and prerequisites](./tanstack-ai-persistence-2fec28cd.md) · Published skill · `@tanstack/ai-persistence@1.2.0`.
 
 ## Recommended production stack
 

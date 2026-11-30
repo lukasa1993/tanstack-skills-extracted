@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-solid-guides-hotkey-hints-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
+Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
 
 [Topic index](../framework-solid.md) · [Source provenance](../SOURCES.md)
 
@@ -123,4 +123,4 @@ const showHint =
   getHotkeyManager().hasActiveRegistration('Mod+S') // Same check as createHotkeyHint
 ```
 
-See [Held Keys](./hotkeys-docs-framework-solid-guides-held-key-state-helpers-md-67746d38.md#source-hotkeys-docs-framework-solid-guides-held-key-state-helpers-md) for the tracker and the other held-key primitives, and the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b/examples/solid/kitchen-sink) for hints on live buttons.
+See [Held Keys](./hotkeys-docs-framework-solid-guides-held-key-state-helpers-md-67746d38.md#source-hotkeys-docs-framework-solid-guides-held-key-state-helpers-md) for the tracker and the other held-key primitives, and the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/solid/kitchen-sink) for hints on live buttons.

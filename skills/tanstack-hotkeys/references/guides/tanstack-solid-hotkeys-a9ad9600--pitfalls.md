@@ -1,6 +1,6 @@
 # Solid Hotkeys — Pitfalls
 
-[Guide and prerequisites](./tanstack-solid-hotkeys-a9ad9600.md) · Published skill · `@tanstack/solid-hotkeys@0.28.1`.
+[Guide and prerequisites](./tanstack-solid-hotkeys-a9ad9600.md) · Published skill · `@tanstack/solid-hotkeys@0.28.5`.
 
 ## Pitfalls
 

@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
+Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
 
 [Topic index](../framework-vue.md) · [Source provenance](../SOURCES.md)
 
@@ -42,7 +42,7 @@ useHotkeys([
 `meta` doesn't affect key matching. It feeds your UI lists and shows up in devtools. To add custom fields like `icon`, augment `HotkeyMeta`:
 
 ```ts
-declare module '@tanstack/hotkeys' {
+declare module '@tanstack/vue-hotkeys' {
   interface HotkeyMeta {
     icon?: string
   }
@@ -88,9 +88,17 @@ Filtering by `meta?.name` omits unnamed helper shortcuts, such as a dialog's `Es
 
 - `'active'` means the hotkey is enabled and nothing suspends it
 - `'suspended'` means it is enabled, but its [scope](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md#source-hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md) is inactive or suspended by an exclusive scope, or it is a document-level character key shortcut while [character keys are suspended](./hotkeys-docs-framework-vue-guides-accessibility-md-1f6185d7.md#source-hotkeys-docs-framework-vue-guides-accessibility-md)
-- `'disabled'` means `enabled: false` was set
+- `'disabled'` means `enabled` is `false`, or its getter returned `false` when the list last updated
 
-Each entry also includes `id`, `hotkey`, `options`, `target`, and `triggerCount`. Chord entries (`kind === 'chord'`) add `parsedChord`, and sequence entries (`kind === 'sequence'`) add `parsedSequence` and `matchedStepCount` (used in [Show sequences in your UI](./hotkeys-docs-framework-vue-guides-sequences-md-9eb4426e.md#source-hotkeys-docs-framework-vue-guides-sequences-md)). If several components register the same shortcut, such as rows in a list, each registration appears as its own entry.
+Each entry also includes `id`, `hotkey`, `options`, `target`, `triggerCount`, and [`trigger()`](./hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md-fb272afb.md#run-hotkeys-from-a-command-palette). Chord entries (`kind === 'chord'`) add `parsedChord`, and sequence entries (`kind === 'sequence'`) add `parsedSequence` and `matchedStepCount` (used in [Show sequences in your UI](./hotkeys-docs-framework-vue-guides-sequences-md-9eb4426e.md#source-hotkeys-docs-framework-vue-guides-sequences-md)). If several components register the same shortcut, such as rows in a list, each registration appears as its own entry.
+
+## Run hotkeys from a command palette
+
+Each entry has `trigger()`, which runs the registered callback without a key press, so a command palette can list the mounted hotkeys and run the one a user picks. The callback gets the same context as a key press, and a `keydown` event for the hotkey (a `keyup` for a hotkey registered with `eventType: 'keyup'`) that is never dispatched, so its `target` is `null`. Pass your own event, such as `trigger(event)`, to use that one instead.
+
+`trigger()` checks only `enabled` and returns whether the callback ran. It runs a hotkey whose scope is suspended, because a palette usually owns the keyboard while it is open, and it doesn't apply `preventDefault` or `stopPropagation` to the event. It counts toward `triggerCount` and ends a sequence's attempt in progress.
+
+Filter the palette's list with `status !== 'disabled'`, not `status === 'active'`: a palette that opens its own exclusive scope suspends the other hotkeys, and `trigger()` still runs them. A hotkey with an `enabled` getter shows the status from the list's last update, so the palette can hide a command whose getter has since turned true.
 
 ## List every app hotkey
 
@@ -224,4 +232,4 @@ A few details to keep in mind:
 - `useAppHotkeyList` still shows every app hotkey while the dialog is open. Items from the page behind it report `'suspended'`. To let background shortcuts keep working, omit `exclusive`. See [Exclusive scopes](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md#source-hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md).
 - When binding `?` to open your cheat sheet, remember that single-key shortcuts need a way to turn them off or remap them for accessibility. See [Single-key shortcuts need an off switch](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md).
 
-See the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b/examples/vue/kitchen-sink) for a complete grouped cheat sheet with live statuses and rebinding.
+See the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/vue/kitchen-sink) for a complete grouped cheat sheet with live statuses and rebinding.

@@ -1,6 +1,6 @@
 # Ai Persistence — Persistence is a contract, not a database
 
-[Guide and prerequisites](./tanstack-ai-persistence-2fec28cd.md) · Published skill · `@tanstack/ai-persistence@1.1.0`.
+[Guide and prerequisites](./tanstack-ai-persistence-2fec28cd.md) · Published skill · `@tanstack/ai-persistence@1.2.0`.
 
 ## Persistence is a contract, not a database
 

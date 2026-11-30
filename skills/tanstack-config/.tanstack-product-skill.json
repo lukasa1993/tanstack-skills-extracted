@@ -2,13 +2,14 @@
   "generator": "scripts/build-groups.mjs",
   "name": "tanstack-config",
   "product": "config",
-  "sourceCount": 7,
+  "sourceCount": 9,
   "themes": [
     "package-structure",
     "toolchain",
-    "publishing-ci"
+    "publishing-ci",
+    "additional-guidance"
   ],
-  "guideCount": 7,
-  "largestGuideEntryBytes": 3874,
-  "inputSha256": "24ed4d3177e8f6cd44d4865630f0c42f14b41d1552c2ca3d5dee1c517421360a"
+  "guideCount": 9,
+  "largestGuideEntryBytes": 7025,
+  "inputSha256": "0c29fff97fcdf0752443cad2595af55d22ec33d71b585abd64a407b479e6668a"
 }

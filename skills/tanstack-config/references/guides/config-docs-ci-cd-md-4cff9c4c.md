@@ -2,7 +2,7 @@
 
 <a id="source-config-docs-ci-cd-md"></a>
 
-Release-matched documentation · `@tanstack/vite-config@0.6.0`.
+Release-matched documentation · `@tanstack/vite-config@0.7.1`.
 
 [Topic index](../publishing-ci.md) · [Source provenance](../SOURCES.md)
 

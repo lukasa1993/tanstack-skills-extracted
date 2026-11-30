@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-vue-guides-hotkey-hints-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
+Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
 
 [Topic index](../framework-vue.md) · [Source provenance](../SOURCES.md)
 
@@ -125,4 +125,4 @@ const showHint =
   getHotkeyManager().hasActiveRegistration('Mod+S') // Same check as the composable
 ```
 
-See [Held Keys](./hotkeys-docs-framework-vue-guides-held-key-state-helpers-md-c74aa1be.md#source-hotkeys-docs-framework-vue-guides-held-key-state-helpers-md) for more on `getKeyStateTracker`, and the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b/examples/vue/kitchen-sink) for hints on live navigation links and buttons.
+See [Held Keys](./hotkeys-docs-framework-vue-guides-held-key-state-helpers-md-c74aa1be.md#source-hotkeys-docs-framework-vue-guides-held-key-state-helpers-md) for more on `getKeyStateTracker`, and the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/vue/kitchen-sink) for hints on live navigation links and buttons.

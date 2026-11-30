@@ -7,7 +7,7 @@ metadata:
   tanstack-library: "@tanstack/hotkeys"
   tanstack-library-version: "0.16.0"
   tanstack-package: "@tanstack/hotkeys"
-  tanstack-package-version: "0.39.0"
+  tanstack-package-version: "0.40.2"
   tanstack-purpose: "Framework-neutral rules for TanStack Hotkeys: the work the library already does, how hotkeys turn on and off, and the pitfalls that don't surface as errors."
   tanstack-source-skill: "hotkeys-core"
   tanstack-sources: "[\"src/hotkey-manager.ts\",\"src/match.ts\",\"TanStack/hotkeys:docs/guides/sensible-defaults.md\",\"TanStack/hotkeys:docs/framework/react/guides/hotkeys.md\",\"TanStack/hotkeys:docs/framework/react/guides/sequences.md\",\"TanStack/hotkeys:docs/framework/react/guides/hotkeys-provider-and-scopes.md\",\"TanStack/hotkeys:packages/react-hotkeys/tests/skills/editor-shortcuts/**\"]"
@@ -31,6 +31,7 @@ The library owns the keyboard. Register every shortcut with your framework adapt
 | A "shortcuts enabled" flag or topmost-dialog tracking                      | Scopes, with `exclusive` for dialogs                                                                                                                                                              |
 | A hand-written shortcut list for a help dialog                             | `meta: { name }` and the adapter's registrations list, or app hotkeys                                                                                                                             |
 | `keydown`/`keyup` state that tracks held keys                              | The adapter's held-key and hint APIs                                                                                                                                                              |
+| A command palette that keeps its own copy of each shortcut's action        | `trigger()` on each view from the adapter's registrations list, which runs the registered callback                                                                                                |
 | Capturing the next key press for a settings screen                         | The adapter's recorder                                                                                                                                                                            |
 
 A workaround loses what the library tracks: scopes stop suspending it, recorders stop pausing it, devtools stop listing it, and layout and platform handling disappear.

@@ -2,7 +2,7 @@
 
 <a id="source-virtual-docs-chat-md"></a>
 
-Release-matched documentation · `@tanstack/virtual-core@3.19.14`.
+Release-matched documentation · `@tanstack/virtual-core@3.19.16`.
 
 [Topic index](../measurement-feeds.md) · [Source provenance](../SOURCES.md)
 
@@ -23,7 +23,7 @@ const virtualizer = useVirtualizer({
 })
 ```
 
-See the full [React chat example](https://github.com/TanStack/virtual/blob/facd112ce320298f4bd1c17e21bb759be40a29f1/examples/react/chat/README.md).
+See the full [React chat example](https://github.com/TanStack/virtual/blob/d4a079b165be7429b332e8894f6ee6b63219826c/examples/react/chat/README.md).
 
 ## Behaviors
 

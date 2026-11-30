@@ -2,7 +2,7 @@
 
 <a id="source-virtual-docs-framework-svelte-svelte-virtual-md"></a>
 
-Release-matched documentation · `@tanstack/virtual-core@3.19.14`.
+Release-matched documentation · `@tanstack/virtual-core@3.19.16`.
 
 [Topic index](../framework-svelte.md) · [Source provenance](../SOURCES.md)
 

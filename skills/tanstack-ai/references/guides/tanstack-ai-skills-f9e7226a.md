@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-ai-skills"></a>
 
-Published skill · `@tanstack/ai-skills@1.0.3`.
+Published skill · `@tanstack/ai-skills@1.0.5`.
 
 [Topic index](../agent-runtimes.md) · [Source provenance](../SOURCES.md)
 

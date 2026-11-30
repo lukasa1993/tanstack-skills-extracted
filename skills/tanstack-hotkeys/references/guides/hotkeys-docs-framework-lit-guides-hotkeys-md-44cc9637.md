@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-lit-guides-hotkeys-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
+Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 
@@ -15,7 +15,7 @@ Read the overview or setup when it is a prerequisite, then the section needed fo
 - [Register a hotkey](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637--register-a-hotkey.md) — 6 KiB
 - [Hotkey options](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637--hotkey-options.md) — 5 KiB
 - [Register multiple hotkeys](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637--register-multiple-hotkeys.md) — 3 KiB
-- [Enable and disable hotkeys](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637--enable-and-disable-hotkeys.md) — 3 KiB
+- [Enable and disable hotkeys](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637--enable-and-disable-hotkeys.md) — 4 KiB
 - [Hotkey targets](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637--hotkey-targets.md) — 3 KiB
 - [Handle duplicate hotkeys](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637--handle-duplicate-hotkeys.md) — 2 KiB
 - [Describe hotkeys with `meta`](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637--describe-hotkeys-with-meta.md) — 1 KiB

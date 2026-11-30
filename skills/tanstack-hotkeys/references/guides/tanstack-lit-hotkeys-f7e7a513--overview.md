@@ -1,6 +1,6 @@
 # Lit Hotkeys — Overview
 
-[Guide and prerequisites](./tanstack-lit-hotkeys-f7e7a513.md) · Published skill · `@tanstack/lit-hotkeys@0.29.1`.
+[Guide and prerequisites](./tanstack-lit-hotkeys-f7e7a513.md) · Published skill · `@tanstack/lit-hotkeys@0.29.5`.
 
 # TanStack Hotkeys in Lit
 

@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-ai-core-middleware"></a>
 
-Published skill · `@tanstack/ai@1.8.0`.
+Published skill · `@tanstack/ai@1.10.1`.
 
 [Topic index](../tools-outputs-middleware.md) · [Source provenance](../SOURCES.md)
 

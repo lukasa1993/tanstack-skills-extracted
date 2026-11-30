@@ -1,6 +1,6 @@
 # Ember Hotkeys — API discovery and docs
 
-[Guide and prerequisites](./tanstack-ember-hotkeys-c89ea140.md) · Published skill · `@tanstack/ember-hotkeys@0.16.1`.
+[Guide and prerequisites](./tanstack-ember-hotkeys-c89ea140.md) · Published skill · `@tanstack/ember-hotkeys@0.16.5`.
 
 ## API discovery and docs
 

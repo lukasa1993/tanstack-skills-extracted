@@ -1,6 +1,6 @@
 # Media Generation — Setup -- Image Generation End-to-End
 
-[Guide and prerequisites](./tanstack-ai-core-media-generation-f3029c96.md) · Published skill · `@tanstack/ai@1.8.0`.
+[Guide and prerequisites](./tanstack-ai-core-media-generation-f3029c96.md) · Published skill · `@tanstack/ai@1.10.1`.
 
 ## Setup -- Image Generation End-to-End
 
@@ -97,7 +97,7 @@ import { openaiImage } from '@tanstack/ai-openai'
 import type { OpenAIImageModel } from '@tanstack/ai-openai'
 
 export const generateImageStreamFn = createServerFn({ method: 'POST' })
-  .inputValidator(
+  .validator(
     (data: { prompt: string; model?: OpenAIImageModel; threadId: string }) =>
       data,
   )

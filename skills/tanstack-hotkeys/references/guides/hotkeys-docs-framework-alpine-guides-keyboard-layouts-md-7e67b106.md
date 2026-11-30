@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-alpine-guides-keyboard-layouts-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
+Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
 
 [Topic index](../framework-alpine.md) · [Source provenance](../SOURCES.md)
 
@@ -87,4 +87,4 @@ Polish and Latvian share US QWERTY base keys without `AltGr`, and most Dutch use
 
 ## Example
 
-The [Keyboard Layouts example](https://github.com/TanStack/hotkeys/tree/c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b/examples/alpine/keyboard-layouts) registers German keys and shows which hotkeys fire on a German keyboard.
+The [Keyboard Layouts example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/alpine/keyboard-layouts) registers German keys and shows which hotkeys fire on a German keyboard.

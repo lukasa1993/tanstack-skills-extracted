@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-angular-guides-formatting-display-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
+Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
 
 [Topic index](../framework-angular.md) · [Source provenance](../SOURCES.md)
 

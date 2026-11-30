@@ -8,14 +8,14 @@
       "kind": "document",
       "theme": "package-structure",
       "package": "@tanstack/vite-config",
-      "version": "0.6.0",
+      "version": "0.7.1",
       "repository": "TanStack/config",
-      "commit": "bfa16483f70e69805e1ea4eee29988b133d2aa46",
+      "commit": "ade00ae6d3b67af1e961e2fe9727e614c0399c5f",
       "sourcePath": "docs/dependencies.md",
       "sha256": "5d66cdbbbe94658bf69aeb093e1fcffacdd33fec3e05aaecc1f9c4f755705c3e",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "bfa16483f70e69805e1ea4eee29988b133d2aa46"
+        "ade00ae6d3b67af1e961e2fe9727e614c0399c5f"
       ]
     },
     {
@@ -23,14 +23,14 @@
       "kind": "document",
       "theme": "package-structure",
       "package": "@tanstack/vite-config",
-      "version": "0.6.0",
+      "version": "0.7.1",
       "repository": "TanStack/config",
-      "commit": "bfa16483f70e69805e1ea4eee29988b133d2aa46",
+      "commit": "ade00ae6d3b67af1e961e2fe9727e614c0399c5f",
       "sourcePath": "docs/overview.md",
-      "sha256": "ba112548218399d4c7f939eaa52461644ffffd61a544716492af2065fa84c808",
+      "sha256": "b4f7753d0483f2d39a6c09ba6186210024b911a3168b723dbbd6e299dab4b94b",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "bfa16483f70e69805e1ea4eee29988b133d2aa46"
+        "ade00ae6d3b67af1e961e2fe9727e614c0399c5f"
       ]
     },
     {
@@ -38,14 +38,14 @@
       "kind": "document",
       "theme": "package-structure",
       "package": "@tanstack/vite-config",
-      "version": "0.6.0",
+      "version": "0.7.1",
       "repository": "TanStack/config",
-      "commit": "bfa16483f70e69805e1ea4eee29988b133d2aa46",
+      "commit": "ade00ae6d3b67af1e961e2fe9727e614c0399c5f",
       "sourcePath": "docs/package-structure.md",
       "sha256": "45a86357d2ec457c1a78d5287b429e6a3b12015ffacad9fad96ab64014110256",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "bfa16483f70e69805e1ea4eee29988b133d2aa46"
+        "ade00ae6d3b67af1e961e2fe9727e614c0399c5f"
       ]
     },
     {
@@ -68,14 +68,14 @@
       "kind": "document",
       "theme": "toolchain",
       "package": "@tanstack/vite-config",
-      "version": "0.6.0",
+      "version": "0.7.1",
       "repository": "TanStack/config",
-      "commit": "bfa16483f70e69805e1ea4eee29988b133d2aa46",
+      "commit": "ade00ae6d3b67af1e961e2fe9727e614c0399c5f",
       "sourcePath": "docs/vite.md",
-      "sha256": "a245fa02208f822f9a43a19f69c38cd2ec25f270f330a013d89ffe9cf09a5ab7",
+      "sha256": "c1b51186accb47d56137061251e533956b7256bdb7a9a823cc0e604b8a396314",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "bfa16483f70e69805e1ea4eee29988b133d2aa46"
+        "ade00ae6d3b67af1e961e2fe9727e614c0399c5f"
       ]
     },
     {
@@ -83,14 +83,14 @@
       "kind": "document",
       "theme": "publishing-ci",
       "package": "@tanstack/vite-config",
-      "version": "0.6.0",
+      "version": "0.7.1",
       "repository": "TanStack/config",
-      "commit": "bfa16483f70e69805e1ea4eee29988b133d2aa46",
+      "commit": "ade00ae6d3b67af1e961e2fe9727e614c0399c5f",
       "sourcePath": "docs/ci-cd.md",
       "sha256": "1834fa8c614503d4c2943439449b3427a262d3fcb968212837c1aa4bcba8fabf",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "bfa16483f70e69805e1ea4eee29988b133d2aa46"
+        "ade00ae6d3b67af1e961e2fe9727e614c0399c5f"
       ]
     },
     {
@@ -106,6 +106,36 @@
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
         "64b9024002980574af45c82b663891ce0c0bdc30"
+      ]
+    },
+    {
+      "id": "config:docs/oxfmt.md",
+      "kind": "document",
+      "theme": "additional-guidance",
+      "package": "@tanstack/vite-config",
+      "version": "0.7.1",
+      "repository": "TanStack/config",
+      "commit": "ade00ae6d3b67af1e961e2fe9727e614c0399c5f",
+      "sourcePath": "docs/oxfmt.md",
+      "sha256": "36f8746b5c23e96fa9eb60588e0154d4ff8b1d634b02246581339f6d04fc1db2",
+      "sourceKind": "github-release-archive",
+      "verifiedCommits": [
+        "ade00ae6d3b67af1e961e2fe9727e614c0399c5f"
+      ]
+    },
+    {
+      "id": "config:docs/oxlint.md",
+      "kind": "document",
+      "theme": "additional-guidance",
+      "package": "@tanstack/vite-config",
+      "version": "0.7.1",
+      "repository": "TanStack/config",
+      "commit": "ade00ae6d3b67af1e961e2fe9727e614c0399c5f",
+      "sourcePath": "docs/oxlint.md",
+      "sha256": "7a5f44bdd78b63400673628d613ddb6fdd704dc537a4c261a46b06dec5fa974e",
+      "sourceKind": "github-release-archive",
+      "verifiedCommits": [
+        "ade00ae6d3b67af1e961e2fe9727e614c0399c5f"
       ]
     }
   ],
@@ -139,15 +169,15 @@
         "sha256": "f3df8f6b210d6cafcdd75ffec88006a04cb5973677c37a461288ecf41b35ae79"
       },
       {
-        "url": "https://codeload.github.com/TanStack/config/tar.gz/bfa16483f70e69805e1ea4eee29988b133d2aa46",
-        "commit": "bfa16483f70e69805e1ea4eee29988b133d2aa46",
-        "sha256": "a3eb3dec2160e6e6523191d88e35ceae736c1a8408a1a54248ac302325d5c562"
+        "url": "https://codeload.github.com/TanStack/config/tar.gz/ade00ae6d3b67af1e961e2fe9727e614c0399c5f",
+        "commit": "ade00ae6d3b67af1e961e2fe9727e614c0399c5f",
+        "sha256": "9a53856849e7815c15e0ad76952dc19b27b23fd11c8dd8b774b8adc8edf96b17"
       }
     ],
     "linkValidation": {
-      "localDocuments": 6,
+      "localDocuments": 8,
       "localAssets": 1,
-      "pinnedRepository": 1,
+      "pinnedRepository": 2,
       "externalRepositoryReferences": [
         {
           "sourcePath": "docs/publish.md",

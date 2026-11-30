@@ -1,6 +1,6 @@
 # Preact Hotkeys — Overview
 
-[Guide and prerequisites](./tanstack-preact-hotkeys-d76f076a.md) · Published skill · `@tanstack/preact-hotkeys@0.26.1`.
+[Guide and prerequisites](./tanstack-preact-hotkeys-d76f076a.md) · Published skill · `@tanstack/preact-hotkeys@0.26.5`.
 
 # TanStack Hotkeys in Preact
 

@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-lit-guides-app-hotkeys-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
+Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 
@@ -49,6 +49,32 @@ declare module '@tanstack/lit-hotkeys' {
 
 The `Register` augmentation types `AppHotkeysController`, the ids it accepts when changing custom hotkeys, and the `CustomHotkeys` type.
 
+### Split declarations across files
+
+A large app can declare its hotkeys next to the features that own them. Call `defineAppHotkeys` in each file, then spread the results into the one object you register:
+
+```ts
+// features/editor/hotkeys.ts
+import { defineAppHotkeys } from '@tanstack/lit-hotkeys'
+
+export const editorHotkeys = defineAppHotkeys({
+  'editor.format': { hotkey: 'Mod+Shift+F', meta: { name: 'Format document' } },
+})
+```
+
+```ts
+// app-hotkeys.ts
+import { defineAppHotkeys } from '@tanstack/lit-hotkeys'
+import { editorHotkeys } from './features/editor/hotkeys'
+
+export const appHotkeys = defineAppHotkeys({
+  ...editorHotkeys,
+  'palette.open': { hotkey: null, meta: { name: 'Command palette' } },
+})
+```
+
+Each file's call checks its own declarations, so a mismatched option is a type error in that file. Spread-in entries keep their id and the kind of their default. Register and provide only the combined object, since a file's own object lists only that file's hotkeys. A later spread replaces an entry with the same id without an error, so keep ids unique across files.
+
 ## Provide app hotkeys
 
 Publish the declarations with `provideAppHotkeys` before your elements render:
@@ -87,7 +113,7 @@ class Editor extends LitElement {
 
 Controllers and decorators look up the published store, so the registration follows the user's custom hotkey even though you import the declaration directly. Without `provideAppHotkeys`, the declared default is used.
 
-The registration takes `meta` and `options` from the declaration. Options merge in this order: declared options, then call-site options. `meta` comes only from the declaration, so the cheat sheet and the registration cannot disagree. Call-site options are typed by the declared default's kind, so `timeout` is accepted for `nav.home` but not for `doc.save`.
+The registration takes `meta` and `options` from the declaration. Options merge in this order: declared options, then call-site options. `meta` comes from the declaration. Call-site `meta` adds to it for that registration only, such as a page-specific `name` for a shared hotkey: registration lists show the merged meta, and app hotkey lists keep the declared one. Call-site options are typed by the declared default's kind, so `timeout` is accepted for `nav.home` but not for `doc.save`.
 
 When the user changes a hotkey, registered app hotkeys move to the new hotkey immediately, even if it changes from a chord to a sequence.
 
@@ -175,4 +201,4 @@ Two app hotkeys conflict when their scopes match or either is in `'global'`, inc
 
 Each app hotkey's `defaultHotkey` holds its declared default, and `isCustom` in `AppHotkeysController.list` reports whether the effective hotkey differs from it.
 
-`provideAppHotkeys` returns the `AppHotkeysStore` it creates. See the [`AppHotkeysStore` reference](https://github.com/TanStack/hotkeys/blob/c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b/docs/reference/classes/AppHotkeysStore.md) to use it directly.
+`provideAppHotkeys` returns the `AppHotkeysStore` it creates. See the [`AppHotkeysStore` reference](https://github.com/TanStack/hotkeys/blob/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/docs/reference/classes/AppHotkeysStore.md) to use it directly.

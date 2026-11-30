@@ -1,6 +1,6 @@
 # Tool Calling — Core Patterns: Pattern 3: Tool with Approval Flow
 
-[Guide and prerequisites](./tanstack-ai-core-tool-calling-e2b5ca3c.md) · Published skill · `@tanstack/ai@1.8.0`.
+[Guide and prerequisites](./tanstack-ai-core-tool-calling-e2b5ca3c.md) · Published skill · `@tanstack/ai@1.10.1`.
 
 ## Core Patterns: Pattern 3: Tool with Approval Flow
 
@@ -79,6 +79,13 @@ function ChatPage() {
   )
 }
 ```
+
+A tool that only the server knows (for example an MCP tool gated with
+`needsApproval`) has no client definition. Its approval arrives as
+`kind: 'server-tool-approval'`, with `toolName: string` and
+`originalArgs: unknown`, and the same `resolveInterrupt(approved)` control.
+If that tool has an `approvalSchema`, its approval arrives as `generic`
+instead, because the client cannot build the payload.
 
 Batch all pending approvals with `resolveInterrupts` (void — submission is
 async; watch `resuming` / `interruptErrors`):

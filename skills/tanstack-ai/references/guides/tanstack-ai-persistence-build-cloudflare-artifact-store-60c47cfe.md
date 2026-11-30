@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-ai-persistence-build-cloudflare-artifact-store"></a>
 
-Published skill · `@tanstack/ai-persistence@1.1.0`.
+Published skill · `@tanstack/ai-persistence@1.2.0`.
 
 [Topic index](../persistence-cloudflare.md) · [Source provenance](../SOURCES.md)
 

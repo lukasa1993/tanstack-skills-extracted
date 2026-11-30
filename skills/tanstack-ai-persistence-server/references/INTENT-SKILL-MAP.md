@@ -1,6 +1,6 @@
 # TanStack Intent skill ID map
 
-Published package: @tanstack/ai-persistence@1.1.0
+Published package: @tanstack/ai-persistence@1.2.0
 
 | Original Intent ID | Exported Agent Skill |
 | --- | --- |

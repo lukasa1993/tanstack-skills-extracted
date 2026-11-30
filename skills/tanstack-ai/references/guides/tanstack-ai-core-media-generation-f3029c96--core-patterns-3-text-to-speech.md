@@ -1,12 +1,16 @@
 # Media Generation — Core Patterns: 3. Text-to-Speech
 
-[Guide and prerequisites](./tanstack-ai-core-media-generation-f3029c96.md) · Published skill · `@tanstack/ai@1.8.0`.
+[Guide and prerequisites](./tanstack-ai-core-media-generation-f3029c96.md) · Published skill · `@tanstack/ai@1.10.1`.
 
 ## Core Patterns: 3. Text-to-Speech
 
 
 Adapters include `openaiSpeech` (tts-1, tts-1-hd, gpt-4o-mini-tts),
-`byteplusSpeech` (`seed-audio-1.0`), and `elevenlabsSpeech` (`eleven_v4`).
+`byteplusSpeech` (`seed-audio-1.0`), `elevenlabsSpeech` (`eleven_v4`), and
+`cartesiaSpeech` (`sonic-3.6`).
+
+`cartesiaSpeech` requires a Cartesia voice id as `voice`. It accepts
+`format: 'mp3' | 'wav' | 'pcm'`. `speed` must be from 0.6 to 1.5.
 
 `elevenlabsSpeech` accepts `format: 'mp3' | 'pcm' | 'opus' | 'wav'`.
 WAV output contains 44.1 kHz, 16-bit mono PCM with a RIFF header.

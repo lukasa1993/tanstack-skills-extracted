@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-ai-mcp"></a>
 
-Published skill · `@tanstack/ai-mcp@1.3.1`.
+Published skill · `@tanstack/ai-mcp@1.3.3`.
 
 [Topic index](../agent-runtimes.md) · [Source provenance](../SOURCES.md)
 

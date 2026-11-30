@@ -2,7 +2,7 @@
 
 <a id="source-config-docs-overview-md"></a>
 
-Release-matched documentation · `@tanstack/vite-config@0.6.0`.
+Release-matched documentation · `@tanstack/vite-config@0.7.1`.
 
 [Topic index](../package-structure.md) · [Source provenance](../SOURCES.md)
 
@@ -21,6 +21,8 @@ The following tools are required to use these packages:
 
 ## Utilities
 
+- [Oxlint](./config-docs-oxlint-md-3df07399.md#source-config-docs-oxlint-md)
+- [Oxfmt](./config-docs-oxfmt-md-e7fea3a7.md#source-config-docs-oxfmt-md)
 - [ESLint](./config-docs-eslint-md-a592eb7f.md#source-config-docs-eslint-md)
 - [Publish](./config-docs-publish-md-685f842f.md#source-config-docs-publish-md)
 - [Vite](./config-docs-vite-md-56851a43.md#source-config-docs-vite-md)

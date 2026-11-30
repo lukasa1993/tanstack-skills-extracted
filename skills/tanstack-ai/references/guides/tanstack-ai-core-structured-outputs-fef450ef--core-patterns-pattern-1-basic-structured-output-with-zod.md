@@ -1,6 +1,6 @@
 # Structured Outputs — Core Patterns: Pattern 1: Basic structured output with Zod
 
-[Guide and prerequisites](./tanstack-ai-core-structured-outputs-fef450ef.md) · Published skill · `@tanstack/ai@1.8.0`.
+[Guide and prerequisites](./tanstack-ai-core-structured-outputs-fef450ef.md) · Published skill · `@tanstack/ai@1.10.1`.
 
 ## Core Patterns: Pattern 1: Basic structured output with Zod
 

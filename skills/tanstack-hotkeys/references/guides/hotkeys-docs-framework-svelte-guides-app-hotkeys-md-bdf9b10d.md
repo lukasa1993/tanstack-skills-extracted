@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-svelte-guides-app-hotkeys-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
+Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
 
 [Topic index](../framework-svelte.md) · [Source provenance](../SOURCES.md)
 
@@ -47,6 +47,32 @@ declare module '@tanstack/svelte-hotkeys' {
 
 The `Register` module augmentation enables autocomplete and type checking for `getAppHotkeys()`, `getCustomHotkeys()`, and `CustomHotkeys`.
 
+### Split declarations across files
+
+A large app can declare its hotkeys next to the features that own them. Call `defineAppHotkeys` in each file, then spread the results into the one object you register:
+
+```ts
+// features/editor/hotkeys.ts
+import { defineAppHotkeys } from '@tanstack/svelte-hotkeys'
+
+export const editorHotkeys = defineAppHotkeys({
+  'editor.format': { hotkey: 'Mod+Shift+F', meta: { name: 'Format document' } },
+})
+```
+
+```ts
+// app-hotkeys.ts
+import { defineAppHotkeys } from '@tanstack/svelte-hotkeys'
+import { editorHotkeys } from './features/editor/hotkeys'
+
+export const appHotkeys = defineAppHotkeys({
+  ...editorHotkeys,
+  'palette.open': { hotkey: null, meta: { name: 'Command palette' } },
+})
+```
+
+Each file's call checks its own declarations, so a mismatched option is a type error in that file. Spread-in entries keep their id and the kind of their default. Register and provide only the combined object, since a file's own object lists only that file's hotkeys. A later spread replaces an entry with the same id without an error, so keep ids unique across files.
+
 ## Provide app hotkeys
 
 Pass the declarations to the root `HotkeysProvider`. See [Provide app hotkeys](./hotkeys-docs-framework-svelte-guides-hotkeys-provider-and-scopes-md-e8237f03.md#source-hotkeys-docs-framework-svelte-guides-hotkeys-provider-and-scopes-md):
@@ -82,7 +108,7 @@ createHotkey(
 Inside `HotkeysProvider`, `getAppHotkeys()` and direct imports (such as `createHotkey(appHotkeys['doc.save'], save)`) both resolve to the user's current custom binding. Without a provider, direct imports fall back to the declared defaults, while `getAppHotkeys()` requires a provider with `appHotkeys`. When a user rebinds an app hotkey, active registrations update immediately, even when switching between a chord and a sequence.
 
 - **Option merging.** Options merge in order from provider `defaultOptions`, then declared `options`, then call-site options. Call-site options are typed against the declared default's kind, so `timeout` is accepted for `nav.home` but not for `doc.save`.
-- **Metadata.** `meta` always comes from the declaration so cheat sheets and handlers stay in sync.
+- **Metadata.** `meta` comes from the declaration. Pass `meta` at the call site to add to it for that registration only, such as `{ name: 'Search tables' }` on one page of a shared `list.focus-search` hotkey. Registration lists show the merged meta; app hotkey lists and settings keep the declared one.
 
 Mix app hotkeys and regular hotkeys freely in `createHotkeys`:
 
@@ -186,6 +212,6 @@ Pass the recorder's `context` into `findConflicts` and `setCustomHotkey` so conf
 
 Two app hotkeys conflict when their scopes overlap (matching scopes, or either is in `'global'` or has no declared scope) and their bindings collide (equal chords, or one sequence starting with the other chord or sequence). Conflict checks scan every declaration, mounted or not.
 
-Each app hotkey exposes `defaultHotkey`, and `getAppHotkeyList` includes `isCustom` to highlight modified rows. `HotkeysProvider` creates an `AppHotkeysStore` from the core package. For imperative use, see the [`AppHotkeysStore` reference](https://github.com/TanStack/hotkeys/blob/c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b/docs/reference/classes/AppHotkeysStore.md).
+Each app hotkey exposes `defaultHotkey`, and `getAppHotkeyList` includes `isCustom` to highlight modified rows. `HotkeysProvider` creates an `AppHotkeysStore` from the core package. For imperative use, see the [`AppHotkeysStore` reference](https://github.com/TanStack/hotkeys/blob/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/docs/reference/classes/AppHotkeysStore.md).
 
-See the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b/examples/svelte/kitchen-sink) for app hotkeys, grouped cheat sheets, and customization wired together.
+See the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/svelte/kitchen-sink) for app hotkeys, grouped cheat sheets, and customization wired together.

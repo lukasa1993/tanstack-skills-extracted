@@ -1,6 +1,6 @@
 # TanStack Intent skill ID map
 
-Published package: @tanstack/lit-hotkeys@0.29.1
+Published package: @tanstack/lit-hotkeys@0.29.5
 
 | Original Intent ID | Exported Agent Skill |
 | --- | --- |

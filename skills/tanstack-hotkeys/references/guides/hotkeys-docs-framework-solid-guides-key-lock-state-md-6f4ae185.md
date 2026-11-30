@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-solid-guides-key-lock-state-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
+Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
 
 [Topic index](../framework-solid.md) · [Source provenance](../SOURCES.md)
 
@@ -178,4 +178,4 @@ it('warns when Caps Lock is on', () => {
 
 Reset `KeyStateTracker` after each test so lock values don't carry over to the next one. A real browser doesn't let you redefine `isTrusted`, so this works only in a simulated DOM such as happy-dom. See [Testing](./hotkeys-docs-framework-solid-guides-testing-md-81642277.md#source-hotkeys-docs-framework-solid-guides-testing-md) for the rest of the test setup.
 
-See the [createKeyLockState example](https://github.com/TanStack/hotkeys/tree/c94ffd5ba8b28f537cfd2f128bb9a27bc537c22b/examples/solid/createKeyLockState) for a Caps Lock warning on a password field and an indicator for each lock.
+See the [createKeyLockState example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/solid/createKeyLockState) for a Caps Lock warning on a password field and an indicator for each lock.

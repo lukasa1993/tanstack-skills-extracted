@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.39.0`.
+Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 

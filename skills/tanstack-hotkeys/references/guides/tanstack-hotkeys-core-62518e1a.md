@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-hotkeys-core"></a>
 
-Published skill · `@tanstack/hotkeys@0.39.0`.
+Published skill · `@tanstack/hotkeys@0.40.2`.
 
 [Topic index](../foundations.md) · [Source provenance](../SOURCES.md)
 
@@ -23,6 +23,7 @@ The library owns the keyboard. Register every shortcut with your framework adapt
 | A "shortcuts enabled" flag or topmost-dialog tracking                      | Scopes, with `exclusive` for dialogs                                                                                                                                                              |
 | A hand-written shortcut list for a help dialog                             | `meta: { name }` and the adapter's registrations list, or app hotkeys                                                                                                                             |
 | `keydown`/`keyup` state that tracks held keys                              | The adapter's held-key and hint APIs                                                                                                                                                              |
+| A command palette that keeps its own copy of each shortcut's action        | `trigger()` on each view from the adapter's registrations list, which runs the registered callback                                                                                                |
 | Capturing the next key press for a settings screen                         | The adapter's recorder                                                                                                                                                                            |
 
 A workaround loses what the library tracks: scopes stop suspending it, recorders stop pausing it, devtools stop listing it, and layout and platform handling disappear.

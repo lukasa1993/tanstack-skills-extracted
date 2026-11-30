@@ -7,7 +7,7 @@ metadata:
   tanstack-library: "tanstack-ai"
   tanstack-library-version: "0.42.0"
   tanstack-package: "@tanstack/ai"
-  tanstack-package-version: "1.8.0"
+  tanstack-package-version: "1.10.1"
   tanstack-source-skill: "ai-core/tool-calling"
   tanstack-sources: "[\"TanStack/ai:docs/tools/tools.md\",\"TanStack/ai:docs/tools/server-tools.md\",\"TanStack/ai:docs/tools/client-tools.md\",\"TanStack/ai:docs/tools/tool-approval.md\",\"TanStack/ai:docs/tools/lazy-tool-discovery.md\"]"
   tanstack-type: "sub-skill"
@@ -383,6 +383,13 @@ function ChatPage() {
   )
 }
 ```
+
+A tool that only the server knows (for example an MCP tool gated with
+`needsApproval`) has no client definition. Its approval arrives as
+`kind: 'server-tool-approval'`, with `toolName: string` and
+`originalArgs: unknown`, and the same `resolveInterrupt(approved)` control.
+If that tool has an `approvalSchema`, its approval arrives as `generic`
+instead, because the client cannot build the payload.
 
 Batch all pending approvals with `resolveInterrupts` (void — submission is
 async; watch `resuming` / `interruptErrors`):

@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-solid-hotkeys"></a>
 
-Published skill · `@tanstack/solid-hotkeys@0.28.1`.
+Published skill · `@tanstack/solid-hotkeys@0.28.5`.
 
 [Topic index](../foundations.md) · [Source provenance](../SOURCES.md)
 
