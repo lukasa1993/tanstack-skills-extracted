@@ -1,6 +1,6 @@
 # Chat Experience — Cross-References
 
-[Guide and prerequisites](./tanstack-ai-core-chat-experience-6cd3502a.md) · Published skill · `@tanstack/ai@1.10.1`.
+[Guide and prerequisites](./tanstack-ai-core-chat-experience-6cd3502a.md) · Published skill · `@tanstack/ai@1.11.0`.
 
 ## Cross-References
 

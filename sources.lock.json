@@ -3,7 +3,7 @@
   "requests": {
     "https://api.github.com/repos/TanStack/query/pulls/10879": {
       "status": 200,
-      "sha256": "f05fe633196d68c1a8152876e84c0139a563dafeefeaf3177c49bc7c6ef1c7b1",
+      "sha256": "27a27f6774efccce8f49dc4c245d5449c361b436cfba409285d26fbaf1e6a0c1",
       "bytes": 17127
     },
     "https://codeload.github.com/TanStack/charts/tar.gz/b236dae2d57f1921b9e0296b6ecf023bf012bb5f": {
@@ -78,8 +78,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-acp/latest": {
       "status": 200,
-      "sha256": "eaef2a4de261a8be92b35cba53af34fcb30cf8ed6d13684097bf3885c6589008",
-      "bytes": 2886
+      "sha256": "09f1c3b9e7a085fd2387e07f754c548bca2bc53ad06278086d31872793dd9f59",
+      "bytes": 2885
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-angular/latest": {
       "status": 200,
@@ -88,8 +88,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-anthropic/latest": {
       "status": 200,
-      "sha256": "eec067884f3802ac74d061303062f5309b06df2a728a858604cc3cc334770221",
-      "bytes": 3209
+      "sha256": "45f7fbf0f21adcd52d2cbeef37dde48e1e1741f40eda4c088fc53bc8744d428a",
+      "bytes": 3208
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-bedrock/latest": {
       "status": 200,
@@ -128,7 +128,7 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-code-mode/latest": {
       "status": 200,
-      "sha256": "c8a4f6026bdcce229e05ff8c419e26e303b0c700a4beaf1d39124afcd2b5aad9",
+      "sha256": "5aff751a076d9c23c5172e63853321efdf5e5000bf872010d37c655df36bc347",
       "bytes": 3089
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-codex/latest": {
@@ -208,8 +208,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-grok/latest": {
       "status": 200,
-      "sha256": "f88293f83513e98aa578bd17e4c7a81b603d93b458843c9a72931f3399906f63",
-      "bytes": 3190
+      "sha256": "2f1efc8a11f9110dff71fba782176d4c35b7e4274344041d7ee00e602c0b1ecc",
+      "bytes": 3192
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-groq/latest": {
       "status": 200,
@@ -223,8 +223,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-harness/latest": {
       "status": 200,
-      "sha256": "7412887985460dff9a6c7fe656568f8265f1e9df089f28c69e9873a878ccfdb9",
-      "bytes": 3971
+      "sha256": "90932e1a6b0b3de4d11f0999088fb9968148ca9b25f332953a0b0895bfda7942",
+      "bytes": 3970
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-isolate-cloudflare/latest": {
       "status": 200,
@@ -508,7 +508,7 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai/latest": {
       "status": 200,
-      "sha256": "a89e6bef2f3bd1f8d36187985e14ffdb90ffc04ebcfa606c98ff61b0c59395eb",
+      "sha256": "0d611b7df9d5fc159d8cafa76e2cec90d13302cb41d108625fe6ae60f72ac3ad",
       "bytes": 3972
     },
     "https://registry.npmjs.org/%40tanstack%2Falpine-charts/latest": {
@@ -2271,20 +2271,20 @@
       "sha256": "1943bc158ffebb77c73c35e4a7a247046deec3d7e113519e51abebc70ce0141f",
       "bytes": 152302
     },
-    "https://registry.npmjs.org/@tanstack/ai-acp/-/ai-acp-1.1.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-acp/-/ai-acp-1.1.1.tgz": {
       "status": 200,
-      "sha256": "532af14a4bf56a47ec93df442caf3b582c289d0c5636347d7df3a6d59644c01a",
-      "bytes": 111147
+      "sha256": "9e4f7835c1559d5696a5bb87b74432b9fdc2beb3872d2c0470e63ed40d401723",
+      "bytes": 112470
     },
     "https://registry.npmjs.org/@tanstack/ai-angular/-/ai-angular-1.4.0.tgz": {
       "status": 200,
       "sha256": "0daac1a6a843c4590b64ff702ec2caa11e45a81792f5e50ea0fdb16c3dd87770",
       "bytes": 58102
     },
-    "https://registry.npmjs.org/@tanstack/ai-anthropic/-/ai-anthropic-1.2.3.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-anthropic/-/ai-anthropic-1.2.4.tgz": {
       "status": 200,
-      "sha256": "530c653b6b338cd594d6e3a5f01a632e3a26b0ea1086dec8e95e3dacc3cdce01",
-      "bytes": 168717
+      "sha256": "4b885743753a11196b20a2bebc59a67d8f894030b6642ceb6557f789919b82d0",
+      "bytes": 169160
     },
     "https://registry.npmjs.org/@tanstack/ai-bedrock/-/ai-bedrock-1.4.1.tgz": {
       "status": 200,
@@ -2321,10 +2321,10 @@
       "sha256": "0653bb1f207ff5aa2070b96eb13300e97edc38c96a012d9afea1ebb7230a3439",
       "bytes": 54511
     },
-    "https://registry.npmjs.org/@tanstack/ai-code-mode/-/ai-code-mode-1.1.4.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-code-mode/-/ai-code-mode-1.2.0.tgz": {
       "status": 200,
-      "sha256": "148c1040cfd507c33a26e7c8e75127e78fcfeacae4093b1952ffa29ade1a792f",
-      "bytes": 78979
+      "sha256": "b2415a7956c3e9923ebd1db373983a45c2fbbe39236e75d9eb84ab191eed3dac",
+      "bytes": 80853
     },
     "https://registry.npmjs.org/@tanstack/ai-codex/-/ai-codex-1.2.0.tgz": {
       "status": 200,
@@ -2401,10 +2401,10 @@
       "sha256": "c58024900c310649ef41831acb2b89be5431dba28a9309e36d4f02014d15c1d2",
       "bytes": 85487
     },
-    "https://registry.npmjs.org/@tanstack/ai-grok/-/ai-grok-1.1.1.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-grok/-/ai-grok-1.1.2.tgz": {
       "status": 200,
-      "sha256": "d843ec19449914dfde854ae1bbe955888f8279895c47b086f1424f02e54db772",
-      "bytes": 143516
+      "sha256": "eee421f97e2e89d786a0d5da8b9ff6be6a1831e393b79707b52a82a79e428289",
+      "bytes": 144076
     },
     "https://registry.npmjs.org/@tanstack/ai-groq/-/ai-groq-1.0.2.tgz": {
       "status": 200,
@@ -2416,10 +2416,10 @@
       "sha256": "d3bdd1710a3a93ecd63da02c81cf8287027758350deca018eded3814d1a1ca0a",
       "bytes": 67167
     },
-    "https://registry.npmjs.org/@tanstack/ai-harness/-/ai-harness-0.6.1.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-harness/-/ai-harness-0.6.2.tgz": {
       "status": 200,
-      "sha256": "642b88be919e04a2b81f74473ad04c6300e03c68fc49c91e665ce19ce4b30f0d",
-      "bytes": 1804190
+      "sha256": "fdfe58c61b29a59d65e9ac1617cddb5853aacc19c9003dc0787c318da8f6e27e",
+      "bytes": 1804320
     },
     "https://registry.npmjs.org/@tanstack/ai-isolate-cloudflare/-/ai-isolate-cloudflare-1.1.0.tgz": {
       "status": 200,
@@ -2701,10 +2701,10 @@
       "sha256": "8bfe0d3b2608cca255756d366d0636cf257fca76ca29b20c39f5958eaf02e51c",
       "bytes": 82808
     },
-    "https://registry.npmjs.org/@tanstack/ai/-/ai-1.10.1.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai/-/ai-1.11.0.tgz": {
       "status": 200,
-      "sha256": "6475c89b94ecc2d6ea05a32282243937069c16136bf924e5087d53f67ca3e663",
-      "bytes": 1540879
+      "sha256": "d7bef0d08daf1bbc68bd5ef1859d7948f7b1d71363879cd880e81da7fad4f060",
+      "bytes": 1545577
     },
     "https://registry.npmjs.org/@tanstack/alpine-charts/-/alpine-charts-1.5.0.tgz": {
       "status": 200,

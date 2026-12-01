@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-ai-core-ag-ui-protocol"></a>
 
-Published skill · `@tanstack/ai@1.10.1`.
+Published skill · `@tanstack/ai@1.11.0`.
 
 [Topic index](../chat-providers.md) · [Source provenance](../SOURCES.md)
 

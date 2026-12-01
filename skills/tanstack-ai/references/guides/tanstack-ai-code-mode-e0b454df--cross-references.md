@@ -1,6 +1,6 @@
 # Ai Code Mode — Cross-References
 
-[Guide and prerequisites](./tanstack-ai-code-mode-e0b454df.md) · Published skill · `@tanstack/ai-code-mode@1.1.4`.
+[Guide and prerequisites](./tanstack-ai-code-mode-e0b454df.md) · Published skill · `@tanstack/ai-code-mode@1.2.0`.
 
 ## Cross-References
 
