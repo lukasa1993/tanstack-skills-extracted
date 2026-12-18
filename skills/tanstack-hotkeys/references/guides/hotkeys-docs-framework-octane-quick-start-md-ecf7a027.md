@@ -2,15 +2,15 @@
 
 <a id="source-hotkeys-docs-framework-octane-quick-start-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-octane.md) · [Source provenance](../SOURCES.md)
 
-This guide adds keyboard shortcuts to an Octane app. If you haven't installed TanStack Hotkeys yet, see [Installation](./hotkeys-docs-installation-md-bb05b3dc.md#source-hotkeys-docs-installation-md).
+This guide walks through adding keyboard shortcuts to an Octane app. If you have not installed `@tanstack/octane-hotkeys` yet, start with [Installation](./hotkeys-docs-installation-md-bb05b3dc.md#source-hotkeys-docs-installation-md).
 
-## Register a hotkey
+## Register your first hotkey
 
-TanStack Hotkeys needs no setup or provider to start. Call `useHotkey` in the component that owns the action:
+You do not need a provider or global setup to start. Call `useHotkey` inside the component that owns the action:
 
 ```tsx
 import { useHotkey } from '@tanstack/octane-hotkeys'
@@ -22,17 +22,15 @@ function Editor() @{
 }
 ```
 
-`Mod` resolves to Command on macOS and Control on Windows and Linux. Out of the box, the browser's Save dialog stays closed, and `Mod+S` still fires while typing inside the `<textarea>`. See [Sensible Defaults](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) to learn how every default works.
+With no extra options, this single call handles the common edge cases for you. `Mod` resolves to Command on macOS and Control on Windows and Linux. Pressing `Mod+S` runs `saveDocument()`, blocks the browser's Save Page dialog, and still works while the user is typing inside the `<textarea>`. When `Editor` unmounts, the listener cleans itself up.
 
-Write hook calls in compiler-enabled `.tsrx` components. The Octane compiler tracks hooks by call site, so call them at the top level of the component, not in loops or conditions.
+Write hook calls in compiler-enabled `.tsrx` components. They can sit behind a condition, but not inside a plain JavaScript loop. Custom hooks in plain `.ts` or `.js` files must start with `/** @jsxImportSource octane */` or import a value from `octane` so each call gets its own slot. See [Custom hooks](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md#source-hotkeys-docs-framework-octane-guides-hotkeys-md).
 
-A custom hook in a plain `.ts` or `.js` file needs the compiler too. Start the file with `/** @jsxImportSource octane */`, or import a value such as `useState` from `octane`. Otherwise every such call to the same hook in a component shares one slot, and only the last one works. See [Custom hooks](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md#source-hotkeys-docs-framework-octane-guides-hotkeys-md).
+See [Sensible Defaults](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for every built-in rule and how to change it.
 
-Providers, scopes, and the rest of the features below are completely optional. Add them only as your app needs them.
+## Register several hotkeys at once
 
-## Register several hotkeys
-
-When a component needs multiple shortcuts, register them together with `useHotkeys`:
+When a component needs more than one shortcut, register them together with `useHotkeys`:
 
 ```tsx
 import { useHotkeys } from '@tanstack/octane-hotkeys'
@@ -48,17 +46,17 @@ function Editor() @{
 }
 ```
 
-Because `useHotkeys` takes an array, the list can come from dynamic data and change length between renders, unlike calling `useHotkey` in a loop.
+Because `useHotkeys` takes an array, you can also generate shortcuts from dynamic data whose length changes between renders, which you cannot do by calling `useHotkey` in a loop.
 
-## Sequences
+## Register a sequence
 
-Pass an array of chords to register a multi-step sequence, pressed one after another:
+Pass an array of chords anywhere a hotkey is accepted to create a multi-step sequence, pressed one key after another:
 
 ```tsx
 useHotkey(['G', 'G'], () => scrollToTop())
 ```
 
-By default, each step must follow the previous one within 1 second. `useHotkeys` accepts chords and sequences in the same array:
+By default, the user has 1 second between steps. `useHotkeys` accepts chords and sequences in the same array:
 
 ```tsx
 useHotkeys([
@@ -68,9 +66,9 @@ useHotkeys([
 ])
 ```
 
-## Show the shortcut
+## Show shortcuts in your UI
 
-Format a shortcut for buttons, menus, or tooltips with `useFormatForDisplay`. Passing the same binding you register guarantees the label always stays in sync:
+Keep your UI labels in sync with your registered shortcuts by passing the same binding to `useFormatForDisplay`:
 
 ```tsx
 import { useFormatForDisplay, useHotkey } from '@tanstack/octane-hotkeys'
@@ -88,13 +86,13 @@ function SaveButton() @{
 }
 ```
 
-This renders `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. `HotkeyChord` type-checks the string so typos fail at compile time. Use `Hotkey` if a value can also be a sequence.
+This renders `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. Typing the constant as `HotkeyChord` catches typos and invalid modifier order at compile time. Use `Hotkey` if the binding can also be a sequence.
 
-In server-rendered apps like TanStack Start or Astro, pass the request's platform to `HotkeysProvider` so server HTML matches the client without hydration errors. See [SSR & Hydration](./hotkeys-docs-framework-octane-guides-ssr-md-afdbc3de.md#source-hotkeys-docs-framework-octane-guides-ssr-md).
+In server-rendered apps such as TanStack Start or Astro, pass the request's platform to `HotkeysProvider` so server HTML matches the browser on the first paint. See [SSR & Hydration](./hotkeys-docs-framework-octane-guides-ssr-md-afdbc3de.md#source-hotkeys-docs-framework-octane-guides-ssr-md).
 
-## Hotkeys follow your components
+## Control when hotkeys run
 
-Hotkeys register when the calling component mounts and unregister when it unmounts. Put each shortcut in the component it belongs to so it's only active while rendered:
+Hotkeys follow component lifecycles. Put a shortcut inside the component it belongs to so it only exists while that UI is on screen:
 
 ```tsx
 import { useState } from 'octane'
@@ -105,7 +103,9 @@ function App() @{
 
   <div>
     <button onClick={() => setIsOpen(true)}>Settings</button>
-    @if (isOpen) { <SettingsDialog onClose={() => setIsOpen(false)} /> }
+    @if (isOpen) {
+      <SettingsDialog onClose={() => setIsOpen(false)} />
+    }
   </div>
 }
 
@@ -117,17 +117,15 @@ function SettingsDialog({ onClose }: { onClose: () => void }) @{
 }
 ```
 
-For conditions independent of mounting, pass `enabled`:
+When a component stays mounted but its shortcut should pause under certain conditions, pass `enabled`:
 
 ```tsx
 useHotkey('Mod+S', () => save(), { enabled: hasUnsavedChanges })
 ```
 
-When a whole group of shortcuts should toggle together, use a scope instead. See [Add providers and scopes](./hotkeys-docs-framework-octane-quick-start-md-ecf7a027.md#add-providers-and-scopes-optional).
+### Limit a hotkey to one element
 
-## Element hotkeys
-
-Hotkeys listen on `document` by default. To restrict a shortcut to a single element, pass a ref as `target`:
+Hotkeys listen on `document` by default so they work regardless of focus. To limit a shortcut to a single region of the page, pass a ref as `target`:
 
 ```tsx
 import { useRef } from 'octane'
@@ -136,36 +134,22 @@ import { useHotkey } from '@tanstack/octane-hotkeys'
 function Panel() @{
   const panelRef = useRef<HTMLDivElement | null>(null)
 
-  // Fires only while the panel (or something inside it) has focus
+  // Fires only while the panel or something inside it has focus
   useHotkey('Escape', () => closePanel(), { target: panelRef })
 
-  <div ref={panelRef} tabIndex={0}>...</div>
+  <div ref={panelRef} tabIndex={0}>
+    ...
+  </div>
 }
 ```
 
-Element hotkeys only fire while the element or a descendant has focus. Add `tabIndex={0}` if the container isn't focusable.
-
-`useRef` works when the element renders with the component. If the target mounts later, such as inside a conditionally rendered child, store it in `useState` via a callback ref instead:
-
-```tsx
-import { useState } from 'octane'
-
-function Sidebar() @{
-  const [panel, setPanel] = useState<HTMLDivElement | null>(null)
-
-  useHotkey('Escape', () => closePanel(), { target: panel })
-
-  <CollapsiblePanel panelRef={setPanel} />
-}
-```
-
-See [Elements that mount later](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md#source-hotkeys-docs-framework-octane-guides-hotkeys-md) for details.
+An element only receives keyboard events while it or a descendant has focus, so add `tabIndex={0}` if the container is not natively focusable. If the target mounts conditionally inside a child component, see [Elements that mount later](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md#source-hotkeys-docs-framework-octane-guides-hotkeys-md).
 
 ## Add providers and scopes (optional)
 
-Without a provider, hotkeys use the built-in defaults and belong to the `'global'` scope.
+Everything above works without a provider. Add `HotkeysProvider` when you want to change defaults across your app or group shortcuts into scopes.
 
-To change default options across your app, add `HotkeysProvider` at the root:
+To change default options globally, wrap your app at the root:
 
 ```tsx
 import { HotkeysProvider } from '@tanstack/octane-hotkeys'
@@ -177,7 +161,7 @@ function Root() @{
 }
 ```
 
-Nest `HotkeysProvider` with a `scope` deeper in your tree to group shortcuts together. Marking a scope `exclusive` suspends every other scope while it's mounted, which works well for modals and confirmation dialogs:
+To turn a group of shortcuts on and off together, nest a `HotkeysProvider` with a `scope`. Adding `exclusive` suspends every other scope while that subtree is mounted, which keeps modals and confirmation dialogs from triggering background shortcuts:
 
 ```tsx
 import { HotkeysProvider, useHotkeys } from '@tanstack/octane-hotkeys'
@@ -198,34 +182,43 @@ function ConfirmDialogBody({ onConfirm, onCancel }: ConfirmDialogProps) @{
 }
 ```
 
-While the dialog is open, `Enter` and `Escape` belong exclusively to it, and background shortcuts pause until it closes.
+While `ConfirmDialog` is open, `Enter` and `Escape` belong exclusively to it, and background shortcuts resume automatically when it closes.
 
 > [!NOTE]
 > Hooks read the nearest provider *above* the component calling them, so register the dialog's hotkeys inside a child of its `HotkeysProvider`.
 
-See [HotkeysProvider & Scopes](./hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md-886d843a.md#source-hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md) for nested scope precedence and toggling scopes via `enabled`.
+See [HotkeysProvider & Scopes](./hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md-886d843a.md#source-hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md) for nested scope precedence and toggling scopes with `enabled`.
 
-## Next steps
+## Where to go next
 
 Core guides:
 
-- [Hotkeys](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md#source-hotkeys-docs-framework-octane-guides-hotkeys-md): chords and sequences, options, and element hotkeys
-- [Sequences](./hotkeys-docs-framework-octane-guides-sequences-md-dc8f8bbf.md#source-hotkeys-docs-framework-octane-guides-sequences-md): Vim-style multi-key shortcuts
-- [Sensible Defaults](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md): what hotkeys do without options, and keyboard layouts
-- [Formatting & Display](./hotkeys-docs-framework-octane-guides-formatting-display-md-13293bb7.md#source-hotkeys-docs-framework-octane-guides-formatting-display-md): labels and keycaps for every platform
-- [HotkeysProvider & Scopes](./hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md-886d843a.md#source-hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md): set default options, and turn groups of hotkeys on and off with dialogs, panes, and tabs
+- [Hotkeys](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md#source-hotkeys-docs-framework-octane-guides-hotkeys-md): chords, options, dynamic lists, targets, platform overrides, and alternates
+- [Sequences](./hotkeys-docs-framework-octane-guides-sequences-md-dc8f8bbf.md#source-hotkeys-docs-framework-octane-guides-sequences-md): multi-key shortcuts, timeouts, and overlapping prefixes
+- [HotkeysProvider & Scopes](./hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md-886d843a.md#source-hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md): shared defaults and scoped shortcut groups
+- [Choosing Valid Hotkeys](./hotkeys-docs-framework-octane-guides-choosing-valid-hotkeys-md-f5e4a0b0.md#source-hotkeys-docs-framework-octane-guides-choosing-valid-hotkeys-md): why some strings are type errors and which keys browsers reserve
+
+Sensible defaults:
+
+- [Defaults Overview](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md): what works out of the box and how to override it
+- [Inputs & Browser Behavior](./hotkeys-docs-guides-inputs-and-browser-defaults-md-3a8c8c9b.md#source-hotkeys-docs-guides-inputs-and-browser-defaults-md): text fields, native controls, and `preventDefault`
+- [Key Matching & Layouts](./hotkeys-docs-guides-key-matching-and-layouts-md-d49c59c5.md#source-hotkeys-docs-guides-key-matching-and-layouts-md): `Mod`, exact modifiers, physical keys, and layout fallbacks
 
 App Hotkeys & UI:
 
-- [App Hotkeys](./hotkeys-docs-framework-octane-guides-app-hotkeys-md-ade4f49f.md#source-hotkeys-docs-framework-octane-guides-app-hotkeys-md): declare hotkeys in one place and let users change them
-- [Hotkey Recording](./hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md-b8f4a757.md#source-hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md): record the shortcut a user presses
-- [Cheat Sheets](./hotkeys-docs-framework-octane-guides-cheat-sheet-ui-helpers-md-3e802195.md#source-hotkeys-docs-framework-octane-guides-cheat-sheet-ui-helpers-md): list your shortcuts in a help dialog
-- [Hotkey Hints](./hotkeys-docs-framework-octane-guides-hotkey-hints-md-9965291c.md#source-hotkeys-docs-framework-octane-guides-hotkey-hints-md): show a button's shortcut while the user holds its modifiers
-- [Held Keys](./hotkeys-docs-framework-octane-guides-held-key-state-helpers-md-8f82c6a9.md#source-hotkeys-docs-framework-octane-guides-held-key-state-helpers-md): show which keys are held
+- [App (Global) Hotkeys](./hotkeys-docs-framework-octane-guides-app-hotkeys-md-ade4f49f.md#source-hotkeys-docs-framework-octane-guides-app-hotkeys-md): declare shortcuts in one place across routes
+- [Custom (User) Hotkeys](./hotkeys-docs-framework-octane-guides-custom-hotkeys-md-ce5d5493.md#source-hotkeys-docs-framework-octane-guides-custom-hotkeys-md): let users rebind, reset, and persist custom shortcuts
+- [Hotkey Recording](./hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md-b8f4a757.md#source-hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md): let users record custom shortcuts by pressing keys
+- [Formatting & Display](./hotkeys-docs-framework-octane-guides-formatting-display-md-13293bb7.md#source-hotkeys-docs-framework-octane-guides-formatting-display-md): platform labels, keycaps, RTL pages, and `aria-keyshortcuts`
+- [Cheat Sheets & Command Palettes](./hotkeys-docs-framework-octane-guides-cheat-sheet-ui-helpers-md-3e802195.md#source-hotkeys-docs-framework-octane-guides-cheat-sheet-ui-helpers-md): list shortcuts and trigger actions from a palette
+- [Hotkey Hints](./hotkeys-docs-framework-octane-guides-hotkey-hints-md-9965291c.md#source-hotkeys-docs-framework-octane-guides-hotkey-hints-md): reveal shortcut badges while holding a modifier or partway through a sequence
+- [Held Keys](./hotkeys-docs-framework-octane-guides-held-key-state-helpers-md-8f82c6a9.md#source-hotkeys-docs-framework-octane-guides-held-key-state-helpers-md) & [Lock Keys](./hotkeys-docs-framework-octane-guides-key-lock-state-md-eb873088.md#source-hotkeys-docs-framework-octane-guides-key-lock-state-md): track live key and lock state
+- [Accessibility](./hotkeys-docs-framework-octane-guides-accessibility-md-283ada15.md#source-hotkeys-docs-framework-octane-guides-accessibility-md): screen readers and WCAG 2.1.4 compliance
 
 Advanced & Integration:
 
 - [SSR & Hydration](./hotkeys-docs-framework-octane-guides-ssr-md-afdbc3de.md#source-hotkeys-docs-framework-octane-guides-ssr-md): server-render platform labels without hydration mismatches
 - [Keyboard Layouts](./hotkeys-docs-framework-octane-guides-keyboard-layouts-md-68141efd.md#source-hotkeys-docs-framework-octane-guides-keyboard-layouts-md): type-check keys from international layouts
-- [Testing](./hotkeys-docs-framework-octane-guides-testing-md-9e3a4256.md#source-hotkeys-docs-framework-octane-guides-testing-md): reset singleton state and fix the target platform in unit tests
-- [Hotkey Manager](./hotkeys-docs-framework-octane-guides-hotkey-manager-md-1ee89e7f.md#source-hotkeys-docs-framework-octane-guides-hotkey-manager-md): register and inspect hotkeys outside components
+- [Testing](./hotkeys-docs-framework-octane-guides-testing-md-9e3a4256.md#source-hotkeys-docs-framework-octane-guides-testing-md): reset singletons, pin platforms, and test lock keys
+- [Hotkey Manager](./hotkeys-docs-framework-octane-guides-hotkey-manager-md-1ee89e7f.md#source-hotkeys-docs-framework-octane-guides-hotkey-manager-md): register hotkeys and use core utilities outside Octane
+- [UI Libraries & Overlays](./hotkeys-docs-guides-ui-libraries-and-overlays-md-6fab8fb2.md#source-hotkeys-docs-guides-ui-libraries-and-overlays-md): coordinate with Radix, shadcn/ui, MUI, and editors

@@ -1,10 +1,10 @@
 # Hotkeys — Register a hotkey
 
-[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-hotkeys-md-defb12a7.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-hotkeys-md-defb12a7.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Register a hotkey
 
-Pass a hotkey and callback to `injectHotkey`:
+Pass a hotkey and a callback to `injectHotkey` inside an injection context, such as a constructor or field initializer:
 
 ```ts
 import { Component } from '@angular/core'
@@ -16,27 +16,16 @@ import { injectHotkey } from '@tanstack/angular-hotkeys'
 })
 export class EditorComponent {
   constructor() {
-    injectHotkey('Mod+S', () => this.save())
+    injectHotkey('Mod+S', () => this.saveDocument())
   }
 
-  save() {
+  saveDocument() {
     // ...
   }
 }
 ```
 
-Call it in an injection context, such as a constructor or a field initializer.
-
-Callbacks receive the `KeyboardEvent` and a context object:
-
-```ts
-injectHotkey('Mod+S', (event, context) => {
-  console.log(context.hotkey) // 'Mod+S'
-  console.log(context.parsedChord.modifiers) // ['Meta'] on macOS, ['Control'] elsewhere
-})
-```
-
-The callback reads signals when it runs, so it always sees their current values:
+The callback reads signals when it runs, so your handler always sees current values without manual subscriptions:
 
 ```ts
 import { Component, signal } from '@angular/core'
@@ -50,13 +39,22 @@ export class CounterComponent {
   readonly count = signal(0)
 
   constructor() {
-    // Logs the current count, not the count when the component was created
+    // Always logs the latest count
     injectHotkey('Mod+Shift+C', () => console.log(this.count()))
   }
 }
 ```
 
-The hotkey and its options can change too. Pass them as functions, and `injectHotkey` follows the signals they read. When only the options change, it updates the existing registration. When the hotkey or its `target` changes, it replaces the registration:
+Callbacks receive the DOM `KeyboardEvent` and a `context` object describing the matched binding:
+
+```ts
+injectHotkey('Mod+S', (event, context) => {
+  console.log(context.hotkey) // 'Mod+S'
+  console.log(context.parsedChord.modifiers) // ['Meta'] on macOS, ['Control'] elsewhere
+})
+```
+
+Both the hotkey and its options can react to signals by passing getter functions. Updating options edits the existing registration in place, while changing the hotkey or `target` cleanly replaces it. That makes wiring dynamic bindings from user settings or [App (Global) Hotkeys](./hotkeys-docs-framework-angular-guides-app-hotkeys-md-81139047.md#source-hotkeys-docs-framework-angular-guides-app-hotkeys-md) straightforward:
 
 ```ts
 import { Component, input } from '@angular/core'
@@ -85,51 +83,10 @@ export class EditorComponent {
 }
 ```
 
-A plain options object is read once, so it keeps the values it had when the component was created. An object with getters, such as `{ get enabled() { return !component.readOnly() } }`, follows changes like a function does.
-
-That makes it straightforward to register a hotkey the user chose, such as one from the [hotkey recorder](./hotkeys-docs-framework-angular-guides-custom-hotkey-recording-md-580c3d9c.md#source-hotkeys-docs-framework-angular-guides-custom-hotkey-recording-md). To let users change hotkeys across your app and save their choices, see [App Hotkeys](./hotkeys-docs-framework-angular-guides-app-hotkeys-md-81139047.md#source-hotkeys-docs-framework-angular-guides-app-hotkeys-md).
+A plain options object is read once when the component is created. Pass a getter function (or an object with property getters) whenever options depend on signals.
 
 ### Optional hotkeys
 
-Passing `undefined`, `null`, or `''` registers nothing, which suits optional shortcut props. Switching to one of these values unregisters the hotkey and hides its hints. Passing a valid hotkey again registers it again.
+Passing `undefined`, `null`, or `''` registers nothing, which works well for components with optional shortcut inputs. Switching to a falsy value unregisters the hotkey and hides any hints; passing a valid hotkey later registers it again.
 
-To keep the hotkey registered, visible in devtools and cheat sheets, but paused, leave it defined and pass `enabled: false` instead.
-
-### Write a chord as a string or an object
-
-Most chords are written as strings, which gives you editor autocomplete and compile-time validation:
-
-```ts
-injectHotkey('Escape', () => this.close())
-injectHotkey('Mod+S', () => this.save()) // Command+S on macOS, Control+S elsewhere
-injectHotkey('Mod+Alt+Shift+K', () => this.openCommandLog()) // Modifiers in order: Mod or Control, Alt, Shift, Meta
-injectHotkey('[KeyW]', () => this.moveUp()) // The W position, whatever the layout types there
-
-injectHotkey('Shift+Mod+S', () => this.saveAs()) // Type error: Mod comes first
-injectHotkey('Mod+Meta+S', () => this.saveAs()) // Type error: Mod is already Meta on macOS
-```
-
-String bindings type-check against US QWERTY keys by default. To bind layout-specific keys such as `Ö` or `§`, register those layouts. See [Keyboard Layouts](./hotkeys-docs-framework-angular-guides-keyboard-layouts-md-864b9422.md#source-hotkeys-docs-framework-angular-guides-keyboard-layouts-md).
-
-When building bindings from UI state, such as modifier checkboxes, use a `RawHotkeyChord` object instead:
-
-```ts
-injectHotkey({ key: 'S', mod: true, shift: true }, () => this.saveAs()) // Same as 'Mod+Shift+S'
-injectHotkey({ code: 'KeyW' }, () => this.moveUp()) // Same as '[KeyW]'
-
-injectHotkey(
-  () => {
-    const { key, mod, shift } = this.binding()
-    return { key, mod, shift }
-  },
-  () => this.runAction(),
-)
-```
-
-Sequence steps can be strings, objects, or a mix of both:
-
-```ts
-injectHotkey(['G', { key: 'H', shift: true }], () => this.goToHistory())
-```
-
-`injectHotkey` registers every chord and sequence step as a string, so `context.hotkey` and devtools show `'Mod+Shift+S'` for the first object above. [Match a key's position instead](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) explains codes such as `[KeyW]`.
+If you want a paused shortcut to stay visible in devtools and cheat sheets, keep the hotkey string defined and pass `enabled: false` instead.

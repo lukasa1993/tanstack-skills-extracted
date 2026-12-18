@@ -2,13 +2,13 @@
 
 <a id="source-hotkeys-docs-framework-solid-guides-hotkey-hints-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-solid.md) · [Source provenance](../SOURCES.md)
 
-Some apps hide shortcut badges until the user holds a modifier key, keeping buttons clean while still making shortcuts discoverable on demand.
+Showing `<kbd>` badges on every button can clutter a toolbar. `createHotkeyHint` lets you keep buttons clean by default and reveal each shortcut badge only while the user holds one of its modifier keys or is partway through its sequence.
 
-`createHotkeyHint` returns an accessor that's `true` while the user holds modifiers belonging to an active hotkey. It's an optional display helper and doesn't register a shortcut itself, so pair it with `createHotkey`.
+`createHotkeyHint` is a display helper only; it does not register a shortcut on its own, so pair it with `createHotkey` or `createHotkeys`. It returns a reactive accessor.
 
 ## Show a hint next to a button
 
@@ -38,35 +38,149 @@ function SaveButton() {
 }
 ```
 
-Holding `Command` on macOS or `Control` elsewhere reveals `Save ⌘ S` or `Save Ctrl+S`. See [Formatting & Display](./hotkeys-docs-framework-solid-guides-formatting-display-md-fadfd537.md#source-hotkeys-docs-framework-solid-guides-formatting-display-md) for formatting options.
+Holding `Command` on macOS or `Control` on Windows and Linux for a moment reveals `Save ⌘ S` or `Save Ctrl+S`, and releasing the modifier (or leaving the window) hides it again. On right-to-left pages, add `dir="ltr"` to the `<kbd>` element so symbols stay in order (see [Formatting & Display](./hotkeys-docs-framework-solid-guides-formatting-display-md-fadfd537.md#source-hotkeys-docs-framework-solid-guides-formatting-display-md)).
 
-## When a hint shows
+## How hints decide when to appear
 
-- **Any matching modifier shows the hint.** For `Alt+Shift+[KeyK]`, holding `Alt`, `Shift`, or both shows it. Pass `{ exact: true }` to require every modifier instead:
+By default, a hint shows for either of these reasons:
 
-```tsx
-const showHint = createHotkeyHint('Alt+Shift+[KeyK]', { exact: true }) // Requires Alt and Shift
-```
+- **The user holds one of its modifiers.** For `'Alt+Shift+[KeyK]'`, holding `Alt`, `Shift`, or both shows the hint. Holding an extra modifier, such as `Control+Alt`, hides it.
+- **The user has started its sequence.** After `G`, the hint for `['G', 'I']` shows until the sequence completes, another key resets it, or its [`timeout`](./hotkeys-docs-framework-solid-guides-sequences-md-ea3dff4a.md#source-hotkeys-docs-framework-solid-guides-sequences-md) passes. No modifier needs to be held.
 
-- **Extra modifiers hide it.** Holding `Control` and `Alt` shows hints only for shortcuts using both.
-- **Releases and blur hide it.** Releasing all modifiers or leaving the window hides hints cleanly.
-- **Non-modifier and `AltGr` keys.** Other held keys are ignored, and `AltGr` never triggers hints since it types characters.
-- **Modifier-only requirement.** Unmodified shortcuts such as `Escape` or `G` never show hints.
-- **Only active registrations count.** The hotkey must have at least one enabled registration in an active [scope](./hotkeys-docs-framework-solid-guides-hotkeys-provider-and-scopes-md-aa492c2f.md#source-hotkeys-docs-framework-solid-guides-hotkeys-provider-and-scopes-md). This checks across all registrations, so if two components register `Mod+S` and one is enabled, both hints appear.
-- **Targets follow focus.** An element-targeted hotkey shows its hint only while focus is inside that element. `document` and `window` hotkeys show regardless of focus.
-- **Custom platforms.** If the hotkey overrides `platform`, pass the same `platform` to `createHotkeyHint`. The hotkey and the options can also be accessors.
-
-## Hints for sequences
-
-Sequences reveal their hint while the user holds the modifiers of their first step:
+Pass `{ exact: true }` when you want a held modifier to show the hint only when *every* required modifier is held at once:
 
 ```tsx
-const showHint = createHotkeyHint(['Mod+K', 'Mod+C']) // true while Mod is held
+const showHint = createHotkeyHint('Alt+Shift+[KeyK]', { exact: true }) // Requires Alt AND Shift
 ```
 
-## Hints for app hotkeys
+These rules keep hints accurate to what can fire:
 
-Pass an [app hotkey](./hotkeys-docs-framework-solid-guides-app-hotkeys-md-acd9069d.md#source-hotkeys-docs-framework-solid-guides-app-hotkeys-md) directly so hints stay synchronized even when users rebind shortcuts. Unassigned app hotkeys never show a hint. A small shared `<Hint>` component keeps buttons tidy:
+- **Only registered hotkeys that can fire show hints.** The hotkey needs at least one enabled registration in an active [scope](./hotkeys-docs-framework-solid-guides-hotkeys-provider-and-scopes-md-aa492c2f.md#source-hotkeys-docs-framework-solid-guides-hotkeys-provider-and-scopes-md). For element-targeted hotkeys, focus must also be inside that element.
+- **Single keys show no hint.** Hotkeys without a modifier, such as `Escape`, show one only in the [modes that always show hints](./hotkeys-docs-framework-solid-guides-hotkey-hints-md-49dc3efa.md#always-show-hints-or-turn-them-off). `AltGr` never shows hints, because it types characters.
+- **Text fields don't hide hints.** While focus is in an input, hints still show for hotkeys that don't fire there, such as `K`.
+- **A sequence that starts with a modifier shows for both reasons.** The hint for `['Mod+K', 'Mod+C']` shows while `Mod` is held, and again after `Mod+K`.
+- **Labels and keys use the same platform.** Hints use the provider's `platform`. If a hotkey sets its own `platform`, pass the same `platform` to the hint. Both the hotkey and options may be accessors.
+
+### Change the delay
+
+Hints wait 250 milliseconds before they show, so a shortcut the user already knows doesn't flash hints across the page. Pressing another key during that time, such as the `S` in `Mod+S`, keeps hints hidden until every modifier is released. Once hints are visible, they follow the held keys without waiting again.
+
+Pass `delay` to wait a different number of milliseconds, or `0` to show the hint at once:
+
+```tsx
+const showHint = createHotkeyHint('Mod+S', { delay: 0 })
+```
+
+A sequence waits once, after its first step. With the default `timeout` of 1000 milliseconds, the hint for `['G', 'I']` is visible for the last 750. Raise the sequence's `timeout` to give people longer to read it. If `timeout` is shorter than the delay, the hint never shows. `delay` is read once, when the hint is created.
+
+To change `delay`, `exact`, or `platform` for every hint, pass `defaultOptions.hotkeyHint` to `HotkeysProvider`:
+
+```tsx
+<HotkeysProvider defaultOptions={{ hotkeyHint: { delay: 400 } }}>
+  <App />
+</HotkeysProvider>
+```
+
+## Show what the user can press next
+
+`createHotkeyHints` returns an accessor that lists every registration whose hint is visible, app hotkeys and one-off hotkeys alike. Use it to build a panel that appears when the user pauses partway through a sequence, or a list of what the held modifier can do:
+
+```tsx
+import { For } from 'solid-js'
+import {
+  createFormatForDisplay,
+  createHotkeyHints,
+} from '@tanstack/solid-hotkeys'
+
+function NextKeys() {
+  const formatForDisplay = createFormatForDisplay()
+  const hints = createHotkeyHints()
+
+  return (
+    <ul>
+      <For each={hints()}>
+        {(hint) => (
+          <li>
+            <kbd>{formatForDisplay(hint.hotkey)}</kbd> {hint.options.meta?.name}
+          </li>
+        )}
+      </For>
+    </ul>
+  )
+}
+```
+
+With `['G', 'I']` and `['G', 'S']` registered, pressing `G` and pausing lists both. Completing a sequence, pressing a key that isn't in one, or waiting out the `timeout` clears the list.
+
+Each item is a registration, with the same fields as in a [cheat sheet](./hotkeys-docs-framework-solid-guides-cheat-sheet-ui-helpers-md-db8cc71d.md#source-hotkeys-docs-framework-solid-guides-cheat-sheet-ui-helpers-md). For a sequence, `matchedStepCount` is the number of steps already pressed, so a label can dim them. [Alternates](./hotkeys-docs-framework-solid-guides-hotkeys-md-56136a55.md#source-hotkeys-docs-framework-solid-guides-hotkeys-md) are left out, so each action appears once. It accepts `delay` and `exact`, and matches each registration on its own platform.
+
+## Always show hints, or turn them off
+
+The hint mode decides when hints show across the whole app:
+
+| Mode | When hints show | Which hotkeys |
+| --- | --- | --- |
+| `'off'` | Never | None |
+| `'matching'` (default) | While a modifier is held or a sequence is in progress | The ones that can fire |
+| `'active'` | Always | The ones that can fire |
+| `'all'` | Always | Every registered hotkey |
+
+`'all'` includes hotkeys that are disabled, suspended by a scope or a user setting, or on an element without focus. Use it to show the shortcuts of the whole page from a [cheat sheet](./hotkeys-docs-framework-solid-guides-cheat-sheet-ui-helpers-md-db8cc71d.md#source-hotkeys-docs-framework-solid-guides-cheat-sheet-ui-helpers-md), even one whose exclusive scope suspends them. Hotkeys that nothing registers, and app hotkeys the user unbound, show no hint in any mode.
+
+`createHotkeyHintMode` returns an accessor and a setter, like `createSignal`. The setter also accepts an updater function.
+
+```tsx
+import { createHotkeyHintMode } from '@tanstack/solid-hotkeys'
+
+function ShowAllHints() {
+  const [mode, setMode] = createHotkeyHintMode()
+
+  return (
+    <label>
+      <input
+        type="checkbox"
+        checked={mode() === 'all'}
+        onChange={(event) =>
+          setMode(event.currentTarget.checked ? 'all' : 'matching')
+        }
+      />
+      Always show shortcuts
+    </label>
+  )
+}
+```
+
+Outside components, call `setHotkeyHintMode('all')`.
+
+To keep the user's choice, pass the saved mode to `HotkeysProvider`:
+
+```tsx
+import { HotkeysProvider } from '@tanstack/solid-hotkeys'
+
+function App() {
+  const [settings, saveSettings] = createSavedSettings()
+
+  return (
+    <HotkeysProvider
+      hotkeyHintMode={settings().hintMode}
+      onHotkeyHintModeChange={(hintMode) => saveSettings({ hintMode })}
+    >
+      <Editor />
+    </HotkeysProvider>
+  )
+}
+```
+
+These rules decide which value applies:
+
+- **The last write wins.** `hotkeyHintMode` applies when the provider mounts and whenever its value changes. A change from the setter stays until `hotkeyHintMode` changes again.
+- **`onHotkeyHintModeChange` runs only for changes made with the setter**, so it is the place to save the user's choice.
+- **Leaving `hotkeyHintMode` out changes nothing.** When a provider that sets it unmounts, the value from before applies again.
+- **Set the app's value on the root provider.** The setting is app-wide even when a nested provider sets it, so a provider that mounts later, such as a dialog's, overrides the root until it unmounts.
+
+## Hints for App (Global) Hotkeys
+
+Pass an [App (Global) Hotkey](./hotkeys-docs-framework-solid-guides-app-hotkeys-md-acd9069d.md#source-hotkeys-docs-framework-solid-guides-app-hotkeys-md) accessor directly so hints stay in sync whenever users rebind or unbind shortcuts. A small shared `<Hint>` component keeps toolbars tidy:
 
 ```tsx
 import { Show } from 'solid-js'
@@ -103,9 +217,9 @@ function Toolbar() {
 }
 ```
 
-## Check held modifiers without the primitive
+## Check held modifiers outside Solid
 
-Outside Solid components, such as canvas draw loops, combine `matchesHeldModifiers` with `getKeyStateTracker()` and `getHotkeyManager().hasActiveRegistration()`:
+Outside Solid components (such as canvas draw loops), combine `matchesHeldModifiers` with `getKeyStateTracker()` and `getHotkeyManager().hasActiveRegistration()`:
 
 ```ts
 import {
@@ -116,11 +230,9 @@ import {
 
 const tracker = getKeyStateTracker()
 
-matchesHeldModifiers('Mod+S', tracker.getHeldKeys()) // true while Mod is held
-
 const showHint =
   matchesHeldModifiers('Mod+S', tracker.getHeldKeys()) &&
-  getHotkeyManager().hasActiveRegistration('Mod+S') // Same check as createHotkeyHint
+  getHotkeyManager().hasActiveRegistration('Mod+S')
 ```
 
-See [Held Keys](./hotkeys-docs-framework-solid-guides-held-key-state-helpers-md-67746d38.md#source-hotkeys-docs-framework-solid-guides-held-key-state-helpers-md) for the tracker and the other held-key primitives, and the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/solid/kitchen-sink) for hints on live buttons.
+See [Held Keys](./hotkeys-docs-framework-solid-guides-held-key-state-helpers-md-67746d38.md#source-hotkeys-docs-framework-solid-guides-held-key-state-helpers-md) for more on `getKeyStateTracker`, and explore live hints in the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/solid/kitchen-sink) and [createHeldKeys example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/solid/createHeldKeys).

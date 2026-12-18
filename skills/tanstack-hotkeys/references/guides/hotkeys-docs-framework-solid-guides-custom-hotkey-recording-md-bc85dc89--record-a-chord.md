@@ -1,12 +1,15 @@
 # Custom Hotkey Recording — Record a chord
 
-[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-custom-hotkey-recording-md-bc85dc89.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-custom-hotkey-recording-md-bc85dc89.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Record a chord
 
 ```tsx
 import { Show } from 'solid-js'
-import { createFormatForDisplay, createHotkeyRecorder } from '@tanstack/solid-hotkeys'
+import {
+  createFormatForDisplay,
+  createHotkeyRecorder,
+} from '@tanstack/solid-hotkeys'
 
 function ShortcutRecorder() {
   const formatForDisplay = createFormatForDisplay()
@@ -14,15 +17,15 @@ function ShortcutRecorder() {
     onRecord: (hotkey) => console.log('Recorded:', hotkey), // e.g. 'Mod+Shift+S'
   })
 
-  const label = () => {
-    if (recorder.isRecording()) return 'Press a key combination...'
-    const hotkey = recorder.recordedHotkey()
-    return hotkey ? formatForDisplay(hotkey) : 'Click to record'
-  }
-
   return (
     <div>
-      <button onClick={recorder.startRecording}>{label()}</button>
+      <button onClick={recorder.startRecording}>
+        {recorder.isRecording()
+          ? 'Press a key combination...'
+          : recorder.recordedHotkey()
+            ? formatForDisplay(recorder.recordedHotkey()!)
+            : 'Click to record'}
+      </button>
       <Show when={recorder.isRecording()}>
         <button onClick={recorder.cancelRecording}>Cancel</button>
       </Show>
@@ -31,16 +34,16 @@ function ShortcutRecorder() {
 }
 ```
 
-With the default `recordBy: 'auto'`, the recorder outputs portable strings like those written by hand: `Mod+S` for Command+S on macOS or Control+S on Windows and Linux. It records what the press typed (`?` for Shift+/, `Mod+1` for AZERTY Ctrl+&), and falls back to physical bracketed codes for the few presses whose character the browser reports differently by platform, such as `Alt+[Slash]` for macOS Option+/. A recorded character such as `@` fires wherever the layout types it, which can be a different key. See [Recording captures what the user pressed](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for the full rules, or set `recordBy: 'code'` (always physical) or `recordBy: 'key'` (always typed character). Recording by position rejects a press that has no physical code.
+With the default `recordBy: 'auto'`, the recorder outputs portable hotkey strings just like you write by hand: `Mod+S` for Command+S on macOS or Control+S on Windows and Linux, `?` for `Shift+/`, and `Mod+1` for AZERTY `Ctrl+&`. When a browser reports characters inconsistently across platforms (such as macOS `Option+/` or non-Latin layouts), it falls back to physical bracketed codes (`Alt+[Slash]`) so the saved shortcut still fires reliably.
 
-Pass the result straight to `createHotkey`, and label it with `createFormatForDisplay`. `createHotkeyRecorder` returns the recorder's state and controls. Each state member is an accessor:
+You can switch modes when your app needs different behavior: pass `recordBy: 'code'` to always record physical positions (ideal for games) or `recordBy: 'key'` to always record typed characters. Options may also be passed as an accessor so the recorder tracks reactive signals.
 
-| Member | Description |
+| Property or method | Description |
 | --- | --- |
-| `isRecording()` | Whether the recorder is currently listening |
-| `steps()` | Chords captured so far during a sequence recording |
-| `recordedHotkey()` | Last committed hotkey, or `null` after cancel or clear |
+| `isRecording()` | Accessor returning whether the recorder is currently listening |
+| `steps()` | Accessor returning chords captured so far while recording a sequence |
+| `recordedHotkey()` | Accessor returning last committed hotkey. It is `null` while recording, after a stop or clear, and after a cancelled recording |
 | `startRecording()` | Starts listening |
-| `stopRecording()` | Stops listening without triggering `onRecord` or `onCancel` |
+| `stopRecording()` | Stops listening without calling `onRecord` or `onCancel` |
 | `cancelRecording()` | Stops listening and calls `onCancel` |
 | `commitRecording()` | Commits the current `steps` immediately |

@@ -8,18 +8,18 @@
       "kind": "atomic",
       "theme": "foundations",
       "package": "@tanstack/db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "sourcePath": "db-core",
-      "sha256": "fc26325d142c53d9ec36e81a06397780fea712364daaa5b3b2c9623d063149dd"
+      "sha256": "905e4f5d62bb5a6986c89946b7e4c2b492f03f9036d3dc4d796a441cbddad406"
     },
     {
       "id": "tanstack-db-meta-framework",
       "kind": "atomic",
       "theme": "foundations",
       "package": "@tanstack/db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "sourcePath": "meta-framework",
-      "sha256": "77d486b74d028c30c63217d86a24397a526057aa9c68d4dc35d6f69216500718"
+      "sha256": "18a29d484d80935c93d38481f88dc39b7d7724fdf181ac846e0c2ae4705d2df7"
     },
     {
       "id": "tanstack-db-playbook-tanstack-db",
@@ -45,9 +45,9 @@
       "kind": "atomic",
       "theme": "collections-schema",
       "package": "@tanstack/db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "sourcePath": "db-core/collection-setup",
-      "sha256": "794d31b271a7f6b887474b9bd0d3d0a4dc1c9691bb947583758c9b6430b3d799"
+      "sha256": "a6ca3539c34b8b7560a39d5bc1755773bb1295460b48d875945ede44c832d9d8"
     },
     {
       "id": "tanstack-db-playbook-tanstack-db-collections",
@@ -92,9 +92,9 @@
       "kind": "atomic",
       "theme": "live-queries",
       "package": "@tanstack/db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "sourcePath": "db-core/live-queries",
-      "sha256": "1edf6b487471db377a3b631236fd1c270555cbd70d634524b09c0a77c75de235"
+      "sha256": "dd2ae7a1e4c252fa02e3b282fc17c5ec473e19fce704a6d088caa691c3302947"
     },
     {
       "id": "tanstack-db-playbook-tanstack-db-live-queries",
@@ -120,9 +120,9 @@
       "kind": "atomic",
       "theme": "mutations",
       "package": "@tanstack/db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "sourcePath": "db-core/mutations-optimistic",
-      "sha256": "2a0fdeab12f1e62b36c96ca59e23ee463b6491960c709fde81af5a9ee492f65b"
+      "sha256": "7dbd7862386ce09891148d7e8312a981f3546bb96f0313197fc80f11eb8aae07"
     },
     {
       "id": "tanstack-db-playbook-tanstack-db-mutations",
@@ -148,18 +148,18 @@
       "kind": "atomic",
       "theme": "sync-persistence",
       "package": "@tanstack/db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "sourcePath": "db-core/custom-adapter",
-      "sha256": "904c8a4ccf6adab1e8bd1c1e190645557e2c5fdf633314e39bf0d0a9b4384c6f"
+      "sha256": "846f81ee9fd041d466e6c1ae94eaab5e1e7428b3c83d120e7ad94b3af687faaa"
     },
     {
       "id": "tanstack-db-core-persistence",
       "kind": "atomic",
       "theme": "sync-persistence",
       "package": "@tanstack/db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "sourcePath": "db-core/persistence",
-      "sha256": "aa4eab4da02f5c2aa68ca16a7d4d1557d9f205b81bfd243b979dab3dac13aea4"
+      "sha256": "f7ea1db1be87e016384d5c947b41ef2825123ab4c2158b56f646d6feb311af58"
     },
     {
       "id": "tanstack-offline-transactions-offline",
@@ -194,54 +194,54 @@
       "kind": "atomic",
       "theme": "framework-react",
       "package": "@tanstack/react-db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "sourcePath": "react-db",
-      "sha256": "baa7821398e066e67c6ece71f0d10244566e31f465fab703e22c97166b55716c"
+      "sha256": "e67f1796fb4dd24d68fc0a2f1437f5442a3b88225fcc049f36e83866c8bf4403"
     },
     {
       "id": "tanstack-vue-db",
       "kind": "atomic",
       "theme": "framework-vue",
       "package": "@tanstack/vue-db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "sourcePath": "vue-db",
-      "sha256": "52b7ba268d864dd2ce2671d9274df0dfb68109e14a56964b3bcb055d29f0705e"
+      "sha256": "7a8dde05a29cc7271f00497ac155288a91a9ba95e911870e4551c1e9ac50b74b"
     },
     {
       "id": "tanstack-solid-db",
       "kind": "atomic",
       "theme": "framework-solid",
       "package": "@tanstack/solid-db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "sourcePath": "solid-db",
-      "sha256": "8f1fc07393b6bac733f8782091214eb69c58ac70b77dd31a7080982cb1464f6f"
+      "sha256": "5cb5c666c83c80f759a878d4e64d46d40f8a01fe279e701444e5091256e32512"
     },
     {
       "id": "tanstack-svelte-db",
       "kind": "atomic",
       "theme": "framework-svelte",
       "package": "@tanstack/svelte-db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "sourcePath": "svelte-db",
-      "sha256": "d83d948bb374ed36312705a83b518377f3abdb06f87481870266f48782dbf94d"
+      "sha256": "338a6f08193545dfa58a2f1aa9ce9eba45d1d365aa0336e8083f284157f72a93"
     },
     {
       "id": "tanstack-angular-db",
       "kind": "atomic",
       "theme": "framework-angular",
       "package": "@tanstack/angular-db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "sourcePath": "angular-db",
-      "sha256": "9324a941de88788e1c23a82da24b3cb13fc97dc88f51983ec51951e7a23809ab"
+      "sha256": "56b5d60a21b877c8bcacd528ebda52de001a8a0121956358c5c783ae21f14d4c"
     },
     {
       "id": "tanstack-preact-db",
       "kind": "atomic",
       "theme": "additional-guidance",
       "package": "@tanstack/preact-db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "sourcePath": "preact-db",
-      "sha256": "3741c758deab63a4eaad35a2a3a9166acb1cb6c1b3891c8d221467db7cce7f69"
+      "sha256": "e7d8da70bce679f5712f97369b43b5cbc8cfad5cd07a7f23f5d162ebd61977b4"
     }
   ],
   "duplicateDocuments": [

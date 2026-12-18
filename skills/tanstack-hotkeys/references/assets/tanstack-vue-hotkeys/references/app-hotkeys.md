@@ -1,6 +1,6 @@
 # App hotkeys in Vue
 
-The `@tanstack/hotkeys#app-hotkeys` skill owns the rules. This is the Vue wiring.
+For conflict and persistence rules see `@tanstack/hotkeys#app-hotkeys`.
 
 ```ts
 // app-hotkeys.ts
@@ -76,7 +76,7 @@ const { startRecording } = useHotkeyRecorder({
 
 <template>
   {{ appHotkey.meta?.name }}:
-  {{ appHotkey.hotkey ? formatForDisplay(appHotkey.hotkey) : 'Unassigned' }}
+  {{ (appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)) || 'Unassigned' }}
   <button @click="startRecording">Change</button>
   <button @click="resetCustomHotkey(id)">Reset</button>
 </template>

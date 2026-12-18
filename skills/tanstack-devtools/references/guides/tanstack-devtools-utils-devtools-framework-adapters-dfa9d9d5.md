@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-devtools-utils-devtools-framework-adapters"></a>
 
-Published skill · `@tanstack/devtools-utils@0.8.0`.
+Published skill · `@tanstack/devtools-utils@0.9.0`.
 
 [Topic index](../plugins-marketplace.md) · [Source provenance](../SOURCES.md)
 
@@ -60,10 +60,10 @@ interface DevtoolsPanelProps {
 Import from the framework subpath:
 
 ```ts
-import type { DevtoolsPanelProps } from '@tanstack/devtools-utils/react'
-import type { DevtoolsPanelProps } from '@tanstack/devtools-utils/vue'
-import type { DevtoolsPanelProps } from '@tanstack/devtools-utils/solid'
 import type { DevtoolsPanelProps } from '@tanstack/devtools-utils/preact'
+import type { DevtoolsPanelProps } from '@tanstack/devtools-utils/react'
+import type { DevtoolsPanelProps } from '@tanstack/devtools-utils/solid'
+import type { DevtoolsPanelProps } from '@tanstack/devtools-utils/vue'
 ```
 
 ## Primary Example (React)

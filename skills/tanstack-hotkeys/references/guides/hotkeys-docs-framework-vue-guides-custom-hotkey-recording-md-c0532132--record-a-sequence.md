@@ -1,24 +1,25 @@
 # Custom Hotkey Recording — Record a sequence
 
-[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Record a sequence
 
-Set `maxSteps: Infinity` to capture multi-step sequences. Each chord appends a step, and the recording commits when the user presses `Enter` or, when `idleTimeoutMs` is configured, stops typing for that duration:
+Set `maxSteps: Infinity` to capture multi-step sequences. Each chord appends to `steps`, and the recording commits when the user presses `Enter` (or stops typing for `idleTimeoutMs`, if configured):
 
 ```vue
 <script setup lang="ts">
 import { useFormatForDisplay, useHotkeyRecorder } from '@tanstack/vue-hotkeys'
 
 const formatForDisplay = useFormatForDisplay()
-const { isRecording, steps, recordedHotkey, startRecording } = useHotkeyRecorder({
-  maxSteps: Infinity,
-  onRecord: (hotkey) => console.log('Recorded:', hotkey), // 'Mod+S' or ['G', 'G']
-})
+const { isRecording, steps, recordedHotkey, startRecording, cancelRecording } =
+  useHotkeyRecorder({
+    maxSteps: Infinity,
+    onRecord: (hotkey) => console.log('Recorded:', hotkey), // 'Mod+S' or ['G', 'G']
+  })
 </script>
 
 <template>
-  <button @click="startRecording">
+  <button @click="isRecording ? cancelRecording() : startRecording()">
     {{
       isRecording
         ? formatForDisplay(steps) || 'Press chords, then Enter...'
@@ -30,6 +31,4 @@ const { isRecording, steps, recordedHotkey, startRecording } = useHotkeyRecorder
 </template>
 ```
 
-If the user commits after a single chord, `useHotkeyRecorder` simplifies it to a chord string instead of a one-element array, so the result can always go straight to `useHotkey`. With `maxSteps: Infinity`, `onRecord` and `validate` receive a `Hotkey`, which is a chord or a sequence. See [Sequences](./hotkeys-docs-framework-vue-guides-sequences-md-9eb4426e.md#source-hotkeys-docs-framework-vue-guides-sequences-md) for how sequences match.
-
-Options can also be a ref or getter, such as `useHotkeyRecorder(() => ({ maxSteps: Infinity, recordBy: mode.value, onRecord }))`, so the recorder follows reactive state.
+If the user commits after a single chord, the recorder simplifies it to a chord string rather than a one-element array. With `maxSteps: Infinity`, `onRecord` and `validate` receive a `Hotkey` (`HotkeyChord | HotkeySequence`). Options also accept a ref or getter (such as `useHotkeyRecorder(() => ({ maxSteps: Infinity, recordBy: mode.value, onRecord }))`) so the recorder follows reactive state.

@@ -1,6 +1,6 @@
 # SKILL — Constraints
 
-[Guide and prerequisites](./intent-packages-intent-meta-domain-discovery-skill-md-0976b3f5.md) · Release-matched documentation · `@tanstack/intent@0.5.6`.
+[Guide and prerequisites](./intent-packages-intent-meta-domain-discovery-skill-md-0976b3f5.md) · Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 ## Constraints
 
@@ -31,6 +31,6 @@
 | Dense surfaces flagged                | Topics with >10 patterns noted as reference_candidates                                                                               |
 | Lifecycle skills considered           | Suggest journey skills when docs have the material                                                                                   |
 | Cross-references mapped               | Skills that illuminate each other get "See also" pointers                                                                            |
-| **Documentation coverage**            | Read all local narrative files; document external sampling under the [Phase 3 reading policy](https://github.com/TanStack/intent/blob/b9f205d69ba2bec93954508ff76281ae2178062c/packages/intent/meta/domain-discovery/references/deep-read.md#reading-order) |
+| **Documentation coverage**            | Read all local narrative files; document external sampling under the [Phase 3 reading policy](https://github.com/TanStack/intent/blob/ecfcc5a541873c5b0dd95413967cf4ead8f4167c/packages/intent/meta/domain-discovery/references/deep-read.md#reading-order) |
 
 ---

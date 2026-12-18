@@ -1,34 +1,23 @@
 # Hotkeys — Enable and disable hotkeys
 
-[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Enable and disable hotkeys
 
-A hotkey is on while its component is mounted. Most hotkeys need no other on and off logic, so put each one in the component it belongs to:
+When a shortcut belongs to conditional UI like a dialog, call the composable inside that component so mounting and unmounting handle registration automatically. Hotkeys register when the component mounts, so a page that `<Suspense>` is still loading doesn't answer keys. Components cached by `<KeepAlive>` also unregister while deactivated and re-register when activated again.
 
-```vue
-<!-- SettingsDialog.vue -->
-<script setup lang="ts">
-import { useHotkey } from '@tanstack/vue-hotkeys'
-
-const emit = defineEmits<{ close: [] }>()
-
-// Registered only while the dialog is mounted
-useHotkey('Escape', () => emit('close'))
-</script>
-
-<template>
-  <div role="dialog">...</div>
-</template>
-```
-
-For a condition that doesn't match a component, pass `enabled` as a ref or a getter:
+When the component stays mounted and the shortcut depends on reactive state, pass `enabled` as a ref or getter:
 
 ```ts
 useHotkey('Mod+S', () => save(), { enabled: hasUnsavedChanges })
+useHotkey('Mod+S', () => save(), { enabled: () => !props.readOnly })
 ```
 
-Toggling `enabled` keeps the hotkey registered and visible in devtools without registering it again. While disabled, it lets the browser handle the key, so `Mod+S` opens the Save Page dialog. To keep blocking the browser action while disabled or suspended, set `preventDefault: 'always'`:
+Toggling `enabled` keeps the hotkey registered and visible in devtools without tearing down listeners. In Vue, an `enabled` getter is tracked reactively inside a watcher (just like other reactive options), so mirror any external imperative state (such as a third-party editor instance) into a `ref` or `shallowRef`.
+
+### Blocking browser defaults while disabled
+
+While a hotkey is disabled or its scope is suspended, it hands the key back to the browser by default, so pressing `Mod+S` opens the browser's Save Page dialog. Set `preventDefault: 'always'` to keep blocking the browser action even while disabled:
 
 ```ts
 useHotkey('Mod+S', () => save(), {
@@ -37,7 +26,7 @@ useHotkey('Mod+S', () => save(), {
 })
 ```
 
-See [Hotkeys that can't fire leave the key alone](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for when to avoid `'always'`, such as clipboard chords, single keys behind an accessibility switch, and `Tab`.
+Avoid `'always'` on clipboard/editing chords (`Mod+C`, `Mod+Z`), single-key accessibility shortcuts, and `Tab`. See [Hotkeys that cannot fire leave the key alone](./hotkeys-docs-guides-inputs-and-browser-defaults-md-3a8c8c9b.md#source-hotkeys-docs-guides-inputs-and-browser-defaults-md).
 
 > [!NOTE]
-> Single-key shortcuts such as `K` need a user setting to turn them off or remap them for accessibility. See [Single-key shortcuts need an off switch](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md). To toggle a group of shortcuts together, use [scopes](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md#source-hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md) instead of passing `enabled` to each hotkey.
+> To toggle a group of shortcuts together, use [scopes](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md#source-hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md) instead of threading `enabled` through every composable. For single-key shortcuts like `K`, remember WCAG 2.1.4 requires a way to disable or remap them (see [Accessibility](./hotkeys-docs-framework-vue-guides-accessibility-md-1f6185d7.md#source-hotkeys-docs-framework-vue-guides-accessibility-md)).

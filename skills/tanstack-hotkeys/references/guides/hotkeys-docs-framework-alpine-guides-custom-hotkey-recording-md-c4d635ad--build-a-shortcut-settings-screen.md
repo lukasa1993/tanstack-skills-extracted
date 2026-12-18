@@ -1,12 +1,12 @@
 # Custom Hotkey Recording — Build a shortcut settings screen
 
-[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-custom-hotkey-recording-md-c4d635ad.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-custom-hotkey-recording-md-c4d635ad.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Build a shortcut settings screen
 
-For an app-wide settings screen, declare your hotkeys as [app hotkeys](./hotkeys-docs-framework-alpine-guides-app-hotkeys-md-06d36fd9.md#source-hotkeys-docs-framework-alpine-guides-app-hotkeys-md), and save each recording with `setCustomHotkey`. That keeps cheat sheets, conflict checks, and saved choices in one place. [Change hotkeys](./hotkeys-docs-framework-alpine-guides-app-hotkeys-md-06d36fd9.md#source-hotkeys-docs-framework-alpine-guides-app-hotkeys-md) shows a settings row built that way.
+For app-wide settings screens that persist overrides to `localStorage` or a backend and check conflicts across unmounted views, pair `createHotkeyRecorder` with [Custom (User) Hotkeys](./hotkeys-docs-framework-alpine-guides-custom-hotkeys-md-9eb32f97.md#source-hotkeys-docs-framework-alpine-guides-custom-hotkeys-md).
 
-For a few hotkeys in one component, Alpine state is enough:
+For shortcuts that live in one component and are not saved, Alpine state is enough:
 
 ```ts
 import Alpine from 'alpinejs'
@@ -21,20 +21,24 @@ Alpine.data('shortcutSettings', () => {
 
   return {
     formatForDisplay,
-    shortcuts: { save: 'Mod+S', undo: 'Mod+Z', search: ['G', 'S'] } as Record<Action, Hotkey>,
+    shortcuts: { save: 'Mod+S', undo: 'Mod+Z', search: ['G', 'S'] } as Record<
+      Action,
+      Hotkey
+    >,
     editing: null as Action | null,
     recorder: null as AlpineHotkeyRecorder | null,
     init() {
       this.recorder = createHotkeyRecorder(hotkeys, {
         maxSteps: Infinity,
         onRecord: (hotkey) => {
-          if (this.editing) this.shortcuts = { ...this.shortcuts, [this.editing]: hotkey }
+          if (this.editing) {
+            this.shortcuts = { ...this.shortcuts, [this.editing]: hotkey }
+          }
           this.editing = null
         },
         onCancel: () => (this.editing = null),
       })
 
-      // Register each action with its current hotkey
       hotkeys.createHotkeys(() =>
         Object.entries(this.shortcuts).map(([action, hotkey]) => ({
           hotkey,
@@ -60,6 +64,7 @@ Alpine.data('shortcutSettings', () => {
 <div x-data="shortcutSettings">
   <template x-for="(hotkey, action) in shortcuts" :key="action">
     <button
+      type="button"
       @click="edit(action)"
       x-text="`${action}: ${editing === action && recorder?.isRecording ? 'Press keys...' : formatForDisplay(hotkey)}`"
     ></button>

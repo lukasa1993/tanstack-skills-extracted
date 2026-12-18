@@ -10,7 +10,7 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-cli-intent-exclude-md-0db9f5a4.md",
       "sourcePath": "docs/cli/intent-exclude.md",
       "bytes": 1620,
@@ -32,7 +32,7 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-cli-intent-install-md-9e9b9fd2.md",
       "sourcePath": "docs/cli/intent-install.md",
       "bytes": 11896,
@@ -54,16 +54,16 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-cli-intent-list-md-4aea1d54.md",
       "sourcePath": "docs/cli/intent-list.md",
-      "bytes": 10498,
+      "bytes": 10520,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Options; Behavior; Default output; JSON output; Status messages; Common errors; Related",
           "file": "references/guides/intent-docs-cli-intent-list-md-4aea1d54.md",
-          "bytes": 10498
+          "bytes": 10520
         }
       ],
       "examples": []
@@ -76,7 +76,7 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-cli-intent-load-md-40c79fd4.md",
       "sourcePath": "docs/cli/intent-load.md",
       "bytes": 4074,
@@ -98,16 +98,16 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-getting-started-quick-start-consumers-md-865fe368.md",
       "sourcePath": "docs/getting-started/quick-start-consumers.md",
-      "bytes": 7128,
+      "bytes": 7157,
       "prerequisites": [],
       "sections": [
         {
           "title": "1. Install Intent and set up guidance; 2. Review the saved permissions; 3. Use skills in your workflow; 4. Keep skills up-to-date",
           "file": "references/guides/intent-docs-getting-started-quick-start-consumers-md-865fe368.md",
-          "bytes": 7128
+          "bytes": 7157
         }
       ],
       "examples": []
@@ -120,16 +120,16 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-cli-intent-hooks-md-387452b2.md",
       "sourcePath": "docs/cli/intent-hooks.md",
-      "bytes": 4557,
+      "bytes": 4839,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Options; Behavior; Hook support; Status messages; Related",
           "file": "references/guides/intent-docs-cli-intent-hooks-md-387452b2.md",
-          "bytes": 4557
+          "bytes": 4839
         }
       ],
       "examples": []
@@ -142,16 +142,16 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-cli-intent-meta-md-6ce60220.md",
       "sourcePath": "docs/cli/intent-meta.md",
-      "bytes": 1203,
+      "bytes": 1360,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Arguments; Output; Common errors",
           "file": "references/guides/intent-docs-cli-intent-meta-md-6ce60220.md",
-          "bytes": 1203
+          "bytes": 1360
         }
       ],
       "examples": []
@@ -164,16 +164,16 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-cli-intent-setup-md-7ed6e8de.md",
       "sourcePath": "docs/cli/intent-setup.md",
-      "bytes": 8374,
+      "bytes": 8577,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Commands; What each command changes; Security and upgrades; Required `files` entries; Common errors; Notes; Related",
           "file": "references/guides/intent-docs-cli-intent-setup-md-7ed6e8de.md",
-          "bytes": 8374
+          "bytes": 8577
         }
       ],
       "examples": []
@@ -186,16 +186,16 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-cli-intent-stale-md-4e814c2e.md",
       "sourcePath": "docs/cli/intent-stale.md",
-      "bytes": 6176,
+      "bytes": 6760,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Options; Behavior; JSON report schema; Text output; Generated review files; Common errors; Notes; Related",
           "file": "references/guides/intent-docs-cli-intent-stale-md-4e814c2e.md",
-          "bytes": 6176
+          "bytes": 6760
         }
       ],
       "examples": []
@@ -208,16 +208,16 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-cli-intent-validate-md-f634a848.md",
       "sourcePath": "docs/cli/intent-validate.md",
-      "bytes": 11578,
+      "bytes": 12173,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Arguments; Options; Set the library version; Frontmatter migration fixes; Validation checks; Packaging warnings; Common errors; Related",
           "file": "references/guides/intent-docs-cli-intent-validate-md-f634a848.md",
-          "bytes": 11578
+          "bytes": 12173
         }
       ],
       "examples": []
@@ -230,16 +230,16 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-getting-started-quick-start-maintainers-md-0ea73e8c.md",
       "sourcePath": "docs/getting-started/quick-start-maintainers.md",
-      "bytes": 12372,
+      "bytes": 12387,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Install; Enable the maintainer workflow; Create the first useful batch; Choose how consumers install the skills; Keep guidance current during library work; Configure publishing; Check package and release signals",
           "file": "references/guides/intent-docs-getting-started-quick-start-maintainers-md-0ea73e8c.md",
-          "bytes": 12372
+          "bytes": 12387
         }
       ],
       "examples": []
@@ -252,7 +252,7 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-concepts-configuration-md-138c87c1.md",
       "sourcePath": "docs/concepts/configuration.md",
       "bytes": 7925,
@@ -274,16 +274,16 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-concepts-trust-model-md-2527dceb.md",
       "sourcePath": "docs/concepts/trust-model.md",
-      "bytes": 6970,
+      "bytes": 6929,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Explicit sources; First-run permission review; Revisiting permissions; Static discovery; Lifecycle boundaries; Unsupported sources",
           "file": "references/guides/intent-docs-concepts-trust-model-md-2527dceb.md",
-          "bytes": 6970
+          "bytes": 6929
         }
       ],
       "examples": []
@@ -296,16 +296,16 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-overview-md-ccd169b3.md",
       "sourcePath": "docs/overview.md",
-      "bytes": 6367,
+      "bytes": 6359,
       "prerequisites": [],
       "sections": [
         {
-          "title": "Overview; What Intent does; Keep the workflow boundaries clear; How it works",
+          "title": "Overview; What Intent does; Workflow stages; How it works",
           "file": "references/guides/intent-docs-overview-md-ccd169b3.md",
-          "bytes": 6367
+          "bytes": 6359
         }
       ],
       "examples": []
@@ -318,16 +318,16 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-registry-md-01f43510.md",
       "sourcePath": "docs/registry.md",
-      "bytes": 6310,
+      "bytes": 6325,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; How discovery works; Ship skills in 4 steps; Keeping skills current; Requesting a library",
           "file": "references/guides/intent-docs-registry-md-01f43510.md",
-          "bytes": 6310
+          "bytes": 6325
         }
       ],
       "examples": []
@@ -340,7 +340,7 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-packages-intent-meta-domain-discovery-skill-md-0976b3f5.md",
       "sourcePath": "packages/intent/meta/domain-discovery/SKILL.md",
       "bytes": 3044,
@@ -349,7 +349,7 @@
         {
           "title": "Overview",
           "file": "references/guides/intent-packages-intent-meta-domain-discovery-skill-md-0976b3f5--overview.md",
-          "bytes": 4992
+          "bytes": 4868
         },
         {
           "title": "Phase 1 — Quick scan (autonomous, ~10 minutes)",
@@ -369,7 +369,7 @@
         {
           "title": "Phase 4 — Detail interview (interactive — requires maintainer)",
           "file": "references/guides/intent-packages-intent-meta-domain-discovery-skill-md-0976b3f5--phase-4-detail-interview-interactive-requires-maintainer.md",
-          "bytes": 6028
+          "bytes": 5933
         },
         {
           "title": "Phase 5 — Finalize artifacts",
@@ -402,7 +402,7 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-packages-intent-meta-generate-skill-skill-md-5760b239.md",
       "sourcePath": "packages/intent/meta/generate-skill/SKILL.md",
       "bytes": 1614,
@@ -416,12 +416,12 @@
         {
           "title": "1. Recover the task and choose the workflow",
           "file": "references/guides/intent-packages-intent-meta-generate-skill-skill-md-5760b239--1-recover-the-task-and-choose-the-workflow.md",
-          "bytes": 3692
+          "bytes": 3700
         },
         {
           "title": "2. Read the evidence and choose the owner",
           "file": "references/guides/intent-packages-intent-meta-generate-skill-skill-md-5760b239--2-read-the-evidence-and-choose-the-owner.md",
-          "bytes": 1757
+          "bytes": 1749
         },
         {
           "title": "3. Resolve consequential unknowns",
@@ -431,12 +431,12 @@
         {
           "title": "4. Write the bounded change",
           "file": "references/guides/intent-packages-intent-meta-generate-skill-skill-md-5760b239--4-write-the-bounded-change.md",
-          "bytes": 4423
+          "bytes": 4416
         },
         {
           "title": "5. Verify the developer task and hand off",
           "file": "references/guides/intent-packages-intent-meta-generate-skill-skill-md-5760b239--5-verify-the-developer-task-and-hand-off.md",
-          "bytes": 3642
+          "bytes": 3632
         }
       ],
       "examples": []
@@ -449,16 +449,16 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-packages-intent-meta-skill-staleness-check-skill-md-ad82bd49.md",
       "sourcePath": "packages/intent/meta/skill-staleness-check/SKILL.md",
-      "bytes": 9159,
+      "bytes": 8888,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Inputs; Step 1 — Match changed files to skills; Step 2 — Evaluate each candidate; Step 3 — Update stale skills; Step 4 — Check cross-skill references; Step 5 — Mark skills as synced; Step 6 — Open PRs; No-op behavior; Operational notes; Constraints",
           "file": "references/guides/intent-packages-intent-meta-skill-staleness-check-skill-md-ad82bd49.md",
-          "bytes": 9159
+          "bytes": 8888
         }
       ],
       "examples": []
@@ -471,7 +471,7 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-packages-intent-meta-tree-generator-skill-md-15d27e85.md",
       "sourcePath": "packages/intent/meta/tree-generator/SKILL.md",
       "bytes": 2729,
@@ -480,7 +480,7 @@
         {
           "title": "Overview",
           "file": "references/guides/intent-packages-intent-meta-tree-generator-skill-md-15d27e85--overview.md",
-          "bytes": 2034
+          "bytes": 2027
         },
         {
           "title": "Workflow A — Generate skill tree: Prerequisites",
@@ -495,7 +495,7 @@
         {
           "title": "Workflow A — Generate skill tree: Minimal library fast path",
           "file": "references/guides/intent-packages-intent-meta-tree-generator-skill-md-15d27e85--workflow-a-generate-skill-tree-minimal-library-fast-path.md",
-          "bytes": 1098
+          "bytes": 959
         },
         {
           "title": "Workflow A — Generate skill tree: Step 1 — Plan the file tree",
@@ -525,7 +525,7 @@
         {
           "title": "Cross-model compatibility",
           "file": "references/guides/intent-packages-intent-meta-tree-generator-skill-md-15d27e85--cross-model-compatibility.md",
-          "bytes": 794
+          "bytes": 720
         },
         {
           "title": "Output order",
@@ -543,7 +543,7 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-cli-intent-maintainer-md-00f7d3ff.md",
       "sourcePath": "docs/cli/intent-maintainer.md",
       "bytes": 1537,
@@ -557,7 +557,7 @@
         {
           "title": "Commands",
           "file": "references/guides/intent-docs-cli-intent-maintainer-md-00f7d3ff--commands.md",
-          "bytes": 1208
+          "bytes": 1859
         },
         {
           "title": "Setup",
@@ -577,12 +577,12 @@
         {
           "title": "Choose repository distribution",
           "file": "references/guides/intent-docs-cli-intent-maintainer-md-00f7d3ff--choose-repository-distribution.md",
-          "bytes": 5178
+          "bytes": 5124
         },
         {
           "title": "Maintain and check",
           "file": "references/guides/intent-docs-cli-intent-maintainer-md-00f7d3ff--maintain-and-check.md",
-          "bytes": 3732
+          "bytes": 3717
         },
         {
           "title": "Verify distribution",
@@ -605,16 +605,16 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-cli-intent-repair-md-43097d42.md",
       "sourcePath": "docs/cli/intent-repair.md",
-      "bytes": 5749,
+      "bytes": 6151,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Frontmatter repairs; Code-example suggestions; CI patches",
           "file": "references/guides/intent-docs-cli-intent-repair-md-43097d42.md",
-          "bytes": 5749
+          "bytes": 6151
         }
       ],
       "examples": []
@@ -627,7 +627,7 @@
       "status": "Release-matched documentation",
       "frameworks": [],
       "package": "@tanstack/intent",
-      "version": "0.5.6",
+      "version": "0.5.7",
       "file": "references/guides/intent-docs-cli-intent-review-md-9cfadc0a.md",
       "sourcePath": "docs/cli/intent-review.md",
       "bytes": 1859,
@@ -636,27 +636,27 @@
         {
           "title": "Overview",
           "file": "references/guides/intent-docs-cli-intent-review-md-9cfadc0a--overview.md",
-          "bytes": 1368
+          "bytes": 1355
         },
         {
           "title": "Quick start",
           "file": "references/guides/intent-docs-cli-intent-review-md-9cfadc0a--quick-start.md",
-          "bytes": 671
+          "bytes": 693
         },
         {
           "title": "Options",
           "file": "references/guides/intent-docs-cli-intent-review-md-9cfadc0a--options.md",
-          "bytes": 1092
+          "bytes": 1085
         },
         {
           "title": "Behavior",
           "file": "references/guides/intent-docs-cli-intent-review-md-9cfadc0a--behavior.md",
-          "bytes": 7254
+          "bytes": 7276
         },
         {
           "title": "Record a completed review",
           "file": "references/guides/intent-docs-cli-intent-review-md-9cfadc0a--record-a-completed-review.md",
-          "bytes": 5733
+          "bytes": 5759
         },
         {
           "title": "Default and JSON output",
@@ -676,7 +676,7 @@
         {
           "title": "Related",
           "file": "references/guides/intent-docs-cli-intent-review-md-9cfadc0a--related.md",
-          "bytes": 661
+          "bytes": 683
         }
       ],
       "examples": []

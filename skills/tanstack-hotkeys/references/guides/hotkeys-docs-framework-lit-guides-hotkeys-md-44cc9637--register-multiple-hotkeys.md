@@ -1,10 +1,10 @@
 # Hotkeys — Register multiple hotkeys
 
-[Guide and prerequisites](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Register multiple hotkeys
 
-Decorate one method for each hotkey. Each decorator registers its own hotkey:
+Decorate one method for each hotkey on the element:
 
 ```ts
 @customElement('my-editor')
@@ -25,14 +25,13 @@ class MyEditor extends LitElement {
 
 Chords and sequences can sit side by side on the same element.
 
-### Share options
+### Share options across hotkeys
 
-Keep options that several hotkeys share in one object. Pass it to each hotkey, or spread it to add more options:
+Keep options shared by several hotkeys in one typed object and pass or spread it on each hotkey:
 
 ```ts
 import type { HotkeyControllerChordOptions } from '@tanstack/lit-hotkeys'
 
-// The formatting hotkeys toggle, so each fires once per press
 const toggle: HotkeyControllerChordOptions = { requireReset: true }
 
 @customElement('my-editor')
@@ -48,11 +47,9 @@ class MyEditor extends LitElement {
 }
 ```
 
-### Build the list from data
+### Build hotkeys from dynamic data
 
-Each decorator and controller registers one hotkey, and Lit has no API for a list whose length changes. When the list is known when the element is created, create one `HotkeyController` for each item in the constructor.
-
-To add an item later, create its controller then. It registers right away while the element is connected. To remove an item, call its controller's `dispose()`, which unregisters the hotkey and removes the controller from the element. Lit's `removeController` alone leaves the hotkey registered, even after the element disconnects:
+Each decorator and `HotkeyController` registers one hotkey. When the list of shortcuts changes at runtime, manage a map of `HotkeyController` instances. Creating a controller on a connected element registers it immediately; removing one requires calling `controller.dispose()`, which unregisters the hotkey and removes the controller from the host (Lit's `removeController` alone leaves the registration active):
 
 ```ts
 import { LitElement } from 'lit'
@@ -64,9 +61,9 @@ import type { Hotkey } from '@tanstack/lit-hotkeys'
 class ToolPalette extends LitElement {
   private tools = new Map<string, HotkeyController>()
 
-  addTool(id: string, hotkey: Hotkey, run: () => void) {
+  addTool(id: string, binding: Hotkey, run: () => void) {
     this.removeTool(id)
-    this.tools.set(id, new HotkeyController(this, hotkey, run))
+    this.tools.set(id, new HotkeyController(this, binding, run))
   }
 
   removeTool(id: string) {
@@ -76,4 +73,4 @@ class ToolPalette extends LitElement {
 }
 ```
 
-The other Lit controllers, such as `HotkeyHintController` and `HotkeyRecorderController`, have `dispose()` too.
+Every Lit controller in `@tanstack/lit-hotkeys` provides `dispose()` for early cleanup.

@@ -1,6 +1,6 @@
 # Adapter Configuration — Core Patterns: 6. OpenAI-Compatible Providers
 
-[Guide and prerequisites](./tanstack-ai-core-adapter-configuration-e2c12fef.md) · Published skill · `@tanstack/ai@1.11.0`.
+[Guide and prerequisites](./tanstack-ai-core-adapter-configuration-e2c12fef.md) · Published skill · `@tanstack/ai@1.15.0`.
 
 ## Core Patterns: 6. OpenAI-Compatible Providers
 
@@ -62,6 +62,12 @@ Pass `api: 'responses'` to target the OpenAI **Responses** API instead of Chat
 Completions (only for the rare compatible provider that implements it, e.g.
 Azure OpenAI); the default is `'chat-completions'`, which is what nearly all
 compatible providers speak.
+
+For a model that thinks and calls tools (DeepSeek reasoner, local llama.cpp
+models), set `replayReasoningAs: 'reasoning_content'` (or the field your
+provider reads) on `openaiCompatible` / `openaiCompatibleText`. Each assistant
+message then goes back with its thinking text on that field. It is off by
+default, and Chat Completions only.
 
 > Verify the provider's current `baseURL` and model ids against its live docs —
 > they drift. See `docs/adapters/openai-compatible.md` for the full provider table.

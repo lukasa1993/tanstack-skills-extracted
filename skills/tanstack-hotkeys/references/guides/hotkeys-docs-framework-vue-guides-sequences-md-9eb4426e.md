@@ -2,13 +2,13 @@
 
 <a id="source-hotkeys-docs-framework-vue-guides-sequences-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-vue.md) · [Source provenance](../SOURCES.md)
 
-A sequence is a hotkey made of chords pressed one after another, like `G` then `H` to go home, VS Code's `Ctrl+K` then `Ctrl+C`, or Vim commands.
+A sequence is a shortcut made of chords pressed one after another, such as `G` then `H` to navigate home, VS Code's `Ctrl+K` then `Ctrl+C`, or Vim-style commands.
 
-`useHotkey` and `useHotkeys` accept sequences like chords, with the same options, targets, `enabled`, and `meta` described in [Hotkeys](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md#source-hotkeys-docs-framework-vue-guides-hotkeys-md). This guide covers what is specific to sequences.
+`useHotkey` and `useHotkeys` accept sequences anywhere a chord is accepted, with the same `target`, `enabled`, `scope`, and `meta` options. This guide covers what is specific to sequences.
 
 ## Register a sequence
 
@@ -19,11 +19,11 @@ Pass an array of chords to `useHotkey`:
 import { useHotkey } from '@tanstack/vue-hotkeys'
 
 // Press G, then H
-useHotkey(['G', 'H'], () => goHome())
+useHotkey(['G', 'H'], () => router.push('/'))
 </script>
 ```
 
-`useHotkeys` registers chords and sequences in the same array:
+You can mix chords and sequences in the same `useHotkeys` call:
 
 ```ts
 useHotkeys([
@@ -33,7 +33,7 @@ useHotkeys([
 ])
 ```
 
-The callback's `context` has `kind: 'sequence'`, the registered `hotkey` array, and `parsedSequence`, with each step parsed:
+In a sequence callback, `context.kind` is `'sequence'` and `context.parsedSequence` holds each parsed step:
 
 ```ts
 useHotkey(['Mod+K', 'Mod+C'], (event, context) => {
@@ -42,65 +42,59 @@ useHotkey(['Mod+K', 'Mod+C'], (event, context) => {
 })
 ```
 
-### Write sequence steps
+### Writing sequence steps
 
-Each step is a chord, written the same way as any other chord:
+Each step uses the exact same chord syntax as a single hotkey: strings, physical codes, or `RawHotkeyChord` objects.
 
 ```ts
-useHotkey(['G', 'H'], () => goHome()) // The G key, then the H key, on any layout
-useHotkey(['[KeyG]', '[KeyH]'], () => goHome()) // The G and H positions, whatever they type
-useHotkey(['Mod+K', 'Mod+C'], () => commentLine()) // Command+K then Command+C on macOS, Control elsewhere
-useHotkey(['G', 'Shift+G'], () => scrollToBottom()) // Each step has its own modifiers
-useHotkey(['Shift+R', 'Shift+T'], () => runTests()) // Shift can stay held between steps
-useHotkey([{ key: 'K', mod: true }, 'C'], () => openChat()) // A step can be a chord object
+useHotkey(['G', 'H'], () => goHome()) // G then H on any layout
+useHotkey(['[KeyG]', '[KeyH]'], () => goHome()) // Physical G and H positions
+useHotkey(['Mod+K', 'Mod+C'], () => commentLine()) // Command+K then Command+C on macOS
+useHotkey(['G', 'Shift+G'], () => scrollToBottom()) // Different modifiers per step
+useHotkey(['Shift+R', 'Shift+T'], () => runTests()) // Modifiers can stay held between steps
+useHotkey([{ key: 'K', mod: true }, 'C'], () => openChat()) // Mix objects and strings
 ```
 
-A one-step array, such as `['Escape']`, registers as the chord `'Escape'`. [Write a chord as a string or an object](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md#source-hotkeys-docs-framework-vue-guides-hotkeys-md) covers chord syntax.
+A single-element array like `['Escape']` normalizes to a plain chord `'Escape'`.
 
 ## Time between steps
 
-Each step must follow the previous one within `timeout` milliseconds, 1000 by default. Set it for one sequence:
+Each step must follow the previous one within `timeout` milliseconds (`1000` by default). Set `timeout` on individual sequences or change the default across your app via `HotkeysProvider`:
 
 ```ts
-useHotkey(['D', 'D'], () => deleteLine(), { timeout: 500 }) // A quick double press
-useHotkey(['G', 'G'], () => scrollToTop(), { timeout: 2000 }) // More time between steps
+useHotkey(['D', 'D'], () => deleteLine(), { timeout: 500 }) // Snappier double-tap
+useHotkey(['G', 'G'], () => scrollToTop(), { timeout: 2000 }) // More forgiving gap
 ```
 
-To change it for every sequence, set it in `HotkeysProvider` default options: `:default-options="{ hotkey: { timeout: 1500 } }"`.
+```vue
+<HotkeysProvider :default-options="{ hotkey: { timeout: 1500 } }">
+  <AppContent />
+</HotkeysProvider>
+```
 
-While the user works through a sequence:
+Standalone modifiers, lock keys, and dead keys do not interrupt a sequence unless they match a step of some sequence, and key auto-repeat never advances one. Pressing a mismatched key that starts the sequence immediately begins a fresh attempt (`G X G G` still fires `['G', 'G']`). See [Sequences allow 1 second between steps](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for the full timing rules.
 
-- A key that doesn't continue the sequence starts it over. If that key is the sequence's first step, it begins a new attempt, so `G X G G` completes `['G', 'G']`.
-- Holding a key doesn't count as pressing it again, so holding `G` doesn't complete `['G', 'G']`.
-- Pressing a modifier alone, such as Shift, neither advances the sequence nor starts it over.
-- Lock keys such as CapsLock and NumLock, Fn, and dead keys count only when they match a step. Otherwise they don't start the sequence over, unless they match a step of another sequence. A dead key that matches no step leaves the sequence to the next key, which types its character.
+## Sequence-specific option behavior
 
-[Sequences allow 1 second between steps](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) explains the default.
+Most options from [Options and shared defaults](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md#source-hotkeys-docs-framework-vue-guides-hotkeys-md) work the same way as on chords, with a few sequence-specific rules:
 
-## Options for sequences
-
-Sequences take the same options as chords, listed in [Hotkey options](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md#source-hotkeys-docs-framework-vue-guides-hotkeys-md), with these differences:
-
-- `timeout` applies only to sequences, and `requireReset` only to chords. TypeScript rejects each one on the other kind.
-- Every step that advances a sequence calls `preventDefault`, so in `['Mod+K', 'Mod+C']`, the browser doesn't act on `Mod+K`. `stopPropagation` applies only on the last step, so earlier steps still reach other listeners, such as a focused widget.
-- With the default `ignoreInputs: 'auto'`, the first step decides whether a sequence works while the user types in a text field. `['G', 'G']` doesn't, and `['Mod+K', 'Mod+C']` does. A sequence that starts with a function key, such as `['F2', 'R']`, also works in a text field, and its later keys don't type into the field.
-- A sequence with a `target` advances only on key presses inside the target.
-- With `capture: true`, every step is matched in the capture phase.
-
-`enabled`, `scope`, and `meta` work as they do for chords. A disabled sequence ignores its steps.
+- **Kind-checked options.** `timeout` applies only to sequences, and `requireReset` applies only to chords. TypeScript rejects each on the wrong kind.
+- **Event prevention.** `preventDefault` runs on every step that advances the sequence, while `stopPropagation` runs only on the final step so earlier keys can still reach other listeners.
+- **Input protection.** `ignoreInputs: 'auto'` inspects the first step: `['G', 'G']` stays quiet inside text fields, while `['Mod+K', 'Mod+C']` and function-key sequences like `['F2', 'R']` still fire (and their follow-up keys will not type into the input).
+- **Targets and capture.** With a `target`, only key presses inside that element advance the sequence. With `capture: true`, every step matches in the capture phase.
 
 ## Sequences that share keys
 
+Apps often register families of related sequences (such as `G H`, `G S`, and `G I`). Here is how overlapping bindings behave at runtime:
+
 | Pattern | Example | Behavior |
 | --- | --- | --- |
-| Shared prefix | `['D', 'D']` and `['D', 'W']` | Each tracks progress independently until the next key decides, with no warning |
-| Prefix of a longer sequence | `['G', 'G']` and `['G', 'G', 'G']` | The shorter one fires on step 2, and the longer one fires on step 3 |
-| Chord and sequence on the same key | `'G'` and `['G', 'G']` | The first `G` fires the chord. Once a sequence is underway, continuing keys belong to it |
-| Sequence that ends a longer one | `['A', 'B', 'C']` and `['B', 'C']` | Typing A B C runs only the longer one. A key that continues a sequence can't start another |
+| Shared prefix | `['D', 'D']` and `['D', 'W']` | Both track progress independently until the next key decides (no warning) |
+| Prefix of a longer sequence | `['G', 'G']` and `['G', 'G', 'G']` | Shorter fires on step 2; longer fires on step 3 |
+| Chord and sequence on same key | `'G'` and `['G', 'G']` | First `G` fires the chord; once a sequence is underway, continuing keys belong to it |
+| Sequence ending a longer one | `['A', 'B', 'C']` and `['B', 'C']` | Typing `A B C` runs only the longer sequence, because a key continuing one sequence cannot start another |
 
-### Sequences that start the same way
-
-Sequences can share their first steps. Each one tracks its own progress, and the next key decides which one completes:
+### Shared prefixes (recommended)
 
 ```ts
 useHotkeys([
@@ -110,63 +104,61 @@ useHotkeys([
 ])
 ```
 
-Sharing first steps isn't a duplicate, so TanStack Hotkeys doesn't warn. Two sequences with all the same steps are duplicates. See [Handle duplicate hotkeys](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md#source-hotkeys-docs-framework-vue-guides-hotkeys-md).
+Sharing leading steps is expected and never triggers a duplicate warning. Two sequences are duplicates only when every step matches.
 
-### A sequence that starts a longer one
+### Strict prefixes (avoid when possible)
 
-When one sequence is the start of another, such as `['G', 'G']` and `['G', 'G', 'G']`, the shorter one doesn't wait to see whether the user is typing the longer one. It runs as soon as its last key is pressed:
+If one sequence is a strict prefix of another, such as `['G', 'G']` and `['G', 'G', 'G']`, the shorter one fires immediately on the second `G` without waiting to see whether a third press arrives. Pressing a third `G` then fires `['G', 'G', 'G']`.
 
-- The second G runs `['G', 'G']`.
-- The third G runs `['G', 'G', 'G']`. The user gets both actions.
-- The third G belongs to `['G', 'G', 'G']`, so `['G', 'G']` starts over on the fourth G and runs on the fifth.
+Prefer distinct endings such as `['G', 'G']` and `['G', 'B']`. Both [Custom (User) Hotkeys](./hotkeys-docs-framework-vue-guides-custom-hotkeys-md-b3e36b7c.md#source-hotkeys-docs-framework-vue-guides-custom-hotkeys-md) and [Hotkey Recording](./hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132.md#source-hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md) (`detectConflicts`) treat strict prefix overlaps as conflicts.
 
-TanStack Hotkeys doesn't warn about this. Choose sequences where neither one starts the other, such as `['G', 'G']` and `['G', 'B']`. [App hotkeys](./hotkeys-docs-framework-vue-guides-app-hotkeys-md-a950ea41.md#source-hotkeys-docs-framework-vue-guides-app-hotkeys-md) report these pairs as conflicts, and so does the [hotkey recorder](./hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132.md#source-hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md) with `detectConflicts` on.
+### Mixing chords and sequences on the same key
 
-### Sequences and chords on the same key
-
-A key that continues a sequence belongs to the sequence, so a chord on the same key doesn't run:
+Once a sequence is underway, a key that continues it claims that press and blocks any standalone chord on the same key:
 
 ```ts
 useHotkeys([
-  { hotkey: 'C', callback: () => compose() }, // C on its own
-  { hotkey: ['G', 'C'], callback: () => goToContacts() }, // G, then C. compose() doesn't run.
+  { hotkey: 'C', callback: () => compose() }, // Standalone C
+  { hotkey: ['G', 'C'], callback: () => goToContacts() }, // Pressing G then C will not trigger compose()
 ])
 ```
 
-A sequence's first step doesn't belong to it yet, because the user may not be starting the sequence:
+The first step of a sequence does *not* block a standalone chord on that key, because the user may only want the single key:
 
 ```ts
 useHotkeys([
-  { hotkey: 'G', callback: () => openGoMenu() }, // Runs on the first G
-  { hotkey: ['G', 'G'], callback: () => scrollToTop() }, // Runs on the second G
+  { hotkey: 'G', callback: () => openGoMenu() }, // Runs on first G
+  { hotkey: ['G', 'G'], callback: () => scrollToTop() }, // Runs on second G
 ])
 ```
 
-A sequence that has timed out, is disabled, or skips the focused text field doesn't claim the key.
+Timed-out, disabled, or input-ignored sequences never claim keys. Note that [Custom (User) Hotkeys](./hotkeys-docs-framework-vue-guides-custom-hotkeys-md-b3e36b7c.md#source-hotkeys-docs-framework-vue-guides-custom-hotkeys-md) and [Hotkey Recording](./hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132.md#source-hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md) with `detectConflicts` check conflicts more strictly and flag `G` against `['G', 'H']`.
 
-The [hotkey recorder](./hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132.md#source-hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md) and [app hotkeys](./hotkeys-docs-framework-vue-guides-app-hotkeys-md-a950ea41.md#source-hotkeys-docs-framework-vue-guides-app-hotkeys-md) check conflicts more strictly. There, a hotkey conflicts with any sequence that starts with it, so `G` conflicts with `['G', 'H']`, and `['G', 'H']` conflicts with `['G', 'H', 'J']`.
+## Show sequences and pending keys in your UI
 
-## Show sequences in your UI
-
-The function from `useFormatForDisplay` formats each step and joins them with a space:
+`useFormatForDisplay` formats each step and joins them with spaces by default, or with a custom `sequenceSeparator`:
 
 ```ts
 formatForDisplay(['Mod+K', 'Mod+C'], { platform: 'mac' }) // '⌘ K ⌘ C'
 formatForDisplay(['G', 'H'], { sequenceSeparator: ' then ' }) // 'G then H'
 ```
 
-[Formatting & Display](./hotkeys-docs-framework-vue-guides-formatting-display-md-60ef242e.md#source-hotkeys-docs-framework-vue-guides-formatting-display-md) covers labels and keycaps.
+See [Formatting & Display](./hotkeys-docs-framework-vue-guides-formatting-display-md-60ef242e.md#source-hotkeys-docs-framework-vue-guides-formatting-display-md) for individual keycaps and layout options.
 
-A sequence's first steps have no visible effect, so show users what they've pressed so far, as VS Code does after `Ctrl+K`. Registration views report each sequence's progress in `matchedStepCount`:
+Because the first key of a sequence produces no immediate action, showing pending keys in a status bar (like VS Code after pressing `Ctrl+K`) makes sequences much easier to discover. Read `matchedStepCount` from `useHotkeyRegistrations`:
 
 ```vue
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useFormatForDisplay, useHotkeyRegistrations } from '@tanstack/vue-hotkeys'
+import {
+  useFormatForDisplay,
+  useHotkeyRegistrations,
+} from '@tanstack/vue-hotkeys'
 import type { HotkeySequenceRegistrationView } from '@tanstack/vue-hotkeys'
 
 const formatForDisplay = useFormatForDisplay()
 const registrations = useHotkeyRegistrations()
+
 const longest = computed(
   () =>
     registrations.value
@@ -180,17 +172,15 @@ const longest = computed(
 
 <template>
   <p v-if="longest" role="status">
-    <kbd>{{ formatForDisplay(longest.hotkey.slice(0, longest.matchedStepCount)) }}</kbd>
+    <kbd>{{
+      formatForDisplay(longest.hotkey.slice(0, longest.matchedStepCount))
+    }}</kbd>
     was pressed. Waiting for the next key.
   </p>
 </template>
 ```
 
-Progress clears when the sequence completes, when the user presses a key that doesn't continue it, and when the timeout passes, so the message goes away on its own. When several sequences are in progress, the one with the most matched steps shows the most of what the user pressed. [Cheat Sheets](./hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md-fb272afb.md#source-hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md) covers listing hotkeys.
-
-## Letter sequences need an off switch
-
-A sequence made only of letter, number, or symbol keys, such as `G` then `H`, counts as a character key shortcut for accessibility, just like a single-key hotkey. Speech input can type it by accident. Let users turn such sequences off with `enabled`, or change them with [app hotkeys](./hotkeys-docs-framework-vue-guides-app-hotkeys-md-a950ea41.md#source-hotkeys-docs-framework-vue-guides-app-hotkeys-md). See [Single-key shortcuts need an off switch](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md).
+`matchedStepCount` resets automatically on completion, mismatch, or timeout, so the status clears itself. To list every key the user can press next, once they pause, see [Show what the user can press next](./hotkeys-docs-framework-vue-guides-hotkey-hints-md-bd147de8.md#source-hotkeys-docs-framework-vue-guides-hotkey-hints-md).
 
 ## Common patterns
 
@@ -222,9 +212,7 @@ useHotkey(
 )
 ```
 
-To record a sequence the user presses, see [Hotkey Recording](./hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132.md#source-hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md). To match a sequence without the hotkey manager, see [Match a sequence on your own](./hotkeys-docs-framework-vue-guides-hotkey-manager-md-0dad2837.md#source-hotkeys-docs-framework-vue-guides-hotkey-manager-md).
-
-## Migrating from v0.13 and earlier
-
 > [!NOTE]
-> `useHotkeySequence`, `useHotkeySequences`, and `useHotkeySequenceRecorder` were removed in `@tanstack/vue-hotkeys` v0.14.0. Pass a sequence to `useHotkey` or `useHotkeys` instead, and record one with `useHotkeyRecorder` and `maxSteps: Infinity`.
+> Sequences made only of letters, numbers, or symbols (such as `['G', 'H']`) count as character-key shortcuts under WCAG 2.1.4. They need an off switch, a way to remap them to include a modifier such as `Control` or `Alt`, or a target so they fire only while one widget has focus. See [Accessibility](./hotkeys-docs-framework-vue-guides-accessibility-md-1f6185d7.md#source-hotkeys-docs-framework-vue-guides-accessibility-md).
+
+To let users record sequences in settings, see [Hotkey Recording](./hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132.md#source-hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md). To match a sequence outside `HotkeyManager`, see [Match a sequence on your own](./hotkeys-docs-framework-vue-guides-hotkey-manager-md-0dad2837.md#source-hotkeys-docs-framework-vue-guides-hotkey-manager-md).

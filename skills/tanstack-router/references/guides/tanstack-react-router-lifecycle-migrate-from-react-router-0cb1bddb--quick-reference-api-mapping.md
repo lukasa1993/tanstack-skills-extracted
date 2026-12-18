@@ -1,6 +1,6 @@
 # Migrate From React Router — Quick Reference: API Mapping
 
-[Guide and prerequisites](./tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb.md) · Published skill · `@tanstack/react-router@1.170.46`.
+[Guide and prerequisites](./tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb.md) · Published skill · `@tanstack/react-router@1.171.0`.
 
 ## Quick Reference: API Mapping
 

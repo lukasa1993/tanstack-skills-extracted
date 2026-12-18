@@ -1,10 +1,10 @@
 # Hotkeys — Register multiple hotkeys
 
-[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-hotkeys-md-56136a55.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-hotkeys-md-56136a55.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Register multiple hotkeys
 
-Use `createHotkeys` to register an array of `{ hotkey, callback, options? }` entries in one call:
+Use `createHotkeys` to register an array of `{ hotkey, callback, options? }` definitions in one call:
 
 ```tsx
 import { createHotkeys } from '@tanstack/solid-hotkeys'
@@ -21,7 +21,7 @@ function Editor() {
 }
 ```
 
-Chords and sequences can share the same array, and each item's `options` are still typed against its specific `hotkey`. Inside `createHotkeys`, `context` can belong to either kind, so check `context.kind` before reading `context.parsedChord`:
+Chords and sequences can share the same array. Inside `createHotkeys` callbacks, `context` can be either a chord or a sequence, so check `context.kind` before reading `context.parsedChord`:
 
 ```tsx
 createHotkeys([
@@ -34,9 +34,9 @@ createHotkeys([
 ])
 ```
 
-### Share options
+### Share options across the list
 
-Pass shared options as the second argument. Individual definitions override them:
+Pass shared options (or an accessor returning them) as the second argument. Options merge in layers: provider defaults first, then shared `createHotkeys` options, then per-item options:
 
 ```tsx
 import { createSignal } from 'solid-js'
@@ -61,11 +61,9 @@ function RichTextEditor() {
 }
 ```
 
-Options merge in layers: provider defaults first, then shared `createHotkeys` options, then per-item options.
+### Build the list from dynamic data
 
-### Build the list from data
-
-A component runs once, so a plain array never changes after it registers. Pass an accessor for any list whose length can change:
+Because a Solid component runs once, a plain array never updates after registration. Pass an accessor whenever your shortcuts come from props, signals, or stores whose items can change:
 
 ```tsx
 function MenuShortcuts(props: { items: Array<MenuItem> }) {
@@ -81,4 +79,34 @@ function MenuShortcuts(props: { items: Array<MenuItem> }) {
 }
 ```
 
-`createHotkeys` diffs the array by index and hotkey each time it changes. It adds new items, removes deleted ones, and re-registers any items whose position changed.
+`createHotkeys` diffs the array by index and hotkey whenever the accessor re-runs, adding new entries, removing deleted ones, and re-registering items that moved.
+
+### Strict typing and reusable definitions with `defineHotkey`
+
+Because a `createHotkeys([...])` array can mix chords and sequences, plain objects in the array accept options for both kinds and leave `context` as a union. Wrap an entry in `defineHotkey` to restore strict per-hotkey checking (rejecting `timeout` on chords, `requireReset` on sequences, and invalid platform keys, while narrowing `context` automatically), whether inline or extracted into a reusable variable or helper function:
+
+```tsx
+import { createHotkeys, defineHotkey } from '@tanstack/solid-hotkeys'
+
+const redo = defineHotkey({
+  hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' },
+  callback: (event, context) => console.log(context.parsedChord.modifiers),
+  options: { requireReset: true }, // `timeout` here would be a type error
+})
+
+function Editor() {
+  createHotkeys([
+    redo,
+    defineHotkey({
+      hotkey: ['G', 'G'],
+      callback: (event, context) => console.log(context.parsedSequence.length),
+      options: { timeout: 500 }, // `requireReset` here would be a type error
+    }),
+    { hotkey: 'Mod+S', callback: () => save() },
+  ])
+
+  return <textarea />
+}
+```
+
+`defineHotkey` returns the definition unchanged at runtime, and you can mix it freely with plain objects in the same array. As in the array, its `hotkey` and `options` are plain values (not accessors); for a reactive list, wrap the whole array in an accessor passed to `createHotkeys`.

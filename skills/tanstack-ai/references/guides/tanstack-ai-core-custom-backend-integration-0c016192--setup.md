@@ -1,6 +1,6 @@
 # Custom Backend Integration — Setup
 
-[Guide and prerequisites](./tanstack-ai-core-custom-backend-integration-0c016192.md) · Published skill · `@tanstack/ai@1.11.0`.
+[Guide and prerequisites](./tanstack-ai-core-custom-backend-integration-0c016192.md) · Published skill · `@tanstack/ai@1.15.0`.
 
 ## Setup
 

@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-react-start-lifecycle-migrate-from-nextjs"></a>
 
-Published skill · `@tanstack/react-start@1.170.0`.
+Published skill · `@tanstack/react-start@1.170.1`.
 
 [Topic index](../framework-react.md) · [Source provenance](../SOURCES.md)
 

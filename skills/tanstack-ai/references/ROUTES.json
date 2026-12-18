@@ -10,7 +10,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai",
-      "version": "1.11.0",
+      "version": "1.15.0",
       "file": "references/guides/tanstack-ai-core-d384359d.md",
       "sourcePath": "ai-core",
       "bytes": 10516,
@@ -32,7 +32,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai",
-      "version": "1.11.0",
+      "version": "1.15.0",
       "file": "references/guides/tanstack-ai-core-adapter-configuration-e2c12fef.md",
       "sourcePath": "ai-core/adapter-configuration",
       "bytes": 3130,
@@ -46,12 +46,12 @@
         {
           "title": "Setup",
           "file": "references/guides/tanstack-ai-core-adapter-configuration-e2c12fef--setup.md",
-          "bytes": 1181
+          "bytes": 1203
         },
         {
           "title": "Core Patterns: 1. Adapter Selection",
           "file": "references/guides/tanstack-ai-core-adapter-configuration-e2c12fef--core-patterns-1-adapter-selection.md",
-          "bytes": 5668
+          "bytes": 5686
         },
         {
           "title": "Core Patterns: 2. Runtime Adapter Switching",
@@ -71,7 +71,7 @@
         {
           "title": "Core Patterns: 5. Configuring Sampling",
           "file": "references/guides/tanstack-ai-core-adapter-configuration-e2c12fef--core-patterns-5-configuring-sampling.md",
-          "bytes": 3456
+          "bytes": 3476
         },
         {
           "title": "Core Patterns: 6. Capability Flag: `supportsCombinedToolsAndSchema`",
@@ -81,7 +81,7 @@
         {
           "title": "Core Patterns: 6. OpenAI-Compatible Providers",
           "file": "references/guides/tanstack-ai-core-adapter-configuration-e2c12fef--core-patterns-6-openai-compatible-providers.md",
-          "bytes": 2583
+          "bytes": 2922
         },
         {
           "title": "Core Patterns: 7. Files Adapters (upload once, reference by handle)",
@@ -124,7 +124,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai",
-      "version": "1.11.0",
+      "version": "1.15.0",
       "file": "references/guides/tanstack-ai-core-ag-ui-protocol-5877d289.md",
       "sourcePath": "ai-core/ag-ui-protocol",
       "bytes": 1784,
@@ -143,7 +143,7 @@
         {
           "title": "Setup — Receiving AG-UI RunAgentInput on the Server",
           "file": "references/guides/tanstack-ai-core-ag-ui-protocol-5877d289--setup-receiving-ag-ui-runagentinput-on-the-server.md",
-          "bytes": 2119
+          "bytes": 2136
         },
         {
           "title": "Core Patterns",
@@ -176,7 +176,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai",
-      "version": "1.11.0",
+      "version": "1.15.0",
       "file": "references/guides/tanstack-ai-core-chat-experience-6cd3502a.md",
       "sourcePath": "ai-core/chat-experience",
       "bytes": 3594,
@@ -195,7 +195,7 @@
         {
           "title": "Core Patterns: 1. Streaming Chat with SSE",
           "file": "references/guides/tanstack-ai-core-chat-experience-6cd3502a--core-patterns-1-streaming-chat-with-sse.md",
-          "bytes": 2361
+          "bytes": 2337
         },
         {
           "title": "Core Patterns: 2. Rendering Thinking/Reasoning Content",
@@ -235,7 +235,7 @@
         {
           "title": "Common Mistakes",
           "file": "references/guides/tanstack-ai-core-chat-experience-6cd3502a--common-mistakes.md",
-          "bytes": 9696
+          "bytes": 9718
         },
         {
           "title": "Cross-References",
@@ -253,7 +253,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai",
-      "version": "1.11.0",
+      "version": "1.15.0",
       "file": "references/guides/tanstack-ai-core-custom-backend-integration-0c016192.md",
       "sourcePath": "ai-core/custom-backend-integration",
       "bytes": 1397,
@@ -295,7 +295,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai",
-      "version": "1.11.0",
+      "version": "1.15.0",
       "file": "references/guides/tanstack-ai-core-debug-logging-12e2d18d.md",
       "sourcePath": "ai-core/debug-logging",
       "bytes": 10700,
@@ -317,7 +317,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai",
-      "version": "1.11.0",
+      "version": "1.15.0",
       "file": "references/guides/tanstack-ai-core-middleware-b87affa9.md",
       "sourcePath": "ai-core/middleware",
       "bytes": 2638,
@@ -336,7 +336,7 @@
         {
           "title": "Hooks Reference",
           "file": "references/guides/tanstack-ai-core-middleware-b87affa9--hooks-reference.md",
-          "bytes": 7661
+          "bytes": 7901
         },
         {
           "title": "onStructuredOutputConfig",
@@ -346,7 +346,7 @@
         {
           "title": "Core Patterns",
           "file": "references/guides/tanstack-ai-core-middleware-b87affa9--core-patterns.md",
-          "bytes": 8816
+          "bytes": 8940
         },
         {
           "title": "Pattern: tool-call budget (app-owned)",
@@ -389,7 +389,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai",
-      "version": "1.11.0",
+      "version": "1.15.0",
       "file": "references/guides/tanstack-ai-core-structured-outputs-fef450ef.md",
       "sourcePath": "ai-core/structured-outputs",
       "bytes": 3028,
@@ -466,7 +466,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai",
-      "version": "1.11.0",
+      "version": "1.15.0",
       "file": "references/guides/tanstack-ai-core-tool-calling-e2b5ca3c.md",
       "sourcePath": "ai-core/tool-calling",
       "bytes": 2861,
@@ -543,7 +543,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai",
-      "version": "1.11.0",
+      "version": "1.15.0",
       "file": "references/guides/tanstack-ai-core-media-generation-f3029c96.md",
       "sourcePath": "ai-core/media-generation",
       "bytes": 3581,
@@ -567,12 +567,12 @@
         {
           "title": "Core Patterns: 2. Audio Generation (Music, Sound Effects)",
           "file": "references/guides/tanstack-ai-core-media-generation-f3029c96--core-patterns-2-audio-generation-music-sound-effects.md",
-          "bytes": 1256
+          "bytes": 1505
         },
         {
           "title": "Core Patterns: 3. Text-to-Speech",
           "file": "references/guides/tanstack-ai-core-media-generation-f3029c96--core-patterns-3-text-to-speech.md",
-          "bytes": 4524
+          "bytes": 5285
         },
         {
           "title": "Core Patterns: 4. Voice Creation",
@@ -587,7 +587,7 @@
         {
           "title": "Core Patterns: 6. Video Generation (async polling)",
           "file": "references/guides/tanstack-ai-core-media-generation-f3029c96--core-patterns-6-video-generation-async-polling.md",
-          "bytes": 9932
+          "bytes": 10165
         },
         {
           "title": "Core Patterns: 7. Cost tracking (fal billable units)",
@@ -625,7 +625,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai",
-      "version": "1.11.0",
+      "version": "1.15.0",
       "file": "references/guides/tanstack-ai-core-client-persistence-9ee3012c.md",
       "sourcePath": "ai-core/client-persistence",
       "bytes": 10409,
@@ -647,7 +647,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai",
-      "version": "1.11.0",
+      "version": "1.15.0",
       "file": "references/guides/tanstack-ai-core-locks-b6cb9694.md",
       "sourcePath": "ai-core/locks",
       "bytes": 5116,
@@ -1287,7 +1287,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai-mcp",
-      "version": "1.3.3",
+      "version": "1.5.0",
       "file": "references/guides/tanstack-ai-mcp-e69fe118.md",
       "sourcePath": "ai-mcp",
       "bytes": 4224,
@@ -1311,7 +1311,7 @@
         {
           "title": "Host an MCP server",
           "file": "references/guides/tanstack-ai-mcp-e69fe118--host-an-mcp-server.md",
-          "bytes": 9534
+          "bytes": 9748
         },
         {
           "title": "`createMCPClient` — single server",
@@ -1361,7 +1361,7 @@
         {
           "title": "Resources",
           "file": "references/guides/tanstack-ai-mcp-e69fe118--resources.md",
-          "bytes": 1407
+          "bytes": 1581
         },
         {
           "title": "Prompts",
@@ -1414,7 +1414,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai-skills",
-      "version": "1.0.5",
+      "version": "1.0.8",
       "file": "references/guides/tanstack-ai-skills-f9e7226a.md",
       "sourcePath": "ai-skills",
       "bytes": 5509,
@@ -1436,7 +1436,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai-code-mode",
-      "version": "1.2.0",
+      "version": "1.2.3",
       "file": "references/guides/tanstack-ai-code-mode-e0b454df.md",
       "sourcePath": "ai-code-mode",
       "bytes": 1861,
@@ -1475,7 +1475,7 @@
         {
           "title": "Common Mistakes",
           "file": "references/guides/tanstack-ai-code-mode-e0b454df--common-mistakes.md",
-          "bytes": 4271
+          "bytes": 4338
         },
         {
           "title": "Cross-References",
@@ -1493,7 +1493,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/ai-sandbox",
-      "version": "1.7.0",
+      "version": "1.7.3",
       "file": "references/guides/tanstack-ai-sandbox-c1c16d85.md",
       "sourcePath": "ai-sandbox",
       "bytes": 4722,
@@ -1602,7 +1602,7 @@
         {
           "title": "Events",
           "file": "references/guides/tanstack-ai-sandbox-c1c16d85--events.md",
-          "bytes": 477
+          "bytes": 785
         },
         {
           "title": "Critical rules",

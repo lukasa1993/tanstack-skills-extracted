@@ -1,10 +1,10 @@
 # Provide Hotkeys And Scopes — Exclusive scopes
 
-[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-provide-hotkeys-and-scopes-md-76a674a1.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-provide-hotkeys-and-scopes-md-76a674a1.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Exclusive scopes
 
-An exclusive scope suspends every other scope while it is active, including `'global'`. Use it for dialogs, menus, and other overlays that should own the keyboard:
+An `exclusive` scope suspends every other scope, including `'global'`, while active. Use it for modals, command palettes, and confirmation dialogs that should own the keyboard until dismissed:
 
 ```ts
 @Component({
@@ -12,7 +12,7 @@ An exclusive scope suspends every other scope while it is active, including `'gl
   providers: [provideHotkeys({ scope: 'edit-dialog', exclusive: true })],
   template: `<div role="dialog">...</div>`,
 })
-export class EditDialog {
+export class EditDialogComponent {
   constructor() {
     injectHotkeys([
       { hotkey: 'Escape', callback: () => this.close() },
@@ -22,13 +22,11 @@ export class EditDialog {
 }
 ```
 
-While the dialog is open, `Mod+S` saves the dialog and nothing else, even though the page behind it registers `Mod+S` too. Scopes nested inside the exclusive provider keep working, so the dialog can still be built from scoped components.
+While the dialog is open, `Mod+S` saves the dialog and background shortcuts pause. Because Angular dependency injection follows the injector tree rather than the DOM, dialog components rendered in an overlay keep their scope, and nested scopes inside the dialog keep working.
 
-A scope follows the injector tree, not the DOM. A dialog component that renders in an overlay keeps the scope from its own `providers`.
+### Allow specific scopes alongside an exclusive one
 
-### Allow other scopes
-
-Pass `{ allow }` to keep some scopes working while an exclusive scope is active:
+Pass `exclusive: { allow: [...] }` to keep selected scopes active while an exclusive scope is open:
 
 ```ts
 provideHotkeys({
@@ -37,10 +35,8 @@ provideHotkeys({
 })
 ```
 
-- An allowed scope still has to be active on its own. Only `'global'` is always active.
-- Allowed scopes follow the usual precedence. A popover that opens over the dialog in an allowed scope is newer, so its `Escape` closes the popover first.
-- A getter can return a new `allow` array each time. Providers compare it by value, so an equal array does not reactivate the scope.
+Allowed scopes still follow normal precedence (for example, a command palette opened on top of the dialog gets `Escape` first) and only run if active. Getters may return a new `allow` array each time; providers compare it by value so an equal array does not reactivate the scope.
 
 ### Stacked exclusive scopes
 
-When two exclusive scopes are active at once, such as a confirmation dialog opened from inside an edit dialog, the higher-precedence one wins and only its `allow` list applies. Give each exclusive scope a unique name. Activating the same exclusive scope twice logs a development warning, because hotkeys from both providers would fire together.
+If a second exclusive scope opens on top of the first (such as a confirmation dialog inside an edit dialog), the higher-precedence exclusive scope takes over and only its `allow` list applies. Give each exclusive dialog a distinct `scope` name, because activating the same exclusive scope twice logs a dev warning.

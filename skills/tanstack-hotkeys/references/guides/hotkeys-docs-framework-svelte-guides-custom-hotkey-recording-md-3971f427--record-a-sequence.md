@@ -1,14 +1,17 @@
 # Custom Hotkey Recording — Record a sequence
 
-[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-custom-hotkey-recording-md-3971f427.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-custom-hotkey-recording-md-3971f427.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Record a sequence
 
-Set `maxSteps: Infinity` to capture multi-step sequences. Each chord appends a step, and the recording commits when the user presses `Enter` or, when `idleTimeoutMs` is configured, stops typing for that duration:
+Set `maxSteps: Infinity` to capture multi-step sequences. Each chord appends to `steps`, and the recording commits when the user presses `Enter` (or stops typing for `idleTimeoutMs`, if configured):
 
 ```svelte
 <script lang="ts">
-  import { createHotkeyRecorder, getFormatForDisplay } from '@tanstack/svelte-hotkeys'
+  import {
+    createHotkeyRecorder,
+    getFormatForDisplay,
+  } from '@tanstack/svelte-hotkeys'
 
   const formatForDisplay = getFormatForDisplay()
   const recorder = createHotkeyRecorder({
@@ -17,15 +20,19 @@ Set `maxSteps: Infinity` to capture multi-step sequences. Each chord appends a s
   })
 </script>
 
-<button onclick={recorder.startRecording}>
-  {recorder.isRecording
-    ? formatForDisplay(recorder.steps) || 'Press chords, then Enter...'
-    : recorder.recordedHotkey
-      ? formatForDisplay(recorder.recordedHotkey)
-      : 'Click to record'}
+<button
+  onclick={recorder.isRecording
+    ? recorder.cancelRecording
+    : recorder.startRecording}
+>
+  {#if recorder.isRecording}
+    {formatForDisplay(recorder.steps) || 'Press chords, then Enter...'}
+  {:else if recorder.recordedHotkey}
+    {formatForDisplay(recorder.recordedHotkey)}
+  {:else}
+    Click to record
+  {/if}
 </button>
 ```
 
-If the user commits after a single chord, `createHotkeyRecorder` simplifies it to a chord string instead of a one-element array, so the result can always go straight to `createHotkey`. With `maxSteps: Infinity`, `onRecord` and `validate` receive a `Hotkey`, which is a chord or a sequence. See [Sequences](./hotkeys-docs-framework-svelte-guides-sequences-md-05bb86f7.md#source-hotkeys-docs-framework-svelte-guides-sequences-md) for how sequences match.
-
-Options can also be a getter, such as `createHotkeyRecorder(() => ({ maxSteps: Infinity, recordBy: mode, onRecord }))`, so the recorder follows `$state`.
+If the user commits after a single chord, the recorder simplifies it to a chord string rather than a one-element array. With `maxSteps: Infinity`, `onRecord` and `validate` receive a `Hotkey` (`HotkeyChord | HotkeySequence`).

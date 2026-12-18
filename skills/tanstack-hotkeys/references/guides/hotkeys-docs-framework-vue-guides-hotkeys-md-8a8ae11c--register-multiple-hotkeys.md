@@ -1,10 +1,10 @@
 # Hotkeys — Register multiple hotkeys
 
-[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Register multiple hotkeys
 
-Use `useHotkeys` to register an array of `{ hotkey, callback, options? }` entries in one call:
+Use `useHotkeys` to register an array of `{ hotkey, callback, options? }` definitions in one call:
 
 ```vue
 <script setup lang="ts">
@@ -17,9 +17,13 @@ useHotkeys([
   { hotkey: ['G', 'G'], callback: () => scrollToTop(), options: { timeout: 500 } },
 ])
 </script>
+
+<template>
+  <textarea />
+</template>
 ```
 
-Chords and sequences can share the same array, and each item's `options` are typed against its own `hotkey`. Inside the array, `context` can belong to either kind, so check `context.kind` before reading `context.parsedChord`:
+Chords and sequences can share the same array. Inside `useHotkeys` callbacks, `context` can be either a chord or a sequence, so check `context.kind` before reading `context.parsedChord`:
 
 ```ts
 useHotkeys([
@@ -32,9 +36,9 @@ useHotkeys([
 ])
 ```
 
-### Share options
+### Share options across the list
 
-Pass shared options as the second argument. Individual definitions override them:
+Pass shared options as the second argument. Options merge in layers: provider defaults first, then shared `useHotkeys` options, then per-item options:
 
 ```vue
 <script setup lang="ts">
@@ -58,13 +62,9 @@ useHotkeys(
 </template>
 ```
 
-The shared `target` makes every hotkey in the list listen on the editor only. [Hotkey targets](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md#hotkey-targets) explains targets.
+### Build the list from dynamic data
 
-Options merge in layers: defaults from the provider first, then the shared options, then per-item options.
-
-### Build the list from data
-
-`setup` runs once, so a plain array never changes after it registers. Pass a getter or a computed ref for any list whose length can change:
+Because `setup` runs once, pass a getter or `computed` ref to `useHotkeys` whenever your shortcut list comes from props or reactive state:
 
 ```vue
 <script setup lang="ts">
@@ -82,4 +82,36 @@ useHotkeys(() =>
 </script>
 ```
 
-The composable compares the array each time it changes, by position and hotkey. It registers new hotkeys and unregisters removed ones. Reordering the array registers the moved hotkeys again.
+`useHotkeys` diffs the array by index and hotkey whenever the reactive source updates, adding new entries, removing deleted ones, and re-registering items that moved.
+
+### Strict typing and reusable definitions with `defineHotkey`
+
+Because a `useHotkeys([...])` array can mix chords and sequences, plain objects in the array accept options for both kinds and leave `context` as a union. Wrap an entry in `defineHotkey` to restore strict per-hotkey checking (rejecting `timeout` on chords, `requireReset` on sequences, and invalid platform keys, while narrowing `context` automatically), whether inline or extracted into a reusable variable or helper function:
+
+```vue
+<script setup lang="ts">
+import { defineHotkey, useHotkeys } from '@tanstack/vue-hotkeys'
+
+const redo = defineHotkey({
+  hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' },
+  callback: (event, context) => console.log(context.parsedChord.modifiers),
+  options: { requireReset: true }, // `timeout` here would be a type error
+})
+
+useHotkeys([
+  redo,
+  defineHotkey({
+    hotkey: ['G', 'G'],
+    callback: (event, context) => console.log(context.parsedSequence.length),
+    options: { timeout: 500 }, // `requireReset` here would be a type error
+  }),
+  { hotkey: 'Mod+S', callback: () => save() },
+])
+</script>
+
+<template>
+  <textarea />
+</template>
+```
+
+`defineHotkey` returns the definition unchanged at runtime, and you can mix it freely with plain objects in the same array.

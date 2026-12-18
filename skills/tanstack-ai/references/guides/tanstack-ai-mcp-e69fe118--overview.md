@@ -1,6 +1,6 @@
 # Ai Mcp — Overview
 
-[Guide and prerequisites](./tanstack-ai-mcp-e69fe118.md) · Published skill · `@tanstack/ai-mcp@1.3.3`.
+[Guide and prerequisites](./tanstack-ai-mcp-e69fe118.md) · Published skill · `@tanstack/ai-mcp@1.5.0`.
 
 # `@tanstack/ai-mcp`
 

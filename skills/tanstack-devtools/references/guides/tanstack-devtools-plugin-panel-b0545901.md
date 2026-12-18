@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-devtools-plugin-panel"></a>
 
-Published skill · `@tanstack/devtools@0.17.0`.
+Published skill · `@tanstack/devtools@0.17.2`.
 
 [Topic index](../plugins-marketplace.md) · [Source provenance](../SOURCES.md)
 
@@ -72,7 +72,7 @@ Event names are suffixes only. The `pluginId` is prepended automatically: `'stor
 
 ```tsx
 /** @jsxImportSource @solidjs/web */
-import { createSignal, onCleanup, For } from 'solid-js'
+
 import {
   MainPanel,
   Header,
@@ -84,6 +84,7 @@ import {
   Tag,
   createTheme,
 } from '@tanstack/devtools-ui'
+import { createSignal, onCleanup, For } from 'solid-js'
 import { storeInspector } from './event-client'
 
 export default function StoreInspectorPanel() {
@@ -196,9 +197,9 @@ function App() {
 ## Path 2: Framework-Specific Panel (React Example)
 
 ```tsx
-import { useState, useEffect } from 'react'
 import { EventClient } from '@tanstack/devtools-event-client'
 import { createReactPlugin } from '@tanstack/devtools-utils/react'
+import { useState, useEffect } from 'react'
 
 type MyEvents = {
   'data-update': { items: Array<{ id: string; value: number }> }

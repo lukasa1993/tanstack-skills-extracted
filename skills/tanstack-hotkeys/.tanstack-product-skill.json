@@ -2,7 +2,7 @@
   "generator": "scripts/build-groups.mjs",
   "name": "tanstack-hotkeys",
   "product": "hotkeys",
-  "sourceCount": 173,
+  "sourceCount": 196,
   "themes": [
     "framework-alpine",
     "framework-ember",
@@ -17,7 +17,7 @@
     "framework-lit",
     "other-guides"
   ],
-  "guideCount": 173,
-  "largestGuideEntryBytes": 13712,
-  "inputSha256": "8a504354874f80206416e47d5db2015ff73cb42709341ef9a15fc0ef80b18bb2"
+  "guideCount": 196,
+  "largestGuideEntryBytes": 14691,
+  "inputSha256": "28b261e6e97818f890e2f58b18ad9064776d25d01938070e872963eece6afddf"
 }

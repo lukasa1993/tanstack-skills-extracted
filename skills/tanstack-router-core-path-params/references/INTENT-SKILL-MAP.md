@@ -1,6 +1,6 @@
 # TanStack Intent skill ID map
 
-Published package: @tanstack/router-core@1.171.39
+Published package: @tanstack/router-core@1.172.0
 
 | Original Intent ID | Exported Agent Skill |
 | --- | --- |

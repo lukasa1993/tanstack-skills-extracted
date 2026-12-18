@@ -1,27 +1,36 @@
 # Hotkeys — Enable and disable hotkeys
 
-[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-hotkeys-md-56136a55.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-hotkeys-md-56136a55.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Enable and disable hotkeys
 
-When a shortcut belongs to conditional UI like a modal, keep the hotkey inside that component so rendering and disposal handle registration automatically.
+When a shortcut belongs to conditional UI like a dialog, render the primitive inside that component so mounting and disposal handle registration automatically.
 
-```tsx
-function SettingsDialog(props: { onClose: () => void }) {
-  // Registered only while the dialog is rendered
-  createHotkey('Escape', () => props.onClose())
-
-  return <div role="dialog">...</div>
-}
-```
-
-For state conditions while the component stays rendered, pass `enabled` from an accessor:
+When the component stays mounted and the shortcut depends on reactive state, pass `enabled` from an accessor:
 
 ```tsx
 createHotkey('Mod+S', () => save(), () => ({ enabled: hasUnsavedChanges() }))
 ```
 
-Toggling `enabled` keeps the hotkey registered and visible in devtools without re-registering listeners. While disabled, it lets the browser handle the key, so `Mod+S` opens the Save Page dialog. To keep blocking the browser action while disabled or suspended, set `preventDefault: 'always'`:
+Toggling `enabled` keeps the hotkey registered and visible in devtools without tearing down listeners.
+
+When a `<Loading>` boundary shows its fallback again, the hidden content stays mounted so its hotkeys keep firing. If those shortcuts should pause while loading, drive `enabled` from the same pending state.
+
+### Reading external state with an `enabled` getter
+
+If the condition lives outside Solid's reactive system (such as an imperative editor instance), `enabled` also accepts a function that runs on each keypress:
+
+```tsx
+createHotkey('Mod+B', () => editor.toggleBold(), {
+  enabled: () => editor.hasFocus(),
+})
+```
+
+Keep getters cheap since they run on every keypress. A getter that throws is treated as `false`. If a getter flips from `false` to `true` during a keypress, a `keydown` hotkey skips that press (while a `keyup` chord still fires on release). Note that UI lists showing `status` reflect the getter's result from their last update.
+
+### Blocking browser defaults while disabled
+
+While a hotkey is disabled or its scope is suspended, it hands the key back to the browser by default, so pressing `Mod+S` opens the browser's Save Page dialog. Set `preventDefault: 'always'` to keep blocking the browser action even while disabled:
 
 ```tsx
 createHotkey('Mod+S', () => save(), () => ({
@@ -30,9 +39,7 @@ createHotkey('Mod+S', () => save(), () => ({
 }))
 ```
 
-See [Hotkeys that can't fire leave the key alone](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for when to avoid `'always'`, such as clipboard chords, single keys behind an accessibility switch, and `Tab`.
-
-When a `<Loading>` boundary shows its fallback again, the content it hid stays mounted, so its hotkeys keep firing. Solid gives the adapter no signal for this. If those hotkeys shouldn't run while the fallback shows, pass `enabled` from the same state that is pending.
+Avoid `'always'` on clipboard/editing chords (`Mod+C`, `Mod+Z`), single-key accessibility shortcuts, and `Tab`. See [Hotkeys that cannot fire leave the key alone](./hotkeys-docs-guides-inputs-and-browser-defaults-md-3a8c8c9b.md#source-hotkeys-docs-guides-inputs-and-browser-defaults-md).
 
 > [!NOTE]
-> Single-key shortcuts like `K` need a user setting to turn them off or remap them for accessibility. See [Single-key shortcuts need an off switch](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md). To toggle a group of shortcuts together, use [scopes](./hotkeys-docs-framework-solid-guides-hotkeys-provider-and-scopes-md-aa492c2f.md#source-hotkeys-docs-framework-solid-guides-hotkeys-provider-and-scopes-md) instead of passing `enabled` on every call.
+> To toggle a group of shortcuts together, use [scopes](./hotkeys-docs-framework-solid-guides-hotkeys-provider-and-scopes-md-aa492c2f.md#source-hotkeys-docs-framework-solid-guides-hotkeys-provider-and-scopes-md) instead of threading `enabled` through every primitive. For single-key shortcuts like `K`, remember WCAG 2.1.4 requires a way to disable or remap them (see [Accessibility](./hotkeys-docs-framework-solid-guides-accessibility-md-c8945730.md#source-hotkeys-docs-framework-solid-guides-accessibility-md)).

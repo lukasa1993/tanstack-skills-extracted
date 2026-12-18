@@ -1,10 +1,10 @@
 # Custom Hotkey Recording — Record a sequence
 
-[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Record a sequence
 
-Set `maxSteps: Infinity` to let users record a sequence. Each chord adds a step, and the recording commits when the user presses Enter or, when `idleTimeoutMs` is configured, after that delay without a new step:
+Set `maxSteps: Infinity` to capture multi-step sequences. Each chord appends to `steps`, and the recording commits when the user presses `Enter` (or stops typing for `idleTimeoutMs`, if configured):
 
 ```gts
 export default class SequenceRecorder extends Component {
@@ -16,16 +16,28 @@ export default class SequenceRecorder extends Component {
 
   get label() {
     const { isRecording, steps, recordedHotkey } = this.recorder
-    if (isRecording) return this.formatForDisplay(steps) || 'Press chords, then Enter...'
-    return recordedHotkey ? this.formatForDisplay(recordedHotkey) : 'Click to record'
+    if (isRecording) {
+      return this.formatForDisplay(steps) || 'Press chords, then Enter...'
+    }
+    return recordedHotkey
+      ? this.formatForDisplay(recordedHotkey)
+      : 'Click to record'
+  }
+
+  toggle = () => {
+    if (this.recorder.isRecording) {
+      this.recorder.cancelRecording()
+    } else {
+      this.recorder.startRecording()
+    }
   }
 
   <template>
-    <button type='button' {{on 'click' this.recorder.startRecording}}>{{this.label}}</button>
+    <button type="button" {{on 'click' this.toggle}}>{{this.label}}</button>
   </template>
 }
 ```
 
-A one-step recording commits as a chord, so the result can always go straight to `useHotkey`. With `maxSteps: Infinity`, `onRecord` and `validate` receive a `Hotkey`, which can be a chord or a sequence. See [Sequences](./hotkeys-docs-framework-ember-guides-sequences-md-0637d856.md#source-hotkeys-docs-framework-ember-guides-sequences-md) for how sequences match.
+If the user commits after a single chord, the recorder simplifies it to a chord string rather than a one-element array. With `maxSteps: Infinity`, `onRecord` and `validate` receive a `Hotkey` (`HotkeyChord | HotkeySequence`).
 
-Options can also be a getter, such as `useHotkeyRecorder(this, () => ({ maxSteps: Infinity, recordBy: this.mode, onRecord }))`, read during recording and commit.
+Options can also be a getter function (such as `useHotkeyRecorder(this, () => ({ maxSteps: Infinity, recordBy: this.mode, onRecord }))`), which is read dynamically during recording and commit.

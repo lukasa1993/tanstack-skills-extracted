@@ -2,13 +2,13 @@
 
 <a id="source-query-docs-framework-svelte-overview-md"></a>
 
-Release-matched documentation · `@tanstack/svelte-query@6.4.7`.
+Release-matched documentation · `@tanstack/svelte-query@6.4.11`.
 
 [Topic index](../framework-svelte.md) · [Source provenance](../SOURCES.md)
 
 The `@tanstack/svelte-query` package offers a 1st-class API for using TanStack Query via Svelte.
 
-> Migrating from stores to the runes syntax? See the [migration guide](https://github.com/TanStack/query/blob/b76051ab6375cda69c97be5651f04d88c93145ee/docs/framework/svelte/migrate-from-v5-to-v6.md).
+> Migrating from stores to the runes syntax? See the [migration guide](https://github.com/TanStack/query/blob/fcb864f7d07295ecd65f5798d457a968f91f0c37/docs/framework/svelte/migrate-from-v5-to-v6.md).
 
 ## Example
 
@@ -54,7 +54,7 @@ Then call any function (e.g. createQuery) from any component:
 
 ## SvelteKit
 
-If you are using SvelteKit, please have a look at [SSR & SvelteKit](https://github.com/TanStack/query/blob/b76051ab6375cda69c97be5651f04d88c93145ee/docs/framework/svelte/ssr.md).
+If you are using SvelteKit, please have a look at [SSR & SvelteKit](https://github.com/TanStack/query/blob/fcb864f7d07295ecd65f5798d457a968f91f0c37/docs/framework/svelte/ssr.md).
 
 ## Available Functions
 

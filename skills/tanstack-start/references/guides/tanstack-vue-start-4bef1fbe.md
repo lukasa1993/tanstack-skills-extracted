@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-vue-start"></a>
 
-Published skill · `@tanstack/vue-start@1.170.0`.
+Published skill · `@tanstack/vue-start@1.170.1`.
 
 [Topic index](../framework-vue.md) · [Source provenance](../SOURCES.md)
 

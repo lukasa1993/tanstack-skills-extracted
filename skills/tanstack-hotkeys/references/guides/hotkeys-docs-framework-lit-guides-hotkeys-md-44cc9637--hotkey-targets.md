@@ -1,10 +1,10 @@
 # Hotkeys — Hotkey targets
 
-[Guide and prerequisites](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Hotkey targets
 
-A hotkey listens on `document` by default, so it works wherever focus is on the page. Set `target` to an element, `document`, or `window` to listen somewhere else. For an element the hotkey's element renders, pass the options as a function on a `HotkeyController`:
+Hotkeys listen on `document` by default. Pass a DOM element, `document`, or `window` as `target` to limit a shortcut to one area of the page. For an element inside your shadow DOM, read a Lit ref inside a `HotkeyController` options getter:
 
 ```ts
 import { LitElement, html } from 'lit'
@@ -16,10 +16,13 @@ import { HotkeyController } from '@tanstack/lit-hotkeys'
 class MyPanel extends LitElement {
   private panel = createRef<HTMLDivElement>()
 
-  // Fires only while the panel, or something inside it, has focus
-  private closeHotkey = new HotkeyController(this, 'Escape', () => this.closePanel(), () => ({
-    target: this.panel.value,
-  }))
+  // Fires only while the panel or a descendant has focus
+  private closeHotkey = new HotkeyController(
+    this,
+    'Escape',
+    () => this.closePanel(),
+    () => ({ target: this.panel.value }),
+  )
 
   render() {
     return html`<div ${ref(this.panel)} tabindex="0">Panel content</div>`
@@ -27,22 +30,24 @@ class MyPanel extends LitElement {
 }
 ```
 
-A `null` or `undefined` target waits until the element renders. Only an omitted `target` listens on `document`. Set `target: document` to choose it explicitly.
-
-The controller reads the options function when its element connects and after each of its element's updates. Render the target in the controller's own element, as above, so each render that adds or replaces the target also updates the hotkey.
-
-When another element renders the target, such as a child that shows it from its own state, the controller's element doesn't update, so the hotkey keeps the old target or none. Either keep the element in a reactive property, for example set from an event the child dispatches, or call `this.requestUpdate()` on the controller's element after the target changes. Another option is to register the hotkey in the child, with its own `HotkeyController`.
-
 > [!NOTE]
-> An element receives key presses only while it, or something inside it, has focus. Give it a `tabindex` if it isn't focusable already.
+> An element only receives key events while it or a descendant has focus. Add `tabindex="0"` if the container is not natively focusable.
 
-While focus is inside the element, its hotkeys run before hotkeys on `document`. With the default `stopPropagation: true`, a `document` hotkey for the same key doesn't run at all. A sequence with a target advances only on key presses inside the target.
+Passing `null` or `undefined` registers nothing until an element exists. Only omitting `target` (or passing `document` explicitly) listens on `document`.
 
-### A target is not a scope
+When focus is inside a targeted element (including inside a Lit shadow root), its hotkeys run before `document` hotkeys. With the default `stopPropagation: true`, a matching `document` hotkey for the same key will not fire. Sequences with a `target` advance only on key presses inside that element.
 
-A target and a scope both limit when a hotkey works, in different ways:
+### Elements rendered outside the host
 
-- A target decides which key presses the hotkey receives, based on where focus is.
-- A scope decides whether the hotkey is on, based on which parts of your app are active, such as an open dialog. Focus doesn't matter.
+`HotkeyController` re-reads its options getter when its host connects and after each update of its own host element. That means `createRef()` works when the target element renders inside the same Lit element, but misses a target rendered conditionally inside another element whose updates do not re-render the host.
 
-Use a target for hotkeys that belong to a focusable element, such as a list or a code editor. Use a scope for hotkeys that belong to a part of your app, whether or not it has focus. A hotkey can have both. See [Add scopes](./hotkeys-docs-framework-lit-quick-start-md-e9425977.md#source-hotkeys-docs-framework-lit-quick-start-md).
+When another element owns the target, store that element in a reactive `@state()` property (updated via a custom event or callback when the target mounts or unmounts), call `this.requestUpdate()` when it changes, or register the `HotkeyController` directly inside the child element that renders the target.
+
+### Target vs. scope
+
+Both limit when a hotkey fires, using different signals:
+
+- **`target`** filters by DOM focus (which element received the event).
+- **`scope`** filters by UI state (which [scopes](./hotkeys-docs-framework-lit-guides-hotkey-manager-md-506c8dcc.md#source-hotkeys-docs-framework-lit-guides-hotkey-manager-md) are active regardless of focus).
+
+A single hotkey can use both together.

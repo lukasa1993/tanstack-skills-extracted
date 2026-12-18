@@ -1,12 +1,12 @@
 # Provide Hotkeys And Scopes — Group hotkeys into scopes
 
-[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-provide-hotkeys-and-scopes-md-76a674a1.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-provide-hotkeys-and-scopes-md-76a674a1.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Group hotkeys into scopes
 
-Apps constantly reuse keys. `Escape` should close the active dialog rather than the panel behind it, and `Mod+S` in a comment box should post the comment instead of saving the document. Rather than passing [`enabled`](./hotkeys-docs-framework-angular-guides-hotkeys-md-defb12a7.md#source-hotkeys-docs-framework-angular-guides-hotkeys-md) to every hotkey and coordinating across components, group regions of your app into scopes.
+Real apps reuse keys all the time. `Escape` should close the active dialog instead of the sidebar behind it, and `Mod+S` inside a comment drawer should post the comment instead of saving the document. Rather than threading `enabled` signals through dozens of registrations, add a scoped `provideHotkeys` to the component's `providers`.
 
-Scopes group hotkeys by where they render instead. Add `provideHotkeys` with a `scope` to a component's `providers`, and every hotkey injected in that component and its children belongs to that scope. The scope is active while the component exists and the provider is enabled, and nested scopes take precedence over the scopes around them.
+Every `injectHotkey` and `injectHotkeys` call inherits the `scope` of its nearest scoped provider (including the component's own `providers`). Registrations outside any scoped provider belong to `'global'`, which is always active:
 
 ```ts
 import { Component } from '@angular/core'
@@ -15,19 +15,21 @@ import { injectHotkey, provideHotkeys } from '@tanstack/angular-hotkeys'
 @Component({
   selector: 'app-editor',
   providers: [provideHotkeys({ scope: 'editor' })],
-  template: `...`,
+  template: `<div>...</div>`,
 })
-export class Editor {
+export class EditorComponent {
   constructor() {
-    // Registered in the 'editor' scope
+    // Automatically belongs to the 'editor' scope
     injectHotkey('Mod+B', () => this.toggleBold())
   }
 }
 ```
 
-A hotkey registered with `injectHotkey` or `injectHotkeys` uses the scope of the nearest provider that sets one. Hotkeys outside any scoped provider, including those under the `provideHotkeys` in your application config, are in the `'global'` scope, which is always active. A provider without `scope` uses its parent's scope.
+Keep these rules in mind:
 
-The scope activates when something under the provider first reads it, such as `injectHotkey` or `injectFormatForDisplay`, and stays active until the component is destroyed. Angular creates a provider only when something injects it, so a provider with no hotkeys or labels under it never activates. To activate it anyway, such as for an exclusive overlay that has no hotkeys of its own, call `injectHotkeysContext()` in the component:
+- **Providers without `scope` inherit.** A nested provider that only sets `defaultOptions` stays in its parent's scope.
+- **Scopes are identified by name.** Two live providers with `scope: 'editor'` share the `'editor'` scope, which remains active until both are destroyed. Give independent regions unique scope names so they toggle separately.
+- **Angular creates providers lazily.** A scope activates when something under the provider first injects it (such as `injectHotkey` or `injectFormatForDisplay`). If a scoped component has no hotkeys or labels of its own, such as an exclusive loading overlay, call `injectHotkeysContext()` in its constructor to activate the scope immediately:
 
 ```ts
 import { Component } from '@angular/core'
@@ -36,28 +38,26 @@ import { injectHotkeysContext, provideHotkeys } from '@tanstack/angular-hotkeys'
 @Component({
   selector: 'app-loading-overlay',
   providers: [provideHotkeys({ scope: 'loading', exclusive: true })],
-  template: `...`,
+  template: `<div>Loading...</div>`,
 })
-export class LoadingOverlay {
+export class LoadingOverlayComponent {
   constructor() {
-    // Activates the scope now, so the page's hotkeys stop while it shows
+    // Activates the scope so background shortcuts pause while this overlay exists
     injectHotkeysContext()
   }
 }
 ```
 
-Scopes are names, not instances. Two components that provide the `editor` scope share one scope, and it stays active until both are destroyed. Give each region its own name to turn them on and off separately.
-
 ### Scopes for a route's page
 
-Put a page's scope in its component's `providers`, not in the route's `providers`. The router creates an injector for `Route.providers` and keeps it after the user navigates away, so a scope provided there stays active on the next page. An exclusive one keeps every other hotkey suspended.
+Put a page's scope in its component's `providers`, not in `Route.providers`. By default, the router keeps a route's injector alive after navigation, so a scope placed in `Route.providers` stays active on the next page (and an exclusive one would keep every other hotkey suspended):
 
 ```ts
 // Don't: the 'edit' scope outlives the page
 const routes: Routes = [
   {
     path: 'edit',
-    component: EditPage,
+    component: EditPageComponent,
     providers: [provideHotkeys({ scope: 'edit', exclusive: true })],
   },
 ]
@@ -68,11 +68,11 @@ const routes: Routes = [
   providers: [provideHotkeys({ scope: 'edit', exclusive: true })],
   template: `...`,
 })
-export class EditPage {
+export class EditPageComponent {
   constructor() {
     injectHotkey('Escape', () => this.cancel())
   }
 }
 ```
 
-If the scope must stay in `Route.providers`, and your app uses Angular 22.2 or later, add [`withAutoCleanupInjectors()`](https://angular.dev/api/router/withAutoCleanupInjectors) to `provideRouter`. The router then destroys a route's injector when its page leaves, and the scope ends with it. This works with the default route reuse strategy. A custom `RouteReuseStrategy` must return `true` from `shouldDestroyInjector`, and must report the pages it stores through `retrieveStoredRouteHandles()`, or the router can destroy a stored page's injector. A stored page keeps its injector, so its scope stays active. Turn it off while the page is detached, as in [Pages kept alive by route reuse](./hotkeys-docs-framework-angular-guides-provide-hotkeys-and-scopes-md-76a674a1.md#pages-kept-alive-by-route-reuse).
+If a scope must live in `Route.providers` on Angular 22.2+, add [`withAutoCleanupInjectors()`](https://angular.dev/api/router/withAutoCleanupInjectors) to `provideRouter` so route injectors destroy on navigation (custom `RouteReuseStrategy` implementations must also implement `shouldDestroyInjector` and `retrieveStoredRouteHandles()`).

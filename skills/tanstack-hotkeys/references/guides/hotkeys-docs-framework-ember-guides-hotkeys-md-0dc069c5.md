@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-ember-guides-hotkeys-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-ember.md) · [Source provenance](../SOURCES.md)
 
@@ -12,26 +12,36 @@ Read the overview or setup when it is a prerequisite, then the section needed fo
 
 - [Overview](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--overview.md) — 1 KiB
 - [Chords and sequences](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--chords-and-sequences.md) — 1 KiB
-- [Register a hotkey](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--register-a-hotkey.md) — 6 KiB
-- [Hotkey options](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--hotkey-options.md) — 5 KiB
-- [Register multiple hotkeys](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--register-multiple-hotkeys.md) — 3 KiB
-- [Enable and disable hotkeys](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--enable-and-disable-hotkeys.md) — 4 KiB
-- [Hotkey targets](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--hotkey-targets.md) — 3 KiB
-- [Handle duplicate hotkeys](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--handle-duplicate-hotkeys.md) — 2 KiB
-- [Describe hotkeys with `meta`](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--describe-hotkeys-with-meta.md) — 1 KiB
+- [Register a hotkey](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--register-a-hotkey.md) — 4 KiB
+- [Write a chord as a string or an object](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--write-a-chord-as-a-string-or-an-object.md) — 3 KiB
+- [Options and shared defaults](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--options-and-shared-defaults.md) — 4 KiB
+- [Register multiple hotkeys](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--register-multiple-hotkeys.md) — 5 KiB
+- [Enable and disable hotkeys](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--enable-and-disable-hotkeys.md) — 3 KiB
+- [Hotkey targets](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--hotkey-targets.md) — 2 KiB
+- [Platform-specific hotkeys and alternates](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--platform-specific-hotkeys-and-alternates.md) — 5 KiB
+- [Handle duplicate hotkeys](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--handle-duplicate-hotkeys.md) — 1 KiB
+- [Attach custom metadata with `meta`](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5--attach-custom-metadata-with-meta.md) — 3 KiB
 
 <!-- Original source anchors retained for inbound links. -->
 <a id="chords-and-sequences"></a>
 <a id="register-a-hotkey"></a>
 <a id="optional-hotkeys"></a>
 <a id="write-a-chord-as-a-string-or-an-object"></a>
-<a id="hotkey-options"></a>
-<a id="chord-and-sequence-options"></a>
+<a id="options-and-shared-defaults"></a>
+<a id="set-shared-defaults-with-createhotkeysscope"></a>
 <a id="register-multiple-hotkeys"></a>
-<a id="share-options"></a>
+<a id="share-options-across-the-list"></a>
 <a id="build-the-list-from-data"></a>
+<a id="strict-typing-and-reusable-definitions-with-definehotkey"></a>
 <a id="enable-and-disable-hotkeys"></a>
+<a id="reading-external-state-with-an-enabled-getter"></a>
+<a id="blocking-browser-defaults-while-disabled"></a>
 <a id="hotkey-targets"></a>
-<a id="a-target-is-not-a-scope"></a>
+<a id="target-vs-scope"></a>
+<a id="platform-specific-hotkeys-and-alternates"></a>
+<a id="give-each-platform-its-own-hotkey"></a>
+<a id="add-more-hotkeys-for-one-action"></a>
+<a id="define-a-hotkey-once-with-hotkey"></a>
 <a id="handle-duplicate-hotkeys"></a>
-<a id="describe-hotkeys-with-meta"></a>
+<a id="attach-custom-metadata-with-meta"></a>
+<a id="extending-meta-with-custom-properties"></a>

@@ -2,17 +2,17 @@
 
 <a id="source-hotkeys-docs-framework-angular-guides-held-key-state-helpers-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-angular.md) · [Source provenance](../SOURCES.md)
 
-These functions track which keys the user is currently holding down. They're optional UI helpers for displaying live key indicators or swapping button labels while `Shift` is held. To reveal shortcut hints when a modifier is held, see [Hotkey Hints](./hotkeys-docs-framework-angular-guides-hotkey-hints-md-7e437993.md#source-hotkeys-docs-framework-angular-guides-hotkey-hints-md).
+Held-key helpers let your UI react while the user holds keys down, such as swapping a button from "Move to trash" to "Delete permanently" while `Shift` is held, or rendering a live key display. To reveal shortcut badges while holding a modifier, see [Hotkey Hints](./hotkeys-docs-framework-angular-guides-hotkey-hints-md-7e437993.md#source-hotkeys-docs-framework-angular-guides-hotkey-hints-md).
 
-Each function returns a signal. Call them in an injection context, such as a field initializer or a constructor.
+Each function returns a `Signal` and must be called in an injection context (such as a field initializer or constructor).
 
-## Show which keys are held
+## Show all held keys
 
-`injectHeldKeys()` returns currently held keys in press order, such as `['Control', 'Shift', 'A']`:
+`injectHeldKeys()` returns a signal of every currently held key in press order (for example, `['Control', 'Shift', 'A']`):
 
 ```ts
 import { Component } from '@angular/core'
@@ -22,7 +22,11 @@ import { injectHeldKeys } from '@tanstack/angular-hotkeys'
   selector: 'app-key-display',
   template: `
     <div>
-      {{ heldKeys().length > 0 ? 'Held: ' + heldKeys().join(' + ') : 'No keys held' }}
+      {{
+        heldKeys().length > 0
+          ? 'Held: ' + heldKeys().join(' + ')
+          : 'No keys held'
+      }}
     </div>
   `,
 })
@@ -31,11 +35,11 @@ export class KeyDisplayComponent {
 }
 ```
 
-To format held keys consistently (`Shift` to `⇧` on macOS, `Escape` to `Esc`), pass `{ key }` to the function from `injectFormatForDisplay`. Wrapping in `{ key }` accepts raw browser key names outside the strict `Key` type.
+To format held keys with platform labels (`Shift` to `⇧` on macOS, `Escape` to `Esc`), wrap each raw key string as `{ key }` when passing it to `formatForDisplay`.
 
-## Check whether a key is held
+## React to a single key
 
-`injectKeyHold` returns whether one key is held. It updates only when that key is pressed or released, and accepts a getter for a key that changes:
+When a component only cares about one key, call `injectKeyHold(key)`. It returns a boolean signal that updates only when that key's state changes (and accepts a getter if the key itself changes):
 
 ```ts
 import { Component, input } from '@angular/core'
@@ -44,12 +48,14 @@ import { injectKeyHold } from '@tanstack/angular-hotkeys'
 @Component({
   selector: 'app-file-item',
   template: `
-    <span>{{ file().name }}</span>
-    @if (isShiftHeld()) {
-      <button (click)="permanentlyDelete(file())">Delete permanently</button>
-    } @else {
-      <button (click)="moveToTrash(file())">Move to trash</button>
-    }
+    <div>
+      <span>{{ file().name }}</span>
+      @if (isShiftHeld()) {
+        <button (click)="permanentlyDelete(file())">Delete permanently</button>
+      } @else {
+        <button (click)="moveToTrash(file())">Move to trash</button>
+      }
+    </div>
   `,
 })
 export class FileItemComponent {
@@ -60,9 +66,9 @@ export class FileItemComponent {
 
 Letters match case-insensitively (`'a'` and `'A'` are identical), while named keys are case-sensitive (`'Shift'`, `'Escape'`).
 
-## Tell left and right modifiers apart
+## Distinguish left and right modifiers
 
-`injectHeldKeyCodes` maps each held key to the physical key that's down, from `event.code`:
+`injectHeldKeyCodes()` returns a signal mapping each held key name to its physical `event.code`, letting you tell `ShiftLeft` apart from `ShiftRight`:
 
 ```ts
 import { Component } from '@angular/core'
@@ -81,9 +87,9 @@ export class ModifierSidesComponent {
 }
 ```
 
-## Read held keys in an event handler
+## Read held keys without subscribing to signal updates
 
-To inspect held keys inside a click or canvas handler without tracking them, read the shared tracker from `getKeyStateTracker()`:
+Inside click or canvas handlers where you only need to check key state at the moment of the event, read the shared tracker from `getKeyStateTracker()`:
 
 ```ts
 import { Component } from '@angular/core'
@@ -104,26 +110,18 @@ export class CanvasComponent {
 }
 ```
 
-- Call `getKeyStateTracker()` when the component is created so it starts listening before the user holds any keys.
-- The tracker also exposes `getHeldKeys()` and `areAllKeysHeld(keys)`. Never destroy the shared tracker when a component unmounts, because every helper shares the same instance.
-- For mouse or wheel handlers, `event.shiftKey`, `altKey`, `metaKey`, and `ctrlKey` already exist on the event. Browsers also set `ctrlKey` during trackpad pinch gestures, so it doesn't always mean Control is held.
+Call `getKeyStateTracker()` when the component is created so it starts listening before the user holds a key. The tracker also provides `getHeldKeys()` and `areAllKeysHeld(keys)`. Never destroy the shared tracker on component destroy, because all held-key helpers share the same instance. For simple modifier checks in mouse or wheel events, the native event's `shiftKey`, `altKey`, `metaKey`, and `ctrlKey` properties are already available.
 
-Held keys reset automatically when the window loses focus, so a key released after switching apps never stays stuck. See [Held keys reset when the window loses focus](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md).
+## Automatic stuck-key protection
 
-See the [injectHeldKeys example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/angular/injectHeldKeys) and the [injectKeyHold example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/angular/injectKeyHold).
+Browsers frequently drop `keyup` events when focus leaves the page or when OS shortcuts run. TanStack Hotkeys guards against stuck held keys automatically:
 
-## Lock keys
+- **Focus loss and context menus:** switching apps (`Command+Tab`) or hiding the tab clears held state. Opening a native context menu releases every held key except modifiers that are still down. Custom context menus that call `preventDefault()` on `contextmenu` keep held state intact.
+- **macOS `Command` release:** releasing `Command` on macOS clears other held keys, because macOS swallows `keyup` events for keys released while `Command` is down.
+- **Swallowed modifier keyups:** OS shortcuts that steal a `keyup` without blurring the window (such as macOS `Cmd+Shift+4` screenshots) resync on the next keyboard or mouse event.
 
-Caps Lock, Num Lock, and Scroll Lock toggle instead of being held. `injectKeyHold('CapsLock')()` is `true` only while the key is down, not while Caps Lock is on. To read whether a lock is on, use `injectKeyLockState`:
+## Need Caps Lock or Num Lock?
 
-```ts
-import { injectKeyLockState } from '@tanstack/angular-hotkeys'
+Lock keys toggle on and off rather than staying physically held, so `injectKeyHold('CapsLock')()` is only `true` while the key is pressed down. To check whether Caps Lock, Num Lock, or Scroll Lock is active, see [Lock Keys](./hotkeys-docs-framework-angular-guides-key-lock-state-md-8154f4e2.md#source-hotkeys-docs-framework-angular-guides-key-lock-state-md).
 
-readonly capsLock = injectKeyLockState('CapsLock') // capsLock(): true, false, or null
-```
-
-```html
-<span role="status">{{ capsLock() ? 'Caps Lock is on' : '' }}</span>
-```
-
-The value is `null` until the browser reports the lock. See [Read lock key state](./hotkeys-docs-framework-angular-guides-key-lock-state-md-8154f4e2.md#source-hotkeys-docs-framework-angular-guides-key-lock-state-md) for when that happens and which browsers report each lock.
+See the [injectHeldKeys example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/angular/injectHeldKeys) and [injectKeyHold example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/angular/injectKeyHold).

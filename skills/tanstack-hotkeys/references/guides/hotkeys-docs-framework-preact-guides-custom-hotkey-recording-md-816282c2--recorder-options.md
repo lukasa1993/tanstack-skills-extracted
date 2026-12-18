@@ -1,27 +1,27 @@
 # Custom Hotkey Recording — Recorder options
 
-[Guide and prerequisites](./hotkeys-docs-framework-preact-guides-custom-hotkey-recording-md-816282c2.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-preact-guides-custom-hotkey-recording-md-816282c2.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Recorder options
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `onRecord` | Required | Called with the recorded `hotkey` and `context` when committed |
-| `onCancel` | None | Called on `Escape`, `Tab`, `Shift+Tab`, the window losing focus, or `cancelRecording()` |
-| `cancelOnBlur` | `true` | Cancels when the window loses focus. Set `false` to keep recording |
-| `target` | `window` | The window, or its document, to record in, such as a Picture-in-Picture window |
+| `onRecord` | Required | Called with `(hotkey, context)` when committed |
+| `onCancel` | None | Called on `Escape`, `Tab`, `Shift+Tab`, window blur, or `cancelRecording()` |
+| `cancelOnBlur` | `true` | Cancels when the window loses focus |
+| `target` | `window` | Window or document to listen on |
 | `onClear` | None | Called when `Backspace` or `Delete` is pressed with no recorded steps |
 | `maxSteps` | `1` | `1` for chords, `Infinity` for sequences |
 | `commitKeys` | `'enter'` | With `maxSteps: Infinity`, whether `Enter` commits (`'enter'`) or records (`'none'`) |
 | `idleTimeoutMs` | None | With `maxSteps: Infinity`, auto-commits after idle ms following the first chord |
-| `recordBy` | `'auto'` | `'auto'` (portable names and physical fallbacks), `'code'` (physical), or `'key'` (typed char) |
+| `recordBy` | `'auto'` | `'auto'` (portable names with physical fallbacks), `'code'` (physical), or `'key'` (typed char) |
 | `ignoreInputs` | `true` | Lets typing in text fields pass through while recording |
-| `recordTab` | `false` | Records `Tab` and `Shift+Tab` instead of cancelling and moving focus |
+| `recordTab` | `false` | Records `Tab` and `Shift+Tab` instead of cancelling |
 | `validate` | None | Custom validator returning `true`, `false`, or an error message |
-| `detectConflicts` | `false` | Rejects conflicts with registered hotkeys |
+| `detectConflicts` | `false` | Rejects conflicts with mounted registrations |
 | `onReject` | None | Called with `{ reason, hotkey?, conflicts?, message? }` when rejected |
 | `platform` | Detected | Override `'mac'`, `'windows'`, or `'linux'` for `Mod` output |
 
-Set defaults for all recorders via `HotkeysProvider` using `hotkeyRecorder` in `defaultOptions`. See [Set default options](./hotkeys-docs-framework-preact-guides-hotkeys-provider-and-scopes-md-830bfdea.md#source-hotkeys-docs-framework-preact-guides-hotkeys-provider-and-scopes-md) and [`useHotkeyRecorder`](https://github.com/TanStack/hotkeys/blob/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/docs/framework/preact/reference/functions/useHotkeyRecorder.md).
+Set defaults for all recorders via `HotkeysProvider` using `defaultOptions.hotkeyRecorder`. See [Set default options](./hotkeys-docs-framework-preact-guides-hotkeys-provider-and-scopes-md-830bfdea.md#source-hotkeys-docs-framework-preact-guides-hotkeys-provider-and-scopes-md) and [`useHotkeyRecorder`](https://github.com/TanStack/hotkeys/blob/bb097e91c5d9b62346f41a96785246d232c148d9/docs/framework/preact/reference/functions/useHotkeyRecorder.md).
 
-Try the [useHotkeyRecorder example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/preact/useHotkeyRecorder) or [sequences recorder example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/preact/useHotkeyRecorder-sequences).
+Try the [useHotkeyRecorder example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/preact/useHotkeyRecorder) or [sequences recorder example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/preact/useHotkeyRecorder-sequences).

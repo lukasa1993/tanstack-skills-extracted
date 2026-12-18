@@ -1,53 +1,51 @@
 ---
 name: tanstack-hotkeys-app-hotkeys
-description: "Use when an app built with TanStack Hotkeys needs a keyboard shortcut cheat sheet or help dialog, a command palette whose commands may have shortcuts, a settings screen where users rebind, unbind, or reset shortcuts, recording the shortcut a user presses, conflict checks between shortcuts, or saving custom shortcuts to storage."
+description: "Use for keyboard shortcut settings, “press a key” recording, conflicts, saved preferences, cheat sheets and command palettes in projects with TanStack Hotkeys. Covers actions on closed pages and changes that must work immediately."
 license: "MIT"
 metadata:
   internal: true
   tanstack-library: "@tanstack/hotkeys"
-  tanstack-library-version: "0.16.0"
+  tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/hotkeys"
-  tanstack-package-version: "0.40.2"
+  tanstack-package-version: "1.0.1"
   tanstack-purpose: "Declare every shortcut once with defineAppHotkeys, then build cheat sheets, rebinding, conflict checks, and persistence from those declarations instead of a parallel shortcut registry."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "app-hotkeys"
-  tanstack-sources: "[\"src/app-hotkeys.ts\",\"src/hotkey-recorder.ts\",\"src/conflicts.ts\",\"TanStack/hotkeys:docs/framework/react/guides/app-hotkeys.md\",\"TanStack/hotkeys:docs/framework/react/guides/cheat-sheet-ui-helpers.md\",\"TanStack/hotkeys:docs/framework/react/guides/custom-hotkey-recording.md\",\"TanStack/hotkeys:packages/react-hotkeys/tests/skills/shortcut-settings/**\"]"
+  tanstack-sources: "[\"src/app-hotkeys.ts\",\"src/hotkey-recorder.ts\",\"src/conflicts.ts\",\"TanStack/hotkeys:docs/framework/react/guides/app-hotkeys.md\",\"TanStack/hotkeys:docs/framework/react/guides/custom-hotkeys.md\",\"TanStack/hotkeys:docs/framework/react/guides/cheat-sheet-ui-helpers.md\",\"TanStack/hotkeys:docs/framework/react/guides/custom-hotkey-recording.md\",\"TanStack/hotkeys:packages/react-hotkeys/tests/skills/shortcut-settings/**\"]"
   tanstack-type: "core"
 ---
 
 # App hotkeys
 
-This skill builds on `hotkeys-core`. The adapter skill's app hotkeys reference shows the wiring in your framework.
+## API discovery
 
-App hotkeys are the library's shortcut catalog. Use them instead of a separate shortcut config, context, or hand-written cheat sheet. One module declares every shortcut. The root provider holds the user's custom hotkeys. Components register the declared app hotkeys with their callbacks. Plain hotkeys with `meta` are enough when a list only needs what is mounted right now.
+Find the public export in the installed `@tanstack/hotkeys/dist/index.d.ts`. If pnpm links only the adapter at the project root, follow its symlink and look for `../hotkeys/dist/index.d.ts` from the adapter directory. Read the declaration and its JSDoc for the task.
 
-```ts
-import { defineAppHotkeys } from '@tanstack/hotkeys'
+- Catalog, saved overrides and conflicts across pages: `app-hotkeys.d.ts`.
+- Recording: `hotkey-recorder.d.ts`. Conflicts with live registrations only: `conflicts.d.ts`.
+- Mounted commands and registration status: `hotkey-manager.d.ts`.
 
-export const appHotkeys = defineAppHotkeys({
-  'doc.save': { hotkey: 'Mod+S', meta: { name: 'Save' }, scope: 'document' },
-  'comment.post': {
-    hotkey: 'Mod+S',
-    meta: { name: 'Post comment' },
-    scope: 'comments',
-  },
-  'theme.toggle': { hotkey: null, meta: { name: 'Toggle theme' } },
-})
-```
+Load `hotkeys-core` for matching and focus rules. See your adapter's `references/app-hotkeys.md` for provider wiring.
 
-Augment `Register` in the adapter module you import from, such as `declare module '@tanstack/react-hotkeys' { interface Register { appHotkeys: typeof appHotkeys } }`, to type ids. In React Server Components, such as a Next.js `app/layout.tsx`, a server component passes `appHotkeys` to `AppHotkeysProvider`, not `HotkeysProvider`, which throws there. Lit, Alpine, and Ember have no provider: call `provideAppHotkeys(appHotkeys, options)` once at startup. Pass saved data that loads later to `store.setOptions({ customHotkeys })` on the returned store; providers apply a changed `customHotkeys` prop themselves. `undefined` leaves custom hotkeys unchanged while data loads; `null` clears them, such as on sign-out.
+## Mounted commands and the app hotkey catalog
 
-## Pitfalls
+- **Mounted commands.** Give registrations a `meta.name`. A palette can offer suspended commands while its exclusive scope is open. Filter out disabled entries, then group alternates by `alternateOf ?? id`. Names can repeat. Call the registration view's `trigger()` to check availability and update trigger counts.
+- **App-wide lists and rebinding.** Declare one `defineAppHotkeys` catalog with stable IDs, defaults and labels. Include unmounted pages. The catalog has no callbacks. Register each app hotkey object where its action lives. Passing just `.hotkey` loses rebinding and app list status.
 
-- **Register the app hotkey, not its value.** Pass `appHotkeys['doc.save']`. Passing `.hotkey` registers the declared default, so the user's rebinding never applies, and the list reports the shortcut as `'inactive'`.
-- **Save what `onCustomHotkeysChange` receives.** It holds only the shortcuts the user changed, so users still get new defaults. Saving every effective hotkey freezes today's defaults into their data.
-- **Ids are a storage contract.** Saved data is keyed by id, and unknown ids are silently dropped, so renaming an id discards users' customizations.
-- **`setCustomHotkey` returns conflicts and changes nothing when there are any.** Check the result before reporting success, or reject the key press earlier by calling `findConflicts` in the recorder's `validate`. It also refuses a value that isn't a valid hotkey, such as `''`, and warns in development. Pass `null` to unbind.
-- **Declare scopes on app hotkeys that share keys.** An app hotkey without a scope, or in `'global'`, conflicts with every other app hotkey on the same keys, so rebinding is rejected.
-- **Conflict checks need the recorder's `context`.** Two hotkeys can be written differently and fire for the same key press, such as `Shift+[Slash]` recorded by code and a declared `?`. `findConflicts(id, hotkey, context)` and `setCustomHotkey(id, hotkey, context)` check with the key press when they get the `context` that `validate` and `onRecord` receive. Without it, they only compare how the hotkeys are written.
-- **Rename a shared hotkey per page with call-site `meta`.** One declared `list.focus-search` can register as `{ meta: { name: 'Search tables' } }` on one page and `'Search roles'` on another. It merges over the declared meta for that registration, so registration lists and palettes show the page's name, while the settings row keeps the declared one. Don't declare a copy per page.
-- **A command palette runs registrations, not declarations.** App hotkeys hold no callback. List the views from the adapter's registrations list and call `view.trigger()` on the one picked; it runs the callback the mounted component registered. It checks only `enabled`, so it still runs while the palette's exclusive scope suspends the hotkey.
-- **Split a large catalog with nested `defineAppHotkeys` calls, not `satisfies`.** Each feature file calls `defineAppHotkeys`, and one module spreads the results into the object it registers and provides. Each call type-checks its own entries, and spread-in entries keep their id and default kind. `as const satisfies Record<string, AppHotkeyInput>` skips the kind-specific option check until the final call. A later spread replaces an entry with the same id silently, so keep ids unique across files.
-- **A cheat sheet dialog usually gets an exclusive scope.** Register the hotkey that opened it inside the dialog too, so the same keys close it.
+Augment `Register.appHotkeys` with `typeof appHotkeys` in the adapter module for typed IDs. For large catalogs, spread feature-level `defineAppHotkeys` results into the root declaration. Duplicate IDs overwrite earlier entries.
 
-When building the "press a new shortcut" control, read [recording](./references/recording.md).
+## Saving and restoring custom shortcuts
+
+Persist the complete `onCustomHotkeysChange` snapshot by replacing the saved overrides. Merging resurrects resets. Storing effective defaults freezes them. Renaming IDs loses saved preferences.
+
+Restore overrides through `customHotkeys`. During loading, `undefined` leaves existing values alone. Pass `null` to clear them on sign-out. With `provideAppHotkeys` update the returned store via `setOptions`.
+
+A custom chord or sequence replaces all platform defaults and alternates for that action. Use `resolveHotkeys` to inspect platform-specific bindings.
+
+## Shortcut recording and conflict detection
+
+Read [Recording a shortcut](./references/recording.md) for capture, validation and retry.
+
+- Forward the recorder's `context` to both `findConflicts(id, hotkey, context)` and `setCustomHotkey(id, hotkey, context)`. A physical binding and a character can match the same press.
+- Inspect returned conflicts before showing success. Invalid strings may return an empty array without changing anything. Use `null` to unbind.
+- Declare scopes for actions that reuse keys in independent contexts. Global or unscoped bindings conflict across scopes. Test the whole catalog with `findAppHotkeyConflicts` to cover all platforms.

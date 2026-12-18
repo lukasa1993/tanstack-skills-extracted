@@ -1,6 +1,6 @@
 # Ai Code Mode — Common Mistakes
 
-[Guide and prerequisites](./tanstack-ai-code-mode-e0b454df.md) · Published skill · `@tanstack/ai-code-mode@1.2.0`.
+[Guide and prerequisites](./tanstack-ai-code-mode-e0b454df.md) · Published skill · `@tanstack/ai-code-mode@1.2.3`.
 
 ## Common Mistakes
 
@@ -84,7 +84,7 @@ Source: ai-code-mode source (default timeout in CodeModeToolConfig)
 
 ### HIGH: Using Node isolated-vm driver without checking platform compatibility
 
-`isolated-vm` requires native module compilation. An incompatible build (wrong Node.js version, missing build tools) causes segfaults that no JS error handling can catch. The driver runs a subprocess probe by default. Never set `skipProbe: true` unless you have independently verified compatibility. Use `probeIsolatedVm()` to check before creating the driver.
+`isolated-vm` is a native addon. It ships prebuilt binaries for common platforms and compiles from source elsewhere. An incompatible build (wrong Node.js version, missing build tools) causes segfaults that no JS error handling can catch. The driver runs a subprocess probe by default. Never set `skipProbe: true` unless you have independently verified compatibility. Use `probeIsolatedVm()` to check before creating the driver.
 
 ```typescript
 import {

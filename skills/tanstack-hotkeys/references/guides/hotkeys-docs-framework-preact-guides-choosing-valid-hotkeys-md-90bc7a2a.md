@@ -1,0 +1,34 @@
+# Choosing Valid Hotkeys
+
+<a id="source-hotkeys-docs-framework-preact-guides-choosing-valid-hotkeys-md"></a>
+
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+
+[Topic index](../framework-preact.md) · [Source provenance](../SOURCES.md)
+
+## Choose a section
+
+Read the overview or setup when it is a prerequisite, then the section needed for the task.
+
+- [Overview](./hotkeys-docs-framework-preact-guides-choosing-valid-hotkeys-md-90bc7a2a--overview.md) — 1 KiB
+- [Quick rules for reliable shortcuts](./hotkeys-docs-framework-preact-guides-choosing-valid-hotkeys-md-90bc7a2a--quick-rules-for-reliable-shortcuts.md) — 2 KiB
+- [Shortcuts the browser or OS takes first](./hotkeys-docs-framework-preact-guides-choosing-valid-hotkeys-md-90bc7a2a--shortcuts-the-browser-or-os-takes-first.md) — 4 KiB
+- [Why `Shift+/` is a type error](./hotkeys-docs-framework-preact-guides-choosing-valid-hotkeys-md-90bc7a2a--why-shift-is-a-type-error.md) — 3 KiB
+- [Why `Mod` with a symbol misses some Macs](./hotkeys-docs-framework-preact-guides-choosing-valid-hotkeys-md-90bc7a2a--why-mod-with-a-symbol-misses-some-macs.md) — 2 KiB
+- [Physical codes name a physical key, not a character](./hotkeys-docs-framework-preact-guides-choosing-valid-hotkeys-md-90bc7a2a--physical-codes-name-a-physical-key-not-a-character.md) — 2 KiB
+- [Let users choose their own shortcuts](./hotkeys-docs-framework-preact-guides-choosing-valid-hotkeys-md-90bc7a2a--let-users-choose-their-own-shortcuts.md) — 2 KiB
+- [Appendix: Migrating existing `Shift+symbol` strings](./hotkeys-docs-framework-preact-guides-choosing-valid-hotkeys-md-90bc7a2a--appendix-migrating-existing-shift-symbol-strings.md) — 3 KiB
+
+<!-- Original source anchors retained for inbound links. -->
+<a id="quick-rules-for-reliable-shortcuts"></a>
+<a id="shortcuts-the-browser-or-os-takes-first"></a>
+<a id="browser-tab-shortcuts"></a>
+<a id="operating-system-shortcuts"></a>
+<a id="combinations-that-cannot-fire-on-some-layouts"></a>
+<a id="why-shift-is-a-type-error"></a>
+<a id="why-letters-and-digits-keep-shift"></a>
+<a id="what-can-follow-shift"></a>
+<a id="why-mod-with-a-symbol-misses-some-macs"></a>
+<a id="physical-codes-name-a-physical-key-not-a-character"></a>
+<a id="let-users-choose-their-own-shortcuts"></a>
+<a id="appendix-migrating-existing-shiftsymbol-strings"></a>

@@ -2,22 +2,20 @@
 
 <a id="source-hotkeys-docs-framework-alpine-guides-cheat-sheet-ui-helpers-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-alpine.md) · [Source provenance](../SOURCES.md)
 
-A cheat sheet lists the shortcuts users can press. Build it from the same hotkeys that handle the key presses, and it stays correct when a hotkey changes. The helpers in this guide are optional, and each works on its own, so use only the ones your UI needs.
+Hand-maintained shortcut tables almost always drift out of sync with real handlers. Instead, build cheat sheets and command palettes directly from the hotkeys TanStack Hotkeys already tracks, formatted with `createFormatForDisplay` (see [Formatting & Display](./hotkeys-docs-framework-alpine-guides-formatting-display-md-c1379339.md#source-hotkeys-docs-framework-alpine-guides-formatting-display-md)).
 
-TanStack Hotkeys gives you two lists to build from, both created on an owner from `createHotkeysScope`:
+Two helpers on an owner from `createHotkeysScope` cover the two common setups:
 
-- `createHotkeyRegistrations` returns the hotkeys registered right now, in its `hotkeys` property. It works with plain `createHotkey` and `createHotkeys`, but it only knows about owners that exist.
-- `createAppHotkeyList` returns every [app hotkey](./hotkeys-docs-framework-alpine-guides-app-hotkeys-md-06d36fd9.md#source-hotkeys-docs-framework-alpine-guides-app-hotkeys-md) you declared, in its `value` property, including hotkeys on pages that haven't rendered, with the status of each.
+- **`createHotkeyRegistrations()`** returns currently mounted registrations (in `.hotkeys`) from `createHotkey` and `createHotkeys`. Use it for smaller apps, context-sensitive help lists, and command palettes that run active actions.
+- **`createAppHotkeyList()`** returns every declared [App (Global) Hotkey](./hotkeys-docs-framework-alpine-guides-app-hotkeys-md-06d36fd9.md#source-hotkeys-docs-framework-alpine-guides-app-hotkeys-md) (in `.value`), including shortcuts on views that have not mounted yet. Use it for app-wide cheat sheets and settings screens.
 
-Start with registrations. Switch to app hotkeys when the cheat sheet should list shortcuts from the whole app, or when users can change them. Label each hotkey with `createFormatForDisplay`, covered in [Formatting & Display](./hotkeys-docs-framework-alpine-guides-formatting-display-md-c1379339.md#source-hotkeys-docs-framework-alpine-guides-formatting-display-md).
+## Add display metadata with `meta`
 
-## Name your hotkeys
-
-A cheat sheet needs a name for each hotkey. Pass one in `meta`, with an optional description and group:
+Attach `meta` (`name`, plus optional `description` and `group`) to shortcuts you want to display:
 
 ```ts
 this.hotkeys.createHotkeys([
@@ -39,11 +37,13 @@ this.hotkeys.createHotkeys([
 ])
 ```
 
-`meta` doesn't change how a hotkey behaves. Devtools show it too.
+`meta` has no effect on key matching. Keep its fields primitive (`string`, `number`, `boolean`) so cheat sheets update cleanly whenever a label changes.
 
-`meta` is typed as `HotkeyMeta`. To add fields of your own, such as an icon, extend it with declaration merging:
+To add custom fields such as `icon`, augment `HotkeyMeta`:
 
 ```ts
+export {} // Makes this file a module, so it extends the package instead of replacing it
+
 declare module '@tanstack/alpine-hotkeys' {
   interface HotkeyMeta {
     icon?: string
@@ -51,14 +51,9 @@ declare module '@tanstack/alpine-hotkeys' {
 }
 ```
 
-Write `meta` inline without memoizing it. TanStack Hotkeys compares its primitive fields (`string`, `number`, and `boolean`) to decide when cheat sheet lists re-render.
-
-> [!NOTE]
-> Don't edit a `meta` object you already passed. Non-primitive fields, such as arrays, nested objects, elements, or functions, update without re-rendering lists on their own. To show a changed one, also change a primitive field, such as `name` or a version key.
-
 ## List the hotkeys on screen
 
-`createHotkeyRegistrations` returns every registered hotkey, and updates when hotkeys register, unregister, or change. Show the ones with a name:
+`createHotkeyRegistrations()` subscribes to mounted registrations and updates automatically as components mount, unmount, or change scopes:
 
 ```ts
 import Alpine from 'alpinejs'
@@ -94,27 +89,34 @@ Alpine.data('shortcutList', () => {
 </dl>
 ```
 
-Filtering by name leaves out hotkeys you didn't mean to list, such as a dialog's `Escape`. Filtering by `status` leaves only the hotkeys that are on right now.
+Filtering by `meta?.name` leaves out unnamed helper shortcuts like a dialog's `Escape`. Each registration's `status` tells you whether it can currently fire:
 
-`status` is `'active'` when the hotkey is enabled and nothing suspends it, `'suspended'` when its [scope](./hotkeys-docs-framework-alpine-guides-hotkey-manager-md-37a873d6.md#source-hotkeys-docs-framework-alpine-guides-hotkey-manager-md) is inactive or suspended by an exclusive scope or it is a document-level character key shortcut while [character keys are suspended](./hotkeys-docs-framework-alpine-guides-accessibility-md-5823d5ab.md#source-hotkeys-docs-framework-alpine-guides-accessibility-md), and `'disabled'` when `enabled` is `false`, or its getter returned `false` when the list last updated. `createHotkeyRegistrations` updates when scopes change, so the list stays current.
+- **`'active'`:** enabled and nothing suspends it.
+- **`'suspended'`:** enabled, but its [scope](./hotkeys-docs-framework-alpine-guides-hotkey-manager-md-37a873d6.md#source-hotkeys-docs-framework-alpine-guides-hotkey-manager-md) is inactive/suspended or [character keys are suspended](./hotkeys-docs-framework-alpine-guides-accessibility-md-5823d5ab.md#source-hotkeys-docs-framework-alpine-guides-accessibility-md).
+- **`'disabled'`:** `enabled` is `false`.
 
-Each registration view has an `id`, the `hotkey`, a `status`, its `options` (including `meta`, `enabled`, and `scope`), its `target`, a `triggerCount`, and [`trigger()`](./hotkeys-docs-framework-alpine-guides-cheat-sheet-ui-helpers-md-c2bc3613.md#run-hotkeys-from-a-command-palette). Narrow with `kind`: chord views add `parsedChord`, and sequence views add `parsedSequence` and `matchedStepCount`, the number of steps the user has pressed so far. [Show sequences in your UI](./hotkeys-docs-framework-alpine-guides-sequences-md-037f4bfb.md#source-hotkeys-docs-framework-alpine-guides-sequences-md) uses it to show which keys the user has pressed.
+Each entry also includes `id`, `hotkey`, `options`, `target`, `triggerCount`, `trigger()`, and (for platform-object registrations) `platformHotkeys`. Chord entries (`kind === 'chord'`) add `parsedChord`; sequence entries (`kind === 'sequence'`) add `parsedSequence` and `matchedStepCount`.
 
-A hotkey that several components register, such as one per list row, appears once for each registration.
+### Deduplicating alternates in a list
 
-Registrations exist only while their owners exist, so this list can't show shortcuts from other pages. To list those, declare them as app hotkeys.
+When a hotkey declares [alternates](./hotkeys-docs-framework-alpine-guides-hotkeys-md-baac02c3.md#source-hotkeys-docs-framework-alpine-guides-hotkeys-md), each active binding registers as its own entry, and every alternate entry sets `alternateOf` to the primary entry's `id`. To display one row per action, filter first and keep the first entry per `alternateOf ?? id` group:
 
-## Run hotkeys from a command palette
+```ts
+const seen = new Set<string>()
+const active = registrations.hotkeys.filter((reg) => reg.status === 'active')
+const unique = active.filter((reg) => {
+  const groupId = reg.alternateOf ?? reg.id
+  if (seen.has(groupId)) return false
+  seen.add(groupId)
+  return true
+})
+```
 
-Each entry has `trigger()`, which runs the registered callback without a key press, so a command palette can list the mounted hotkeys and run the one a user picks. The callback gets the same context as a key press, and a `keydown` event for the hotkey (a `keyup` for a hotkey registered with `eventType: 'keyup'`) that is never dispatched, so its `target` is `null`. Pass your own event, such as `trigger(event)`, to use that one instead.
-
-`trigger()` checks only `enabled` and returns whether the callback ran. It runs a hotkey whose scope is suspended, because a palette usually owns the keyboard while it is open, and it doesn't apply `preventDefault` or `stopPropagation` to the event. It counts toward `triggerCount` and ends a sequence's attempt in progress.
-
-Filter the palette's list with `status !== 'disabled'`, not `status === 'active'`: a palette that opens its own exclusive scope suspends the other hotkeys, and `trigger()` still runs them. A hotkey with an `enabled` getter shows the status from the list's last update, so the palette can hide a command whose getter has since turned true.
+Filtering by `status` before deduplicating ensures an active alternate still appears if the primary binding is suspended.
 
 ## List every app hotkey
 
-`createAppHotkeyList` returns every app hotkey in declaration order, whether or not anything has registered it. Each item has the `appHotkey`, with its current `hotkey` and its `meta`, plus a `status` and `isCustom`, which is `true` when the user changed the hotkey:
+`createAppHotkeyList()` returns every declared [App (Global) Hotkey](./hotkeys-docs-framework-alpine-guides-app-hotkeys-md-06d36fd9.md#source-hotkeys-docs-framework-alpine-guides-app-hotkeys-md) in declaration order, even when nothing has mounted it yet, deduplicated to one item per ID:
 
 ```ts
 Alpine.data('cheatSheet', () => {
@@ -139,7 +141,9 @@ Alpine.data('cheatSheet', () => {
   <template x-for="item in items" :key="item.appHotkey.id">
     <li :data-status="item.status">
       <span x-text="item.appHotkey.meta?.name"></span>:
-      <span x-text="item.appHotkey.hotkey ? formatForDisplay(item.appHotkey.hotkey) : 'Unassigned'"></span>
+      <span
+        x-text="(item.appHotkey.hotkey && formatForDisplay(item.appHotkey.hotkey)) || 'Unassigned'"
+      ></span>
       <span x-show="item.isCustom">(custom)</span>
     </li>
   </template>
@@ -148,27 +152,25 @@ Alpine.data('cheatSheet', () => {
 
 | Status | Meaning |
 | --- | --- |
-| `'active'` | At least one registration reports `'active'` |
-| `'suspended'` | Has an enabled registration, but none can fire: its scope is inactive, or character keys are suspended |
+| `'active'` | At least one registration is `'active'` |
+| `'suspended'` | Enabled registrations exist, but none can fire (scope or character keys suspended) |
 | `'disabled'` | Registered, but every registration has `enabled: false` |
-| `'inactive'` | Has a hotkey, but nothing has registered it |
-| `'unbound'` | No hotkey assigned |
+| `'inactive'` | Has a hotkey assigned, but no component has mounted it yet |
+| `'unbound'` | No hotkey assigned (`null`), or none for the current platform |
 
-`createAppHotkeyList` needs app hotkeys published with `provideAppHotkeys`. An app hotkey that many components register appears once, and its `registrations` array holds each live registration.
-
-To also list hotkeys that aren't app hotkeys, combine both lists. Registrations of app hotkeys have `options.appHotkeyId` set, so skip those:
+`createAppHotkeyList()` reads declarations published with `provideAppHotkeys`. If your app mixes declared app hotkeys with local component hotkeys, combine both lists by filtering out registrations that already have an `appHotkeyId`:
 
 ```ts
-get undeclared() {
+get localOnly() {
   return registrations.hotkeys.filter(
     (reg) => reg.options.appHotkeyId === undefined && reg.options.meta?.name,
   )
 },
 ```
 
-## Group the list
+### Group the list by section
 
-Group rows by `meta.group`:
+Group items by `meta.group` for scannable cheat sheet sections:
 
 ```ts
 get groups() {
@@ -193,11 +195,11 @@ get groups() {
 </template>
 ```
 
-To show keycaps, pass `parts: true` to the function from `createFormatForDisplay` and render each part in its own `<kbd>`. See [Render individual keycaps](./hotkeys-docs-framework-alpine-guides-formatting-display-md-c1379339.md#source-hotkeys-docs-framework-alpine-guides-formatting-display-md).
+For individual keycap styling, pass `parts: true` to `formatForDisplay`. On RTL pages, add `dir="ltr"` to `<kbd>` or the keycap wrapper (see [Keep labels in order on right-to-left pages](./hotkeys-docs-framework-alpine-guides-formatting-display-md-c1379339.md#source-hotkeys-docs-framework-alpine-guides-formatting-display-md)).
 
-## Open the cheat sheet with a hotkey
+## Open a cheat sheet with a hotkey
 
-Register a hotkey that opens the cheat sheet, and give the cheat sheet an exclusive scope. While it's open, the page's hotkeys pause, so a user who presses a shortcut while reading about it doesn't run it behind the dialog:
+Activate an `exclusive` scope while your cheat sheet dialog is open so pressing shortcuts while browsing the list does not trigger actions behind the modal:
 
 ```ts
 import Alpine from 'alpinejs'
@@ -217,11 +219,14 @@ Alpine.data('app', () => ({
       () => appHotkeys.value['help.shortcuts'],
       () => this.open(),
     )
-    this.hotkeys.createHotkeys(() => [
-      { hotkey: 'Escape', callback: () => this.close() },
-      // The page's registration pauses while the cheat sheet is open, so close from here
-      { hotkey: appHotkeys.value['help.shortcuts'], callback: () => this.close() },
-    ], { scope: 'cheat-sheet' })
+    this.hotkeys.createHotkeys(
+      () => [
+        { hotkey: 'Escape', callback: () => this.close() },
+        // Register the toggle inside too because exclusive suspends outer hotkeys
+        { hotkey: appHotkeys.value['help.shortcuts'], callback: () => this.close() },
+      ],
+      { scope: 'cheat-sheet' },
+    )
   },
   open() {
     this.isOpen = true
@@ -249,10 +254,73 @@ Alpine.data('app', () => ({
 </div>
 ```
 
-- The hotkey that opened the cheat sheet pauses with the rest of the page, so register it in the cheat sheet's scope too, as above, to close the cheat sheet with the same keys.
-- `createAppHotkeyList` still lists every app hotkey. While the cheat sheet is open, the ones registered outside it report `'suspended'`, because they can't fire until it closes.
-- To keep the page's hotkeys working while the cheat sheet is open, leave out `exclusive`. The cheat sheet's own hotkeys still win, because its scope activated most recently. See [Activate a scope](./hotkeys-docs-framework-alpine-guides-hotkey-manager-md-37a873d6.md#source-hotkeys-docs-framework-alpine-guides-hotkey-manager-md).
+While the dialog is open, `createAppHotkeyList()` still lists every shortcut (marking background ones as `'suspended'`). If you bind `?` to open your cheat sheet, remember WCAG 2.1.4 requires a way to turn off or remap single-key shortcuts (see [Accessibility](./hotkeys-docs-framework-alpine-guides-accessibility-md-5823d5ab.md#source-hotkeys-docs-framework-alpine-guides-accessibility-md)).
 
-`?` is a common key for opening a cheat sheet. It's a single-key shortcut, so users need a way to turn it off or remap it. See [Single-key shortcuts need an off switch](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md).
+### Show every shortcut on the page
 
-The [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/alpine/kitchen-sink) has a shortcut list built from live registrations.
+While a cheat sheet is open, the page behind it can show its shortcuts too, next to the buttons they belong to. Set the [hint mode](./hotkeys-docs-framework-alpine-guides-hotkey-hints-md-91910f46.md#source-hotkeys-docs-framework-alpine-guides-hotkey-hints-md) to `'all'` while the dialog is open, and put the earlier mode back when it closes:
+
+```ts
+Alpine.data('app', () => {
+  const hotkeys = createHotkeysScope()
+  const hintMode = hotkeys.createHotkeyHintMode()
+  let previousMode = hintMode.value
+
+  return {
+    isOpen: false,
+    open() {
+      this.isOpen = true
+      previousMode = hintMode.value
+      hintMode.value = 'all'
+    },
+    close() {
+      this.isOpen = false
+      hintMode.value = previousMode
+    },
+    destroy() {
+      if (this.isOpen) this.close()
+      hotkeys.destroy()
+    },
+  }
+})
+```
+
+`'all'` shows every `createHotkeyHint` on the page, including hotkeys that the exclusive scope suspends.
+
+## Build a command palette with `trigger()`
+
+Every entry from `createHotkeyRegistrations()` includes a `trigger()` method that runs its registered callback programmatically without a keypress. That lets you build a command palette directly from your mounted hotkeys:
+
+```ts
+Alpine.data('paletteCommands', () => {
+  const hotkeys = createHotkeysScope()
+  const registrations = hotkeys.createHotkeyRegistrations()
+
+  return {
+    get commands() {
+      return registrations.hotkeys.filter(
+        (reg) => reg.options.meta?.name && reg.status !== 'disabled',
+      )
+    },
+    destroy() {
+      hotkeys.destroy()
+    },
+  }
+})
+```
+
+```html
+<ul x-data="paletteCommands">
+  <template x-for="reg in commands" :key="reg.id">
+    <li>
+      <button type="button" @click="reg.trigger()" x-text="reg.options.meta.name"></button>
+    </li>
+  </template>
+</ul>
+```
+
+Notice the filter uses `status !== 'disabled'` instead of `status === 'active'`. A command palette usually opens in its own `exclusive` scope, which marks page hotkeys as `'suspended'`. `trigger()` checks only `enabled` so suspended page actions can still run when chosen from the palette, returns whether the callback ran, increments `triggerCount`, and, for a sequence, ends its attempt in progress.
+
+By default, `trigger()` passes a synthetic `KeyboardEvent` (with `target: null`) and does not call `preventDefault` or `stopPropagation`. Pass your own event (`reg.trigger(event)`) if your callback inspects it.
+
+See the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/alpine/kitchen-sink) for a complete shortcut list with live statuses.

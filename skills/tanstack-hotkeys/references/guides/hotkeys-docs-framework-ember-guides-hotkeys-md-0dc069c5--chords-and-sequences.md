@@ -1,20 +1,17 @@
 # Hotkeys — Chords and sequences
 
-[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Chords and sequences
 
-A hotkey is one of these kinds:
+Every hotkey is either a single chord or a multi-step sequence:
 
-- A **chord** is keys pressed together, such as `'Mod+S'`, or a single key, such as `'Escape'`.
-- A **sequence** is chords pressed one after another, such as `['G', 'H']`. Write it as an array of chords. In a template, build the array with the `array` helper from `@ember/helper`.
+- **Chord:** keys pressed together (`'Mod+S'`) or a single key (`'Escape'`).
+- **Sequence:** chords pressed one after another (`['G', 'H']`), written as an array. In a template, build the array with the `array` helper from `@ember/helper`.
 
 ```hbs
-{{! Mod and K together }}
-{{useHotkey 'Mod+K' this.openSearch}}
-
-{{! G, then H }}
-{{useHotkey (array 'G' 'H') this.goHome}}
+{{useHotkey 'Mod+K' this.openSearch}} {{! Mod and K together }}
+{{useHotkey (array 'G' 'H') this.goHome}} {{! G, then H }}
 ```
 
-Every helper, modifier, and option in this guide accepts both kinds, and most examples use chords. [Sequences](./hotkeys-docs-framework-ember-guides-sequences-md-0637d856.md#source-hotkeys-docs-framework-ember-guides-sequences-md) covers how sequences match, the time allowed between steps, and sequences that start with the same chord.
+Every helper, modifier, and option in this guide works with both. For sequence-specific behavior such as timeouts and shared prefixes, see [Sequences](./hotkeys-docs-framework-ember-guides-sequences-md-0637d856.md#source-hotkeys-docs-framework-ember-guides-sequences-md).

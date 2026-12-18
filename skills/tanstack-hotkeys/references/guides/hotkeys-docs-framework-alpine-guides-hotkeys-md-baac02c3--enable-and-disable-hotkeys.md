@@ -1,33 +1,12 @@
 # Hotkeys — Enable and disable hotkeys
 
-[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-hotkeys-md-baac02c3.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-hotkeys-md-baac02c3.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Enable and disable hotkeys
 
-A hotkey is on from the component's `init()` until its `destroy()` destroys the owner. Most hotkeys need no other on and off logic, so put each one in the component it belongs to:
+When a shortcut belongs to conditional UI like a dialog inside `<template x-if="isOpen">`, put the hotkey inside that component's `init()` and clean up in `destroy()` so mounting and unmounting handle registration automatically.
 
-```ts
-Alpine.data('settingsDialog', () => ({
-  hotkeys: createHotkeysScope(),
-  init() {
-    // Registered only while the dialog exists
-    this.hotkeys.createHotkey('Escape', () => this.$dispatch('close'))
-  },
-  destroy() {
-    this.hotkeys.destroy()
-  },
-}))
-```
-
-`enabled` also takes a function, read each time a key is pressed, for state that lives outside your framework, such as `enabled: () => editor.hasFocus()`. A `keydown` hotkey whose function turns true during a key press doesn't fire on that press, as with `enabled: true` set then; a `keyup` chord still fires on that press's release, to end a mode. A function that throws counts as `false`. Lists that show `status`, such as a cheat sheet, show the function's result as of their last update. Keep the function cheap, because it runs on every key press.
-
-```html
-<template x-if="isOpen">
-  <div x-data="settingsDialog" role="dialog" @close="isOpen = false">...</div>
-</template>
-```
-
-For a condition that doesn't match a component, pass `enabled` from a getter:
+When the component stays mounted and the shortcut depends on state, pass `enabled` from an options getter:
 
 ```ts
 this.hotkeys.createHotkey('Mod+S', () => save(), () => ({
@@ -35,7 +14,23 @@ this.hotkeys.createHotkey('Mod+S', () => save(), () => ({
 }))
 ```
 
-A disabled hotkey stays registered, and changing `enabled` doesn't register it again. While disabled, it ignores key presses, so pressing `Mod+S` opens the browser's Save dialog. To keep the dialog closed, set `preventDefault: 'always'`:
+Toggling `enabled` keeps the hotkey registered and visible in devtools without tearing down listeners.
+
+### Reading external state with an `enabled` getter
+
+If the condition lives outside Alpine (such as an imperative editor instance), `enabled` also accepts a function that runs on each keypress:
+
+```ts
+this.hotkeys.createHotkey('Mod+B', () => editor.toggleBold(), {
+  enabled: () => editor.hasFocus(),
+})
+```
+
+Keep getters cheap since they run on every keypress. A getter that throws is treated as `false`. If a getter flips from `false` to `true` during a keypress, a `keydown` hotkey skips that press (while a `keyup` chord still fires on release). Note that UI lists showing `status` reflect the getter's result from their last update.
+
+### Blocking browser defaults while disabled
+
+While a hotkey is disabled or its scope is suspended, it hands the key back to the browser by default, so pressing `Mod+S` opens the browser's Save Page dialog. Set `preventDefault: 'always'` to keep blocking the browser action even while disabled:
 
 ```ts
 this.hotkeys.createHotkey('Mod+S', () => save(), () => ({
@@ -44,11 +39,7 @@ this.hotkeys.createHotkey('Mod+S', () => save(), () => ({
 }))
 ```
 
-With `'always'`, a hotkey that can't fire, because it's disabled or its scope is inactive or suspended, still prevents the browser's action. It doesn't stop propagation, and when another hotkey handles the key, that hotkey's options apply instead. Sequences treat `'always'` as `true`. To apply it to every hotkey, set it in the default options. We recommend it for most hotkeys, but not for hotkeys you turn off to hand the key back to the browser, such as `Mod+C` or `Tab`. See [Hotkeys that can't fire leave the key alone](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md).
-
-`enabled` works the same way for sequences. A disabled sequence ignores its steps.
+Avoid `'always'` on clipboard/editing chords (`Mod+C`, `Mod+Z`), single-key accessibility shortcuts, and `Tab`. See [Hotkeys that cannot fire leave the key alone](./hotkeys-docs-guides-inputs-and-browser-defaults-md-3a8c8c9b.md#source-hotkeys-docs-guides-inputs-and-browser-defaults-md).
 
 > [!NOTE]
-> Single-key hotkeys, such as `K`, need a setting that lets users turn them off. Pass that setting as `enabled`. See [Single-key shortcuts need an off switch](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md).
-
-When a group of hotkeys turns on and off together, put them in a scope instead of passing `enabled` to each one. A scope can turn off the hotkeys in a tab panel that stays in the page, or suspend the rest of the page while a dialog is open. See [Add defaults and scopes](./hotkeys-docs-framework-alpine-quick-start-md-3845b066.md#source-hotkeys-docs-framework-alpine-quick-start-md).
+> To toggle a group of shortcuts together, use [scopes](./hotkeys-docs-framework-alpine-guides-hotkey-manager-md-37a873d6.md#source-hotkeys-docs-framework-alpine-guides-hotkey-manager-md) instead of threading `enabled` through every registration. For single-key shortcuts like `K`, remember WCAG 2.1.4 requires a way to disable or remap them (see [Accessibility](./hotkeys-docs-framework-alpine-guides-accessibility-md-5823d5ab.md#source-hotkeys-docs-framework-alpine-guides-accessibility-md)).

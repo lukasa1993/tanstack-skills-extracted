@@ -1,12 +1,12 @@
 # Custom Hotkey Recording — Build a shortcut settings screen
 
-[Guide and prerequisites](./hotkeys-docs-framework-react-guides-custom-hotkey-recording-md-376391c6.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-react-guides-custom-hotkey-recording-md-376391c6.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Build a shortcut settings screen
 
-For app-wide settings, pair [App Hotkeys](./hotkeys-docs-framework-react-guides-app-hotkeys-md-211e92b7.md#source-hotkeys-docs-framework-react-guides-app-hotkeys-md) with `setCustomHotkey` so cheat sheets, persistence, and unmounted-route conflict checks stay unified.
+For app-wide settings screens that persist overrides to `localStorage` or a backend and check conflicts across unmounted routes, pair `useHotkeyRecorder` with [Custom (User) Hotkeys](./hotkeys-docs-framework-react-guides-custom-hotkeys-md-0035b1a7.md#source-hotkeys-docs-framework-react-guides-custom-hotkeys-md).
 
-For local shortcuts inside a single component, React state is enough:
+For shortcuts that live in one component and are not saved, React state is enough:
 
 ```tsx
 import { useState } from 'react'
@@ -38,7 +38,6 @@ function ShortcutSettings() {
     onCancel: () => setEditing(null),
   })
 
-  // Register each action with its current hotkey
   useHotkeys(
     Object.entries(shortcuts).map(([action, hotkey]) => ({
       hotkey,

@@ -7,7 +7,7 @@ metadata:
   tanstack-library: "tanstack-ai"
   tanstack-library-version: "0.2.5"
   tanstack-package: "@tanstack/ai-mcp"
-  tanstack-package-version: "1.3.3"
+  tanstack-package-version: "1.5.0"
   tanstack-source-skill: "ai-mcp"
   tanstack-sources: "[\"TanStack/ai:docs/tools/mcp.md\",\"TanStack/ai:docs/tools/mcp-events.md\",\"TanStack/ai:packages/ai-mcp/src/client.ts\",\"TanStack/ai:packages/ai-mcp/src/pool.ts\",\"TanStack/ai:packages/ai-mcp/src/resources.ts\",\"TanStack/ai:packages/ai-mcp/src/transport.ts\",\"TanStack/ai:packages/ai-mcp/src/server/create-server.ts\",\"TanStack/ai:packages/ai-mcp/src/server/stdio.ts\",\"TanStack/ai:packages/ai-mcp/src/harness-plugin.ts\",\"TanStack/ai:packages/ai-mcp/src/events/index.ts\"]"
   tanstack-type: "sub-skill"
@@ -134,6 +134,8 @@ A template resource can take `list(ctx)`, which returns `{ resources }` for `res
 A tool reads its hooks on `ctx.context`.
 Give `.server()` the type `MCPToolContext` from `@tanstack/ai-mcp/server`.
 Then `ctx.context.requestInput` and `ctx.context.sample` type-check.
+A tool reads the `_meta` of its `tools/call` request as `ctx.meta` (no context generic needed), on HTTP, on stdio, and with `createMCPClient({ server })`.
+The client sends it with `callTool(name, args, { meta })`.
 On spec 2026, `ctx.context.requestInput` throws, and the handler returns `input_required`.
 The client runs the tool again with the answer.
 Code before `requestInput` runs on each call, so it can run more than once.
@@ -971,7 +973,17 @@ const client = await createMCPClient({
   transport: { type: 'http', url: 'https://mcp.example.com/mcp' },
 })
 const resource = await client.readResource('file:///project/README.md')
-const parts = resource.contents.map(mcpResourceToContentPart)
+const parts = resource.contents.flatMap((block) => {
+  const part = mcpResourceToContentPart(block)
+  if (
+    part.type === 'text' ||
+    part.type === 'image' ||
+    part.type === 'document'
+  ) {
+    return [part]
+  }
+  return []
+})
 
 const stream = chat({
   adapter: openaiText('gpt-5.5'),

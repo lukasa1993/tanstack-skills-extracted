@@ -1,6 +1,6 @@
 # App hotkeys in Lit
 
-The `@tanstack/hotkeys#app-hotkeys` skill owns the rules. This is the Lit wiring.
+For conflict and persistence rules see `@tanstack/hotkeys#app-hotkeys`.
 
 ```ts
 // app-hotkeys.ts
@@ -63,7 +63,7 @@ export class ShortcutRow extends LitElement {
     const { meta, hotkey } = this.app.appHotkeys[this.hotkeyId]
     return html`
       ${meta?.name}:
-      ${hotkey ? this.formatForDisplay.format(hotkey) : 'Unassigned'}
+      ${(hotkey && this.formatForDisplay.format(hotkey)) || 'Unassigned'}
       <button @click=${() => this.recorder.startRecording()}>Change</button>
       <button @click=${() => this.app.resetCustomHotkey(this.hotkeyId)}>
         Reset

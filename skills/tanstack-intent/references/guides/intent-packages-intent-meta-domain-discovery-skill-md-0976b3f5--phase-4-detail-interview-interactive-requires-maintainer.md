@@ -1,6 +1,6 @@
 # SKILL — Phase 4 — Detail interview (interactive — requires maintainer)
 
-[Guide and prerequisites](./intent-packages-intent-meta-domain-discovery-skill-md-0976b3f5.md) · Release-matched documentation · `@tanstack/intent@0.5.6`.
+[Guide and prerequisites](./intent-packages-intent-meta-domain-discovery-skill-md-0976b3f5.md) · Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 ## Phase 4 — Detail interview (interactive — requires maintainer)
 
@@ -49,7 +49,7 @@ Adapt from this bank of gap-targeted question templates:
 
 ### 4c — AI-agent-specific failure modes (2–4 questions)
 
-These target mistakes that AI coding agents make but human developers typically don't. Agent-specific failures are often the highest-value findings — in testing, maintainer answers to these questions produced the most critical failure modes.
+These target mistakes that AI coding agents make but human developers typically don't. Agent-specific failures are often the highest-value findings.
 
 - "What mistakes would an AI coding agent make that a human developer wouldn't? Think about: hallucinating APIs that don't exist, defaulting to language primitives instead of library abstractions, choosing the wrong adapter or integration path."
 - "When an agent generates code using your library, what's the first thing you'd check? What pattern would make you immediately say 'an AI wrote this'?"

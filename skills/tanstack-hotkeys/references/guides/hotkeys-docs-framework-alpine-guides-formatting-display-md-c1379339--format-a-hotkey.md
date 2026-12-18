@@ -1,10 +1,10 @@
 # Formatting Display — Format a hotkey
 
-[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-formatting-display-md-c1379339.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-formatting-display-md-c1379339.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Format a hotkey
 
-Call `createFormatForDisplay` on an owner from `createHotkeysScope`. It returns the function that formats a hotkey:
+Call `createFormatForDisplay()` once on an owner from `createHotkeysScope`, then call the returned function inside reactive getters or template expressions (including `x-for` loops and conditionals):
 
 ```ts
 import Alpine from 'alpinejs'
@@ -31,12 +31,9 @@ Alpine.data('saveButton', () => {
 </button>
 ```
 
-The label is `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. The function fills in the following for you:
+The returned function uses the `platform` passed to `createHotkeysScope` (or detects it from `navigator`) and loads the browser's keyboard layout map for physical codes in Chromium browsers. To call it directly from markup (`x-text="formatForDisplay(hotkey)"`), expose the returned function on your component data. Avoid calling `createFormatForDisplay()` itself inside reactive expressions like `x-text`, where each evaluation adds a new subscription.
 
-- **The platform** from the default options of `createHotkeysScope`, or the detected platform without one.
-- **The user's keyboard layout**, for physical keys, in Chromium browsers. See [Label physical keys for the user's keyboard](./hotkeys-docs-framework-alpine-guides-formatting-display-md-c1379339.md#label-physical-keys-for-the-users-keyboard).
-
-Call `createFormatForDisplay` once, then call the function anywhere in the component, including in loops and conditions. To call it from markup, such as `x-text="formatForDisplay(hotkey)"`, return the function from the component. Don't call `createFormatForDisplay` itself in a reactive expression, where each evaluation adds a new subscription. Options go in the function's second argument. The examples in this guide pass `platform`, so each one has a single result:
+Pass a second argument to override options for a single call:
 
 ```ts
 formatForDisplay('Mod+S', { platform: 'mac' }) // '⌘ S'
@@ -45,14 +42,11 @@ formatForDisplay({ code: 'KeyS', mod: true }, { platform: 'windows' }) // 'Ctrl+
 formatForDisplay('Mod+[Digit2]', { platform: 'windows' }) // 'Ctrl+2'
 ```
 
-The same label can stand for different hotkeys. `Mod+S` follows the character S, and `Mod+[KeyS]` follows the key in the S position. See [Match a key's position instead](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md). Labels for positions shorten `KeyS` to `S` and `Digit2` to `2`, keep readable numpad labels, and reuse punctuation and special-key symbols. The extra ISO and JIS keys, which have no US key, use their keycap legends: `[IntlBackslash]` shows `\`, `[IntlRo]` shows `\`, and `[IntlYen]` shows `¥`. Formatting doesn't change the stored hotkey or guess the user's keyboard layout.
+By default:
 
-A `platform` you pass wins over the owner's. On macOS, the label joins modifier symbols with spaces. Windows and Linux use names joined with `+`. macOS orders modifiers as Control, Option, Shift, Command, so `Mod+Shift+S` displays as `⇧ ⌘ S`, while the hotkey itself stays `Mod+Shift+S`.
+- **macOS** uses symbols joined with spaces in Control, Option, Shift, Command order (`Mod+Shift+S` formats as `⇧ ⌘ S`).
+- **Windows and Linux** use text names joined with `+` (`Ctrl+Shift+S`).
+- **Physical codes** strip brackets and shorten prefixes (`KeyS` becomes `S`, `Digit2` becomes `2`), keeping readable numpad, punctuation, and ISO/JIS legends (`[IntlBackslash]` shows `\`, `[IntlYen]` shows `¥`).
+- **Any hotkey input works:** chords, sequences, chord objects, single keys (`'Escape'`), or standalone modifiers (`'Shift'`). To format a raw key string from a `KeyboardEvent` outside the strict `Key` union, wrap it as `{ key }`.
 
-The function accepts hotkeys only, including single keys such as `'Escape'` and modifiers on their own such as `'Shift'`. A key from a `KeyboardEvent`, such as a held key, can be outside the key types: pass it as `{ key }`.
-
-To set the platform yourself, such as in a test, pass `platform` in the default options of `createHotkeysScope`. It is also the default platform for the owner's hotkeys and recorders:
-
-```ts
-const hotkeys = createHotkeysScope({ platform: 'mac' })
-```
+To pin the platform across an owner's hotkeys, recorders, and labels (such as in tests), pass `platform` to `createHotkeysScope({ platform: 'mac' })`.

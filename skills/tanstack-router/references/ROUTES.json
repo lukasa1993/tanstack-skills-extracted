@@ -10,16 +10,16 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.171.39",
+      "version": "1.172.0",
       "file": "references/guides/tanstack-router-core-3c7fd849.md",
       "sourcePath": "router-core",
-      "bytes": 6902,
+      "bytes": 6901,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Sub-Skills; Quick Decision Tree; Cross-Cutting Completion Checks; Minimal Working Example; Common Mistakes; Version Note",
           "file": "references/guides/tanstack-router-core-3c7fd849.md",
-          "bytes": 6902
+          "bytes": 6901
         }
       ],
       "examples": []
@@ -32,10 +32,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.171.39",
+      "version": "1.172.0",
       "file": "references/guides/tanstack-router-core-type-safety-d349a495.md",
       "sourcePath": "type-safety",
-      "bytes": 3024,
+      "bytes": 3023,
       "prerequisites": [
         {
           "id": "tanstack-router-core",
@@ -46,52 +46,52 @@
         {
           "title": "Overview",
           "file": "references/guides/tanstack-router-core-type-safety-d349a495--overview.md",
-          "bytes": 810
+          "bytes": 809
         },
         {
           "title": "The ONE Required Type Annotation: Register",
           "file": "references/guides/tanstack-router-core-type-safety-d349a495--the-one-required-type-annotation-register.md",
-          "bytes": 804
+          "bytes": 803
         },
         {
           "title": "Types Flow Automatically",
           "file": "references/guides/tanstack-router-core-type-safety-d349a495--types-flow-automatically.md",
-          "bytes": 2341
+          "bytes": 2340
         },
         {
           "title": "Narrowing with `from`",
           "file": "references/guides/tanstack-router-core-type-safety-d349a495--narrowing-with-from.md",
-          "bytes": 1300
+          "bytes": 1299
         },
         {
           "title": "Shared Components: `strict: false`",
           "file": "references/guides/tanstack-router-core-type-safety-d349a495--shared-components-strict-false.md",
-          "bytes": 588
+          "bytes": 587
         },
         {
           "title": "Code-Split Files: `getRouteApi`",
           "file": "references/guides/tanstack-router-core-type-safety-d349a495--code-split-files-getrouteapi.md",
-          "bytes": 700
+          "bytes": 699
         },
         {
           "title": "TypeScript Performance",
           "file": "references/guides/tanstack-router-core-type-safety-d349a495--typescript-performance.md",
-          "bytes": 2488
+          "bytes": 2487
         },
         {
           "title": "Type Utilities for Generic Components",
           "file": "references/guides/tanstack-router-core-type-safety-d349a495--type-utilities-for-generic-components.md",
-          "bytes": 2552
+          "bytes": 2551
         },
         {
           "title": "Render Optimizations",
           "file": "references/guides/tanstack-router-core-type-safety-d349a495--render-optimizations.md",
-          "bytes": 945
+          "bytes": 944
         },
         {
           "title": "Common Mistakes",
           "file": "references/guides/tanstack-router-core-type-safety-d349a495--common-mistakes.md",
-          "bytes": 3906
+          "bytes": 3905
         }
       ],
       "examples": []
@@ -104,10 +104,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.171.39",
+      "version": "1.172.0",
       "file": "references/guides/tanstack-router-core-navigation-ec84fd49.md",
       "sourcePath": "navigation",
-      "bytes": 10309,
+      "bytes": 10308,
       "prerequisites": [
         {
           "id": "tanstack-router-core",
@@ -118,7 +118,7 @@
         {
           "title": "Overview; Setup; Core Patterns; Common Mistakes; Cross-References",
           "file": "references/guides/tanstack-router-core-navigation-ec84fd49.md",
-          "bytes": 10309
+          "bytes": 10308
         }
       ],
       "examples": []
@@ -131,10 +131,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.171.39",
+      "version": "1.172.0",
       "file": "references/guides/tanstack-router-core-path-params-ee026ef1.md",
       "sourcePath": "path-params",
-      "bytes": 8966,
+      "bytes": 8965,
       "prerequisites": [
         {
           "id": "tanstack-router-core",
@@ -145,7 +145,7 @@
         {
           "title": "Overview; Dynamic Segments; Splat / Catch-All Routes; Optional Params; Prefix and Suffix Patterns; Navigating with Path Params; Reading Params Outside Route Components; Params in Loaders and `beforeLoad`; Allowed Characters; Common Mistakes",
           "file": "references/guides/tanstack-router-core-path-params-ee026ef1.md",
-          "bytes": 8966
+          "bytes": 8965
         }
       ],
       "examples": []
@@ -158,10 +158,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.171.39",
+      "version": "1.172.0",
       "file": "references/guides/tanstack-router-core-search-params-5373becb.md",
       "sourcePath": "search-params",
-      "bytes": 8652,
+      "bytes": 8651,
       "prerequisites": [
         {
           "id": "tanstack-router-core",
@@ -172,7 +172,7 @@
         {
           "title": "Overview; Setup: Zod Adapter (Recommended); Reading Search Params; Writing Search Params; Search Param Inheritance; Search Middlewares; Custom Serialization; Using Search Params in Loaders via `loaderDeps`; Common Mistakes; References",
           "file": "references/guides/tanstack-router-core-search-params-5373becb.md",
-          "bytes": 8652
+          "bytes": 8651
         }
       ],
       "examples": []
@@ -185,10 +185,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.171.39",
+      "version": "1.172.0",
       "file": "references/guides/tanstack-router-core-auth-and-guards-fbf39499.md",
       "sourcePath": "auth-and-guards",
-      "bytes": 1614,
+      "bytes": 1613,
       "prerequisites": [
         {
           "id": "tanstack-router-core",
@@ -199,27 +199,27 @@
         {
           "title": "Overview",
           "file": "references/guides/tanstack-router-core-auth-and-guards-fbf39499--overview.md",
-          "bytes": 926
+          "bytes": 925
         },
         {
           "title": "Setup",
           "file": "references/guides/tanstack-router-core-auth-and-guards-fbf39499--setup.md",
-          "bytes": 1148
+          "bytes": 1147
         },
         {
           "title": "Core Patterns",
           "file": "references/guides/tanstack-router-core-auth-and-guards-fbf39499--core-patterns.md",
-          "bytes": 7970
+          "bytes": 7969
         },
         {
           "title": "Common Mistakes",
           "file": "references/guides/tanstack-router-core-auth-and-guards-fbf39499--common-mistakes.md",
-          "bytes": 4613
+          "bytes": 4612
         },
         {
           "title": "Cross-References",
           "file": "references/guides/tanstack-router-core-auth-and-guards-fbf39499--cross-references.md",
-          "bytes": 782
+          "bytes": 781
         }
       ],
       "examples": []
@@ -232,10 +232,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.171.39",
+      "version": "1.172.0",
       "file": "references/guides/tanstack-router-core-data-loading-9f5ce056.md",
       "sourcePath": "data-loading",
-      "bytes": 2113,
+      "bytes": 2112,
       "prerequisites": [
         {
           "id": "tanstack-router-core",
@@ -246,37 +246,37 @@
         {
           "title": "Overview",
           "file": "references/guides/tanstack-router-core-data-loading-9f5ce056--overview.md",
-          "bytes": 176
+          "bytes": 175
         },
         {
           "title": "Setup",
           "file": "references/guides/tanstack-router-core-data-loading-9f5ce056--setup.md",
-          "bytes": 898
+          "bytes": 897
         },
         {
           "title": "Route Loading Lifecycle",
           "file": "references/guides/tanstack-router-core-data-loading-9f5ce056--route-loading-lifecycle.md",
-          "bytes": 830
+          "bytes": 829
         },
         {
           "title": "Core Patterns",
           "file": "references/guides/tanstack-router-core-data-loading-9f5ce056--core-patterns.md",
-          "bytes": 7718
+          "bytes": 7717
         },
         {
           "title": "Common Mistakes",
           "file": "references/guides/tanstack-router-core-data-loading-9f5ce056--common-mistakes.md",
-          "bytes": 4422
+          "bytes": 4421
         },
         {
           "title": "Tensions",
           "file": "references/guides/tanstack-router-core-data-loading-9f5ce056--tensions.md",
-          "bytes": 848
+          "bytes": 847
         },
         {
           "title": "Cross-References",
           "file": "references/guides/tanstack-router-core-data-loading-9f5ce056--cross-references.md",
-          "bytes": 550
+          "bytes": 549
         }
       ],
       "examples": []
@@ -289,10 +289,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.171.39",
+      "version": "1.172.0",
       "file": "references/guides/tanstack-router-core-not-found-and-errors-9b2e7a89.md",
       "sourcePath": "not-found-and-errors",
-      "bytes": 11287,
+      "bytes": 11286,
       "prerequisites": [
         {
           "id": "tanstack-router-core",
@@ -303,7 +303,7 @@
         {
           "title": "Overview; Not Found Handling; `notFoundMode`: Fuzzy vs Root; Error Handling; Data in `notFoundComponent`; Route Masking; Common Mistakes; Cross-References",
           "file": "references/guides/tanstack-router-core-not-found-and-errors-9b2e7a89.md",
-          "bytes": 11287
+          "bytes": 11286
         }
       ],
       "examples": []
@@ -316,10 +316,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.171.39",
+      "version": "1.172.0",
       "file": "references/guides/tanstack-router-core-code-splitting-21d488b4.md",
       "sourcePath": "code-splitting",
-      "bytes": 8639,
+      "bytes": 8638,
       "prerequisites": [
         {
           "id": "tanstack-router-core",
@@ -330,7 +330,7 @@
         {
           "title": "Overview; What Stays in the Main Bundle (Critical); What Gets Split (Non-Critical); Setup: Automatic Code Splitting; Manual Splitting with `.lazy.tsx`; Virtual Routes; Code-Based Splitting; Accessing Typed Hooks in Split Files: `getRouteApi`; Per-Route Split Overrides: `codeSplitGroupings`; Global Split Configuration; Common Mistakes; Cross-References",
           "file": "references/guides/tanstack-router-core-code-splitting-21d488b4.md",
-          "bytes": 8639
+          "bytes": 8638
         }
       ],
       "examples": []
@@ -343,10 +343,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.171.39",
+      "version": "1.172.0",
       "file": "references/guides/tanstack-router-core-ssr-e95e1bf1.md",
       "sourcePath": "ssr",
-      "bytes": 2829,
+      "bytes": 2828,
       "prerequisites": [
         {
           "id": "tanstack-router-core",
@@ -361,62 +361,62 @@
         {
           "title": "Overview",
           "file": "references/guides/tanstack-router-core-ssr-e95e1bf1--overview.md",
-          "bytes": 935
+          "bytes": 934
         },
         {
           "title": "Concepts",
           "file": "references/guides/tanstack-router-core-ssr-e95e1bf1--concepts.md",
-          "bytes": 660
+          "bytes": 659
         },
         {
           "title": "Setup: Shared Router Factory",
           "file": "references/guides/tanstack-router-core-ssr-e95e1bf1--setup-shared-router-factory.md",
-          "bytes": 652
+          "bytes": 651
         },
         {
           "title": "Non-Streaming SSR",
           "file": "references/guides/tanstack-router-core-ssr-e95e1bf1--non-streaming-ssr.md",
-          "bytes": 1439
+          "bytes": 1438
         },
         {
           "title": "Streaming SSR",
           "file": "references/guides/tanstack-router-core-ssr-e95e1bf1--streaming-ssr.md",
-          "bytes": 1328
+          "bytes": 1327
         },
         {
           "title": "Document Head Management",
           "file": "references/guides/tanstack-router-core-ssr-e95e1bf1--document-head-management.md",
-          "bytes": 2095
+          "bytes": 2094
         },
         {
           "title": "Body Scripts",
           "file": "references/guides/tanstack-router-core-ssr-e95e1bf1--body-scripts.md",
-          "bytes": 473
+          "bytes": 472
         },
         {
           "title": "ScriptOnce for Pre-Hydration Scripts",
           "file": "references/guides/tanstack-router-core-ssr-e95e1bf1--scriptonce-for-pre-hydration-scripts.md",
-          "bytes": 1074
+          "bytes": 1073
         },
         {
           "title": "Express Integration Example",
           "file": "references/guides/tanstack-router-core-ssr-e95e1bf1--express-integration-example.md",
-          "bytes": 1589
+          "bytes": 1588
         },
         {
           "title": "Common Mistakes",
           "file": "references/guides/tanstack-router-core-ssr-e95e1bf1--common-mistakes.md",
-          "bytes": 3370
+          "bytes": 3369
         },
         {
           "title": "Tension: Client-First Loaders vs SSR",
           "file": "references/guides/tanstack-router-core-ssr-e95e1bf1--tension-client-first-loaders-vs-ssr.md",
-          "bytes": 702
+          "bytes": 701
         },
         {
           "title": "Cross-References",
           "file": "references/guides/tanstack-router-core-ssr-e95e1bf1--cross-references.md",
-          "bytes": 432
+          "bytes": 431
         }
       ],
       "examples": []
@@ -429,7 +429,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-plugin",
-      "version": "1.170.0",
+      "version": "1.170.1",
       "file": "references/guides/tanstack-router-plugin-5aa7d950.md",
       "sourcePath": "router-plugin",
       "bytes": 8567,
@@ -473,7 +473,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/solid-router",
-      "version": "1.170.43",
+      "version": "1.170.44",
       "file": "references/guides/tanstack-solid-router-bd6ae87e.md",
       "sourcePath": "solid-router",
       "bytes": 11638,
@@ -500,7 +500,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/vue-router",
-      "version": "1.170.42",
+      "version": "1.170.43",
       "file": "references/guides/tanstack-vue-router-550286fd.md",
       "sourcePath": "vue-router",
       "bytes": 9664,
@@ -527,10 +527,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/react-router",
-      "version": "1.170.46",
+      "version": "1.171.0",
       "file": "references/guides/tanstack-react-router-1780aa7e.md",
       "sourcePath": "react-router",
-      "bytes": 11535,
+      "bytes": 11534,
       "prerequisites": [
         {
           "id": "tanstack-router-core",
@@ -541,7 +541,7 @@
         {
           "title": "Overview; Full Setup: File-Based Routing with Vite; Hooks Reference; Components Reference; React-Specific Patterns; Common Mistakes; Cross-References",
           "file": "references/guides/tanstack-react-router-1780aa7e.md",
-          "bytes": 11535
+          "bytes": 11534
         }
       ],
       "examples": []
@@ -554,10 +554,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/react-router",
-      "version": "1.170.46",
+      "version": "1.171.0",
       "file": "references/guides/tanstack-react-router-compositions-router-query-29f6886c.md",
       "sourcePath": "router-query",
-      "bytes": 12720,
+      "bytes": 12719,
       "prerequisites": [
         {
           "id": "tanstack-router-core",
@@ -576,7 +576,7 @@
         {
           "title": "Overview; Setup: QueryClient in Router Context; Core Pattern: Static `query` in Loader + `useSuspenseQuery` in Component; Streaming Pattern: Fire-and-Forget `query` (Not Awaited); Error Handling with `useQueryErrorResetBoundary`; Common Mistakes; Tension: Built-In SWR Cache vs External Cache; Cross-References",
           "file": "references/guides/tanstack-react-router-compositions-router-query-29f6886c.md",
-          "bytes": 12720
+          "bytes": 12719
         }
       ],
       "examples": []
@@ -589,10 +589,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/react-router",
-      "version": "1.170.46",
+      "version": "1.171.0",
       "file": "references/guides/tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb.md",
       "sourcePath": "migrate-from-react-router",
-      "bytes": 2724,
+      "bytes": 2723,
       "prerequisites": [
         {
           "id": "tanstack-router-core",
@@ -607,67 +607,67 @@
         {
           "title": "Overview",
           "file": "references/guides/tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb--overview.md",
-          "bytes": 1009
+          "bytes": 1008
         },
         {
           "title": "Pre-Migration",
           "file": "references/guides/tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb--pre-migration.md",
-          "bytes": 918
+          "bytes": 917
         },
         {
           "title": "Route Definitions",
           "file": "references/guides/tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb--route-definitions.md",
-          "bytes": 2598
+          "bytes": 2597
         },
         {
           "title": "Navigation",
           "file": "references/guides/tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb--navigation.md",
-          "bytes": 1090
+          "bytes": 1089
         },
         {
           "title": "Search Params",
           "file": "references/guides/tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb--search-params.md",
-          "bytes": 1341
+          "bytes": 1340
         },
         {
           "title": "Path Params",
           "file": "references/guides/tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb--path-params.md",
-          "bytes": 591
+          "bytes": 590
         },
         {
           "title": "`useLocation` — Common Pitfall",
           "file": "references/guides/tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb--uselocation-common-pitfall.md",
-          "bytes": 1597
+          "bytes": 1596
         },
         {
           "title": "Outlet",
           "file": "references/guides/tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb--outlet.md",
-          "bytes": 446
+          "bytes": 445
         },
         {
           "title": "Loaders",
           "file": "references/guides/tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb--loaders.md",
-          "bytes": 1090
+          "bytes": 1089
         },
         {
           "title": "Code Splitting",
           "file": "references/guides/tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb--code-splitting.md",
-          "bytes": 592
+          "bytes": 591
         },
         {
           "title": "Cleanup",
           "file": "references/guides/tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb--cleanup.md",
-          "bytes": 546
+          "bytes": 545
         },
         {
           "title": "Common Mistakes",
           "file": "references/guides/tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb--common-mistakes.md",
-          "bytes": 1795
+          "bytes": 1794
         },
         {
           "title": "Quick Reference: API Mapping",
           "file": "references/guides/tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb--quick-reference-api-mapping.md",
-          "bytes": 1748
+          "bytes": 1747
         }
       ],
       "examples": []

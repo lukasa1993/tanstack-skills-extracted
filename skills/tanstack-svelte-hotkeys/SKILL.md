@@ -1,15 +1,15 @@
 ---
 name: tanstack-svelte-hotkeys
-description: "Use when adding or fixing keyboard shortcuts in a Svelte 5 app with @tanstack/svelte-hotkeys: createHotkey and createHotkeys, getter options, createHotkeyAttachment for element hotkeys, HotkeysProvider and setHotkeysContext scopes, app hotkey getters, recorders, held-key and hint getters, or replacing svelte:window keydown handlers."
+description: "For Svelte features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes, including command palettes, shortcut hints on buttons, dialog controls, held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup."
 license: "MIT"
 metadata:
   internal: true
   tanstack-framework: "svelte"
   tanstack-library: "@tanstack/svelte-hotkeys"
-  tanstack-library-version: "0.15.0"
+  tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/svelte-hotkeys"
-  tanstack-package-version: "0.27.5"
-  tanstack-purpose: "Svelte 5 bindings for TanStack Hotkeys: getters, attachments, providers, and the Svelte-specific reactivity mistakes to avoid."
+  tanstack-package-version: "1.0.1"
+  tanstack-purpose: "Svelte 5 bindings for TanStack Hotkeys: getters, attachments, providers, and Svelte-specific reactivity pitfalls to avoid."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "svelte-hotkeys"
   tanstack-sources: "[\"src/createHotkey.svelte.ts\",\"src/createHotkeys.svelte.ts\",\"src/HotkeysCtx.ts\",\"src/HotkeysProvider.svelte\",\"src/getAppHotkeys.svelte.ts\",\"src/createHotkeyRecorder.svelte.ts\",\"TanStack/hotkeys:docs/framework/svelte/quick-start.md\",\"TanStack/hotkeys:docs/framework/svelte/guides/hotkeys-provider-and-scopes.md\"]"
@@ -18,72 +18,82 @@ metadata:
 
 # TanStack Hotkeys in Svelte
 
-Before starting, load the `@tanstack/hotkeys#hotkeys-core` skill (`npx @tanstack/intent@latest load @tanstack/hotkeys#hotkeys-core`).
+Use TanStack Svelte Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
+
+## API discovery
+
+Find the public export in `node_modules/@tanstack/svelte-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `createHotkey.svelte.d.ts`.
+
+No provider is required for basic registration. Reactive readers return objects with getters (do not destructure them).
+
+- **Registration & attachments:** `createHotkey`, `createHotkeys` (document/window; accept getters), `createHotkeyAttachment`, `createHotkeysAttachment` (element-scoped `{@attach}` attachments), `defineHotkey` (type-checks standalone items for `createHotkeys` / `createHotkeysAttachment`).
+- **Providers & context:** `<HotkeysProvider>` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys`, `hotkeyHintMode`, `appHotkeys`), `setHotkeysContext(options)`, `getHotkeysContext`, `getDefaultHotkeysOptions`.
+- **Labels:** `getFormatForDisplay`, `getFormatForAria`.
+- **App catalog & recording:** `getAppHotkeys` (`.current`), `getAppHotkeyList` (`.current`), `getCustomHotkeys` (`.current` + actions), `createHotkeyRecorder`.
+- **Live inspection & key state:** `getHotkeyRegistrations` (`.hotkeys`), `getHotkeyScopesState` (`.state`), `getHotkeyHint` (`.visible`), `getHotkeyHints` (`.hotkeys`: every hint showing now, for a list of next keys), `getIsKeyHeld` (`.held`), `getKeyLockState` (`.value`; use for Caps/Num/Scroll Lock instead of `getIsKeyHeld`), `getHeldKeys` (`.keys`), `getHeldKeyCodesMap` (`.codes`).
+- **App-wide preferences:** `getHotkeyHintMode` (`'off'`, `'matching'`, `'active'`, or `'all'`) and `getSuspendCharacterKeys`. Assign `.value` to change one.
+
+Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
+
+## Register and Display keyboard shortcuts
+
+Call these functions at the top level of a Svelte 5 component.
+
+- String `createHotkey('Mod+S', save)`
+- Raw object (`RawHotkeyChord`) `createHotkey({ key: 'S', mod: true }, save)`
+- Platform override `createHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`
+- One action, two keys `createHotkey({ default: 'Space', alternates: ['K'] }, togglePlay)`
+- Multiple actions `createHotkeys(definitions, commonOptions)`
+
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```svelte
 <script lang="ts">
   import {
     createHotkey,
-    createHotkeyAttachment,
+    getFormatForAria,
+    getFormatForDisplay,
+    type HotkeyChord,
   } from '@tanstack/svelte-hotkeys'
 
-  let isDirty = $state(false)
-
-  createHotkey(
-    'Mod+S',
-    () => save(),
-    () => ({ enabled: isDirty }),
-  )
-  const closeOnEscape = createHotkeyAttachment('Escape', () => closePanel())
+  let { save }: { save: () => void } = $props()
+  const binding: HotkeyChord = 'Mod+S'
+  const formatForDisplay = getFormatForDisplay()
+  const formatForAria = getFormatForAria()
+  createHotkey(binding, () => save())
 </script>
 
-<div tabindex="0" {@attach closeOnEscape} oninput={() => (isDirty = true)}>
-  Panel
-</div>
+<button type="button" onclick={save} aria-keyshortcuts={formatForAria(binding)}>
+  Save <kbd>{formatForDisplay(binding)}</kbd>
+</button>
 ```
 
-## API
+For separate keycaps, render each part of `formatForDisplay(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
 
-| API                                                    | What it's for                                                                                                                                                                                                                                                                                                                                                                                        |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `createHotkey(hotkey, callback, options?)`             | Register one chord, sequence, or app hotkey on the document while the component is mounted; pass getters for values that change.                                                                                                                                                                                                                                                                     |
-| `createHotkeys(definitions, commonOptions?)`           | Register several hotkeys on the document, or a getter of a list built from data.                                                                                                                                                                                                                                                                                                                     |
-| `createHotkeyAttachment(hotkey, callback, options?)`   | Create an attachment for `{@attach}` that listens on one element.                                                                                                                                                                                                                                                                                                                                    |
-| `createHotkeysAttachment(definitions, commonOptions?)` | Create an attachment that registers several hotkeys on one element.                                                                                                                                                                                                                                                                                                                                  |
-| `<HotkeysProvider>`                                    | Set default options, a scope (`exclusive` for dialogs), `enabled`, `suspendCharacterKeys` (set from a user setting that turns off single-key shortcuts; it applies app-wide while the provider is mounted), and app hotkeys for the components inside it.                                                                                                                                            |
-| `setHotkeysContext(options)`                           | Set the same options from a component's script instead of rendering `HotkeysProvider`; they apply to that component too.                                                                                                                                                                                                                                                                             |
-| `getHotkeysContext()`                                  | Read the nearest context's merged defaults and enabled state, or `null` outside one.                                                                                                                                                                                                                                                                                                                 |
-| `getDefaultHotkeysOptions()`                           | Read the default options merged from every context above.                                                                                                                                                                                                                                                                                                                                            |
-| `getFormatForDisplay()`                                | Get the function that formats a hotkey as a label, with the provider's `platform` and the user's keyboard layout filled in. Only Chromium browsers report a layout, so physical keys keep their US labels in Firefox and Safari. Use it for every label in a component: `const formatForDisplay = getFormatForDisplay()` during component initialization, then `formatForDisplay(hotkey)`.           |
-| `getFormatForAria()`                                   | Get the function that formats a hotkey for `aria-keyshortcuts`, with the provider's `platform` and the user's keyboard layout filled in. Returns `undefined` for a multi-step sequence, no hotkey, or a hotkey that can't fire right now, such as a disabled or suspended one, so the attribute is omitted. Set `aria-keyshortcuts` on every control that has a shortcut, next to the visible label. |
-| `getAppHotkeys()`                                      | Read `.current`, the declared app hotkeys with the user's custom hotkeys applied.                                                                                                                                                                                                                                                                                                                    |
-| `getAppHotkeyList()`                                   | Read `.current`, every app hotkey with its status, for a cheat sheet or settings screen.                                                                                                                                                                                                                                                                                                             |
-| `getCustomHotkeys()`                                   | Read the user's custom hotkeys from `.current`, change or reset them, and check a new one for conflicts.                                                                                                                                                                                                                                                                                             |
-| `createHotkeyRecorder(options)`                        | Record a chord or sequence the user presses, for a settings screen.                                                                                                                                                                                                                                                                                                                                  |
-| `getHotkeyRegistrations()`                             | Read `.hotkeys`, every registered hotkey with its options, `meta`, and `status` (whether it's enabled and in an active scope).                                                                                                                                                                                                                                                                       |
-| `getHotkeyScopesState()`                               | Read `.state`, the active scopes and the exclusive scope that owns the keyboard.                                                                                                                                                                                                                                                                                                                     |
-| `getHotkeyHint(hotkey, options?)`                      | Read `.visible`, whether held modifiers should reveal a shortcut's hint. False unless a registration of the hotkey can fire: enabled, in an active scope, and with focus inside its element target.                                                                                                                                                                                                  |
-| `getIsKeyHeld(key)`                                    | Read `.held`, whether one key is held. Letters match in any case; other names, such as `Shift`, are case-sensitive.                                                                                                                                                                                                                                                                                  |
-| `getKeyLockState(key)`                                 | Read `.value`, whether `'CapsLock'`, `'NumLock'`, or `'ScrollLock'` is on: `true`, `false`, or `null` until a key press, click, or mouse move reports it. Resets to `null` when the window loses focus. Num Lock and Scroll Lock are always `null` on macOS and iOS. Use it for lock state, not `getIsKeyHeld`, which is true only while the key is down.                                            |
-| `getHeldKeys()`                                        | Read `.keys`, every key that's held right now.                                                                                                                                                                                                                                                                                                                                                       |
-| `getHeldKeyCodesMap()`                                 | Read `.codes`, which maps each held key to its physical `event.code`.                                                                                                                                                                                                                                                                                                                                |
+## Keep defaults unless the shortcut needs an override
 
-The package also re-exports `@tanstack/hotkeys`, such as `matchesKeyboardEvent` and `defineAppHotkeys`. Its plain `formatForDisplay` export is deprecated: use `getFormatForDisplay()` in components. Outside a component, call the plain function and pass `platform`. The plain `formatForAria` export is deprecated the same way, in favor of `getFormatForAria()`.
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field. Apply `{@attach sendOnEnter}` to that textarea.
 
-No provider is required. Call these at the top level of a component's `<script>`.
+```ts no-check
+createHotkey('Mod+K', openCommands)
+createHotkey('Mod+Z', undo, { ignoreInputs: true })
+const sendOnEnter = createHotkeyAttachment('Enter', send)
+```
 
-## Pitfalls
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
 
-- **Pass options as a getter.** `{ enabled: isDirty }` is read once, during initialization, so the hotkey never follows the state. Use `() => ({ enabled: isDirty })`. The hotkey and `createHotkeys`' definitions also accept getters.
-- **Don't destructure the returned objects.** `const { held } = getIsKeyHeld('Shift')` copies the value once. Keep the object and read `shift.held`, `recorder.isRecording`, or `appHotkeys.current` where you use it.
-- **Use attachments for element hotkeys.** The `target` option takes only `document` or `window`.
-- **Call `setHotkeysContext` before creating the component's hotkeys.** It applies to the component itself, so a hotkey created first lands in the outer scope, which an exclusive context then suspends. It reads its options once; for `enabled` or `exclusive` that change, wrap the component in `<HotkeysProvider>`. Give each open dialog its own scope name.
-- **The callback isn't tracked.** Read state and props inside it.
-- **Call the functions directly.** A `createShortcut(keys: string)` wrapper has to cast strings to hotkeys, which turns off type checking and drops sequences, getter options, and app hotkeys.
-- **Server-rendered labels need the user's platform.** The server can't see the user's OS, so without a platform it renders Linux labels that differ after hydration for Mac and Windows users. Set the provider's `defaultOptions.platform` to `detectPlatform(userAgent)` from the request's `User-Agent` header. `getFormatForDisplay()` reads it.
+## Reactive options, attachments and context
 
-When declaring app hotkeys, building a cheat sheet, or letting users rebind shortcuts, load `@tanstack/hotkeys#app-hotkeys` and read [app hotkeys in Svelte](./references/app-hotkeys.md).
+- **Pass reactive options as a getter.** `{ enabled: isDirty }` reads once during initialization and never updates. Use `() => ({ enabled: isDirty })`. Hotkeys and `createHotkeys` definitions also accept getters.
+- **Do not destructure returned reactive objects.** `const { held } = getIsKeyHeld('Shift')` copies the initial value once. Keep the object and read `shift.held`, `recorder.isRecording`, or `appHotkeys.current` where used.
+- **Use attachments for element-scoped hotkeys.** The `target` option on `createHotkey` accepts only `document` or `window`; use `createHotkeyAttachment` / `createHotkeysAttachment` with `{@attach}` for DOM elements.
+- **Call `setHotkeysContext` before creating hotkeys in the same component.** `setHotkeysContext` applies to the component itself, so hotkeys created before it land in the outer scope (which an exclusive context suspends). `setHotkeysContext` reads options once; use `<HotkeysProvider>` when `enabled` or `exclusive` change dynamically. Give every open dialog a unique scope name.
+- **Wrap external `createHotkeys` items in `defineHotkey`.** `createHotkeys` checks inline array items; wrap external items in `defineHotkey({ hotkey, callback, options })` so callback context and options stay type-checked.
+- **Read `$state` and props inside the callback.** Callbacks are not tracked at initialization.
+- **UI libraries and overlays.** With Skeleton or Ark UI, set `ignoreDefaultPrevented: true` in `<HotkeysProvider defaultOptions={{ hotkey: { ignoreDefaultPrevented: true } }}>`. For Bits UI `Popover` (which renders without an ARIA role), guard global `Escape` with `enabled` or an `exclusive` scope.
+- **Tests and SSR platform.** Pass `defaultOptions.platform` as `'mac'` in tests (or `detectPlatform(userAgent)` in SSR layouts) so hotkeys, labels, recorders, and app hotkey conflict checks share one platform.
 
-## API discovery and docs
+## App hotkeys and devtools
 
-Signatures: `node_modules/@tanstack/svelte-hotkeys/dist/*.d.ts`. Guides: `https://tanstack.com/hotkeys/latest/docs/framework/svelte/guides/<page>.md`, such as `hotkeys`, `hotkeys-provider-and-scopes`, or `app-hotkeys`. Devtools: `hotkeysDevtoolsPlugin()` from `@tanstack/svelte-hotkeys-devtools` in `@tanstack/svelte-devtools`.
+- App hotkeys, cheat sheets, command palettes, and user rebinding in Svelte -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Svelte](./references/app-hotkeys.md).
+- Devtools -> `hotkeysDevtoolsPlugin()` from `@tanstack/svelte-hotkeys-devtools` in `@tanstack/svelte-devtools`.

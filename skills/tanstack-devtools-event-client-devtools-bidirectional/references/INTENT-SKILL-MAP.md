@@ -1,6 +1,6 @@
 # TanStack Intent skill ID map
 
-Published package: @tanstack/devtools-event-client@0.5.1
+Published package: @tanstack/devtools-event-client@0.5.2
 
 | Original Intent ID | Exported Agent Skill |
 | --- | --- |

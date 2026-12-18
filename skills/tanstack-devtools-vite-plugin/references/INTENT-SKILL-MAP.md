@@ -1,6 +1,6 @@
 # TanStack Intent skill ID map
 
-Published package: @tanstack/devtools-vite@0.8.7
+Published package: @tanstack/devtools-vite@0.8.8
 
 | Original Intent ID | Exported Agent Skill |
 | --- | --- |

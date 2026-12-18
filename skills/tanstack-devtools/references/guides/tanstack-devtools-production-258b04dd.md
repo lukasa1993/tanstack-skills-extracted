@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-devtools-production"></a>
 
-Published skill · `@tanstack/devtools@0.17.0`.
+Published skill · `@tanstack/devtools@0.17.2`.
 
 [Topic index](../setup-production.md) · [Source provenance](../SOURCES.md)
 

@@ -2,7 +2,7 @@
 
 <a id="source-charts-docs-reference-marks-sankey-md"></a>
 
-Release-matched documentation · `@tanstack/charts@1.5.0`.
+Release-matched documentation · `@tanstack/charts@1.5.1`.
 
 [Topic index](../marks-composite.md) · [Source provenance](../SOURCES.md)
 

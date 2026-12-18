@@ -1,6 +1,6 @@
 # App hotkeys in Ember
 
-The `@tanstack/hotkeys#app-hotkeys` skill owns the rules. This is the Ember wiring.
+For conflict and persistence rules see `@tanstack/hotkeys#app-hotkeys`.
 
 ```ts
 // app/app-hotkeys.ts
@@ -56,7 +56,7 @@ export default class ShortcutRow extends Component<{ Args: { id: AppHotkeyId } }
 
   get label() {
     const { meta, hotkey } = this.appHotkeys.value[this.args.id]
-    return `${meta?.name}: ${hotkey ? this.formatForDisplay(hotkey) : 'Unassigned'}`
+    return `${meta?.name}: ${(hotkey && this.formatForDisplay(hotkey)) || 'Unassigned'}`
   }
   reset = () => this.custom.resetCustomHotkey(this.args.id)
 

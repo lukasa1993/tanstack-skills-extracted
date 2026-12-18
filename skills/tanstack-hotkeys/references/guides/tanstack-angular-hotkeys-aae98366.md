@@ -2,25 +2,129 @@
 
 <a id="source-tanstack-angular-hotkeys"></a>
 
-Published skill · `@tanstack/angular-hotkeys@0.27.5`.
+Published skill · `@tanstack/angular-hotkeys@1.0.1`.
 
 [Topic index](../foundations.md) · [Source provenance](../SOURCES.md)
 
 Prerequisite: [Hotkeys Core](./tanstack-hotkeys-core-62518e1a.md).
 
-## Choose a section
+# TanStack Hotkeys in Angular
 
-Read the overview or setup when it is a prerequisite, then the section needed for the task.
+Use TanStack Angular Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
 
-- [Overview](./tanstack-angular-hotkeys-aae98366--overview.md) — 1 KiB
-- [API](./tanstack-angular-hotkeys-aae98366--api.md) — 10 KiB
-- [A dialog that owns the keyboard](./tanstack-angular-hotkeys-aae98366--a-dialog-that-owns-the-keyboard.md) — 2 KiB
-- [Pitfalls](./tanstack-angular-hotkeys-aae98366--pitfalls.md) — 3 KiB
-- [API discovery and docs](./tanstack-angular-hotkeys-aae98366--api-discovery-and-docs.md) — 1 KiB
+## API discovery
 
-<!-- Original source anchors retained for inbound links. -->
-<a id="tanstack-hotkeys-in-angular"></a>
-<a id="api"></a>
-<a id="a-dialog-that-owns-the-keyboard"></a>
-<a id="pitfalls"></a>
-<a id="api-discovery-and-docs"></a>
+Find the public export in `node_modules/@tanstack/angular-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `injectHotkey.d.ts`.
+
+No provider is required for basic registration. State injectors return Angular signals.
+
+- **Registration:** `injectHotkey`, `injectHotkeys` (accept functions that read signals), `defineHotkey` (type-checks standalone items for `injectHotkeys`).
+- **Providers & context:** `provideHotkeys(options)` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys` and `hotkeyHintMode` on app-level provider, `appHotkeys`), `injectHotkeysContext`, `injectDefaultHotkeysOptions`.
+- **Labels:** `injectFormatForDisplay`, `injectFormatForAria`.
+- **App catalog & recording:** `injectAppHotkeys`, `injectAppHotkeyList`, `injectCustomHotkeys`, `injectHotkeyRecorder`.
+- **Live inspection & key state:** `injectHotkeyRegistrations`, `injectHotkeyScopesState`, `injectHotkeyHint`, `injectHotkeyHints` (every hint showing now, for a list of next keys), `injectKeyHold`, `injectKeyLockState` (use for Caps/Num/Scroll Lock instead of `injectKeyHold`), `injectHeldKeys`, `injectHeldKeyCodes`.
+- **App-wide preferences:** `injectHotkeyHintMode` (`'off'`, `'matching'`, `'active'`, or `'all'`) and `injectSuspendCharacterKeys`. Each returns a writable signal.
+
+Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
+
+## Register and Display keyboard shortcuts
+
+Register in the constructor and inject the formatters in field initializers.
+
+- String `injectHotkey('Mod+S', save)`
+- Raw object (`RawHotkeyChord`) `injectHotkey({ key: 'S', mod: true }, save)`
+- Platform override `injectHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`
+- One action, two keys `injectHotkey({ default: 'Space', alternates: ['K'] }, togglePlay)`
+- Multiple actions `injectHotkeys(definitions, commonOptions)`
+
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
+
+```ts
+import { Component, output } from '@angular/core'
+import {
+  injectFormatForAria,
+  injectFormatForDisplay,
+  injectHotkey,
+  type HotkeyChord,
+} from '@tanstack/angular-hotkeys'
+
+@Component({
+  selector: 'app-save-button',
+  template: `<button
+    type="button"
+    (click)="save.emit()"
+    [attr.aria-keyshortcuts]="formatForAria(binding)"
+  >
+    Save <kbd>{{ formatForDisplay(binding) }}</kbd>
+  </button>`,
+})
+export class SaveButton {
+  readonly save = output<void>()
+  readonly binding: HotkeyChord = 'Mod+S'
+  readonly formatForDisplay = injectFormatForDisplay()
+  readonly formatForAria = injectFormatForAria()
+
+  constructor() {
+    injectHotkey(this.binding, () => this.save.emit())
+  }
+}
+```
+
+For separate keycaps, render each part of `formatForDisplay(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
+
+## Keep defaults unless the shortcut needs an override
+
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field.
+
+```ts no-check
+injectHotkey('Mod+K', openCommands)
+injectHotkey('Mod+Z', undo, { ignoreInputs: true })
+injectHotkey('Enter', send, { target: this.messageRef })
+```
+
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
+
+## Dialog scopes in Angular
+
+```ts
+import { Component, InjectionToken, inject, output } from '@angular/core'
+import { injectHotkey, provideHotkeys } from '@tanstack/angular-hotkeys'
+
+let nextDialogId = 0
+const DIALOG_SCOPE = new InjectionToken<string>('DIALOG_SCOPE')
+
+@Component({
+  selector: 'app-dialog',
+  providers: [
+    { provide: DIALOG_SCOPE, useFactory: () => `dialog-${++nextDialogId}` },
+    provideHotkeys({ scope: () => inject(DIALOG_SCOPE), exclusive: true }),
+  ],
+  template: `<div role="dialog"><ng-content /></div>`,
+})
+export class DialogComponent {
+  readonly closed = output()
+
+  constructor() {
+    injectHotkey('Escape', () => this.closed.emit())
+  }
+}
+```
+
+Component `providers` apply to the component itself. Use a per-instance `InjectionToken` so stacked dialog instances get distinct exclusive scopes.
+
+## Injection contexts, signals and providers
+
+- **Pass reactive options as a function.** `{ enabled: this.isDirty() }` reads once in the constructor and never updates. Use `() => ({ enabled: this.isDirty() })`.
+- **Pass the `viewChild` signal as `target`, not its value.** `{ target: this.panel() }` evaluates to `undefined` in the constructor so the hotkey waits forever. Pass `{ target: this.panel }` or `() => ({ target: this.panel()?.nativeElement })`.
+- **Call `inject*` inside an injection context.** `injectHotkey` throws in `ngOnInit` or event handlers. For runtime lists from signals, call `injectHotkeys(() => this.items().map(...))` in the constructor.
+- **Wrap external `injectHotkeys` items in `defineHotkey`.** `injectHotkeys` checks inline definitions; wrap external items in `defineHotkey({ hotkey, callback, options })` so callback context and options stay type-checked.
+- **Lazy component providers need an injection to activate.** Angular creates providers lazily; an exclusive `provideHotkeys` on a component that calls neither `injectHotkey` nor `injectFormatForDisplay()` never activates unless the constructor calls `injectHotkeysContext()`.
+- **Put scoped `provideHotkeys` in component `providers`, not `Route.providers`.** By default the router keeps route environment injectors after navigation, leaving the scope active on later pages. (On Angular 22.2+, `withAutoCleanupInjectors()` destroys injectors when `shouldDestroyInjector` returns `true`, though stored routes still need `enabled` toggled on `(detach)`/`(attach)`.)
+- **Use signals in root/route services.** Callbacks registered in a component mark that component for check (supporting OnPush and zoneless), while root or route services have no component to mark; mutate signals there instead of plain fields.
+- **UI libraries that call `preventDefault()`.** With Angular Material, Angular CDK, `spartan/ui`, or `ng-zorro-antd`, set `provideHotkeys({ defaultOptions: { hotkey: { ignoreDefaultPrevented: true } } })`.
+- **Tests and SSR platform.** Provide `platform: 'mac'` in test defaults, or `provideHotkeys({ defaultOptions: () => ({ platform: detectPlatform(inject(REQUEST)?.headers.get('user-agent')) }) })` for SSR.
+
+## App hotkeys and devtools
+
+- App hotkeys, cheat sheets, command palettes, and user rebinding in Angular -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Angular](../assets/tanstack-angular-hotkeys/references/app-hotkeys.md).
+- Devtools (Angular 21+) -> `hotkeysDevtoolsPlugin()` from `@tanstack/angular-hotkeys-devtools` with `provideTanStackDevtools`.

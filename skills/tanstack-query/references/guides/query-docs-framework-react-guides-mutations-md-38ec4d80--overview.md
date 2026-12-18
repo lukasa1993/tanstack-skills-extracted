@@ -1,6 +1,6 @@
 # Mutations — Overview
 
-[Guide and prerequisites](./query-docs-framework-react-guides-mutations-md-38ec4d80.md) · Release-matched documentation · `@tanstack/react-query@5.108.4`.
+[Guide and prerequisites](./query-docs-framework-react-guides-mutations-md-38ec4d80.md) · Release-matched documentation · `@tanstack/react-query@5.108.8`.
 
 Unlike queries, mutations are typically used to create/update/delete data or perform server side-effects. For this purpose, TanStack Query exports a `useMutation` hook.
 
@@ -58,7 +58,7 @@ Beyond those primary states, more information is available depending on the stat
 
 In the example above, you also saw that you can pass variables to your mutations function by calling the `mutate` function with a **single variable or object**.
 
-Even with just variables, mutations aren't all that special, but when used with the `onSuccess` option, the [Query Client's `invalidateQueries` method](https://github.com/TanStack/query/blob/b76051ab6375cda69c97be5651f04d88c93145ee/docs/framework/react/reference/classes/QueryClient.md#invalidatequeries) and the [Query Client's `setQueryData` method](https://github.com/TanStack/query/blob/b76051ab6375cda69c97be5651f04d88c93145ee/docs/framework/react/reference/classes/QueryClient.md#setquerydata), mutations become a very powerful tool.
+Even with just variables, mutations aren't all that special, but when used with the `onSuccess` option, the [Query Client's `invalidateQueries` method](https://github.com/TanStack/query/blob/fcb864f7d07295ecd65f5798d457a968f91f0c37/docs/framework/react/reference/classes/QueryClient.md#invalidatequeries) and the [Query Client's `setQueryData` method](https://github.com/TanStack/query/blob/fcb864f7d07295ecd65f5798d457a968f91f0c37/docs/framework/react/reference/classes/QueryClient.md#setquerydata), mutations become a very powerful tool.
 
 [//]: # 'Info1'
 

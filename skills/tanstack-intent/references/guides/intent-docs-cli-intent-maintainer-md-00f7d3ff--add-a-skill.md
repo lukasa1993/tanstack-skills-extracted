@@ -1,6 +1,6 @@
 # Intent Maintainer — Add a skill
 
-[Guide and prerequisites](./intent-docs-cli-intent-maintainer-md-00f7d3ff.md) · Release-matched documentation · `@tanstack/intent@0.5.6`.
+[Guide and prerequisites](./intent-docs-cli-intent-maintainer-md-00f7d3ff.md) · Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 ## Add a skill
 

@@ -1,10 +1,10 @@
 # Hotkeys — Hotkey targets
 
-[Guide and prerequisites](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Hotkey targets
 
-Hotkeys listen on `document` by default. Pass a ref, DOM element, `document`, or `window` as `target` to scope events to a specific area:
+Hotkeys listen on `document` by default. Pass a ref, DOM element, `document`, or `window` as `target` to limit a shortcut to one area of the page:
 
 ```tsx
 import { useRef } from 'octane'
@@ -12,7 +12,7 @@ import { useRef } from 'octane'
 function Panel() @{
   const panelRef = useRef<HTMLDivElement | null>(null)
 
-  // Fires only while the panel (or something inside it) has focus
+  // Fires only while the panel or a descendant has focus
   useHotkey('Escape', () => closePanel(), { target: panelRef })
 
   <div ref={panelRef} tabIndex={0}>
@@ -22,39 +22,52 @@ function Panel() @{
 ```
 
 > [!NOTE]
-> An element only receives key events while it or a descendant has focus. Add `tabIndex={0}` if the target isn't natively focusable.
+> An element only receives key events while it or a descendant has focus. Add `tabIndex={0}` if the container is not natively focusable.
 
-Passing `null`, `undefined`, or an unset ref registers nothing until an element exists. Only omitting `target`, or passing `target: document` explicitly, listens on `document`.
+Passing `null`, `undefined`, or an unset ref registers nothing until an element exists. Only omitting `target` (or passing `document` explicitly) listens on `document`.
 
-When focus is inside a target element, its hotkeys run before `document` hotkeys. With the default `stopPropagation: true`, `document` hotkeys for the same key won't fire. Sequences with a `target` advance only on key presses inside that target.
+When focus is inside a targeted element, its hotkeys run before `document` hotkeys. With the default `stopPropagation: true`, a matching `document` hotkey for the same key will not fire. Sequences with a `target` advance only on key presses inside that element.
 
 ### Elements that mount later
 
-The hook reads a ref's `current` after its component renders. Setting a ref doesn't render the component, so a `useRef` misses an element that mounts after the component, such as one a child shows from its own state.
+`useHotkey` reads `ref.current` after render, and assigning a ref does not trigger a re-render. That means `useRef` works when the element renders in the same component, but misses an element mounted conditionally later inside a child.
 
-Use a ref for an element the component always renders. For any other element, hold the element in state with a callback ref:
+For elements that mount later, store the element in `useState` using a callback ref so Octane re-renders as soon as it mounts or unmounts:
 
 ```tsx
 import { useState } from 'octane'
 
-function Panel() @{
+function Sidebar() @{
   const [panel, setPanel] = useState<HTMLDivElement | null>(null)
 
   useHotkey('Escape', () => closePanel(), { target: panel })
 
-  <div ref={setPanel} tabIndex={0}>
-    Panel content
+  <CollapsiblePanel panelRef={setPanel} />
+}
+
+function CollapsiblePanel({
+  panelRef,
+}: {
+  panelRef: (element: HTMLDivElement | null) => void
+}) @{
+  const [open, setOpen] = useState(false)
+
+  <div>
+    <button onClick={() => setOpen(!open)}>Toggle</button>
+    @if (open) {
+      <div ref={panelRef} tabIndex={0}>
+        Panel content
+      </div>
+    }
   </div>
 }
 ```
 
-Setting the state renders the component, so the hotkey attaches as soon as the element mounts, moves when the element is replaced, and detaches when it unmounts.
-
-### A target is not a scope
+### Target vs. scope
 
 Both limit when a hotkey fires, using different signals:
 
-- **`target`** filters by DOM focus, checking which element received the key event.
-- **`scope`** filters by UI state, checking which mounted [provider scopes](./hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md-886d843a.md#source-hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md) are active regardless of focus.
+- **`target`** filters by DOM focus (which element received the event).
+- **`scope`** filters by UI state (which [provider scopes](./hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md-886d843a.md#source-hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md) are active regardless of focus).
 
-A single hotkey can use both.
+A single hotkey can use both together.

@@ -1,12 +1,12 @@
 # Hotkeys Provider And Scopes — Group hotkeys into scopes
 
-[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Group hotkeys into scopes
 
-Apps constantly reuse keys. `Escape` should close the active dialog rather than the panel behind it, and `Mod+S` in a comment box should post the comment instead of saving the document. Rather than passing [`enabled`](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md#source-hotkeys-docs-framework-vue-guides-hotkeys-md) to every hotkey and coordinating across components, group regions of your app into scopes.
+Real apps reuse keys all the time. `Escape` should close the active dialog instead of the sidebar behind it, and `Mod+S` inside a comment drawer should post the comment instead of saving the document. Rather than threading `enabled` props through dozens of composables, wrap each UI region in a scoped `HotkeysProvider`.
 
-Scopes group hotkeys by where they render instead. Wrap part of your tree in a `HotkeysProvider` with a `scope`, and every hotkey registered inside it belongs to that scope. The scope is active while the provider is mounted and enabled, and nested scopes take precedence over the scopes around them.
+Every `useHotkey` and `useHotkeys` call inherits the `scope` of its nearest scoped ancestor provider. Composables outside any scoped provider belong to `'global'`, which is always active:
 
 ```vue
 <!-- App.vue -->
@@ -29,14 +29,16 @@ import { HotkeysProvider } from '@tanstack/vue-hotkeys'
 <script setup lang="ts">
 import { useHotkey } from '@tanstack/vue-hotkeys'
 
-// Registered in the 'editor' scope
+// Automatically belongs to the 'editor' scope
 useHotkey('Mod+B', () => toggleBold())
 </script>
+
+<template>
+  <div>...</div>
+</template>
 ```
 
-A hotkey registered with `useHotkey` or `useHotkeys` uses the scope of the nearest provider that sets one. Hotkeys outside any scoped provider, including those under the root provider, are in the `'global'` scope, which is always active. A provider without `scope` uses its parent's scope.
-
-To give a component's children a scope without adding `HotkeysProvider` to its template, call `provideHotkeysContext` in its setup. It takes the same options as the provider's props, and `scope`, `exclusive`, and `enabled` accept refs and getters:
+To provide a scope to children without adding a `<HotkeysProvider>` wrapper in the template, call `provideHotkeysContext` in `setup`. Its options mirror `HotkeysProvider` props and accept refs or getters:
 
 ```vue
 <!-- EditorPane.vue -->
@@ -49,11 +51,14 @@ provideHotkeysContext({ scope: 'editor', enabled: () => props.active })
 </script>
 
 <template>
-  <!-- Editor's hotkeys are in the 'editor' scope -->
+  <!-- Editor's hotkeys belong to the 'editor' scope -->
   <Editor />
 </template>
 ```
 
-Like Vue's `provide`, it applies to the component's children, not to the component itself. A hotkey registered in the same setup as `provideHotkeysContext` uses the scope above it, so register the scope's hotkeys in a child component.
+Like Vue's `provide`, `provideHotkeysContext` applies to descendant components, not to the component calling it.
 
-Scopes are names, not instances. Two mounted providers with `scope="editor"` share one scope, and it stays active until both unmount. Give each region its own name to turn them on and off separately.
+Two rules keep scopes predictable:
+
+- **Providers without `scope` inherit.** A nested provider that only sets `defaultOptions` stays in its parent's scope.
+- **Scopes are identified by name.** Two mounted providers with `scope="editor"` share the `'editor'` scope, which remains active until both unmount. Give independent regions unique scope names so they toggle separately.

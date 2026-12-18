@@ -1,15 +1,14 @@
 # Formatting Display — Render individual keycaps
 
-[Guide and prerequisites](./hotkeys-docs-framework-octane-guides-formatting-display-md-13293bb7.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-octane-guides-formatting-display-md-13293bb7.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Render individual keycaps
 
-Pass `parts: true` to receive an array of key strings instead of a joined label, which works well for styling individual `<kbd>` tags:
+Pass `parts: true` to receive an array of key strings instead of a joined label, which makes styling individual `<kbd>` badges straightforward:
 
 ```ts
-const saveHotkey = 'Mod+[KeyS]'
-const parts = formatForDisplay(saveHotkey, { platform: 'mac', parts: true })
+const parts = formatForDisplay('Mod+[KeyS]', { platform: 'mac', parts: true })
 // ['⌘', 'S']
 ```
 
-`parts: true` keeps literal `+` keys intact and ignores `separatorToken`. Note that passing a dynamic boolean for `parts` widens the return type to `string | string[]`.
+`parts: true` preserves literal `+` keys and ignores `separatorToken`. Note that passing a dynamic boolean variable for `parts` widens the return type to `string | string[] | string[][]`.

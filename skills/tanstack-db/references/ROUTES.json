@@ -10,16 +10,16 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "file": "references/guides/tanstack-db-core-8cce251e.md",
       "sourcePath": "db-core",
-      "bytes": 3243,
+      "bytes": 3244,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Sub-Skills; Quick Decision Tree; Version",
           "file": "references/guides/tanstack-db-core-8cce251e.md",
-          "bytes": 3243
+          "bytes": 3244
         }
       ],
       "examples": []
@@ -32,10 +32,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "file": "references/guides/tanstack-db-meta-framework-69f8ef80.md",
       "sourcePath": "meta-framework",
-      "bytes": 10414,
+      "bytes": 10415,
       "prerequisites": [
         {
           "id": "tanstack-db-core",
@@ -50,7 +50,7 @@
         {
           "title": "Overview; Setup; TanStack Start; Next.js (App Router); Remix; Nuxt; SvelteKit; Core Patterns; Server-Side Integration; Common Mistakes",
           "file": "references/guides/tanstack-db-meta-framework-69f8ef80.md",
-          "bytes": 10414
+          "bytes": 10415
         }
       ],
       "examples": []
@@ -107,51 +107,51 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "file": "references/guides/tanstack-db-core-collection-setup-883eba1c.md",
       "sourcePath": "db-core/collection-setup",
-      "bytes": 2099,
+      "bytes": 2100,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview",
           "file": "references/guides/tanstack-db-core-collection-setup-883eba1c--overview.md",
-          "bytes": 263
+          "bytes": 264
         },
         {
           "title": "Setup",
           "file": "references/guides/tanstack-db-core-collection-setup-883eba1c--setup.md",
-          "bytes": 1477
+          "bytes": 1478
         },
         {
           "title": "Choosing an Adapter",
           "file": "references/guides/tanstack-db-core-collection-setup-883eba1c--choosing-an-adapter.md",
-          "bytes": 1545
+          "bytes": 1655
         },
         {
           "title": "Sync Modes",
           "file": "references/guides/tanstack-db-core-collection-setup-883eba1c--sync-modes.md",
-          "bytes": 1309
+          "bytes": 1310
         },
         {
           "title": "Indexing",
           "file": "references/guides/tanstack-db-core-collection-setup-883eba1c--indexing.md",
-          "bytes": 719
+          "bytes": 720
         },
         {
           "title": "Core Patterns",
           "file": "references/guides/tanstack-db-core-collection-setup-883eba1c--core-patterns.md",
-          "bytes": 2039
+          "bytes": 2040
         },
         {
           "title": "Common Mistakes",
           "file": "references/guides/tanstack-db-core-collection-setup-883eba1c--common-mistakes.md",
-          "bytes": 6325
+          "bytes": 6326
         },
         {
           "title": "References",
           "file": "references/guides/tanstack-db-core-collection-setup-883eba1c--references.md",
-          "bytes": 1193
+          "bytes": 1291
         }
       ],
       "examples": []
@@ -252,61 +252,61 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "file": "references/guides/tanstack-db-core-live-queries-ec3edb95.md",
       "sourcePath": "db-core/live-queries",
-      "bytes": 2751,
+      "bytes": 2752,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview",
           "file": "references/guides/tanstack-db-core-live-queries-ec3edb95--overview.md",
-          "bytes": 644
+          "bytes": 645
         },
         {
           "title": "Setup",
           "file": "references/guides/tanstack-db-core-live-queries-ec3edb95--setup.md",
-          "bytes": 1233
+          "bytes": 1234
         },
         {
           "title": "Core Patterns",
           "file": "references/guides/tanstack-db-core-live-queries-ec3edb95--core-patterns.md",
-          "bytes": 4904
+          "bytes": 4905
         },
         {
           "title": "Virtual Properties",
           "file": "references/guides/tanstack-db-core-live-queries-ec3edb95--virtual-properties.md",
-          "bytes": 789
+          "bytes": 790
         },
         {
           "title": "Includes (Subqueries in Select)",
           "file": "references/guides/tanstack-db-core-live-queries-ec3edb95--includes-subqueries-in-select.md",
-          "bytes": 4073
+          "bytes": 4074
         },
         {
           "title": "One-Shot Queries with queryOnce",
           "file": "references/guides/tanstack-db-core-live-queries-ec3edb95--one-shot-queries-with-queryonce.md",
-          "bytes": 958
+          "bytes": 959
         },
         {
           "title": "Reactive Effects (createEffect)",
           "file": "references/guides/tanstack-db-core-live-queries-ec3edb95--reactive-effects-createeffect.md",
-          "bytes": 1676
+          "bytes": 1677
         },
         {
           "title": "Common Mistakes",
           "file": "references/guides/tanstack-db-core-live-queries-ec3edb95--common-mistakes.md",
-          "bytes": 6155
+          "bytes": 6156
         },
         {
           "title": "Tension: Query expressiveness vs. IVM constraints",
           "file": "references/guides/tanstack-db-core-live-queries-ec3edb95--tension-query-expressiveness-vs-ivm-constraints.md",
-          "bytes": 1038
+          "bytes": 1039
         },
         {
           "title": "References",
           "file": "references/guides/tanstack-db-core-live-queries-ec3edb95--references.md",
-          "bytes": 342
+          "bytes": 343
         }
       ],
       "examples": []
@@ -363,16 +363,16 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "file": "references/guides/tanstack-db-core-mutations-optimistic-9abd33bd.md",
       "sourcePath": "db-core/mutations-optimistic",
-      "bytes": 11533,
+      "bytes": 11534,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Setup -- Collection Write Operations; Core Patterns; Common Mistakes; Tension: Optimistic Speed vs. Data Consistency; References",
           "file": "references/guides/tanstack-db-core-mutations-optimistic-9abd33bd.md",
-          "bytes": 11533
+          "bytes": 11534
         }
       ],
       "examples": []
@@ -429,36 +429,36 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "file": "references/guides/tanstack-db-core-custom-adapter-3b9cb5f2.md",
       "sourcePath": "db-core/custom-adapter",
-      "bytes": 1550,
+      "bytes": 1551,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview",
           "file": "references/guides/tanstack-db-core-custom-adapter-3b9cb5f2--overview.md",
-          "bytes": 588
+          "bytes": 589
         },
         {
           "title": "Setup",
           "file": "references/guides/tanstack-db-core-custom-adapter-3b9cb5f2--setup.md",
-          "bytes": 3266
+          "bytes": 3267
         },
         {
           "title": "Core Patterns",
           "file": "references/guides/tanstack-db-core-custom-adapter-3b9cb5f2--core-patterns.md",
-          "bytes": 6288
+          "bytes": 6289
         },
         {
           "title": "Common Mistakes",
           "file": "references/guides/tanstack-db-core-custom-adapter-3b9cb5f2--common-mistakes.md",
-          "bytes": 4089
+          "bytes": 4090
         },
         {
           "title": "Tension: Simplicity vs. Correctness in Sync",
           "file": "references/guides/tanstack-db-core-custom-adapter-3b9cb5f2--tension-simplicity-vs-correctness-in-sync.md",
-          "bytes": 642
+          "bytes": 643
         }
       ],
       "examples": []
@@ -471,16 +471,16 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "file": "references/guides/tanstack-db-core-persistence-2c18441d.md",
       "sourcePath": "db-core/persistence",
-      "bytes": 11119,
+      "bytes": 11120,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Choosing a Platform Package; Local-Only Persistence (No Server); Synced Persistence (Wrapping an Adapter); Multi-Tab / Multi-Process Coordination; Schema Versioning; Applied Transaction Log Pruning; Key Options; Common Mistakes",
           "file": "references/guides/tanstack-db-core-persistence-2c18441d.md",
-          "bytes": 11119
+          "bytes": 11120
         }
       ],
       "examples": []
@@ -608,10 +608,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/react-db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "file": "references/guides/tanstack-react-db-ba0ab260.md",
       "sourcePath": "react-db",
-      "bytes": 1799,
+      "bytes": 1800,
       "prerequisites": [
         {
           "id": "tanstack-db-core",
@@ -622,37 +622,37 @@
         {
           "title": "Overview",
           "file": "references/guides/tanstack-react-db-ba0ab260--overview.md",
-          "bytes": 271
+          "bytes": 272
         },
         {
           "title": "Setup",
           "file": "references/guides/tanstack-react-db-ba0ab260--setup.md",
-          "bytes": 766
+          "bytes": 767
         },
         {
           "title": "Hooks",
           "file": "references/guides/tanstack-react-db-ba0ab260--hooks.md",
-          "bytes": 3598
+          "bytes": 3599
         },
         {
           "title": "Includes (Hierarchical Data)",
           "file": "references/guides/tanstack-react-db-ba0ab260--includes-hierarchical-data.md",
-          "bytes": 2117
+          "bytes": 2118
         },
         {
           "title": "Virtual Properties",
           "file": "references/guides/tanstack-react-db-ba0ab260--virtual-properties.md",
-          "bytes": 938
+          "bytes": 939
         },
         {
           "title": "React-Specific Patterns",
           "file": "references/guides/tanstack-react-db-ba0ab260--react-specific-patterns.md",
-          "bytes": 1707
+          "bytes": 1708
         },
         {
           "title": "Common Mistakes",
           "file": "references/guides/tanstack-react-db-ba0ab260--common-mistakes.md",
-          "bytes": 4806
+          "bytes": 4807
         }
       ],
       "examples": []
@@ -665,10 +665,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/vue-db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "file": "references/guides/tanstack-vue-db-8ef80718.md",
       "sourcePath": "vue-db",
-      "bytes": 5010,
+      "bytes": 5011,
       "prerequisites": [
         {
           "id": "tanstack-db-core",
@@ -679,7 +679,7 @@
         {
           "title": "Overview; Setup; Hook; Vue-Specific Patterns; Includes (Hierarchical Data); Common Mistakes",
           "file": "references/guides/tanstack-vue-db-8ef80718.md",
-          "bytes": 5010
+          "bytes": 5011
         }
       ],
       "examples": []
@@ -692,10 +692,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/solid-db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "file": "references/guides/tanstack-solid-db-839f983b.md",
       "sourcePath": "solid-db",
-      "bytes": 7185,
+      "bytes": 7186,
       "prerequisites": [
         {
           "id": "tanstack-db-core",
@@ -706,7 +706,7 @@
         {
           "title": "Overview; Setup; Hook; Solid-Specific Patterns; Includes (Hierarchical Data); Common Mistakes",
           "file": "references/guides/tanstack-solid-db-839f983b.md",
-          "bytes": 7185
+          "bytes": 7186
         }
       ],
       "examples": []
@@ -719,10 +719,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/svelte-db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "file": "references/guides/tanstack-svelte-db-1541b4ae.md",
       "sourcePath": "svelte-db",
-      "bytes": 5776,
+      "bytes": 5777,
       "prerequisites": [
         {
           "id": "tanstack-db-core",
@@ -733,7 +733,7 @@
         {
           "title": "Overview; Setup; Hook; Svelte-Specific Patterns; Includes (Hierarchical Data); Common Mistakes",
           "file": "references/guides/tanstack-svelte-db-1541b4ae.md",
-          "bytes": 5776
+          "bytes": 5777
         }
       ],
       "examples": []
@@ -746,10 +746,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/angular-db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "file": "references/guides/tanstack-angular-db-3647fe7a.md",
       "sourcePath": "angular-db",
-      "bytes": 8550,
+      "bytes": 8551,
       "prerequisites": [
         {
           "id": "tanstack-db-core",
@@ -760,7 +760,7 @@
         {
           "title": "Overview; Setup; Inject Function; Angular-Specific Patterns; Includes (Hierarchical Data); Common Mistakes",
           "file": "references/guides/tanstack-angular-db-3647fe7a.md",
-          "bytes": 8550
+          "bytes": 8551
         }
       ],
       "examples": []
@@ -773,10 +773,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/preact-db",
-      "version": "1.0.0-rc.1.6",
+      "version": "1.0.0-rc.1.10",
       "file": "references/guides/tanstack-preact-db-55bc0e8e.md",
       "sourcePath": "preact-db",
-      "bytes": 4472,
+      "bytes": 4473,
       "prerequisites": [
         {
           "id": "tanstack-db-core",
@@ -787,7 +787,7 @@
         {
           "title": "Overview; Setup; Hooks; Preact-Specific Patterns; Common Mistakes",
           "file": "references/guides/tanstack-preact-db-55bc0e8e.md",
-          "bytes": 4472
+          "bytes": 4473
         }
       ],
       "examples": []

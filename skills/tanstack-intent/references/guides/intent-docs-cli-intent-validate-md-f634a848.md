@@ -2,16 +2,18 @@
 
 <a id="source-intent-docs-cli-intent-validate-md"></a>
 
-Release-matched documentation · `@tanstack/intent@0.5.6`.
+Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 [Topic index](../maintainer-workflow.md) · [Source provenance](../SOURCES.md)
 
-`intent validate` checks `SKILL.md` files and artifacts for structural problems, broken relative links, and code examples that no longer match the library API.
+`intent maintainer validate` checks `SKILL.md` files and artifacts for structural problems, broken relative links, and code examples that no longer match the library API.
+
+Earlier versions listed this command as `intent validate`. That name still runs, so existing scripts and CI jobs keep working.
 
 <!-- ::start:tabs variant="package-manager" mode="local-install" -->
 
 ```text
-@tanstack/intent@latest validate [<dir>] [--github-summary] [--fix] [--check] [--set-version <version>]
+@tanstack/intent@latest maintainer validate [<dir>] [--github-summary] [--fix] [--check] [--patch] [--set-version <version>]
 ```
 
 <!-- ::end:tabs -->
@@ -26,6 +28,7 @@ Release-matched documentation · `@tanstack/intent@0.5.6`.
 - `--github-summary`: write a GitHub Actions step summary when `GITHUB_STEP_SUMMARY` is set
 - `--check`: fail if any `SKILL.md` has fixable frontmatter migrations pending, without writing files
 - `--fix`: rewrite fixable `SKILL.md` frontmatter migrations, then validate the result
+- `--patch`: print a reviewable Git patch of the frontmatter migrations and [code-example split suggestions](./intent-docs-cli-intent-repair-md-43097d42.md#source-intent-docs-cli-intent-repair-md) without editing files or running validation; cannot be combined with the other options
 - `--set-version <version>`: set `metadata.library_version` on the matched skills, then validate the result; cannot be combined with `--check`
 
 ## Set the library version
@@ -34,7 +37,7 @@ Use `--set-version` in a release step to stamp the version the skills describe:
 
 <!-- ::start:tabs variant="package-manager" mode="local-install" -->
 
-@tanstack/intent@latest validate packages/query/skills --set-version 5.62.0
+@tanstack/intent@latest maintainer validate packages/query/skills --set-version 5.62.0
 
 <!-- ::end:tabs -->
 
@@ -46,7 +49,7 @@ Use `--check` in CI to detect mechanical frontmatter migrations that have not be
 
 <!-- ::start:tabs variant="package-manager" mode="local-install" -->
 
-@tanstack/intent@latest validate --check
+@tanstack/intent@latest maintainer validate --check
 
 <!-- ::end:tabs -->
 
@@ -54,7 +57,7 @@ Use `--fix` locally to apply the mechanical frontmatter migrations:
 
 <!-- ::start:tabs variant="package-manager" mode="local-install" -->
 
-@tanstack/intent@latest validate --fix
+@tanstack/intent@latest maintainer validate --fix
 
 <!-- ::end:tabs -->
 
@@ -63,7 +66,15 @@ Use `--fix` locally to apply the mechanical frontmatter migrations:
 - `name` values are rewritten to the parent directory leaf when the parent directory is already a legal skill name
 - Top-level string fields `type`, `library`, `library_version`, and `framework` are moved under `metadata`
 
-Equal top-level and nested values are deduplicated. If they disagree, the entire file is preserved and the conflict is reported for assessment. A successful migration does not establish that the skill's guidance is accurate for its recorded library version. Use [intent repair](./intent-docs-cli-intent-repair-md-43097d42.md#source-intent-docs-cli-intent-repair-md) for a lightweight repair plan or reviewable patch without full validation.
+Equal top-level and nested values are deduplicated. If they disagree, the entire file is preserved and the conflict is reported for assessment. A successful migration does not establish that the skill's guidance is accurate for its recorded library version. Use `--patch` for a reviewable patch without full validation:
+
+<!-- ::start:tabs variant="package-manager" mode="local-install" -->
+
+@tanstack/intent@latest maintainer validate --patch > intent-repairs.patch
+
+<!-- ::end:tabs -->
+
+Review the patch, then apply it with `git apply intent-repairs.patch`.
 
 `--fix` does not rewrite authoring-judgment validation errors:
 

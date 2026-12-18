@@ -2,7 +2,7 @@
 
 <a id="source-intent-docs-getting-started-quick-start-maintainers-md"></a>
 
-Release-matched documentation · `@tanstack/intent@0.5.6`.
+Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 [Topic index](../maintainer-workflow.md) · [Source provenance](../SOURCES.md)
 
@@ -105,7 +105,7 @@ Selecting skills for repository distribution requires registered, authored skill
 
 <!-- ::end:tabs -->
 
-Use the actual registered names; each must be a tree entry whose `SKILL.md` exists. When the repository, plugin name, or selection cannot be resolved, setup reports every missing input in one error. This records the selection in the skill tree. `maintainer sync` generates plugin metadata pointing to the existing package directories and prints consumer commands for `npx skills add` and `gh skill add`. Consumers can also use the native Claude or Cursor plugin flow. No second copy of the skill text is created, and later skills are not added automatically.
+Use the registered names; each must be a tree entry whose `SKILL.md` exists. When the repository, plugin name, or selection cannot be resolved, setup reports every missing input in one error. This records the selection in the skill tree. `maintainer sync` generates plugin metadata pointing to the existing package directories and prints consumer commands for `npx skills add` and `gh skill add`. Consumers can also use the native Claude or Cursor plugin flow. No second copy of the skill text is created, and later skills are not added automatically.
 
 To explicitly record package-only distribution or turn off earlier repository exports:
 
@@ -139,7 +139,7 @@ Coding agents follow the same steps without a terminal. The installed guidance i
 
 Completed outcomes are saved in `.intent/review-state.json`. Keep that file with the source, skill, and planning-record changes it describes. Files Intent writes for you, such as the agent instruction block, plugin manifests, `package.json`, and lockfiles, do not appear as unmapped changes.
 
-See [`intent review`](./intent-docs-cli-intent-review-md-9cfadc0a.md#source-intent-docs-cli-intent-review-md) for comparison rules, report fields, ignored paths, recording, and failure recovery.
+See [`intent maintainer review`](./intent-docs-cli-intent-review-md-9cfadc0a.md#source-intent-docs-cli-intent-review-md) for comparison rules, report fields, ignored paths, recording, and failure recovery.
 
 ## Configure publishing
 
@@ -162,4 +162,4 @@ Publish through the library's normal release process. Skills in the package's pu
 
 ## Check package and release signals
 
-[`intent stale`](./intent-docs-cli-intent-stale-md-4e814c2e.md#source-intent-docs-cli-intent-stale-md) remains the conservative package-level check for version drift, missing source sync SHAs, artifact warnings, and workspace package coverage. It does not compare source diffs or prove that guidance changed. Use `intent maintainer review` for source-aware, recorded maintenance in repositories that enabled the maintainer workflow.
+[`intent maintainer stale`](./intent-docs-cli-intent-stale-md-4e814c2e.md#source-intent-docs-cli-intent-stale-md) remains the conservative package-level check for version drift, missing source sync SHAs, artifact warnings, and workspace package coverage. It does not compare source diffs or prove that guidance changed. Use `intent maintainer review` for source-aware, recorded maintenance in repositories that enabled the maintainer workflow.

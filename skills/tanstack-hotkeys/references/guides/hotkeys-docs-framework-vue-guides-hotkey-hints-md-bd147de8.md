@@ -2,13 +2,13 @@
 
 <a id="source-hotkeys-docs-framework-vue-guides-hotkey-hints-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-vue.md) · [Source provenance](../SOURCES.md)
 
-Some apps hide shortcut badges until the user holds a modifier key, which keeps buttons clean while still making shortcuts discoverable on demand.
+Showing `<kbd>` badges on every button can clutter a toolbar. `useHotkeyHint` lets you keep buttons clean by default and reveal each shortcut badge only while the user holds one of its modifier keys or is partway through its sequence.
 
-`useHotkeyHint` reports whether the user holds modifiers that belong to a hotkey that can fire. It's an optional display helper and doesn't register a shortcut itself, so pair it with `useHotkey`.
+`useHotkeyHint` is a display helper only; it does not register a shortcut on its own, so pair it with `useHotkey` or `useHotkeys`. It returns a `ComputedRef<boolean>` that templates unwrap automatically, and its arguments accept refs or getters.
 
 ## Show a hint next to a button
 
@@ -34,37 +34,141 @@ const showHint = useHotkeyHint(saveHotkey)
 </template>
 ```
 
-While the user holds Command on macOS, or Control elsewhere, the button reads "Save ⌘ S" or "Save Ctrl+S". [Formatting & Display](./hotkeys-docs-framework-vue-guides-formatting-display-md-60ef242e.md#source-hotkeys-docs-framework-vue-guides-formatting-display-md) covers labels and keycaps.
+Holding `Command` on macOS or `Control` on Windows and Linux for a moment reveals `Save ⌘ S` or `Save Ctrl+S`, and releasing the modifier (or leaving the window) hides it again. On right-to-left pages, add `dir="ltr"` to the `<kbd>` element so symbols stay in order (see [Formatting & Display](./hotkeys-docs-framework-vue-guides-formatting-display-md-60ef242e.md#source-hotkeys-docs-framework-vue-guides-formatting-display-md)).
 
-## When a hint shows
+## How hints decide when to appear
 
-- **Any matching modifier shows the hint.** For `Alt+Shift+[KeyK]`, holding `Alt`, `Shift`, or both shows it.
-- **Extra modifiers hide it.** Holding `Control` and `Alt` shows only the hints for hotkeys that use both.
-- **Releases and blur hide it.** Releasing every modifier, or the window losing focus, hides the hint.
-- **Other keys are ignored.** `AltGr` never shows hints, because it types characters.
-- **Modifier-only requirement.** Hotkeys without modifiers, such as `Escape` or `G`, never show a hint.
-- **Only active registrations count.** The hotkey needs at least one enabled registration in an active [scope](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md#source-hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md). Every mounted registration counts, so if two components register `Mod+S` and one is enabled, both hints appear.
-- **Targets follow focus.** An element-targeted hotkey shows its hint only while focus is inside that element. `document` and `window` hotkeys show wherever focus is.
+By default, a hint shows for either of these reasons:
 
-To show a hint only while every modifier is held, pass `exact`:
+- **The user holds one of its modifiers.** For `'Alt+Shift+[KeyK]'`, holding `Alt`, `Shift`, or both shows the hint. Holding an extra modifier, such as `Control+Alt`, hides it.
+- **The user has started its sequence.** After `G`, the hint for `['G', 'I']` shows until the sequence completes, another key resets it, or its [`timeout`](./hotkeys-docs-framework-vue-guides-sequences-md-9eb4426e.md#source-hotkeys-docs-framework-vue-guides-sequences-md) passes. No modifier needs to be held.
+
+Pass `{ exact: true }` when you want a held modifier to show the hint only when *every* required modifier is held at once:
 
 ```ts
-const showHint = useHotkeyHint('Alt+Shift+[KeyK]', { exact: true }) // Needs Alt and Shift
+const showHint = useHotkeyHint('Alt+Shift+[KeyK]', { exact: true }) // Requires Alt AND Shift
 ```
 
-If the hotkey sets `platform`, pass the same `platform` to `useHotkeyHint`, so `Mod` resolves the same way. The hotkey and the options can also be refs or getters.
+These rules keep hints accurate to what can fire:
 
-## Hints for sequences
+- **Only registered hotkeys that can fire show hints.** The hotkey needs at least one enabled registration in an active [scope](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md#source-hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md). For element-targeted hotkeys, focus must also be inside that element.
+- **Single keys show no hint.** Hotkeys without a modifier, such as `Escape`, show one only in the [modes that always show hints](./hotkeys-docs-framework-vue-guides-hotkey-hints-md-bd147de8.md#always-show-hints-or-turn-them-off). `AltGr` never shows hints, because it types characters.
+- **Text fields don't hide hints.** While focus is in an input, hints still show for hotkeys that don't fire there, such as `K`.
+- **A sequence that starts with a modifier shows for both reasons.** The hint for `['Mod+K', 'Mod+C']` shows while `Mod` is held, and again after `Mod+K`.
+- **Labels and keys use the same platform.** Hints use the provider's `platform`. If a hotkey sets its own `platform`, pass the same `platform` to the hint.
 
-A sequence shows its hint while the user holds the modifiers of its first step:
+### Change the delay
+
+Hints wait 250 milliseconds before they show, so a shortcut the user already knows doesn't flash hints across the page. Pressing another key during that time, such as the `S` in `Mod+S`, keeps hints hidden until every modifier is released. Once hints are visible, they follow the held keys without waiting again.
+
+Pass `delay` to wait a different number of milliseconds, or `0` to show the hint at once:
 
 ```ts
-const showHint = useHotkeyHint(['Mod+K', 'Mod+C']) // true while Mod is held
+const showHint = useHotkeyHint('Mod+S', { delay: 0 })
 ```
 
-## Hints for app hotkeys
+A sequence waits once, after its first step. With the default `timeout` of 1000 milliseconds, the hint for `['G', 'I']` is visible for the last 750. Raise the sequence's `timeout` to give people longer to read it. If `timeout` is shorter than the delay, the hint never shows. `delay` is read once, when the hint is created.
 
-Pass an [app hotkey](./hotkeys-docs-framework-vue-guides-app-hotkeys-md-a950ea41.md#source-hotkeys-docs-framework-vue-guides-app-hotkeys-md) directly so hints stay in sync when users rebind shortcuts. An app hotkey with no hotkey assigned shows no hint. A small shared component keeps every button's hint consistent:
+To change `delay`, `exact`, or `platform` for every hint, pass `defaultOptions.hotkeyHint` to `HotkeysProvider`:
+
+```vue
+<HotkeysProvider :default-options="{ hotkeyHint: { delay: 400 } }">
+  <AppContent />
+</HotkeysProvider>
+```
+
+## Show what the user can press next
+
+`useHotkeyHints` returns a ref that lists every registration whose hint is visible, app hotkeys and one-off hotkeys alike. Use it to build a panel that appears when the user pauses partway through a sequence, or a list of what the held modifier can do:
+
+```vue
+<script setup lang="ts">
+import { useFormatForDisplay, useHotkeyHints } from '@tanstack/vue-hotkeys'
+
+const formatForDisplay = useFormatForDisplay()
+const hints = useHotkeyHints()
+</script>
+
+<template>
+  <ul>
+    <li v-for="hint in hints" :key="hint.id">
+      <kbd>{{ formatForDisplay(hint.hotkey) }}</kbd>
+      {{ hint.options.meta?.name }}
+    </li>
+  </ul>
+</template>
+```
+
+With `['G', 'I']` and `['G', 'S']` registered, pressing `G` and pausing lists both. Completing a sequence, pressing a key that isn't in one, or waiting out the `timeout` clears the list.
+
+Each item is a registration, with the same fields as in a [cheat sheet](./hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md-fb272afb.md#source-hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md). For a sequence, `matchedStepCount` is the number of steps already pressed, so a label can dim them. [Alternates](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md#source-hotkeys-docs-framework-vue-guides-hotkeys-md) are left out, so each action appears once. It accepts `delay` and `exact`, and matches each registration on its own platform.
+
+## Always show hints, or turn them off
+
+The hint mode decides when hints show across the whole app:
+
+| Mode | When hints show | Which hotkeys |
+| --- | --- | --- |
+| `'off'` | Never | None |
+| `'matching'` (default) | While a modifier is held or a sequence is in progress | The ones that can fire |
+| `'active'` | Always | The ones that can fire |
+| `'all'` | Always | Every registered hotkey |
+
+`'all'` includes hotkeys that are disabled, suspended by a scope or a user setting, or on an element without focus. Use it to show the shortcuts of the whole page from a [cheat sheet](./hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md-fb272afb.md#source-hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md), even one whose exclusive scope suspends them. Hotkeys that nothing registers, and app hotkeys the user unbound, show no hint in any mode.
+
+`useHotkeyHintMode` returns a writable ref, so it works with `v-model`:
+
+```vue
+<script setup lang="ts">
+import { useHotkeyHintMode } from '@tanstack/vue-hotkeys'
+
+const mode = useHotkeyHintMode()
+</script>
+
+<template>
+  <label>
+    <input
+      v-model="mode"
+      type="checkbox"
+      true-value="all"
+      false-value="matching"
+    />
+    Always show shortcuts
+  </label>
+</template>
+```
+
+Outside components, call `setHotkeyHintMode('all')`.
+
+To keep the user's choice, pass the saved mode to `HotkeysProvider`:
+
+```vue
+<script setup lang="ts">
+import { HotkeysProvider } from '@tanstack/vue-hotkeys'
+
+const settings = useSettings()
+</script>
+
+<template>
+  <HotkeysProvider
+    :hotkey-hint-mode="settings.hintMode"
+    @hotkey-hint-mode-change="(mode) => (settings.hintMode = mode)"
+  >
+    <Editor />
+  </HotkeysProvider>
+</template>
+```
+
+These rules decide which value applies:
+
+- **The last write wins.** `:hotkey-hint-mode` applies when the provider mounts and whenever its value changes. A change from the ref or `setHotkeyHintMode` stays until `:hotkey-hint-mode` changes again.
+- **`@hotkey-hint-mode-change` runs only for changes made with the ref or `setHotkeyHintMode`**, so it is the place to save the user's choice.
+- **Leaving `:hotkey-hint-mode` out changes nothing.** When a provider that sets it unmounts, the value from before applies again.
+- **Set the app's value on the root provider.** The setting is app-wide even when a nested provider sets it, so a provider that mounts later, such as a dialog's, overrides the root until it unmounts.
+
+## Hints for App (Global) Hotkeys
+
+Pass an [App (Global) Hotkey](./hotkeys-docs-framework-vue-guides-app-hotkeys-md-a950ea41.md#source-hotkeys-docs-framework-vue-guides-app-hotkeys-md) (or a computed ref of one) directly so hints stay in sync whenever users rebind or unbind shortcuts. A small shared `<Hint>` component keeps toolbars tidy:
 
 ```vue
 <!-- Hint.vue -->
@@ -78,6 +182,7 @@ import {
 import type { AppHotkeyId } from '@tanstack/vue-hotkeys'
 
 const props = defineProps<{ id: AppHotkeyId }>()
+
 const formatForDisplay = useFormatForDisplay()
 const appHotkeys = useAppHotkeys()
 const appHotkey = computed(() => appHotkeys.value[props.id])
@@ -92,6 +197,7 @@ const showHint = useHotkeyHint(appHotkey)
 ```
 
 ```vue
+<!-- Toolbar.vue -->
 <script setup lang="ts">
 import { useAppHotkeys, useHotkey } from '@tanstack/vue-hotkeys'
 import Hint from './Hint.vue'
@@ -105,9 +211,9 @@ useHotkey(() => appHotkeys.value['doc.save'], save)
 </template>
 ```
 
-## Check held modifiers without the composable
+## Check held modifiers outside Vue
 
-Outside components, such as in a canvas draw loop, combine `matchesHeldModifiers` with `getKeyStateTracker()` and `getHotkeyManager().hasActiveRegistration()`:
+Outside Vue components (such as canvas draw loops), combine `matchesHeldModifiers` with `getKeyStateTracker()` and `getHotkeyManager().hasActiveRegistration()`:
 
 ```ts
 import {
@@ -118,11 +224,9 @@ import {
 
 const tracker = getKeyStateTracker()
 
-matchesHeldModifiers('Mod+S', tracker.getHeldKeys()) // true while Mod is held
-
 const showHint =
   matchesHeldModifiers('Mod+S', tracker.getHeldKeys()) &&
-  getHotkeyManager().hasActiveRegistration('Mod+S') // Same check as the composable
+  getHotkeyManager().hasActiveRegistration('Mod+S')
 ```
 
-See [Held Keys](./hotkeys-docs-framework-vue-guides-held-key-state-helpers-md-c74aa1be.md#source-hotkeys-docs-framework-vue-guides-held-key-state-helpers-md) for more on `getKeyStateTracker`, and the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/vue/kitchen-sink) for hints on live navigation links and buttons.
+See [Held Keys](./hotkeys-docs-framework-vue-guides-held-key-state-helpers-md-c74aa1be.md#source-hotkeys-docs-framework-vue-guides-held-key-state-helpers-md) for more on `getKeyStateTracker`, and explore live hints in the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/vue/kitchen-sink) and [useHeldKeys example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/vue/useHeldKeys).

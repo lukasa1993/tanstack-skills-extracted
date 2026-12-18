@@ -1,19 +1,21 @@
 # Formatting Display — Format outside a component
 
-[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-formatting-display-md-c1379339.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-formatting-display-md-c1379339.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Format outside a component
 
-`createFormatForDisplay` needs an owner from `createHotkeysScope`. Some code that builds labels has none, such as a helper function, a test, or a plain module. There, call the plain `formatForDisplay` function and pass the platform yourself:
+Outside components (such as plain helper modules or unit tests), call `formatForDisplay` or `formatForAria` directly and pass `platform` yourself:
 
 ```ts
-import { formatForDisplay } from '@tanstack/alpine-hotkeys'
+import { formatForAria, formatForDisplay } from '@tanstack/alpine-hotkeys'
 
-formatForDisplay('Mod+S', { platform }) // '⌘ S' when platform is 'mac'
+formatForDisplay('Mod+S', { platform: 'mac' }) // '⌘ S'
+formatForAria('Mod+S', { platform: 'mac' }) // 'Meta+S'
 ```
 
-The plain function takes the same options as the function from `createFormatForDisplay`. It doesn't read an owner's default options, and it uses only the `layoutMap` you pass. Without a `platform`, it detects one in the browser and uses `'linux'` on a server. To give it the user's layout, call `loadKeyboardLayout()` in the browser, and read the layout from `getKeyboardLayoutStore()`.
+The standalone functions do not read `createHotkeysScope` defaults or check active registrations, and they use only the `layoutMap` you pass (use `loadKeyboardLayout()` and `getKeyboardLayoutStore()` to read the browser layout outside Alpine components).
 
-The export is marked deprecated so that your editor points component code to `createFormatForDisplay`. Outside a component, it is the function to use.
+> [!NOTE]
+> Both `formatForDisplay` and `formatForAria` are marked `@deprecated` on `@tanstack/alpine-hotkeys` solely so editor autocomplete steers component code toward `createFormatForDisplay()` and `createFormatForAria()`. Calling them directly outside components is supported and expected.
 
-For `aria-keyshortcuts` outside a component, call `formatForAria` directly with `platform` and an optional `layoutMap`. For example, `formatForAria('Mod+S', { platform: 'mac' })` returns `'Meta+S'`. Like `formatForDisplay`, the plain export is marked `@deprecated`, so editors point component code to the adapter's formatter.
+For low-level hotkey string parsing, normalization, equality checks, and validation, see [Core hotkey utilities](./hotkeys-docs-framework-alpine-guides-hotkey-manager-md-37a873d6.md#source-hotkeys-docs-framework-alpine-guides-hotkey-manager-md). Continue to [Cheat Sheets & Command Palettes](./hotkeys-docs-framework-alpine-guides-cheat-sheet-ui-helpers-md-c2bc3613.md#source-hotkeys-docs-framework-alpine-guides-cheat-sheet-ui-helpers-md) to build dynamic shortcut lists.

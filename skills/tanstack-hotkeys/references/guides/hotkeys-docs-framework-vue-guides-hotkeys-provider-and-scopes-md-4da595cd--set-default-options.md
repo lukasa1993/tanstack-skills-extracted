@@ -1,12 +1,13 @@
 # Hotkeys Provider And Scopes — Set default options
 
-[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Set default options
 
-Pass `defaultOptions` to change the defaults for everything inside the provider:
+Pass `:default-options` to configure defaults for everything nested inside the provider:
 
 ```vue
+<!-- App.vue -->
 <script setup lang="ts">
 import { HotkeysProvider } from '@tanstack/vue-hotkeys'
 </script>
@@ -18,13 +19,15 @@ import { HotkeysProvider } from '@tanstack/vue-hotkeys'
       hotkeyRecorder: { idleTimeoutMs: 2000 },
     }"
   >
-    <App />
+    <AppContent />
   </HotkeysProvider>
 </template>
 ```
 
-- **`hotkey`.** Sets defaults for every `useHotkey` and `useHotkeys` in the provider (`requireReset` applies to chords, and `timeout` applies to sequences). Options passed to a hotkey override these defaults. See [Hotkey options](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md#source-hotkeys-docs-framework-vue-guides-hotkeys-md).
-- **`hotkeyRecorder`.** Sets defaults for every `useHotkeyRecorder` in the provider. See [Hotkey Recording](./hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132.md#source-hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md).
-- **`keyboardLayout: false`.** Stops labels from asking the browser for the user's keyboard layout. See [Label physical keys for the user's keyboard](./hotkeys-docs-framework-vue-guides-formatting-display-md-60ef242e.md#source-hotkeys-docs-framework-vue-guides-formatting-display-md).
+- **`hotkey`:** sets defaults for every `useHotkey` and `useHotkeys` below the provider (`requireReset` applies to chords, `timeout` applies to sequences). Composable-level options always override provider defaults.
+- **`hotkeyRecorder`:** sets defaults for every `useHotkeyRecorder` below the provider.
+- **`hotkeyHint`:** sets defaults, such as `delay`, for every `useHotkeyHint` and `useHotkeyHints` below the provider (see [Hotkey Hints](./hotkeys-docs-framework-vue-guides-hotkey-hints-md-bd147de8.md#source-hotkeys-docs-framework-vue-guides-hotkey-hints-md)).
+- **`formatForDisplay`:** sets defaults, such as `useSymbols`, `keyLabels`, or `alternatesSeparator`, for every label from `useFormatForDisplay` below the provider (see [Formatting & Display](./hotkeys-docs-framework-vue-guides-formatting-display-md-60ef242e.md#source-hotkeys-docs-framework-vue-guides-formatting-display-md)).
+- **`keyboardLayout: false`:** stops display formatters from querying the browser's keyboard layout map (see [Formatting & Display](./hotkeys-docs-framework-vue-guides-formatting-display-md-60ef242e.md#source-hotkeys-docs-framework-vue-guides-formatting-display-md)).
 
-A nested provider merges its defaults over its parent's, so a provider deeper in the tree can change the defaults for one part of your app.
+Nested providers merge their `defaultOptions` on top of their parent's, so a feature subtree can customize one setting without replacing the root configuration.

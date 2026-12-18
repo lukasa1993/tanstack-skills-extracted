@@ -1,6 +1,6 @@
 # Intent Review — Options
 
-[Guide and prerequisites](./intent-docs-cli-intent-review-md-9cfadc0a.md) · Release-matched documentation · `@tanstack/intent@0.5.6`.
+[Guide and prerequisites](./intent-docs-cli-intent-review-md-9cfadc0a.md) · Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 ## Options
 
@@ -9,7 +9,7 @@
 | Option | Behavior |
 | --- | --- |
 | `[dir]` | Locate the Git working tree. The review covers that repository, including its packages. |
-| `--base <ref>` | Compare against an available Git commit or ref, such as the actual PR base. |
+| `--base <ref>` | Compare against an available Git commit or ref, such as the PR base. |
 | `--json` | Print the complete structured report for an agent or script. |
 | `--check` | Exit nonzero when review items remain. |
 

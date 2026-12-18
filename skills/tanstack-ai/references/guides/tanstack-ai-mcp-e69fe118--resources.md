@@ -1,6 +1,6 @@
 # Ai Mcp — Resources
 
-[Guide and prerequisites](./tanstack-ai-mcp-e69fe118.md) · Published skill · `@tanstack/ai-mcp@1.3.3`.
+[Guide and prerequisites](./tanstack-ai-mcp-e69fe118.md) · Published skill · `@tanstack/ai-mcp@1.5.0`.
 
 ## Resources
 
@@ -33,7 +33,17 @@ const client = await createMCPClient({
   transport: { type: 'http', url: 'https://mcp.example.com/mcp' },
 })
 const resource = await client.readResource('file:///project/README.md')
-const parts = resource.contents.map(mcpResourceToContentPart)
+const parts = resource.contents.flatMap((block) => {
+  const part = mcpResourceToContentPart(block)
+  if (
+    part.type === 'text' ||
+    part.type === 'image' ||
+    part.type === 'document'
+  ) {
+    return [part]
+  }
+  return []
+})
 
 const stream = chat({
   adapter: openaiText('gpt-5.5'),

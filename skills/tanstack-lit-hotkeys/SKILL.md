@@ -1,85 +1,113 @@
 ---
 name: tanstack-lit-hotkeys
-description: "Use when adding or fixing keyboard shortcuts in Lit web components with @tanstack/lit-hotkeys: the @hotkey decorator, HotkeyController with an options function, element targets, scopes activated from the hotkey manager, app hotkey and recorder controllers, held-key controllers, or replacing keydown listeners in connectedCallback."
+description: "For Lit features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes, including command palettes, shortcut hints on buttons, dialog controls, held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup."
 license: "MIT"
 metadata:
   internal: true
   tanstack-framework: "lit"
   tanstack-library: "@tanstack/lit-hotkeys"
-  tanstack-library-version: "0.16.0"
+  tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/lit-hotkeys"
-  tanstack-package-version: "0.29.5"
-  tanstack-purpose: "Lit bindings for TanStack Hotkeys: the decorator, reactive controllers, manager-activated scopes, and the Lit-specific mistakes to avoid."
+  tanstack-package-version: "1.0.1"
+  tanstack-purpose: "Lit bindings for TanStack Hotkeys: the decorator, reactive controllers, manager-activated scopes, and Lit-specific pitfalls to avoid."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "lit-hotkeys"
-  tanstack-sources: "[\"src/decorators/hotkey.ts\",\"src/controllers/hotkey.ts\",\"src/controllers/app-hotkeys.ts\",\"src/controllers/hotkey-recorder.ts\",\"TanStack/hotkeys:docs/framework/lit/quick-start.md\",\"TanStack/hotkeys:docs/framework/lit/guides/app-hotkeys.md\"]"
+  tanstack-sources: "[\"src/decorators/hotkey.ts\",\"src/controllers/hotkey.ts\",\"src/controllers/app-hotkeys.ts\",\"src/controllers/hotkey-recorder.ts\",\"TanStack/hotkeys:docs/framework/lit/quick-start.md\",\"TanStack/hotkeys:docs/framework/lit/guides/app-hotkeys.md\",\"TanStack/hotkeys:docs/framework/lit/guides/custom-hotkeys.md\"]"
   tanstack-type: "framework"
 ---
 
 # TanStack Hotkeys in Lit
 
-Before starting, load the `@tanstack/hotkeys#hotkeys-core` skill (`npx @tanstack/intent@latest load @tanstack/hotkeys#hotkeys-core`).
+Use TanStack Lit Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
+
+## API discovery
+
+Find the public export in `node_modules/@tanstack/lit-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `controllers/hotkey.d.ts`. For decorators read `decorators/hotkey.d.ts`.
+
+Lit has no provider component. Every controller registers itself on `host` and exposes `dispose()`.
+
+- **Registration:** `@hotkey(hotkey, options?)` (static class-level options), `new HotkeyController(host, hotkey, callback, options?)` (reactive options function). `hotkey` from this package is the decorator, not the core `hotkey(...)` constant helper.
+- **Scopes & app startup:** `getHotkeyManager().activateScope(scope, options?)` (returns release function), `provideAppHotkeys(appHotkeys, options?)` (call once at startup).
+- **Labels:** `FormatForDisplayController` (`.format`), `FormatForAriaController`.
+- **App catalog & recording:** `AppHotkeysController` (`appHotkeys`, `list`, `customHotkeys`, `setCustomHotkey`, `resetCustomHotkey`, `findConflicts`), `HotkeyRecorderController`.
+- **Live inspection & key state:** `HotkeyRegistrationsController` (`.hotkeys`), `HotkeyScopesStateController` (`.value`), `HotkeyHintController` (`.value`), `HotkeyHintsController` (`.hotkeys`: every hint showing now, for a list of next keys), `KeyHoldController` (`.value`; accepts getter for changing key), `KeyLockStateController` (`.value`; use for Caps/Num/Scroll Lock instead of `KeyHoldController`), `HeldKeysController` (`.value`), `HeldKeyCodesController` (`.value`).
+- **App-wide preferences:** `HotkeyHintModeController` (`'off'`, `'matching'`, `'active'`, or `'all'`) and `SuspendCharacterKeysController`. Assign `.value` to change one, and save it yourself.
+
+Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
+
+## Register and Display keyboard shortcuts
+
+Create the controllers once per element.
+
+- String `new HotkeyController(this, 'Mod+S', save)`
+- Raw object (`RawHotkeyChord`) `new HotkeyController(this, { key: 'S', mod: true }, save)`
+- Platform override `new HotkeyController(this, { default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`
+- One action, two keys `new HotkeyController(this, { default: 'Space', alternates: ['K'] }, togglePlay)`
+- For multiple actions, create one `HotkeyController` per binding. Lit has no plural API.
+
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`. Use `ifDefined` to omit an unavailable ARIA value.
 
 ```ts no-check
-import { HotkeyController, hotkey } from '@tanstack/lit-hotkeys'
+import {
+  FormatForAriaController,
+  FormatForDisplayController,
+  HotkeyController,
+  type HotkeyChord,
+} from '@tanstack/lit-hotkeys'
 import { LitElement, html } from 'lit'
-import { customElement, state } from 'lit/decorators.js'
+import { ifDefined } from 'lit/directives/if-defined.js'
 
-@customElement('my-editor')
-export class MyEditor extends LitElement {
-  @state() private dirty = false
+const binding: HotkeyChord = 'Mod+S'
 
-  @hotkey('Mod+K')
-  openSearch() {}
+export class SaveButton extends LitElement {
+  private formatForDisplay = new FormatForDisplayController(this)
+  private formatForAria = new FormatForAriaController(this)
+  private save = () => this.dispatchEvent(new CustomEvent('save'))
 
-  private saveHotkey = new HotkeyController(
-    this,
-    'Mod+S',
-    () => this.save(),
-    () => ({ enabled: this.dirty }),
-  )
-
-  save() {}
+  constructor() {
+    super()
+    new HotkeyController(this, binding, this.save)
+  }
 
   render() {
-    return html`<textarea @input=${() => (this.dirty = true)}></textarea>`
+    return html`<button
+      type="button"
+      @click=${this.save}
+      aria-keyshortcuts=${ifDefined(this.formatForAria.format(binding))}
+    >
+      Save <kbd>${this.formatForDisplay.format(binding)}</kbd>
+    </button>`
   }
 }
 ```
 
-## API
+For separate keycaps, render each part of `this.formatForDisplay.format(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
 
-| API                                                      | What it's for                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@hotkey(hotkey, options?)`                              | Run the decorated method when the hotkey fires, with options fixed when the class is defined.                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| `new HotkeyController(host, hotkey, callback, options?)` | Register a hotkey whose options can change. It adds itself to `host`, so a class field is enough.                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `provideAppHotkeys(appHotkeys, options?)`                | Declare app hotkeys and load the user's custom hotkeys once at startup, since Lit has no provider.                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `getHotkeyManager().activateScope(scope, options?)`      | Turn on a scope, such as an exclusive one for a dialog; it returns the function that turns the scope off.                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `new FormatForDisplayController(host, options?)`         | Read `.format`, the function that formats a hotkey as a label, with the controller's `platform` option and the user's keyboard layout filled in. Only Chromium browsers report a layout, so physical keys keep their US labels in Firefox and Safari. Use it for every label in an element: `private formatForDisplay = new FormatForDisplayController(this)` as a field, then `this.formatForDisplay.format(hotkey)`. With Lit SSR, pass `() => ({ platform: this.platform })` and set that property from `detectPlatform(userAgent)`. |
-| `new FormatForAriaController(host, options?)`            | Read `.format`, the function that formats a hotkey for `aria-keyshortcuts`, with the controller's `platform` and the user's keyboard layout filled in. Returns `undefined` for a multi-step sequence, no hotkey, or a hotkey that can't fire right now, such as a disabled or suspended one. Bind the result with `ifDefined` so Lit omits the attribute.                                                                                                                                                                               |
-| `new AppHotkeysController(host)`                         | Read `appHotkeys`, the cheat sheet `list`, and `customHotkeys`, and change custom hotkeys with `setCustomHotkey`, `resetCustomHotkey`, and `findConflicts`.                                                                                                                                                                                                                                                                                                                                                                             |
-| `new HotkeyRecorderController(host, options)`            | Record a chord or sequence the user presses, for a settings screen.                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `new HotkeyRegistrationsController(host)`                | Read `.hotkeys`, every registered hotkey with its options, `meta`, and `status` (whether it's enabled and in an active scope).                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `new HotkeyScopesStateController(host)`                  | Read `.value`, the active scopes and the exclusive scope that owns the keyboard.                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `new HotkeyHintController(host, hotkey, options?)`       | Read `.value`, whether held modifiers should reveal a shortcut's hint. False unless a registration of the hotkey can fire: enabled, in an active scope, and with focus inside its element target.                                                                                                                                                                                                                                                                                                                                       |
-| `new KeyHoldController(host, key)`                       | Read `.value`, whether one key is held. Pass a getter, such as `() => this.key`, for a key that changes. Letters match in any case; other names, such as `Shift`, are case-sensitive.                                                                                                                                                                                                                                                                                                                                                   |
-| `new KeyLockStateController(host, key)`                  | Read `.value`, whether `'CapsLock'`, `'NumLock'`, or `'ScrollLock'` is on: `true`, `false`, or `null` until a key press, click, or mouse move reports it. Accepts a getter. Resets to `null` when the window loses focus. Num Lock and Scroll Lock are always `null` on macOS and iOS. Use it for lock state, not `KeyHoldController`, which is true only while the key is down.                                                                                                                                                        |
-| `new HeldKeysController(host)`                           | Read `.value`, every key that's held right now.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `new HeldKeyCodesController(host)`                       | Read `.value`, which maps each held key to its physical `event.code`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+## Keep defaults unless the shortcut needs an override
 
-The package also re-exports `@tanstack/hotkeys`, such as `matchesKeyboardEvent` and `defineAppHotkeys`. Its plain `formatForDisplay` export is deprecated: use `FormatForDisplayController` in elements. Outside an element, call the plain function and pass `platform`. The plain `formatForAria` export is deprecated the same way, in favor of `FormatForAriaController`.
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field.
 
-## Pitfalls
+```ts no-check
+new HotkeyController(this, 'Mod+K', openCommands)
+new HotkeyController(this, 'Mod+Z', undo, { ignoreInputs: true })
+new HotkeyController(this, 'Enter', send, () => ({
+  target: this.messageRef.value,
+}))
+```
 
-- **`@hotkey` works with standard and legacy decorators.** It needs no tsconfig change. Lit's `@property` and `@state` have their own rules: with standard decorators they need `accessor` fields; with `"experimentalDecorators": true` they need `"useDefineForClassFields": false`. Match the project's existing mode.
-- **Decorator options are fixed when the class is defined.** For options that read instance state, or a `target` from a `ref`, use `HotkeyController` with an options function, which reruns after each update of its host.
-- **Remove a controller with `dispose()`.** Lit's `removeController` doesn't call `hostDisconnected`, so a `HotkeyController` removed that way stays registered, even after its host disconnects. For a list that changes, keep each item's controller and call `controller.dispose()` when the item goes. Every controller in this package has `dispose()`.
-- **Decorating an override replaces the parent's hotkeys.** With `@hotkey` on both a method and a subclass override, only the subclass's hotkeys register for that method. Leave `@hotkey` off the override to keep the parent's.
-- **Render a `ref` target in the controller's host.** The options function reruns only when the host updates. If a child element renders the target, keep it in a reactive property or call `requestUpdate()` on the host when it changes.
-- **Release every scope you activate.** Lit has no provider, so a dialog activates its scope in `connectedCallback` with `this.release = getHotkeyManager().activateScope('dialog-1', { exclusive: true })` and calls `this.release()` in `disconnectedCallback`. A forgotten release keeps every other hotkey suspended. Give each open dialog its own scope name.
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
 
-When declaring app hotkeys, building a cheat sheet, or letting users rebind shortcuts, load `@tanstack/hotkeys#app-hotkeys` and read [app hotkeys in Lit](./references/app-hotkeys.md).
+## Decorators, controller cleanup and element refs
 
-## API discovery and docs
+- **Decorator options are fixed when the class is defined.** Use `new HotkeyController(this, ...)` with an options function whenever options depend on instance state or a `ref` target; the options function reruns after each host update.
+- **`@hotkey` works with both standard and legacy decorators.** No tsconfig change is needed for `@hotkey`; match your project's decorator mode for Lit's own `@property`/`@state` (`accessor` fields with standard decorators, `"useDefineForClassFields": false` with `experimentalDecorators`).
+- **Remove dynamic controllers with `controller.dispose()`, not `removeController`.** Lit's `removeController` does not call `hostDisconnected`, leaving hotkeys registered even after the host disconnects. Call `dispose()` on every removed controller.
+- **Decorating a subclass override replaces the parent's hotkeys.** If `@hotkey` is placed on both a base method and a subclass override, only the subclass's hotkeys register for that method. Omit `@hotkey` on the override to keep the parent's.
+- **Trigger a host update when a child renders a `ref` target.** A controller's options function reruns only on host updates, so store child-rendered targets in a reactive property or call `requestUpdate()` on the host.
+- **Release every manager scope activation.** Activate a dialog's exclusive scope in `connectedCallback` (`this.release = getHotkeyManager().activateScope(name, { exclusive: true })`) with a unique per-instance name, and call `this.release()` in `disconnectedCallback`.
+- **UI component libraries that call `preventDefault()`.** With Material Web, Spectrum Web Components, or FAST menus/selects, pass `ignoreDefaultPrevented: true` on each hotkey (Lit has no shared provider defaults; share an options object if needed).
+- **Lit SSR platform.** Pass `() => ({ platform: this.platform })` to `FormatForDisplayController` and set `platform` from `detectPlatform(userAgent)`.
 
-Signatures: `node_modules/@tanstack/lit-hotkeys/dist/controllers/*.d.ts` and `dist/decorators/*.d.ts`. Guides: `https://tanstack.com/hotkeys/latest/docs/framework/lit/guides/<page>.md`, such as `hotkeys` or `app-hotkeys`.
+## App hotkeys
+
+- App hotkeys, cheat sheets, command palettes, and user rebinding in Lit -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Lit](./references/app-hotkeys.md).

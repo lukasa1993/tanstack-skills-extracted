@@ -1,10 +1,10 @@
 # Formatting Display — Format a hotkey
 
-[Guide and prerequisites](./hotkeys-docs-framework-preact-guides-formatting-display-md-817c4c0d.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-preact-guides-formatting-display-md-817c4c0d.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Format a hotkey
 
-Call `useFormatForDisplay()` at the top of your component, then call the returned function wherever you render shortcuts:
+Call `useFormatForDisplay()` at the top of your component, then call the returned function anywhere in JSX, including inside `.map()` loops and conditionals:
 
 ```tsx
 import { useFormatForDisplay } from '@tanstack/preact-hotkeys'
@@ -20,12 +20,9 @@ function SaveButton() {
 }
 ```
 
-The hook wires up the following automatically:
+The hook reads the platform from your nearest `HotkeysProvider` (or `navigator` if there is none) and loads the browser's keyboard layout map for physical codes in Chromium browsers.
 
-- **Platform.** Reads the nearest `HotkeysProvider`, or detects from `navigator` if there isn't one.
-- **Keyboard layout.** For physical codes like `[KeyW]`, reads the user's keyboard layout in Chromium browsers.
-
-Call the returned `formatForDisplay` function anywhere in the component, including inside `.map()` loops and conditionals. Pass a second argument to override the platform or formatting for one call:
+Pass a second argument to override options for a single call:
 
 ```ts
 formatForDisplay('Mod+S', { platform: 'mac' }) // '⌘ S'
@@ -34,9 +31,9 @@ formatForDisplay({ code: 'KeyS', mod: true }, { platform: 'windows' }) // 'Ctrl+
 formatForDisplay('Mod+[Digit2]', { platform: 'windows' }) // 'Ctrl+2'
 ```
 
-How chords format:
+By default:
 
-- **macOS.** Uses symbols joined with spaces in Control, Option, Shift, Command order (`Mod+Shift+S` displays as `⇧ ⌘ S`, while the underlying hotkey stays `Mod+Shift+S`).
-- **Windows and Linux.** Uses modifier names joined with `+` (`Ctrl+Shift+S`).
-- **Physical codes.** Strips brackets and shortens prefixes (`KeyS` to `S`, `Digit2` to `2`), keeping readable numpad, punctuation, and ISO or JIS keycap legends (`[IntlBackslash]` shows `\`, `[IntlRo]` shows `\`, `[IntlYen]` shows `¥`).
-- **Accepted inputs.** Accepts any chord, sequence, single key (`'Escape'`), or standalone modifier (`'Shift'`). For a raw key string from a `KeyboardEvent`, such as a held key outside the strict `Key` union, wrap it as `{ key }`.
+- **macOS** uses symbols joined with spaces in Control, Option, Shift, Command order (`Mod+Shift+S` formats as `⇧ ⌘ S`).
+- **Windows and Linux** use text names joined with `+` (`Ctrl+Shift+S`).
+- **Physical codes** strip brackets and shorten prefixes (`KeyS` becomes `S`, `Digit2` becomes `2`), keeping readable numpad, punctuation, and ISO/JIS legends (`[IntlBackslash]` shows `\`, `[IntlYen]` shows `¥`).
+- **Any hotkey input works:** chords, sequences, chord objects, single keys (`'Escape'`), or standalone modifiers (`'Shift'`). To format a raw key string from a `KeyboardEvent` outside the strict `Key` union, wrap it as `{ key }`.

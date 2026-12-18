@@ -1,6 +1,6 @@
 # Media Generation — Core Patterns: 6. Video Generation (async polling)
 
-[Guide and prerequisites](./tanstack-ai-core-media-generation-f3029c96.md) · Published skill · `@tanstack/ai@1.11.0`.
+[Guide and prerequisites](./tanstack-ai-core-media-generation-f3029c96.md) · Published skill · `@tanstack/ai@1.15.0`.
 
 ## Core Patterns: 6. Video Generation (async polling)
 
@@ -166,7 +166,8 @@ outputs inherit the source clip's properties, so `size`/`aspect_ratio`/`resoluti
 throw in both modes and `duration` throws in edit mode — pass none of them there;
 generation uses the aspect-ratio size template like `'16:9_720p'` (1080p is 1.5-only),
 integer durations 1-15s, reports `usage.billed` seconds ({ quantity, unit: 'seconds' }) and exact `usage.cost`), `byteplusVideo(...)` (Seedance —
-aspect-ratio size template like `'16:9_720p'`, durations 4-15s on the 2.0 family,
+aspect-ratio size template like `'16:9_720p'`, durations 4-30s on the 2.5 series
+(`dreamina-seedance-2-5-260628` up to `4k`, `dreamina-seedance-2-5-flash-261115` up to `720p`), 4-15s on the 2.0 family,
 4-12s on 1.5-pro, 2-12s on the 1.0-pro models; reads `ARK_API_KEY`),
 `openRouterVideo(...)` (OpenRouter's dedicated `POST /api/v1/videos` gateway),
 and `falVideo(...)` (hosted models; `duration` typed from `@fal-ai/client`'s
@@ -177,9 +178,11 @@ and `falVideo(...)` (hosted models; `duration` typed from `@fal-ai/client`'s
 > **Seedance option applicability is per model and enforced server-side** —
 > Ark returns a 400 for an inapplicable field rather than ignoring it.
 > `service_tier` / `camera_fixed` are Seedance 1.x only, `frames` is
-> 1-0-pro + 1-0-pro-fast only, `draft` is 1-5-pro only, `priority` is the 2.0
-> family only, and `duration: -1` works on 2.0 + 1-5-pro. There is no 2K tier
-> on any model and `4k` exists only on `dreamina-seedance-2-0-260128`.
+> 1-0-pro + 1-0-pro-fast only, `draft` is `dreamina-seedance-2-5-260628` +
+> 1-5-pro only (not 2.5 flash), `priority` is the 2.5 series and the 2.0
+> family only, and `duration: -1` works on 2.5 + 2.0 + 1-5-pro. There is no
+> 2K tier on any model and `4k` exists only on `dreamina-seedance-2-5-260628`
+> and `dreamina-seedance-2-0-260128`.
 > **Video URLs expire 24 hours after the task completes** (task record kept 7
 > days). Seedance is also reachable via `falVideo` — `byteplusVideo` is the
 > direct-to-BytePlus path.

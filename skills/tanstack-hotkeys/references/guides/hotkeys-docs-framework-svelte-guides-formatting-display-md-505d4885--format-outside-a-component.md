@@ -1,20 +1,23 @@
 # Formatting Display — Format outside a component
 
-[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-formatting-display-md-505d4885.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-formatting-display-md-505d4885.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Format outside a component
 
-`getFormatForDisplay` reads the provider from context, so call it while a component initializes. Some code that builds labels isn't a component, such as a SvelteKit `load` function, a test, or a plain module. There, call the plain `formatForDisplay` function and pass the platform yourself:
+Context helpers like `getFormatForDisplay()` must run during component initialization. In SvelteKit `load` functions, plain modules, or unit tests, call `formatForDisplay` or `formatForAria` directly and pass `platform` yourself:
 
 ```ts
-import { formatForDisplay } from '@tanstack/svelte-hotkeys'
+import { formatForAria, formatForDisplay } from '@tanstack/svelte-hotkeys'
 
-formatForDisplay('Mod+S', { platform }) // '⌘ S' when platform is 'mac'
+formatForDisplay('Mod+S', { platform: 'mac' }) // '⌘ S'
+formatForAria('Mod+S', { platform: 'mac' }) // 'Meta+S'
 ```
 
-The plain function takes the same options as the function from `getFormatForDisplay`. It doesn't read the provider, and it uses only the `layoutMap` you pass. Without a `platform`, it detects one in the browser and uses `'linux'` on a server. To give it the user's layout, call `loadKeyboardLayout()` in the browser, and read the layout from `getKeyboardLayoutStore()`.
+The standalone functions do not read `HotkeysProvider` or check active registrations, and they use only the `layoutMap` you pass (use `loadKeyboardLayout()` and `getKeyboardLayoutStore()` to read the browser layout outside Svelte).
 
 > [!NOTE]
-> `formatForDisplay` is marked `@deprecated` so editor autocomplete nudges component code toward `getFormatForDisplay`. Outside components, calling it directly is expected.
+> Both `formatForDisplay` and `formatForAria` are marked `@deprecated` on `@tanstack/svelte-hotkeys` solely so editor autocomplete steers component code toward `getFormatForDisplay()` and `getFormatForAria()`. Calling them directly outside components is supported and expected.
 
-For `aria-keyshortcuts` outside a component, call `formatForAria` directly with `platform` and an optional `layoutMap`. For example, `formatForAria('Mod+S', { platform: 'mac' })` returns `'Meta+S'`. Like `formatForDisplay`, the plain export is marked `@deprecated`, so editors point component code to the adapter's formatter.
+For low-level hotkey string parsing, normalization, equality checks, and validation, see [Core hotkey utilities](./hotkeys-docs-framework-svelte-guides-hotkey-manager-md-b315025c.md#source-hotkeys-docs-framework-svelte-guides-hotkey-manager-md). For server-rendered platform detection, see [SSR & Hydration](./hotkeys-docs-framework-svelte-guides-ssr-md-7ec58d3e.md#source-hotkeys-docs-framework-svelte-guides-ssr-md).
+
+Try these formatting options interactively in the [SvelteKit example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/svelte/getFormatForDisplay-sveltekit), or continue to [Cheat Sheets & Command Palettes](./hotkeys-docs-framework-svelte-guides-cheat-sheet-ui-helpers-md-95cb1921.md#source-hotkeys-docs-framework-svelte-guides-cheat-sheet-ui-helpers-md).

@@ -2,7 +2,7 @@
 
 <a id="source-intent-docs-cli-intent-setup-md"></a>
 
-Release-matched documentation · `@tanstack/intent@0.5.6`.
+Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 [Topic index](../maintainer-workflow.md) · [Source provenance](../SOURCES.md)
 
@@ -19,7 +19,10 @@ These commands configure a package for publishing skills and install the optiona
 
 - `edit-package-json`: add or normalize `package.json` entries needed to publish skills in a repository that does not use the maintainer workflow
 - `setup`: copy workflow templates to `.github/workflows`
-- `setup-github-actions`: legacy alias for `setup`
+- `setup-github-actions`: deprecated alias for `setup`
+
+> [!WARNING] Deprecated
+> `setup-github-actions` is deprecated. Use `setup` instead. The old name still runs.
 
 ## What each command changes
 
@@ -58,7 +61,7 @@ To migrate an existing caller, inspect and move aside `.github/workflows/check-s
 - Monorepo package: `skills`
 - Non-monorepo package: `skills`, `!skills/_artifacts`
 
-`intent maintainer sync` instead adds one `skills/<name>` entry per registered skill to an existing `files` allowlist and leaves an absent allowlist absent. [`intent validate`](./intent-docs-cli-intent-validate-md-f634a848.md#source-intent-docs-cli-intent-validate-md) accepts either layout. Do not run `edit-package-json` on a repository maintained by `sync`; the two write different entries.
+`intent maintainer sync` instead adds one `skills/<name>` entry per registered skill to an existing `files` allowlist and leaves an absent allowlist absent. [`intent maintainer validate`](./intent-docs-cli-intent-validate-md-f634a848.md#source-intent-docs-cli-intent-validate-md) accepts either layout. Do not run `edit-package-json` on a repository maintained by `sync`; the two write different entries.
 
 ## Common errors
 
@@ -68,22 +71,22 @@ To migrate an existing caller, inspect and move aside `.github/workflows/check-s
 ## Notes
 
 - `setup` skips existing files
-- On pull requests without maintainer setup, `check-skills.yml` runs `intent validate --github-summary`
+- On pull requests without maintainer setup, `check-skills.yml` runs `intent maintainer validate --github-summary`
 - With `.intent/review-state.json` or an `intent-maintainer` block, it runs the combined validation and review command `intent maintainer check --base <pull-request-base-sha> --github-summary`, so the failure reasons appear in the job's step summary
-- On release and manual runs with review state, it runs `intent review --github-review`; without review state, it falls back to `intent stale --github-review`
+- On release and manual runs with review state, it runs `intent maintainer review --github-review`; without review state, it falls back to `intent maintainer stale --github-review`
 - Release and manual runs write a step summary and, when work is pending, upload `review-items.json` as the `intent-review-report` artifact. To enable review-reminder PRs, set the repository Actions variable `INTENT_REVIEW_PULL_REQUESTS` to `true` and allow GitHub Actions to create pull requests in repository settings. The publisher uses a fresh runner with no checkout, dependency install, or Intent execution. It accepts a bounded JSON report from the same run, then creates an empty reminder commit or updates the existing bot PR body
 - npm, pnpm, Yarn (including Plug'n'Play), and Bun lockfiles are supported. Yarn PnP runs the installed binary through Yarn so its loader is active
 - Both reusable workflows run the repository's own lockfile-pinned copy of `@tanstack/intent`, installed with the frozen lockfile and scripts disabled, so a new Intent version runs in CI only after its dependency bump merges. Install Intent at the workspace root, preferably in `devDependencies`; an installation available only inside a child package cannot supply the root CI command. A missing root binary fails with instructions. Set the `intent-version` input to an exact reviewed npm version (never `latest` or a range) on the caller's `with:` block to install from npm instead
 - The workflows also accept `node-version` (default `22`), and the review workflow accepts `package-label`; edit the copied caller's `with:` block to change them
 - The validation workflow accepts `artifacts`, the repository-relative planning directory. `maintainer setup` copies its selected directory into the caller, including an explicit `--artifacts` choice. When migrating a repository with several planning directories, set this input to the established record so CI makes the same choice as the local maintainer command
-- A copy from an earlier Intent version that inlined the steps still works; `intent stale` prints a reminder when it is behind. Delete or move it and rerun `setup` to switch to the caller
+- A copy from an earlier Intent version that inlined the steps still works; `intent maintainer stale` prints a reminder when it is behind. Delete or move it and rerun `setup` to switch to the caller
 - If your repo has an older generated `validate-skills.yml`, remove it after adopting the current `check-skills.yml`; PR validation now lives in `check-skills.yml`
 - In monorepos, run `setup` from either the repo root or a package directory; Intent writes workflows to the workspace root
 
 ## Related
 
-- [intent validate](./intent-docs-cli-intent-validate-md-f634a848.md#source-intent-docs-cli-intent-validate-md)
-- [intent review](./intent-docs-cli-intent-review-md-9cfadc0a.md#source-intent-docs-cli-intent-review-md)
-- [intent stale](./intent-docs-cli-intent-stale-md-4e814c2e.md#source-intent-docs-cli-intent-stale-md)
+- [intent maintainer validate](./intent-docs-cli-intent-validate-md-f634a848.md#source-intent-docs-cli-intent-validate-md)
+- [intent maintainer review](./intent-docs-cli-intent-review-md-9cfadc0a.md#source-intent-docs-cli-intent-review-md)
+- [intent maintainer stale](./intent-docs-cli-intent-stale-md-4e814c2e.md#source-intent-docs-cli-intent-stale-md)
 - [intent maintainer](./intent-docs-cli-intent-maintainer-md-00f7d3ff.md#source-intent-docs-cli-intent-maintainer-md)
 - [Maintainer quick start](./intent-docs-getting-started-quick-start-maintainers-md-0ea73e8c.md#source-intent-docs-getting-started-quick-start-maintainers-md)

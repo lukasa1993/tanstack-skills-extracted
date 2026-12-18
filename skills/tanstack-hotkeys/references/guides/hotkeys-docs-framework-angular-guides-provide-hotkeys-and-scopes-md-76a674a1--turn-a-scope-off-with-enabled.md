@@ -1,30 +1,30 @@
 # Provide Hotkeys And Scopes — Turn a scope off with `enabled`
 
-[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-provide-hotkeys-and-scopes-md-76a674a1.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-provide-hotkeys-and-scopes-md-76a674a1.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Turn a scope off with `enabled`
 
-Pass `enabled` to deactivate a provider's scope while its component stays rendered. This suits tabs, carousels, and split views that keep inactive panes rendered.
+Pass `enabled` to pause a scope without destroying its component tree. This fits tabs, split views, and background panels that need to preserve DOM state.
 
-`scope`, `exclusive`, and `enabled` accept getters. They run in the providing component's injection context, so they can `inject()` that component and read its inputs:
+`scope`, `exclusive`, and `enabled` accept getters that run in the providing component's injection context, so they can `inject()` that component and read its signals:
 
 ```ts
 @Component({
   selector: 'app-folder',
   providers: [
     provideHotkeys({
-      scope: () => inject(Folder).name(),
-      enabled: () => inject(Folder).current(),
+      scope: () => inject(FolderComponent).name(),
+      enabled: () => inject(FolderComponent).current(),
     }),
   ],
   template: `...`,
 })
-export class Folder {
+export class FolderComponent {
   readonly name = input.required<string>()
   readonly current = input(false)
 
   constructor() {
-    // Only the current folder's handler runs
+    // Only the active folder pane handles Alt+N
     injectHotkey('Alt+N', () => this.addItem())
   }
 }
@@ -36,27 +36,24 @@ export class Folder {
 }
 ```
 
-The folder's hotkeys don't check which folder is current. Without scopes, each would need its own `enabled` option. Getters are tracked like `computed`, so the scope turns on and off as the inputs change.
-
-`enabled` is inherited. Disabling a provider also deactivates every scope nested in it. A provider without its own `scope` has no scope to deactivate, so disabling it affects only the scoped providers inside it.
-
-Hotkeys in an inactive scope stay registered. Devtools list them under their inactive scope, and [`injectAppHotkeyList`](./hotkeys-docs-framework-angular-guides-cheat-sheet-ui-helpers-md-725426f1.md#source-hotkeys-docs-framework-angular-guides-cheat-sheet-ui-helpers-md) reports their app hotkeys as `'suspended'`.
+`FolderComponent` does not need to wire `enabled` onto every shortcut. Disabling a provider cascades downward to every nested scope inside it (even if that provider sets no `scope` of its own, though `'global'` itself can never be disabled). Hotkeys in paused scopes stay visible in devtools and report `'suspended'` in [`injectAppHotkeyList`](./hotkeys-docs-framework-angular-guides-cheat-sheet-ui-helpers-md-725426f1.md#source-hotkeys-docs-framework-angular-guides-cheat-sheet-ui-helpers-md).
 
 ### Pages kept alive by route reuse
 
-A custom `RouteReuseStrategy` detaches a page instead of destroying it. Ionic's page stack does the same. A detached page keeps its hotkeys and its scope, so its hotkeys still fire, and a detached exclusive scope still suspends the visible page.
-
-Give the page a scope, and turn it off with `enabled` while the page is detached. `<router-outlet>` emits the page component on `(detach)` and `(attach)`:
+A custom `RouteReuseStrategy` (or Ionic's page stack) detaches a page instead of destroying it, leaving its scope and hotkeys active. Give the page a scope and bind `enabled` to an `attached` signal updated via `<router-outlet>`'s `(attach)` and `(detach)` outputs (or Ionic's `ionViewWillEnter` and `ionViewWillLeave` hooks):
 
 ```ts
 @Component({
   selector: 'app-inbox',
   providers: [
-    provideHotkeys({ scope: 'inbox', enabled: () => inject(Inbox).attached() }),
+    provideHotkeys({
+      scope: 'inbox',
+      enabled: () => inject(InboxComponent).attached(),
+    }),
   ],
   template: `...`,
 })
-export class Inbox {
+export class InboxComponent {
   readonly attached = signal(true)
 
   constructor() {
@@ -74,11 +71,9 @@ export class Inbox {
     />
   `,
 })
-export class App {
+export class AppComponent {
   setAttached(page: unknown, attached: boolean) {
-    if (page instanceof Inbox) page.attached.set(attached)
+    if (page instanceof InboxComponent) page.attached.set(attached)
   }
 }
 ```
-
-With Ionic, set `attached` in the page's `ionViewWillEnter` and `ionViewWillLeave` hooks instead. Hotkeys that name another scope with the `scope` option, such as `'global'`, keep firing.

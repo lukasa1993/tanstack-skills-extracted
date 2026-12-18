@@ -1,15 +1,16 @@
 # Provide Hotkeys And Scopes — Set default options
 
-[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-provide-hotkeys-and-scopes-md-76a674a1.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-provide-hotkeys-and-scopes-md-76a674a1.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Set default options
 
-Pass `defaultOptions` to change the defaults for everything below the provider:
+Pass `defaultOptions` to configure defaults for everything below the provider:
 
 ```ts
+import { ApplicationConfig } from '@angular/core'
 import { provideHotkeys } from '@tanstack/angular-hotkeys'
 
-bootstrapApplication(AppComponent, {
+export const appConfig: ApplicationConfig = {
   providers: [
     provideHotkeys({
       defaultOptions: {
@@ -18,11 +19,13 @@ bootstrapApplication(AppComponent, {
       },
     }),
   ],
-})
+}
 ```
 
-- **`hotkey`.** Sets defaults for every `injectHotkey` and `injectHotkeys` in the provider (`requireReset` applies to chords, and `timeout` applies to sequences). Options passed to a hotkey override these defaults. See [Hotkey options](./hotkeys-docs-framework-angular-guides-hotkeys-md-defb12a7.md#source-hotkeys-docs-framework-angular-guides-hotkeys-md).
-- **`hotkeyRecorder`.** Sets defaults for every `injectHotkeyRecorder` in the provider. See [Hotkey Recording](./hotkeys-docs-framework-angular-guides-custom-hotkey-recording-md-580c3d9c.md#source-hotkeys-docs-framework-angular-guides-custom-hotkey-recording-md).
-- **`keyboardLayout: false`.** Stops labels from asking the browser for the user's keyboard layout. See [Label physical keys for the user's keyboard](./hotkeys-docs-framework-angular-guides-formatting-display-md-31421e77.md#source-hotkeys-docs-framework-angular-guides-formatting-display-md).
+- **`hotkey`:** sets defaults for every `injectHotkey` and `injectHotkeys` below the provider (`requireReset` applies to chords, `timeout` applies to sequences). Call-site options always override provider defaults.
+- **`hotkeyRecorder`:** sets defaults for every `injectHotkeyRecorder` below the provider.
+- **`hotkeyHint`:** sets defaults, such as `delay`, for every `injectHotkeyHint` and `injectHotkeyHints` below the provider (see [Hotkey Hints](./hotkeys-docs-framework-angular-guides-hotkey-hints-md-7e437993.md#source-hotkeys-docs-framework-angular-guides-hotkey-hints-md)).
+- **`formatForDisplay`:** sets defaults, such as `useSymbols`, `keyLabels`, or `alternatesSeparator`, for every label from `injectFormatForDisplay` below the provider (see [Formatting & Display](./hotkeys-docs-framework-angular-guides-formatting-display-md-31421e77.md#source-hotkeys-docs-framework-angular-guides-formatting-display-md)).
+- **`keyboardLayout: false`:** stops display formatters from querying the browser's keyboard layout map (see [Formatting & Display](./hotkeys-docs-framework-angular-guides-formatting-display-md-31421e77.md#source-hotkeys-docs-framework-angular-guides-formatting-display-md)).
 
-A `provideHotkeys` in a component's `providers` merges its defaults over its parent's, so a component can change the defaults for its part of your app.
+Nested `provideHotkeys` entries in a component's `providers` merge their `defaultOptions` on top of their parent's, so a feature subtree can customize one setting without replacing the root configuration.

@@ -1,15 +1,15 @@
 ---
 name: tanstack-vue-hotkeys
-description: "Use when adding or fixing keyboard shortcuts in a Vue 3 app with @tanstack/vue-hotkeys: useHotkey and useHotkeys composables, refs and getters as options, template-ref targets, HotkeysProvider and provideHotkeysContext scopes, app hotkey composables, recorders, held-key and hint composables, or replacing @keydown handlers and window keydown listeners."
+description: "For Vue features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes, including command palettes, shortcut hints on buttons, dialog controls, held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup."
 license: "MIT"
 metadata:
   internal: true
   tanstack-framework: "vue"
   tanstack-library: "@tanstack/vue-hotkeys"
-  tanstack-library-version: "0.15.0"
+  tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/vue-hotkeys"
-  tanstack-package-version: "0.27.5"
-  tanstack-purpose: "Vue bindings for TanStack Hotkeys: composables, reactive options, providers, and the Vue-specific reactivity mistakes to avoid."
+  tanstack-package-version: "1.0.1"
+  tanstack-purpose: "Vue bindings for TanStack Hotkeys: composables, reactive options, providers, and Vue-specific reactivity pitfalls to avoid."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "vue-hotkeys"
   tanstack-sources: "[\"src/useHotkey.ts\",\"src/useHotkeys.ts\",\"src/HotkeysProvider.tsx\",\"src/HotkeysProviderContext.ts\",\"src/useAppHotkeys.ts\",\"src/useHotkeyRecorder.ts\",\"TanStack/hotkeys:docs/framework/vue/quick-start.md\",\"TanStack/hotkeys:docs/framework/vue/guides/hotkeys-provider-and-scopes.md\"]"
@@ -18,68 +18,88 @@ metadata:
 
 # TanStack Hotkeys in Vue
 
-Before starting, load the `@tanstack/hotkeys#hotkeys-core` skill (`npx @tanstack/intent@latest load @tanstack/hotkeys#hotkeys-core`).
+Use TanStack Vue Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
+
+## API discovery
+
+Find the public export in `node_modules/@tanstack/vue-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `useHotkey.d.ts`.
+
+No provider is required for basic registration.
+
+- **Registration:** `useHotkey`, `useHotkeys` (accept refs or getters for changing hotkeys, definitions, and options), `defineHotkey` (type-checks standalone items for `useHotkeys`).
+- **Providers & context:** `<HotkeysProvider>` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys`, `hotkeyHintMode`, `appHotkeys`, emits `custom-hotkeys-change`), `provideHotkeysContext(options)`, `useHotkeysContext`, `useDefaultHotkeysOptions`.
+- **Labels:** `useFormatForDisplay`, `useFormatForAria`.
+- **App catalog & recording:** `useAppHotkeys`, `useAppHotkeyList`, `useCustomHotkeys`, `useHotkeyRecorder`.
+- **Live inspection & key state:** `useHotkeyRegistrations`, `useHotkeyScopesState`, `useHotkeyHint`, `useHotkeyHints` (every hint showing now, for a list of next keys), `useKeyHold`, `useKeyLockState` (use for Caps/Num/Scroll Lock instead of `useKeyHold`), `useHeldKeys`, `useHeldKeyCodes`.
+- **App-wide preferences:** `useHotkeyHintMode` (`'off'`, `'matching'`, `'active'`, or `'all'`) and `useSuspendCharacterKeys`. Each returns a writable ref.
+
+Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
+
+## Register and Display keyboard shortcuts
+
+Call composables synchronously in setup.
+
+- String `useHotkey('Mod+S', save)`
+- Raw object (`RawHotkeyChord`) `useHotkey({ key: 'S', mod: true }, save)`
+- Platform override `useHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`
+- One action, two keys `useHotkey({ default: 'Space', alternates: ['K'] }, togglePlay)`
+- Multiple actions `useHotkeys(definitions, commonOptions)`
+
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```vue
 <script setup lang="ts">
-import { useFormatForDisplay, useHotkey } from '@tanstack/vue-hotkeys'
-import { ref } from 'vue'
+import {
+  useFormatForAria,
+  useFormatForDisplay,
+  useHotkey,
+  type HotkeyChord,
+} from '@tanstack/vue-hotkeys'
 
-const isDirty = ref(false)
-const panel = ref<HTMLDivElement | null>(null)
-
-useHotkey('Mod+S', () => save(), { enabled: isDirty })
-useHotkey('Escape', () => closePanel(), { target: panel })
+const props = defineProps<{ save: () => void }>()
+const binding: HotkeyChord = 'Mod+S'
 const formatForDisplay = useFormatForDisplay()
+const formatForAria = useFormatForAria()
+useHotkey(binding, () => props.save())
 </script>
 
 <template>
-  <div ref="panel" tabindex="0" @input="isDirty = true">
-    Save <kbd>{{ formatForDisplay('Mod+S') }}</kbd>
-  </div>
+  <button
+    type="button"
+    @click="props.save()"
+    :aria-keyshortcuts="formatForAria(binding)"
+  >
+    Save <kbd>{{ formatForDisplay(binding) }}</kbd>
+  </button>
 </template>
 ```
 
-## API
+For separate keycaps, render each part of `formatForDisplay(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
 
-| API                                       | What it's for                                                                                                                                                                                                                                                                                                                                                                                        |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `useHotkey(hotkey, callback, options?)`   | Register one chord, sequence, or app hotkey while the component is mounted; the hotkey and options can be refs or getters.                                                                                                                                                                                                                                                                           |
-| `useHotkeys(definitions, commonOptions?)` | Register several hotkeys, or a ref or getter of a list built from data, in one call.                                                                                                                                                                                                                                                                                                                 |
-| `<HotkeysProvider>`                       | Set default options, a scope (`exclusive` for dialogs), `enabled`, `suspendCharacterKeys` (set from a user setting that turns off single-key shortcuts; it applies app-wide while the provider is mounted), and app hotkeys for its children, and emit `custom-hotkeys-change`.                                                                                                                      |
-| `provideHotkeysContext(options)`          | Provide the same options from a component's setup instead of rendering `HotkeysProvider`; they apply to its children.                                                                                                                                                                                                                                                                                |
-| `useHotkeysContext()`                     | Read the nearest provider's merged defaults and enabled state, or `null` outside a provider.                                                                                                                                                                                                                                                                                                         |
-| `useDefaultHotkeysOptions()`              | Read the default options merged from every provider above.                                                                                                                                                                                                                                                                                                                                           |
-| `useFormatForDisplay()`                   | Get the function that formats a hotkey as a label, with the provider's `platform` and the user's keyboard layout filled in. Only Chromium browsers report a layout, so physical keys keep their US labels in Firefox and Safari. Use it for every label in a component: `const formatForDisplay = useFormatForDisplay()` in `setup`, then `formatForDisplay(hotkey)`.                                |
-| `useFormatForAria()`                      | Get the function that formats a hotkey for `aria-keyshortcuts`, with the provider's `platform` and the user's keyboard layout filled in. Returns `undefined` for a multi-step sequence, no hotkey, or a hotkey that can't fire right now, such as a disabled or suspended one, so the attribute is omitted. Set `aria-keyshortcuts` on every control that has a shortcut, next to the visible label. |
-| `useAppHotkeys()`                         | Get a computed ref of the declared app hotkeys with the user's custom hotkeys applied.                                                                                                                                                                                                                                                                                                               |
-| `useAppHotkeyList()`                      | Get a computed ref listing every app hotkey with its status, for a cheat sheet or settings screen.                                                                                                                                                                                                                                                                                                   |
-| `useCustomHotkeys()`                      | Read, change, and reset the user's custom hotkeys, and check a new one for conflicts.                                                                                                                                                                                                                                                                                                                |
-| `useHotkeyRecorder(options)`              | Record a chord or sequence the user presses; destructure the refs it returns.                                                                                                                                                                                                                                                                                                                        |
-| `useHotkeyRegistrations()`                | Get a ref listing every registered hotkey with its options, `meta`, and `status` (whether it's enabled and in an active scope).                                                                                                                                                                                                                                                                      |
-| `useHotkeyScopesState()`                  | Get a ref of the active scopes and the exclusive scope that owns the keyboard.                                                                                                                                                                                                                                                                                                                       |
-| `useHotkeyHint(hotkey, options?)`         | Get a computed ref of whether held modifiers should reveal a shortcut's hint. False unless a registration of the hotkey can fire: enabled, in an active scope, and with focus inside its element target.                                                                                                                                                                                             |
-| `useKeyHold(key)`                         | Get a ref of whether one key is held. Letters match in any case; other names, such as `Shift`, are case-sensitive.                                                                                                                                                                                                                                                                                   |
-| `useKeyLockState(key)`                    | Get a read-only ref of whether `'CapsLock'`, `'NumLock'`, or `'ScrollLock'` is on: `true`, `false`, or `null` until a key press, click, or mouse move reports it. Accepts a ref or getter. Resets to `null` when the window loses focus. Num Lock and Scroll Lock are always `null` on macOS and iOS. Use it for lock state, not `useKeyHold`, which is true only while the key is down.             |
-| `useHeldKeys()`                           | Get a ref of every key that's held right now.                                                                                                                                                                                                                                                                                                                                                        |
-| `useHeldKeyCodes()`                       | Get a ref mapping each held key to its physical `event.code`.                                                                                                                                                                                                                                                                                                                                        |
+## Keep defaults unless the shortcut needs an override
 
-The package also re-exports `@tanstack/hotkeys`, such as `matchesKeyboardEvent` and `defineAppHotkeys`. Its plain `formatForDisplay` export is deprecated: use `useFormatForDisplay()` in components. Outside a component, call the plain function and pass `platform`. The plain `formatForAria` export is deprecated the same way, in favor of `useFormatForAria()`.
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field.
 
-No provider is required. Call the composables synchronously in setup.
+```ts no-check
+useHotkey('Mod+K', openCommands)
+useHotkey('Mod+Z', undo, { ignoreInputs: true })
+useHotkey('Enter', send, { target: messageRef })
+```
 
-## Pitfalls
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
 
-- **Pass the ref, not `.value`.** `{ enabled: isDirty.value }` is read once, so the hotkey never turns on, and `{ target: panel.value }` is `null` in setup, so the hotkey never registers. Pass `isDirty` and `panel`. `enabled` and `target` accept refs and getters; for other options that depend on state, pass a getter for the whole options object.
-- **A component ref listens on the component's root element.** `useTemplateRef<InstanceType<typeof Panel>>('panel')` works as `target`. The root element is read when the ref is set: a component with more than one root node or a text root registers nothing, and a root the component adds or swaps later (`v-if` on the root) isn't followed. Put the ref on an element instead.
-- **Put the provider around the dialog component.** A `HotkeysProvider` in a component's own template, or `provideHotkeysContext` in its own setup, applies only to its children. Register the dialog's hotkeys in a child component, and give each open dialog its own scope name, such as `` `dialog-${useId()}` ``.
-- **Destructure the recorder.** Templates unwrap only top-level refs, so `v-if="recorder.isRecording"` is always true. Use `const { isRecording, startRecording } = useHotkeyRecorder(...)`.
-- **The callback isn't tracked.** Read refs and props inside it.
-- **Call the composables directly.** A `useShortcut(keys: string)` wrapper has to cast strings to hotkeys, which turns off type checking and drops sequences, reactive options, and app hotkeys.
-- **Server-rendered labels need the user's platform.** The server can't see the user's OS, so without a platform it renders Linux labels that differ after hydration for Mac and Windows users. Set the provider's `defaultOptions.platform` to `detectPlatform(userAgent)` from the request's `User-Agent` header. `useFormatForDisplay()` reads it.
+## Reactive options, element targets and providers
 
-When declaring app hotkeys, building a cheat sheet, or letting users rebind shortcuts, load `@tanstack/hotkeys#app-hotkeys` and read [app hotkeys in Vue](./references/app-hotkeys.md).
+- **Pass the ref, not `.value`.** `{ enabled: isDirty.value }` reads once in `setup` and never updates; `{ target: panel.value }` is `null` in `setup` so it never registers. Pass `isDirty` and `panel` directly. `enabled` and `target` accept refs or getters; for other reactive options, pass a getter for the options object (`() => ({ ... })`).
+- **Component template refs need a single static root element.** `useTemplateRef<InstanceType<typeof Panel>>('panel')` (Vue 3.5+) resolves to the component's root element when set. Multi-root fragments, text roots, or roots swapped later by `v-if` are not followed; put the ref on a DOM element instead.
+- **Register dialog hotkeys in a child of the provider.** `<HotkeysProvider>` in a component's template or `provideHotkeysContext` in its `setup` applies only to descendant components. Register the dialog's hotkeys in a child component with a unique per-instance scope name (such as `` `dialog-${useId()}` `` on Vue 3.5+).
+- **Destructure `useHotkeyRecorder` for templates.** Vue templates unwrap only top-level refs, so `v-if="recorder.isRecording"` is always truthy. Destructure `const { isRecording, startRecording } = useHotkeyRecorder(...)`.
+- **Wrap external `useHotkeys` items in `defineHotkey`.** `useHotkeys` checks inline array items; wrap external items in `defineHotkey({ hotkey, callback, options })` so callback context and options stay type-checked.
+- **Read refs and props inside the callback.** Callbacks are not tracked during `setup`.
+- **UI libraries and editors that call `preventDefault()`.** With Ark UI, Tiptap, ProseMirror, CodeMirror, or PrimeVue menus/selects/pickers, pass `ignoreDefaultPrevented: true` in `defaultOptions.hotkey` on `<HotkeysProvider>` or `provideHotkeysContext`.
+- **Tests and SSR platform.** Set `defaultOptions.platform` to `'mac'` in tests (or `detectPlatform(userAgent)` in SSR layouts) so hotkeys, labels, recorders, and app hotkey conflict checks share one platform.
 
-## API discovery and docs
+## App hotkeys and devtools
 
-Signatures: `node_modules/@tanstack/vue-hotkeys/dist/*.d.ts`. Guides: `https://tanstack.com/hotkeys/latest/docs/framework/vue/guides/<page>.md`, such as `hotkeys`, `hotkeys-provider-and-scopes`, or `app-hotkeys`. Devtools: `HotkeysDevtoolsPanel` from `@tanstack/vue-hotkeys-devtools`.
+- App hotkeys, cheat sheets, command palettes, and user rebinding in Vue -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Vue](./references/app-hotkeys.md).
+- Devtools -> `HotkeysDevtoolsPanel` from `@tanstack/vue-hotkeys-devtools`.

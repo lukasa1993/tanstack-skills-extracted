@@ -7,7 +7,7 @@ metadata:
   tanstack-library: "tanstack-ai"
   tanstack-library-version: "0.42.0"
   tanstack-package: "@tanstack/ai"
-  tanstack-package-version: "1.11.0"
+  tanstack-package-version: "1.15.0"
   tanstack-source-skill: "ai-core/ag-ui-protocol"
   tanstack-sources: "[\"TanStack/ai:docs/protocol/chunk-definitions.md\",\"TanStack/ai:docs/protocol/sse-protocol.md\",\"TanStack/ai:docs/protocol/http-stream-protocol.md\",\"TanStack/ai:docs/protocol/custom-events.md\"]"
   tanstack-type: "sub-skill"
@@ -76,7 +76,7 @@ export async function POST(req: Request) {
 
 `params.messages` is a mixed array of TanStack `UIMessage` anchors (with `parts`) and AG-UI fan-out duplicates (`{role:'tool',...}`, `{role:'reasoning',...}`). The existing `convertMessagesToModelMessages` (called inside `chat()`) handles dedup automatically.
 
-**Wire shape (POST body):** AG-UI `RunAgentInput` — `{threadId, runId, parentRunId?, state, messages, tools, context, forwardedProps}`. The `messages` array carries TanStack `UIMessage` anchors with their canonical `parts` plus AG-UI mirror fields (`content`, `toolCalls`) inline; tool results and thinking parts are additionally emitted as fan-out `{role:'tool',...}` and `{role:'reasoning',...}` entries.
+**Wire shape (POST body):** AG-UI `RunAgentInput` — `{threadId, runId, protocolVersion, parentRunId?, state, messages, tools, context, forwardedProps}`. The `messages` array carries TanStack `UIMessage` anchors with their canonical `parts` plus AG-UI mirror fields (`content`, `toolCalls`) inline; tool results and thinking parts are additionally emitted as fan-out `{role:'tool',...}` and `{role:'reasoning',...}` entries.
 
 **`forwardedProps` security:** Don't spread it directly into `chat()` — clients could override `adapter`, `model`, `tools`, etc. Always allowlist specific fields.
 

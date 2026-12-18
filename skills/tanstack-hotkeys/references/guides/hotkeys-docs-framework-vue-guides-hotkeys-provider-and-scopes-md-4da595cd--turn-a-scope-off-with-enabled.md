@@ -1,10 +1,10 @@
 # Hotkeys Provider And Scopes — Turn a scope off with `enabled`
 
-[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Turn a scope off with `enabled`
 
-Bind `enabled` to deactivate a provider's scope while it stays mounted. This suits tabs, carousels, and split views that keep inactive panes rendered:
+Pass `:enabled="false"` to pause a scope without unmounting its component tree. This fits tabs, split views, and background panels that need to preserve DOM state:
 
 ```vue
 <script setup lang="ts">
@@ -21,20 +21,14 @@ const current = ref('inbox')
     :scope="name"
     :enabled="current === name"
   >
-    <!-- FolderPane calls useHotkey('Alt+N', ...). Only the current folder's handler runs. -->
+    <!-- Only the active FolderPane handles Alt+N -->
     <FolderPane :name="name" />
   </HotkeysProvider>
 </template>
 ```
 
-`FolderPane` doesn't know which folder is current. Without scopes, each pane would need an `enabled` option on every hotkey it registers.
-
-`enabled` is inherited. Disabling a provider also deactivates every scope nested in it. A provider without its own `scope` has no scope to deactivate, so disabling it affects only the scoped providers inside it.
-
-Hotkeys in an inactive scope stay registered. Devtools list them under their inactive scope, and [`useAppHotkeyList`](./hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md-fb272afb.md#source-hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md) reports their app hotkeys as `'suspended'`.
+`FolderPane` does not need to know which tab is active. Disabling a provider cascades downward to every nested scope inside it (even if that provider sets no `scope` of its own, though `'global'` itself can never be disabled). Hotkeys in paused scopes stay visible in devtools and report `'suspended'` in [`useAppHotkeyList`](./hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md-fb272afb.md#source-hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md).
 
 ### Pages cached by `<KeepAlive>`
 
-A page cached by `<KeepAlive>` stops its hotkeys while it is hidden. Its hotkeys unregister, and its providers release their scopes, so a cached dialog's exclusive scope doesn't block the visible page. When the page shows again, its hotkeys and scopes come back. Recorders on a hidden page stop recording.
-
-This also applies to `<RouterView>` and `<NuxtPage keepalive>` pages that use `<KeepAlive>`.
+Components cached by `<KeepAlive>` automatically unregister their hotkeys and release their provider scopes while deactivated, so a hidden dialog's exclusive scope cannot block the active view. Everything restores automatically when the view activates again. This also applies to `<RouterView>` and `<NuxtPage keepalive>` pages that use `<KeepAlive>`. A hotkey created in a Pinia store or another `effectScope` made outside the component belongs to that scope, so it stays on.

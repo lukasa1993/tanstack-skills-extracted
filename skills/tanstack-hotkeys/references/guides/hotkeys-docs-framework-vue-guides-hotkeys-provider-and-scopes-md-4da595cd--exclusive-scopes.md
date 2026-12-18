@@ -1,10 +1,10 @@
 # Hotkeys Provider And Scopes — Exclusive scopes
 
-[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Exclusive scopes
 
-An exclusive scope suspends every other scope while it is active, including `'global'`. Use it for dialogs, menus, and other overlays that should own the keyboard:
+An `exclusive` scope suspends every other scope, including `'global'`, while active. Use it for modals, command palettes, and confirmation dialogs that should own the keyboard until dismissed:
 
 ```vue
 <!-- EditDialog.vue -->
@@ -22,13 +22,11 @@ import { HotkeysProvider } from '@tanstack/vue-hotkeys'
 </template>
 ```
 
-While the dialog is open, `Mod+S` saves the dialog and nothing else, even though the page behind it registers `Mod+S` too. Scopes nested inside the exclusive provider keep working, so the dialog can still be built from scoped components.
+While the dialog is open, `Mod+S` saves the dialog and background shortcuts pause. Because Vue's `provide`/`inject` follows the component tree rather than the DOM, `<Teleport>` content still inherits `'edit-dialog'`, and nested scopes inside the dialog keep working.
 
-A scope follows the component tree, not the DOM. The `Teleport` above renders into `document.body`, but its hotkeys still belong to `edit-dialog`.
+### Allow specific scopes alongside an exclusive one
 
-### Allow other scopes
-
-Pass `{ allow }` to keep some scopes working while an exclusive scope is active:
+Pass `:exclusive="{ allow: [...] }"` to keep selected scopes active while an exclusive scope is open:
 
 ```vue
 <HotkeysProvider
@@ -39,10 +37,8 @@ Pass `{ allow }` to keep some scopes working while an exclusive scope is active:
 </HotkeysProvider>
 ```
 
-- An allowed scope still has to be active on its own. Only `'global'` is always active.
-- Allowed scopes follow the usual precedence. A popover that opens over the dialog in an allowed scope is newer, so its `Escape` closes the popover first.
-- The `allow` array can be written inline. Providers compare it by value, so a new array on each render does not reactivate the scope.
+Allowed scopes still follow normal precedence (for example, a command palette opened on top of the dialog gets `Escape` first) and only run if mounted and enabled. Inline `allow` arrays are compared by value, so recreating the array on re-render does not reactivate the scope.
 
 ### Stacked exclusive scopes
 
-When two exclusive scopes are active at once, such as a confirmation dialog opened from inside an edit dialog, the higher-precedence one wins and only its `allow` list applies. Give each exclusive scope a unique name. Activating the same exclusive scope twice logs a development warning, because hotkeys from both providers would fire together.
+If a second exclusive scope opens on top of the first (such as a confirmation dialog inside an edit dialog), the higher-precedence exclusive scope takes over and only its `allow` list applies. Give each exclusive dialog a distinct `scope` name, because activating the same exclusive scope twice logs a dev warning.

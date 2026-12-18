@@ -1,6 +1,6 @@
 # Chat Experience — Common Mistakes
 
-[Guide and prerequisites](./tanstack-ai-core-chat-experience-6cd3502a.md) · Published skill · `@tanstack/ai@1.11.0`.
+[Guide and prerequisites](./tanstack-ai-core-chat-experience-6cd3502a.md) · Published skill · `@tanstack/ai@1.15.0`.
 
 ## Common Mistakes
 
@@ -156,9 +156,10 @@ import { openaiText } from '@tanstack/ai-openai'
 const messages = [{ role: 'user' as const, content: 'Hello' }]
 
 chat({
-  adapter: openaiText('gpt-6.1-sol'),
+  adapter: openaiText('gpt-6.1-terra'),
   messages,
   threadId: 'thread-1',
+  reasoning: 'off',
   modelOptions: { temperature: 0.7, max_output_tokens: 1000 },
 })
 ```

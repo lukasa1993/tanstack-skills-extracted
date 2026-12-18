@@ -1,12 +1,12 @@
 # Custom Hotkey Recording — Build a shortcut settings screen
 
-[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-custom-hotkey-recording-md-3971f427.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-custom-hotkey-recording-md-3971f427.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Build a shortcut settings screen
 
-For app-wide settings, pair [App Hotkeys](./hotkeys-docs-framework-svelte-guides-app-hotkeys-md-bdf9b10d.md#source-hotkeys-docs-framework-svelte-guides-app-hotkeys-md) with `setCustomHotkey` so cheat sheets, persistence, and conflict checks for unmounted routes stay in one place.
+For app-wide settings screens that persist overrides to `localStorage` or a backend and check conflicts across unmounted routes, pair `createHotkeyRecorder` with [Custom (User) Hotkeys](./hotkeys-docs-framework-svelte-guides-custom-hotkeys-md-4b709491.md#source-hotkeys-docs-framework-svelte-guides-custom-hotkeys-md).
 
-For a few hotkeys in one component, `$state` is enough:
+For shortcuts that live in one component and are not saved, Svelte `$state` is enough:
 
 ```svelte
 <script lang="ts">
@@ -37,7 +37,6 @@ For a few hotkeys in one component, `$state` is enough:
     onCancel: () => (editing = null),
   })
 
-  // Register each action with its current hotkey
   createHotkeys(() =>
     Object.entries(shortcuts).map(([action, hotkey]) => ({
       hotkey,
@@ -55,7 +54,9 @@ For a few hotkeys in one component, `$state` is enough:
       }}
     >
       {action}:
-      {editing === action && recorder.isRecording ? 'Press keys...' : formatForDisplay(hotkey)}
+      {editing === action && recorder.isRecording
+        ? 'Press keys...'
+        : formatForDisplay(hotkey)}
     </button>
   {/each}
 </div>

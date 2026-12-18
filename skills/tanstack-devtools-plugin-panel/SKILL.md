@@ -7,7 +7,7 @@ metadata:
   tanstack-library: "tanstack-devtools"
   tanstack-library-version: "0.10.12"
   tanstack-package: "@tanstack/devtools"
-  tanstack-package-version: "0.17.0"
+  tanstack-package-version: "0.17.2"
   tanstack-requires: "[\"tanstack-devtools-event-client\"]"
   tanstack-source-skill: "devtools-plugin-panel"
   tanstack-sources: "[\"TanStack/devtools:docs/building-custom-plugins.md\",\"TanStack/devtools:docs/plugin-lifecycle.md\",\"TanStack/devtools:docs/plugin-configuration.md\",\"TanStack/devtools:packages/devtools/src/context/devtools-context.tsx\"]"
@@ -78,7 +78,7 @@ Event names are suffixes only. The `pluginId` is prepended automatically: `'stor
 
 ```tsx
 /** @jsxImportSource @solidjs/web */
-import { createSignal, onCleanup, For } from 'solid-js'
+
 import {
   MainPanel,
   Header,
@@ -90,6 +90,7 @@ import {
   Tag,
   createTheme,
 } from '@tanstack/devtools-ui'
+import { createSignal, onCleanup, For } from 'solid-js'
 import { storeInspector } from './event-client'
 
 export default function StoreInspectorPanel() {
@@ -202,9 +203,9 @@ function App() {
 ## Path 2: Framework-Specific Panel (React Example)
 
 ```tsx
-import { useState, useEffect } from 'react'
 import { EventClient } from '@tanstack/devtools-event-client'
 import { createReactPlugin } from '@tanstack/devtools-utils/react'
+import { useState, useEffect } from 'react'
 
 type MyEvents = {
   'data-update': { items: Array<{ id: string; value: number }> }

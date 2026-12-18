@@ -1,6 +1,6 @@
 # Intent Review — Behavior
 
-[Guide and prerequisites](./intent-docs-cli-intent-review-md-9cfadc0a.md) · Release-matched documentation · `@tanstack/intent@0.5.6`.
+[Guide and prerequisites](./intent-docs-cli-intent-review-md-9cfadc0a.md) · Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 ## Behavior
 
@@ -37,7 +37,7 @@ A squash merge, shallow clone, or history rewrite can remove the commit stored a
 <!-- ::start:tabs variant="package-manager" mode="local-install" -->
 
 ```text
-@tanstack/intent@latest review --base <available-commit> --json > .intent/review.json
+@tanstack/intent@latest maintainer review --base <available-commit> --json > .intent/review.json
 ```
 
 <!-- ::end:tabs -->
@@ -46,7 +46,7 @@ Review and resolve every item in that report, then record it:
 
 <!-- ::start:tabs variant="package-manager" mode="local-install" -->
 
-@tanstack/intent@latest review --record .intent/review.json
+@tanstack/intent@latest maintainer review --record .intent/review.json
 
 <!-- ::end:tabs -->
 

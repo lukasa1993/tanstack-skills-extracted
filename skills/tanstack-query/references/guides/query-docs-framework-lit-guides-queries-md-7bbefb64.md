@@ -2,7 +2,7 @@
 
 <a id="source-query-docs-framework-lit-guides-queries-md"></a>
 
-Release-matched documentation · `@tanstack/lit-query@0.2.44`.
+Release-matched documentation · `@tanstack/lit-query@0.3.0`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 
@@ -12,7 +12,7 @@ New to Lit Query? Start with [Installation](./query-docs-framework-lit-installat
 
 A query is a declarative dependency on an asynchronous source of data tied to a unique key. Use queries for reading server state. If a function creates, updates, or deletes server data, use a [mutation](./query-docs-framework-lit-guides-mutations-md-38f7fec7.md#source-query-docs-framework-lit-guides-mutations-md) instead.
 
-In Lit, subscribe to a query with [`createQueryController`](https://github.com/TanStack/query/blob/b76051ab6375cda69c97be5651f04d88c93145ee/docs/framework/lit/reference/functions/createQueryController.md):
+In Lit, subscribe to a query with [`createQueryController`](https://github.com/TanStack/query/blob/fcb864f7d07295ecd65f5798d457a968f91f0c37/docs/framework/lit/reference/functions/createQueryController.md):
 
 ```ts
 import { createQueryController } from '@tanstack/lit-query'
@@ -141,4 +141,36 @@ The accessor includes `refetch`:
 html`<button @click=${() => this.todos.refetch()}>Refetch</button>`
 ```
 
-For multiple queries that should run at the same time, see [Parallel Queries](https://github.com/TanStack/query/blob/b76051ab6375cda69c97be5651f04d88c93145ee/docs/framework/lit/guides/parallel-queries.md).
+For multiple queries that should run at the same time, see [Parallel Queries](https://github.com/TanStack/query/blob/fcb864f7d07295ecd65f5798d457a968f91f0c37/docs/framework/lit/guides/parallel-queries.md).
+
+## Rendering
+
+For convenience, the query accessor includes a `render` method, based on the [Task API](https://lit.dev/docs/data/task/#rendering-tasks). It takes an object of renderers for each status, and returns the output of the matching renderer:
+
+```ts
+import { createQueryController } from '@tanstack/lit-query'
+import { LitElement, html } from 'lit'
+
+class TodosView extends LitElement {
+  private readonly todos = createQueryController(this, {
+    queryKey: ['todos'],
+    queryFn: fetchTodos,
+  })
+
+  render() {
+    return html`
+      ${this.todos.render({
+        pending: () => html`<p>Loading...</p>`,
+        error: ({ error }) => html`<p>Error: ${error.message}</p>`,
+        success: ({ data }) => html`
+          <ul>
+            ${data.map((todo) => html`<li>${todo.title}</li>`)}
+          </ul>
+        `,
+      })}
+    `
+  }
+}
+```
+
+Each renderer receives the query result, narrowed to the matching status. If no renderer matches, `render` returns `undefined`, which Lit renders as empty content in a child position.

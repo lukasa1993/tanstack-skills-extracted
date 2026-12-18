@@ -1,13 +1,13 @@
 # SKILL — Workflow A — Generate skill tree: Scaffold flow output
 
-[Guide and prerequisites](./intent-packages-intent-meta-tree-generator-skill-md-15d27e85.md) · Release-matched documentation · `@tanstack/intent@0.5.6`.
+[Guide and prerequisites](./intent-packages-intent-meta-tree-generator-skill-md-15d27e85.md) · Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 ## Workflow A — Generate skill tree: Scaffold flow output
 
 
 If the maintainer uses a custom skills root, replace `skills/` in the paths below with their chosen directory.
 
-Focused batches use the format below through generate-skill’s [planning record procedure](https://github.com/TanStack/intent/blob/b9f205d69ba2bec93954508ff76281ae2178062c/packages/intent/meta/generate-skill/references/planning-records.md), extending the existing tree with the batch. Reading this format does not start full-library discovery.
+Focused batches use the format below through generate-skill’s [planning record procedure](https://github.com/TanStack/intent/blob/ecfcc5a541873c5b0dd95413967cf4ead8f4167c/packages/intent/meta/generate-skill/references/planning-records.md), extending the existing tree with the batch. Reading this format does not start full-library discovery.
 
 For the full-library scaffold workflow, produce a single artifact before writing any SKILL.md files:
 

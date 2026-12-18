@@ -1,20 +1,23 @@
 # Formatting Display — Format outside an injection context
 
-[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-formatting-display-md-31421e77.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-formatting-display-md-31421e77.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Format outside an injection context
 
-`injectFormatForDisplay` calls `inject`, so it needs an injection context, such as a field initializer or a constructor. Some code that builds labels has none, such as code at the top level of a module, or a test without `TestBed`. There, call the plain `formatForDisplay` function and pass the platform yourself:
+`injectFormatForDisplay` and `injectFormatForAria` require an injection context. In plain modules or unit tests without `TestBed`, call `formatForDisplay` or `formatForAria` directly and pass `platform` yourself:
 
 ```ts
-import { formatForDisplay } from '@tanstack/angular-hotkeys'
+import { formatForAria, formatForDisplay } from '@tanstack/angular-hotkeys'
 
-formatForDisplay('Mod+S', { platform }) // '⌘ S' when platform is 'mac'
+formatForDisplay('Mod+S', { platform: 'mac' }) // '⌘ S'
+formatForAria('Mod+S', { platform: 'mac' }) // 'Meta+S'
 ```
 
-The plain function takes the same options as the function from `injectFormatForDisplay`. It doesn't read the provider, and it uses only the `layoutMap` you pass. Without a `platform`, it detects one in the browser and uses `'linux'` on a server. To give it the user's layout, call `loadKeyboardLayout()` in the browser, and read the layout from `getKeyboardLayoutStore()`.
+The standalone functions do not read `provideHotkeys` or check active registrations, and they use only the `layoutMap` you pass (use `loadKeyboardLayout()` and `getKeyboardLayoutStore()` to read the browser layout outside Angular).
 
 > [!NOTE]
-> `formatForDisplay` is marked `@deprecated` so editor autocomplete nudges component code toward `injectFormatForDisplay`. Outside components, calling it directly is expected.
+> Both `formatForDisplay` and `formatForAria` are marked `@deprecated` on `@tanstack/angular-hotkeys` solely so editor autocomplete steers component code toward `injectFormatForDisplay()` and `injectFormatForAria()`. Calling them directly outside injection contexts is supported and expected.
 
-For `aria-keyshortcuts` outside a component, call `formatForAria` directly with `platform` and an optional `layoutMap`. For example, `formatForAria('Mod+S', { platform: 'mac' })` returns `'Meta+S'`. Like `formatForDisplay`, the plain export is marked `@deprecated`, so editors point component code to the adapter's formatter.
+For low-level hotkey string parsing, normalization, equality checks, and validation, see [Core hotkey utilities](./hotkeys-docs-framework-angular-guides-hotkey-manager-md-190fe5ab.md#source-hotkeys-docs-framework-angular-guides-hotkey-manager-md). For server-rendered platform detection, see [SSR & Hydration](./hotkeys-docs-framework-angular-guides-ssr-md-05bcc1b5.md#source-hotkeys-docs-framework-angular-guides-ssr-md).
+
+Try these formatting options interactively in the [Angular SSR cheat sheet example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/angular/injectFormatForDisplay-angular-ssr), or continue to [Cheat Sheets & Command Palettes](./hotkeys-docs-framework-angular-guides-cheat-sheet-ui-helpers-md-725426f1.md#source-hotkeys-docs-framework-angular-guides-cheat-sheet-ui-helpers-md).

@@ -1,6 +1,6 @@
 # Type Safety — Types Flow Automatically
 
-[Guide and prerequisites](./tanstack-router-core-type-safety-d349a495.md) · Published skill · `@tanstack/router-core@1.171.39`.
+[Guide and prerequisites](./tanstack-router-core-type-safety-d349a495.md) · Published skill · `@tanstack/router-core@1.172.0`.
 
 ## Types Flow Automatically
 

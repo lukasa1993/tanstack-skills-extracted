@@ -7,7 +7,7 @@ metadata:
   tanstack-library: "tanstack-router"
   tanstack-library-version: "1.166.2"
   tanstack-package: "@tanstack/react-router"
-  tanstack-package-version: "1.170.46"
+  tanstack-package-version: "1.171.0"
   tanstack-requires: "[\"tanstack-router-core\",\"tanstack-router-core-data-loading\",\"tanstack-react-router\"]"
   tanstack-source-skill: "router-query"
   tanstack-sources: "[\"TanStack/router:docs/router/guide/external-data-loading.md\",\"TanStack/router:docs/router/integrations/query.md\"]"

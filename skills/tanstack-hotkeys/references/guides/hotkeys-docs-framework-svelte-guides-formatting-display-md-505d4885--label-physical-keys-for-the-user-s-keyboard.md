@@ -1,10 +1,10 @@
 # Formatting Display — Label physical keys for the user's keyboard
 
-[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-formatting-display-md-505d4885.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-formatting-display-md-505d4885.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Label physical keys for the user's keyboard
 
-A position, such as `[KeyQ]`, has a fallback label for a US keyboard: `Q`. On a French AZERTY keyboard, that key is labeled A. Labels from `getFormatForDisplay` follow the user's keyboard where the browser reports its layout:
+Physical bindings follow key position (`[KeyW]` is always the US W slot, which prints `Z` on a French AZERTY keyboard). `getFormatForDisplay()` automatically swaps physical codes to the character printed on the user's keyboard where supported:
 
 ```svelte
 <script lang="ts">
@@ -18,15 +18,15 @@ A position, such as `[KeyQ]`, has a fallback label for a US keyboard: `Q`. On a 
 ```
 
 > [!IMPORTANT]
-> **Layout labels work only in Chromium browsers**, such as Chrome and Edge. Firefox and Safari don't report the keyboard layout, so labels there keep the fallback. For `[KeyQ]`, a French AZERTY user sees `A` in Chrome and `Q` in Firefox. In a cross-origin iframe, Chromium browsers also refuse unless the frame has `allow="keyboard-map"`.
+> **Browser support:** `navigator.keyboard.getLayoutMap()` works only in **Chromium browsers** (Chrome and Edge). Firefox and Safari fall back to US QWERTY labels. Inside cross-origin iframes, Chromium also requires `allow="keyboard-map"`.
 
-- **The layout loads after the first label mounts.** The first render shows the fallback label, and so does server HTML. The label updates when the layout arrives, and later labels have it at once.
-- **Only positions change.** Hotkeys that follow characters, such as `Mod+Q`, already show the right key. Matching and recording never use the layout.
-- **The layout is read again when the window regains focus**, because browsers send no event when the user switches layouts.
+A few details on how layout loading behaves:
 
-`getKeyboardLayout()` returns an object whose reactive `layout` property holds the loaded layout, or `null`, for labels you draw yourself, such as an on-screen keyboard. The layout maps each code to the character the key types without modifiers, such as `KeyQ` to `a`.
+- The layout loads asynchronously when the first label mounts, so the initial or server render shows the US fallback before updating; subsequent components get the resolved map immediately.
+- Only physical bindings (`[KeyQ]`) change. Logical bindings (`Mod+Q`) always display their character, and key matching never depends on the layout map.
+- The layout refreshes whenever the window regains focus, because browsers do not emit a layout-change event.
 
-The layout comes from `navigator.keyboard.getLayoutMap()`. To never call it, set `keyboardLayout: false` in the provider's `defaultOptions`:
+To read the loaded map directly (for example, to render an on-screen keyboard), call `getKeyboardLayout()` and read its reactive `layout` property. To disable browser layout detection across your app, pass `keyboardLayout: false` to `HotkeysProvider`:
 
 ```svelte
 <HotkeysProvider defaultOptions={{ keyboardLayout: false }}>
@@ -34,25 +34,11 @@ The layout comes from `navigator.keyboard.getLayoutMap()`. To never call it, set
 </HotkeysProvider>
 ```
 
-### Supply your own layout
-
-Pass the same kind of map as `layoutMap`, for a layout your app already knows, such as one the user picked in settings:
+If your app already tracks the user's layout, pass any `Map`-like `{ get(code): string | undefined }` object as `layoutMap` to override browser detection:
 
 ```ts
 const layoutMap = new Map([['KeyQ', 'a']])
 
 formatForDisplay('Mod+[KeyQ]', { platform: 'mac', layoutMap }) // '⌘ A'
-formatForDisplay('Mod+Q', { platform: 'mac', layoutMap }) // '⌘ Q'
+formatForDisplay('Mod+Q', { platform: 'mac', layoutMap }) // '⌘ Q' (logical key unchanged)
 ```
-
-Any object with `get(code): string | undefined` works. A `layoutMap` you pass wins over the loaded layout.
-
-Use `keyLabels` for your own labels, keyed by physical code or by key name:
-
-```ts
-formatForDisplay('Mod+[KeyQ]', {
-  platform: 'mac', layoutMap, keyLabels: { KeyQ: 'Action' },
-}) // '⌘ Action'
-```
-
-`keyLabels` wins over a layout entry, which wins over the fallback label. Layout entries get normal letter casing and key symbols, and missing or empty entries fall back. All of these options affect display only. `keyLabels` works anywhere, including on the server.

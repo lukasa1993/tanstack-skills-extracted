@@ -2,11 +2,11 @@
 
 <a id="source-query-docs-framework-lit-guides-mutations-md"></a>
 
-Release-matched documentation · `@tanstack/lit-query@0.2.44`.
+Release-matched documentation · `@tanstack/lit-query@0.3.0`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 
-Unlike queries, mutations are used to create, update, delete, or otherwise perform server side effects. In Lit, use [`createMutationController`](https://github.com/TanStack/query/blob/b76051ab6375cda69c97be5651f04d88c93145ee/docs/framework/lit/reference/functions/createMutationController.md).
+Unlike queries, mutations are used to create, update, delete, or otherwise perform server side effects. In Lit, use [`createMutationController`](https://github.com/TanStack/query/blob/fcb864f7d07295ecd65f5798d457a968f91f0c37/docs/framework/lit/reference/functions/createMutationController.md).
 
 ```ts
 import {
@@ -164,4 +164,35 @@ private readonly favoriteMutation = createMutationController(
 )
 ```
 
-For the exact runnable flow, see the [Pagination example](https://github.com/TanStack/query/blob/b76051ab6375cda69c97be5651f04d88c93145ee/examples/lit/pagination/README.md).
+For the exact runnable flow, see the [Pagination example](https://github.com/TanStack/query/blob/fcb864f7d07295ecd65f5798d457a968f91f0c37/examples/lit/pagination/README.md).
+
+## Rendering
+
+For convenience, the mutation accessor also includes a `render` method, based on the [Task API](https://lit.dev/docs/data/task/#rendering-tasks). It takes an object of renderers for each status, and returns the output of the matching renderer:
+
+```ts
+import { createMutationController } from '@tanstack/lit-query'
+import { LitElement, html } from 'lit'
+
+class AddTodo extends LitElement {
+  private readonly addTodo = createMutationController(this, {
+    mutationFn: createTodo,
+  })
+
+  render() {
+    return html`
+      <button @click=${() => this.addTodo.mutate({ title: 'New todo' })}>
+        Add Todo
+      </button>
+      ${this.addTodo.render({
+        idle: () => html`<p>No todo added yet</p>`,
+        pending: () => html`<p>Adding...</p>`,
+        error: ({ error }) => html`<p>Error: ${error.message}</p>`,
+        success: ({ data }) => html`<p>Added todo: ${data.title}</p>`,
+      })}
+    `
+  }
+}
+```
+
+Unlike queries, mutations have an `idle` status, which applies before the mutation runs and after `reset()`. Each renderer receives the mutation result, narrowed to the matching status. If no renderer matches, `render` returns `undefined`, so you can omit `idle` when there is nothing to show.

@@ -1,6 +1,6 @@
 # Intent Review — Record a completed review
 
-[Guide and prerequisites](./intent-docs-cli-intent-review-md-9cfadc0a.md) · Release-matched documentation · `@tanstack/intent@0.5.6`.
+[Guide and prerequisites](./intent-docs-cli-intent-review-md-9cfadc0a.md) · Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 ## Record a completed review
 
@@ -14,7 +14,7 @@ For a human terminal, run the interactive command from the library repository:
 
 <!-- ::end:tabs -->
 
-Inspect each item's current guidance and changed files, choose an outcome, and supply the reason and actual evidence. The changes view compares tracked files with the displayed Git base and includes untracked content. Use `--base <available-commit>` for a specific comparison. Edit and test guidance before starting; changes during review invalidate the affected outcomes.
+Inspect each item's current guidance and changed files, choose an outcome, and supply the reason and evidence. The changes view compares tracked files with the displayed Git base and includes untracked content. Use `--base <available-commit>` for a specific comparison. Edit and test guidance before starting; changes during review invalidate the affected outcomes.
 
 Choose **Leave pending** when more work is needed. Items with unresolved source mappings or planning problems cannot be completed. The final preview lists the proposed outcomes and evidence. Confirmation records through the same fingerprint checks as `--record`; cancellation records nothing. Evidence text is stored, not executed or independently verified.
 
@@ -47,7 +47,7 @@ The installed maintainer procedure handles these steps. For manual use:
 <!-- ::start:tabs variant="package-manager" mode="local-install" -->
 
 ```text
-@tanstack/intent@latest review --json > .intent/review.json
+@tanstack/intent@latest maintainer review --json > .intent/review.json
 ```
 
 <!-- ::end:tabs -->
@@ -57,8 +57,8 @@ The installed maintainer procedure handles these steps. For manual use:
 
 <!-- ::start:tabs variant="package-manager" mode="local-install" -->
 
-@tanstack/intent@latest review --record .intent/review.json
-@tanstack/intent@latest review --check
+@tanstack/intent@latest maintainer review --record .intent/review.json
+@tanstack/intent@latest maintainer review --check
 
 <!-- ::end:tabs -->
 

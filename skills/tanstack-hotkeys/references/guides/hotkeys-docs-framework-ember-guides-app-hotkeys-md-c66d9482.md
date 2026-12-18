@@ -2,19 +2,17 @@
 
 <a id="source-hotkeys-docs-framework-ember-guides-app-hotkeys-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-ember.md) · [Source provenance](../SOURCES.md)
 
-App hotkeys are optional. Plain `useHotkey` is enough until the app needs a cheat sheet for every hotkey or a screen where users change hotkeys. It registers a hotkey only while its template renders it, so a cheat sheet built from live registrations misses hotkeys on routes that haven't rendered yet, and a settings screen has no single place to change them.
+App (Global) Hotkeys are optional. Plain `useHotkey` helpers are all you need until you want a single source of truth for your app's shortcuts, an app-wide cheat sheet, or user-customizable bindings. Because component-level helpers only exist while their templates are rendered, a cheat sheet built purely from active registrations misses shortcuts on unrendered routes and has no central store to edit them.
 
-App hotkeys solve both. Declare every hotkey in one place, publish the declarations with `provideAppHotkeys`, and attach callbacks where the work happens. Users can then customize any hotkey, and the app decides how to save their choices.
-
-A declaration holds a hotkey's id, default hotkey, metadata, and options. It never holds a callback. `useHotkey` and `useHotkeys` still attach the callbacks.
+App (Global) Hotkeys solve that by separating **declaration** from **handling**. Declare every shortcut's ID, default binding, and metadata once with `defineAppHotkeys`, publish that map with `provideAppHotkeys`, and attach callbacks in the components that own each action.
 
 ## Declare app hotkeys
 
-Use `defineAppHotkeys` in a module that contains only declarations. Keep it free of components and handlers, because it loads with your app shell:
+Create a dedicated module for declarations without importing components or handlers, because this file loads with your app shell:
 
 ```ts
 // app-hotkeys.ts
@@ -42,16 +40,85 @@ declare module '@tanstack/ember-hotkeys' {
 }
 ```
 
-- The object key is the app hotkey's id. Treat ids as a stable contract, because saved custom hotkeys use them as keys.
-- `hotkey` is the default: a chord, a sequence, or `null` for an action without a default. An unbound app hotkey registers nothing until the user assigns one.
-- `options` describe the hotkey itself: `capture`, `conflictBehavior`, `eventType`, `ignoreInputs`, `preventDefault`, `stopPropagation`, plus `requireReset` for a chord default or `timeout` for a sequence default. [Hotkey options](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5.md#source-hotkeys-docs-framework-ember-guides-hotkeys-md) describes each one. Options that don't match the default's kind are type errors. Pass `target` and `enabled` where you register the hotkey.
-- `scope` names the scope the hotkey fires in, such as `'editor'`. Hotkeys outside the default `'global'` scope fire only while their scope is active. Ember has no provider to activate scopes, so activate them on the hotkey manager. See [Activate a scope](./hotkeys-docs-framework-ember-guides-hotkey-manager-md-124cc37b.md#source-hotkeys-docs-framework-ember-guides-hotkey-manager-md). App hotkeys in different scopes may share a hotkey.
+Augmenting the `Register` interface enables autocomplete and type checking across `useAppHotkeys(this)`, `useCustomHotkeys(this)`, and `CustomHotkeys`.
 
-The `Register` augmentation types `useAppHotkeys()`, the ids accepted by `useCustomHotkeys()`, and the `CustomHotkeys` type.
+Each declaration accepts:
 
-### Split declarations across files
+- **Stable IDs.** Object keys like `'doc.save'` are your storage contract. Keep them stable if you plan to persist user overrides.
+- **Default binding (`hotkey`).** Pass a chord, a sequence, `null` (unassigned until the user sets one), or a [platform/alternates object](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5.md#source-hotkeys-docs-framework-ember-guides-hotkeys-md) such as `{ default: 'Mod+Y', mac: 'Mod+Shift+Z' }` or `{ default: 'Space', alternates: ['K'] }`.
+- **Behavior options (`options`).** Accepts shared behavior options (`capture`, `conflictBehavior`, `eventType`, `ignoreInputs`, `preventDefault`, `stopPropagation`, plus `requireReset` for chords or `timeout` for sequences). Options mismatched to the default's kind are type errors. Pass runtime-specific options like `target` and `enabled` at the call site instead.
+- **Scope (`scope`).** Sets which [scope](./hotkeys-docs-framework-ember-guides-hotkey-manager-md-124cc37b.md#source-hotkeys-docs-framework-ember-guides-hotkey-manager-md) the hotkey fires in (for example `'editor'`). Hotkeys outside `'global'` fire only while their scope is active via `getHotkeyManager().activateScope`. Declarations in different named scopes are allowed to share the same key.
+- **Metadata (`meta`).** Accepts `name`, `description`, `group`, or any custom properties you added via [declaration merging](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5.md#source-hotkeys-docs-framework-ember-guides-hotkeys-md).
 
-A large app can declare its hotkeys next to the features that own them. Call `defineAppHotkeys` in each file, then spread the results into the one object you register:
+> [!NOTE]
+> `defineAppHotkeys` declarations that include anything besides `hotkey`, such as `options`, `meta`, or `scope`, require TypeScript 6.0 or later.
+
+## Provide app hotkeys
+
+Ember has no provider component. Publish your declarations once at startup with `provideAppHotkeys` before the application boots:
+
+```ts
+// app/app.ts, before the application boots
+import { provideAppHotkeys } from '@tanstack/ember-hotkeys'
+import { appHotkeys } from './app-hotkeys'
+
+provideAppHotkeys(appHotkeys)
+```
+
+`provideAppHotkeys` creates the shared `AppHotkeysStore` and publishes it for helpers, modifiers, utilities, and devtools. It returns `{ store, dispose }`.
+
+## Register app hotkeys
+
+Pass an entry from `useAppHotkeys(this)` (or a direct import of `appHotkeys`) anywhere `useHotkey`, `useHotkeys`, `onHotkey`, or `onHotkeys` accepts a hotkey. Because Glimmer template paths cannot index IDs containing dots, expose dotted app hotkey IDs through component getters:
+
+```gts
+import Component from '@glimmer/component'
+import { tracked } from '@glimmer/tracking'
+import { useAppHotkeys, useHotkey } from '@tanstack/ember-hotkeys'
+
+export default class Editor extends Component {
+  @tracked isDirty = false
+  appHotkeys = useAppHotkeys(this)
+  save = () => saveDocument()
+
+  get saveHotkey() {
+    return this.appHotkeys.value['doc.save']
+  }
+
+  <template>
+    {{useHotkey this.saveHotkey this.save enabled=this.isDirty}}
+  </template>
+}
+```
+
+Once `provideAppHotkeys` has run, both `useAppHotkeys(this)` and direct imports resolve to the user's current custom binding (if any) and update active registrations immediately whenever a shortcut is rebound, even when switching between a chord and a sequence. Without `provideAppHotkeys`, direct imports fall back to declared defaults, while `useAppHotkeys(this)` throws an error until `provideAppHotkeys` has been called.
+
+You can mix app hotkeys with regular local hotkeys in `useHotkeys`:
+
+```ts
+get shortcuts(): Array<EmberHotkeyDefinition> {
+  return [
+    { hotkey: this.appHotkeys.value['doc.save'], callback: this.save },
+    { hotkey: this.appHotkeys.value['nav.home'], callback: this.goHome },
+    { hotkey: 'Escape', callback: this.close },
+  ]
+}
+```
+
+- **Option merging:** options merge in order from `createHotkeysScope` defaults, then declared `options`, then call-site options.
+- **Call-site `meta`:** `meta` comes from the declaration by default. Passing `meta` at the call site merges over it for that registration only (for example, labeling a shared `list.focus-search` hotkey as `'Search tables'` on one page). Registration lists show the merged metadata, while app hotkey lists and settings keep the declared metadata.
+
+## List every app hotkey
+
+Call `useAppHotkeyList(this)` to render an app-wide cheat sheet or settings table. It returns every declared app hotkey in declaration order (even for routes that have not rendered yet), along with its live status (`'active'`, `'suspended'`, `'disabled'`, `'inactive'`, or `'unbound'`) and `isCustom` flag. See [List every app hotkey](./hotkeys-docs-framework-ember-guides-cheat-sheet-ui-helpers-md-5bcba5e0.md#source-hotkeys-docs-framework-ember-guides-cheat-sheet-ui-helpers-md).
+
+## Let users customize shortcuts
+
+Once your shortcuts are declared with `defineAppHotkeys`, you can let users rebind, unbind, reset, and persist their own overrides with `provideAppHotkeys` options and `useCustomHotkeys(this)`. See [Custom (User) Hotkeys](./hotkeys-docs-framework-ember-guides-custom-hotkeys-md-f16b83fd.md#source-hotkeys-docs-framework-ember-guides-custom-hotkeys-md) for the full persistence, conflict-checking, and settings-screen guide.
+
+## Split declarations across files
+
+In larger apps, you can keep hotkey declarations alongside each feature and spread them into one root object:
 
 ```ts
 // features/editor/hotkeys.ts
@@ -73,153 +140,6 @@ export const appHotkeys = defineAppHotkeys({
 })
 ```
 
-Each file's call checks its own declarations, so a mismatched option is a type error in that file. Spread-in entries keep their id and the kind of their default. Register and provide only the combined object, since a file's own object lists only that file's hotkeys. A later spread replaces an entry with the same id without an error, so keep ids unique across files.
+Each feature file still type-checks its own declarations, and spread entries keep their IDs and chord/sequence types. Provide and register only the combined object in `provideAppHotkeys` and `Register`, and keep IDs unique across files (a later spread overwrites an earlier key of the same name).
 
-## Provide app hotkeys
-
-Publish the declarations with `provideAppHotkeys` before the application boots:
-
-```ts
-// app/app.ts, before the application boots
-import { provideAppHotkeys } from '@tanstack/ember-hotkeys'
-import { appHotkeys } from './app-hotkeys'
-
-provideAppHotkeys(appHotkeys)
-```
-
-Ember has no provider component. `provideAppHotkeys` creates the shared `AppHotkeysStore` and publishes it for helpers, modifiers, utilities, and devtools. Call it once at startup. It returns `{ store, dispose }`.
-
-## Register app hotkeys
-
-Pass an app hotkey wherever you pass a hotkey. Read it from `useAppHotkeys(this)`, or import it directly:
-
-```gts
-import Component from '@glimmer/component'
-import { tracked } from '@glimmer/tracking'
-import { useAppHotkeys, useHotkey } from '@tanstack/ember-hotkeys'
-
-export default class Editor extends Component {
-  @tracked dirty = false
-  appHotkeys = useAppHotkeys(this)
-  save = () => {}
-
-  get saveHotkey() {
-    return this.appHotkeys.value['doc.save']
-  }
-
-  <template>
-    {{useHotkey this.saveHotkey this.save enabled=this.dirty}}
-  </template>
-}
-```
-
-Template paths can't index ids that contain dots, so read app hotkeys through getters. Both forms use the effective hotkey for that id, so a user's custom hotkey applies even to a direct import. Without `provideAppHotkeys`, the declared default is used.
-
-The registration takes `meta` and `options` from the declaration. Options merge in this order: `createHotkeysScope` defaults, then declared options, then call-site options. `meta` comes from the declaration. Call-site `meta` adds to it for that registration only, such as a page-specific `name` for a shared hotkey: registration lists show the merged meta, and app hotkey lists keep the declared one. Call-site options are typed by the declared default's kind, so `timeout` is accepted for `nav.home` but not for `doc.save`.
-
-When a component registers several hotkeys, pass app hotkeys to `useHotkeys` in the same field, and mix in plain hotkeys as needed:
-
-```ts
-get shortcuts(): Array<EmberHotkeyDefinition> {
-  return [
-    { hotkey: this.appHotkeys.value['doc.save'], callback: this.save },
-    { hotkey: this.appHotkeys.value['nav.home'], callback: this.goHome },
-    { hotkey: 'Escape', callback: this.close },
-  ]
-}
-```
-
-When the user changes a hotkey, registered app hotkeys move to the new hotkey immediately, even if it changes from a chord to a sequence.
-
-## List app hotkeys
-
-`useAppHotkeyList` returns every app hotkey, with its current hotkey and whether anything has registered it. Use it to build a cheat sheet that includes pages that haven't rendered. See [List every app hotkey](./hotkeys-docs-framework-ember-guides-cheat-sheet-ui-helpers-md-5bcba5e0.md#source-hotkeys-docs-framework-ember-guides-cheat-sheet-ui-helpers-md).
-
-## Customize and persist hotkeys
-
-TanStack Hotkeys does not store anything. Pass the user's saved custom hotkeys to `provideAppHotkeys` and save them when they change:
-
-```ts
-import { provideAppHotkeys } from '@tanstack/ember-hotkeys'
-
-provideAppHotkeys(appHotkeys, {
-  customHotkeys: JSON.parse(localStorage.getItem('hotkeys') ?? '{}'),
-  onCustomHotkeysChange: (custom) =>
-    localStorage.setItem('hotkeys', JSON.stringify(custom)),
-})
-```
-
-- `customHotkeys` holds only the hotkeys that differ from the declared defaults, keyed by id. `null` means the user unbound that hotkey. Saving differences means users who never changed a hotkey get new defaults when the app changes them.
-- `onCustomHotkeysChange` receives the complete custom hotkeys after every change, ready to save. Storage can be anything: local storage, a server, or a user profile.
-
-To apply saved data that loads later, such as from a server, call `store.setOptions({ customHotkeys })` on the store that `provideAppHotkeys` returns. The store treats the new value like this:
-
-- **Changed values.** Replaces the current custom hotkeys without calling `onCustomHotkeysChange`, such as when async settings finish loading or the user switches accounts.
-- **Deeply equal data.** Ignored, so in-memory edits stay intact even when the app parses `localStorage` again before each call.
-- **`undefined`.** Leaves the current custom hotkeys unchanged, such as while async settings are still loading.
-- **`null`.** Clears all custom hotkeys without calling `onCustomHotkeysChange` when it differs from the last non-`undefined` value passed in, which is useful on sign-out. If the last non-`undefined` value was already `null` and the user made in-memory edits, recreate the store with `provideAppHotkeys` (or pass `{}`) instead. Calling `resetCustomHotkeys()` triggers `onCustomHotkeysChange` and is intended for user-initiated resets.
-- **Unknown ids or invalid hotkeys.** Ignored, so saved data that outlives the code that wrote it can't crash the app.
-
-The [hotkey recorder](./hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd.md#source-hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md) records `Mod` rather than platform-specific modifiers, so a hotkey saved on one platform works on others.
-
-### Change hotkeys
-
-`useCustomHotkeys` reads and changes the user's custom hotkeys. Pair it with a [recorder](./hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd.md#source-hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md), so users press the hotkey they want:
-
-```gts
-import Component from '@glimmer/component'
-import { on } from '@ember/modifier'
-import {
-  useAppHotkeys,
-  useCustomHotkeys,
-  useFormatForDisplay,
-  useHotkeyRecorder,
-} from '@tanstack/ember-hotkeys'
-import type { AppHotkeyId } from '@tanstack/ember-hotkeys'
-
-export default class ShortcutRow extends Component<{ Args: { id: AppHotkeyId } }> {
-  formatForDisplay = useFormatForDisplay()
-  appHotkeys = useAppHotkeys(this)
-  custom = useCustomHotkeys(this)
-  recorder = useHotkeyRecorder(this, () => ({
-    maxSteps: Infinity,
-    validate: (hotkey, context) => {
-      const conflicts = this.custom.findConflicts(this.args.id, hotkey, context)
-      return conflicts.length === 0 || `Used by ${conflicts[0]?.meta?.name}`
-    },
-    onRecord: (hotkey, context) => this.custom.setCustomHotkey(this.args.id, hotkey, context),
-    onClear: () => this.custom.setCustomHotkey(this.args.id, null),
-  }))
-
-  get appHotkey() {
-    return this.appHotkeys.value[this.args.id]
-  }
-  get label() {
-    const { hotkey } = this.appHotkey
-    return hotkey ? this.formatForDisplay(hotkey) : 'Unassigned'
-  }
-  reset = () => this.custom.resetCustomHotkey(this.args.id)
-
-  <template>
-    {{this.appHotkey.meta.name}}: {{this.label}}
-    <button type='button' {{on 'click' this.recorder.startRecording}}>Change</button>
-    <button type='button' {{on 'click' this.reset}}>Reset</button>
-  </template>
-}
-```
-
-Pass the recorder's `context` to `findConflicts` and `setCustomHotkey`. It holds the key press that made the recording, so the check also finds an app hotkey that is written differently but fires for the same press. On a US keyboard, `Shift+[Slash]`, recorded by code or saved by an earlier version, and a declared `?` are one key press, and only the key press shows that.
-
-| Member | Description |
-| --- | --- |
-| `value` | The hotkeys that differ from the defaults |
-| `setCustomHotkey(id, hotkey, context?)` | Sets a hotkey, or unbinds with `null`. Returns any conflicting app hotkeys, and changes nothing when there are any. Takes the recorder's `context`, as `findConflicts` does. |
-| `findConflicts(id, hotkey, context?)` | App hotkeys that would collide if `id` used `hotkey`. With the recorder's `context`, also checks with the key press that recorded it. |
-| `resetCustomHotkey(id)` | Restores one default |
-| `resetCustomHotkeys()` | Restores every default |
-
-Two app hotkeys conflict when their scopes match or either is in `'global'`, including app hotkeys with no declared scope, and their hotkeys collide: equal chords, or one sequence starts with the other, including a sequence whose first step equals a chord. Conflicts are checked across every declaration, whether or not it is registered.
-
-Each app hotkey's `defaultHotkey` holds its declared default, and `isCustom` in `useAppHotkeyList` reports whether the effective hotkey differs from it.
-
-`provideAppHotkeys` returns the `AppHotkeysStore` it creates. See the [`AppHotkeysStore` reference](https://github.com/TanStack/hotkeys/blob/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/docs/reference/classes/AppHotkeysStore.md) to use it directly.
+For imperative access outside Ember components, see [`AppHotkeysStore`](https://github.com/TanStack/hotkeys/blob/bb097e91c5d9b62346f41a96785246d232c148d9/docs/reference/classes/AppHotkeysStore.md). Try the [App Hotkeys example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/ember/app-hotkeys) for a complete single-page setup, and the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/ember/kitchen-sink) for app hotkeys spanning multiple routes.

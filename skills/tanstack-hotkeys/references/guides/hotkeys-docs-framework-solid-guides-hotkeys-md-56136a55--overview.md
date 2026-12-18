@@ -1,5 +1,5 @@
 # Hotkeys — Overview
 
-[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-hotkeys-md-56136a55.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-hotkeys-md-56136a55.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
-`createHotkey` registers a keyboard shortcut while the component that calls it is mounted, and `createHotkeys` registers several. Both primitives take the same hotkeys and options. To register hotkeys outside Solid components, use the [hotkey manager](./hotkeys-docs-framework-solid-guides-hotkey-manager-md-d1ae34aa.md#source-hotkeys-docs-framework-solid-guides-hotkey-manager-md).
+`createHotkey` registers a keyboard shortcut while its component is mounted, and `createHotkeys` registers a list of them. Both primitives accept chords, sequences, and the same set of options. To register shortcuts outside Solid components, see [Hotkey Manager](./hotkeys-docs-framework-solid-guides-hotkey-manager-md-d1ae34aa.md#source-hotkeys-docs-framework-solid-guides-hotkey-manager-md).

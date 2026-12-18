@@ -1,6 +1,6 @@
 # Adapter Configuration — Core Patterns: 5. Configuring Sampling
 
-[Guide and prerequisites](./tanstack-ai-core-adapter-configuration-e2c12fef.md) · Published skill · `@tanstack/ai@1.11.0`.
+[Guide and prerequisites](./tanstack-ai-core-adapter-configuration-e2c12fef.md) · Published skill · `@tanstack/ai@1.15.0`.
 
 ## Core Patterns: 5. Configuring Sampling
 
@@ -23,6 +23,7 @@ chat({
   adapter: openaiText('gpt-5.2'),
   messages,
   threadId: 'thread-1',
+  reasoning: 'off',
   modelOptions: { temperature: 0.7, top_p: 0.9, max_output_tokens: 1000 },
 })
 

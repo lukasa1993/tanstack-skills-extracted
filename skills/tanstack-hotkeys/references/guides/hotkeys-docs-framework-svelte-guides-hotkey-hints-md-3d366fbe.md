@@ -2,13 +2,13 @@
 
 <a id="source-hotkeys-docs-framework-svelte-guides-hotkey-hints-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-svelte.md) · [Source provenance](../SOURCES.md)
 
-Some apps hide shortcut badges until the user holds a modifier key, which keeps buttons clean while still making shortcuts discoverable on demand.
+Showing `<kbd>` badges on every button can clutter a toolbar. `getHotkeyHint` lets you keep buttons clean by default and reveal each shortcut badge only while the user holds one of its modifier keys or is partway through its sequence.
 
-`getHotkeyHint` reports whether the user holds modifiers that belong to a hotkey that can fire. It's an optional display helper and doesn't register a shortcut itself, so pair it with `createHotkey`.
+`getHotkeyHint` is a display helper only; it does not register a shortcut on its own, so pair it with `createHotkey` or `createHotkeys`. Read its reactive `visible` getter rather than destructuring it once.
 
 ## Show a hint next to a button
 
@@ -28,42 +28,141 @@ Some apps hide shortcut badges until the user holds a modifier key, which keeps 
 </script>
 
 <button onclick={save}>
-  Save
-  {#if hint.visible}<kbd>{formatForDisplay(saveHotkey)}</kbd>{/if}
+  Save {#if hint.visible}<kbd>{formatForDisplay(saveHotkey)}</kbd>{/if}
 </button>
 ```
 
-While the user holds Command on macOS, or Control elsewhere, the button reads "Save ⌘ S" or "Save Ctrl+S". [Formatting & Display](./hotkeys-docs-framework-svelte-guides-formatting-display-md-505d4885.md#source-hotkeys-docs-framework-svelte-guides-formatting-display-md) covers labels and keycaps.
+Holding `Command` on macOS or `Control` on Windows and Linux for a moment reveals `Save ⌘ S` or `Save Ctrl+S`, and releasing the modifier (or leaving the window) hides it again. On right-to-left pages, add `dir="ltr"` to the `<kbd>` element so symbols stay in order (see [Formatting & Display](./hotkeys-docs-framework-svelte-guides-formatting-display-md-505d4885.md#source-hotkeys-docs-framework-svelte-guides-formatting-display-md)).
 
-## When a hint shows
+## How hints decide when to appear
 
-- **Any matching modifier shows the hint.** For `Alt+Shift+[KeyK]`, holding `Alt`, `Shift`, or both shows it.
-- **Extra modifiers hide it.** Holding `Control` and `Alt` shows only the hints for hotkeys that use both.
-- **Releases and blur hide it.** Releasing every modifier, or the window losing focus, hides the hint.
-- **Other keys are ignored.** `AltGr` never shows hints, because it types characters.
-- **Modifier-only requirement.** Hotkeys without modifiers, such as `Escape` or `G`, never show a hint.
-- **Only active registrations count.** The hotkey needs at least one enabled registration in an active [scope](./hotkeys-docs-framework-svelte-guides-hotkeys-provider-and-scopes-md-e8237f03.md#source-hotkeys-docs-framework-svelte-guides-hotkeys-provider-and-scopes-md). Every mounted registration counts, so if two components register `Mod+S` and one is enabled, both hints appear.
-- **Targets follow focus.** An element-targeted hotkey shows its hint only while focus is inside that element. `document` and `window` hotkeys show wherever focus is.
+By default, a hint shows for either of these reasons:
 
-To show a hint only while every modifier is held, pass `exact`:
+- **The user holds one of its modifiers.** For `'Alt+Shift+[KeyK]'`, holding `Alt`, `Shift`, or both shows the hint. Holding an extra modifier, such as `Control+Alt`, hides it.
+- **The user has started its sequence.** After `G`, the hint for `['G', 'I']` shows until the sequence completes, another key resets it, or its [`timeout`](./hotkeys-docs-framework-svelte-guides-sequences-md-05bb86f7.md#source-hotkeys-docs-framework-svelte-guides-sequences-md) passes. No modifier needs to be held.
+
+Pass `{ exact: true }` when you want a held modifier to show the hint only when *every* required modifier is held at once:
 
 ```ts
-const hint = getHotkeyHint('Alt+Shift+[KeyK]', { exact: true }) // Needs Alt and Shift
+const hint = getHotkeyHint('Alt+Shift+[KeyK]', { exact: true }) // Requires Alt AND Shift
 ```
 
-If the hotkey sets `platform`, pass the same `platform` to `getHotkeyHint`, so `Mod` resolves the same way. The hotkey and the options can also be getters.
+These rules keep hints accurate to what can fire:
 
-## Hints for sequences
+- **Only registered hotkeys that can fire show hints.** The hotkey needs at least one enabled registration in an active [scope](./hotkeys-docs-framework-svelte-guides-hotkeys-provider-and-scopes-md-e8237f03.md#source-hotkeys-docs-framework-svelte-guides-hotkeys-provider-and-scopes-md). For element-attached hotkeys, focus must also be inside that element.
+- **Single keys show no hint.** Hotkeys without a modifier, such as `Escape`, show one only in the [modes that always show hints](./hotkeys-docs-framework-svelte-guides-hotkey-hints-md-3d366fbe.md#always-show-hints-or-turn-them-off). `AltGr` never shows hints, because it types characters.
+- **Text fields don't hide hints.** While focus is in an input, hints still show for hotkeys that don't fire there, such as `K`.
+- **A sequence that starts with a modifier shows for both reasons.** The hint for `['Mod+K', 'Mod+C']` shows while `Mod` is held, and again after `Mod+K`.
+- **Labels and keys use the same platform.** Hints use the provider's `platform`. If a hotkey sets its own `platform`, pass the same `platform` to the hint. Both the hotkey and options accept getters (`() => ...`) for reactive values.
 
-A sequence shows its hint while the user holds the modifiers of its first step:
+### Change the delay
+
+Hints wait 250 milliseconds before they show, so a shortcut the user already knows doesn't flash hints across the page. Pressing another key during that time, such as the `S` in `Mod+S`, keeps hints hidden until every modifier is released. Once hints are visible, they follow the held keys without waiting again.
+
+Pass `delay` to wait a different number of milliseconds, or `0` to show the hint at once:
 
 ```ts
-const hint = getHotkeyHint(['Mod+K', 'Mod+C']) // hint.visible is true while Mod is held
+const hint = getHotkeyHint('Mod+S', { delay: 0 })
 ```
 
-## Hints for app hotkeys
+A sequence waits once, after its first step. With the default `timeout` of 1000 milliseconds, the hint for `['G', 'I']` is visible for the last 750. Raise the sequence's `timeout` to give people longer to read it. If `timeout` is shorter than the delay, the hint never shows. `delay` is read once, when the hint is created.
 
-Pass an [app hotkey](./hotkeys-docs-framework-svelte-guides-app-hotkeys-md-bdf9b10d.md#source-hotkeys-docs-framework-svelte-guides-app-hotkeys-md) directly so hints stay in sync when users rebind shortcuts. An app hotkey with no hotkey assigned shows no hint. A small shared component keeps every button's hint consistent:
+To change `delay`, `exact`, or `platform` for every hint, pass `defaultOptions.hotkeyHint` to `HotkeysProvider`:
+
+```svelte
+<HotkeysProvider defaultOptions={{ hotkeyHint: { delay: 400 } }}>
+  {@render children()}
+</HotkeysProvider>
+```
+
+## Show what the user can press next
+
+`getHotkeyHints` lists every registration whose hint is visible in its `hotkeys` property, app hotkeys and one-off hotkeys alike. Use it to build a panel that appears when the user pauses partway through a sequence, or a list of what the held modifier can do:
+
+```svelte
+<script lang="ts">
+  import { getFormatForDisplay, getHotkeyHints } from '@tanstack/svelte-hotkeys'
+
+  const formatForDisplay = getFormatForDisplay()
+  const hints = getHotkeyHints()
+</script>
+
+<ul>
+  {#each hints.hotkeys as hint (hint.id)}
+    <li>
+      <kbd>{formatForDisplay(hint.hotkey)}</kbd>
+      {hint.options.meta?.name}
+    </li>
+  {/each}
+</ul>
+```
+
+With `['G', 'I']` and `['G', 'S']` registered, pressing `G` and pausing lists both. Completing a sequence, pressing a key that isn't in one, or waiting out the `timeout` clears the list.
+
+Each item is a registration, with the same fields as in a [cheat sheet](./hotkeys-docs-framework-svelte-guides-cheat-sheet-ui-helpers-md-95cb1921.md#source-hotkeys-docs-framework-svelte-guides-cheat-sheet-ui-helpers-md). For a sequence, `matchedStepCount` is the number of steps already pressed, so a label can dim them. [Alternates](./hotkeys-docs-framework-svelte-guides-hotkeys-md-cb786a5b.md#source-hotkeys-docs-framework-svelte-guides-hotkeys-md) are left out, so each action appears once. It accepts `delay` and `exact`, and matches each registration on its own platform.
+
+## Always show hints, or turn them off
+
+The hint mode decides when hints show across the whole app:
+
+| Mode | When hints show | Which hotkeys |
+| --- | --- | --- |
+| `'off'` | Never | None |
+| `'matching'` (default) | While a modifier is held or a sequence is in progress | The ones that can fire |
+| `'active'` | Always | The ones that can fire |
+| `'all'` | Always | Every registered hotkey |
+
+`'all'` includes hotkeys that are disabled, suspended by a scope or a user setting, or on an element without focus. Use it to show the shortcuts of the whole page from a [cheat sheet](./hotkeys-docs-framework-svelte-guides-cheat-sheet-ui-helpers-md-95cb1921.md#source-hotkeys-docs-framework-svelte-guides-cheat-sheet-ui-helpers-md), even one whose exclusive scope suspends them. Hotkeys that nothing registers, and app hotkeys the user unbound, show no hint in any mode.
+
+`getHotkeyHintMode` returns an object with a reactive `value` that you can read and assign:
+
+```svelte
+<script lang="ts">
+  import { getHotkeyHintMode } from '@tanstack/svelte-hotkeys'
+
+  const mode = getHotkeyHintMode()
+</script>
+
+<label>
+  <input
+    type="checkbox"
+    checked={mode.value === 'all'}
+    onchange={(event) =>
+      (mode.value = event.currentTarget.checked ? 'all' : 'matching')}
+  />
+  Always show shortcuts
+</label>
+```
+
+Outside components, call `setHotkeyHintMode('all')`.
+
+To keep the user's choice, pass the saved mode to `HotkeysProvider`:
+
+```svelte
+<script lang="ts">
+  import { HotkeysProvider } from '@tanstack/svelte-hotkeys'
+
+  let { settings, saveSettings, children } = $props()
+</script>
+
+<HotkeysProvider
+  hotkeyHintMode={settings.hintMode}
+  onHotkeyHintModeChange={(hintMode) => saveSettings({ hintMode })}
+>
+  {@render children()}
+</HotkeysProvider>
+```
+
+These rules decide which value applies:
+
+- **The last write wins.** `hotkeyHintMode` applies when the provider mounts and whenever its value changes. A change from `value` or `setHotkeyHintMode` stays until `hotkeyHintMode` changes again.
+- **`onHotkeyHintModeChange` runs only for changes made with `value` or `setHotkeyHintMode`**, so it is the place to save the user's choice.
+- **Leaving `hotkeyHintMode` out changes nothing.** When a provider that sets it unmounts, the value from before applies again.
+- **Set the app's value on the root provider.** The setting is app-wide even when a nested provider sets it, so a provider that mounts later, such as a dialog's, overrides the root until it unmounts.
+
+## Hints for App (Global) Hotkeys
+
+Pass an [App (Global) Hotkey](./hotkeys-docs-framework-svelte-guides-app-hotkeys-md-bdf9b10d.md#source-hotkeys-docs-framework-svelte-guides-app-hotkeys-md) via a getter so hints stay in sync whenever users rebind or unbind shortcuts. A small shared `Hint.svelte` component keeps toolbars tidy:
 
 ```svelte
 <!-- Hint.svelte -->
@@ -88,6 +187,7 @@ Pass an [app hotkey](./hotkeys-docs-framework-svelte-guides-app-hotkeys-md-bdf9b
 ```
 
 ```svelte
+<!-- Toolbar.svelte -->
 <script lang="ts">
   import { createHotkey, getAppHotkeys } from '@tanstack/svelte-hotkeys'
   import Hint from './Hint.svelte'
@@ -96,12 +196,14 @@ Pass an [app hotkey](./hotkeys-docs-framework-svelte-guides-app-hotkeys-md-bdf9b
   createHotkey(() => appHotkeys.current['doc.save'], save)
 </script>
 
-<button onclick={save}>Save <Hint id="doc.save" /></button>
+<button onclick={save}>
+  Save <Hint id="doc.save" />
+</button>
 ```
 
-## Check held modifiers without the helper
+## Check held modifiers outside Svelte
 
-Outside components, such as in a canvas draw loop, combine `matchesHeldModifiers` with `getKeyStateTracker()` and `getHotkeyManager().hasActiveRegistration()`:
+Outside Svelte components (such as canvas draw loops), combine `matchesHeldModifiers` with `getKeyStateTracker()` and `getHotkeyManager().hasActiveRegistration()`:
 
 ```ts
 import {
@@ -112,11 +214,9 @@ import {
 
 const tracker = getKeyStateTracker()
 
-matchesHeldModifiers('Mod+S', tracker.getHeldKeys()) // true while Mod is held
-
 const showHint =
   matchesHeldModifiers('Mod+S', tracker.getHeldKeys()) &&
-  getHotkeyManager().hasActiveRegistration('Mod+S') // Same check as the helper
+  getHotkeyManager().hasActiveRegistration('Mod+S')
 ```
 
-See [Held Keys](./hotkeys-docs-framework-svelte-guides-held-key-state-helpers-md-878bc5cb.md#source-hotkeys-docs-framework-svelte-guides-held-key-state-helpers-md) for more on `getKeyStateTracker`, and the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/svelte/kitchen-sink) for hints on live navigation links and buttons.
+See [Held Keys](./hotkeys-docs-framework-svelte-guides-held-key-state-helpers-md-878bc5cb.md#source-hotkeys-docs-framework-svelte-guides-held-key-state-helpers-md) for more on `getKeyStateTracker`, and explore live hints in the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/svelte/kitchen-sink) and [get-held-keys example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/svelte/get-held-keys).

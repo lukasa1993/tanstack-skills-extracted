@@ -1,10 +1,10 @@
 # Hotkeys — Register multiple hotkeys
 
-[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-hotkeys-md-baac02c3.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-hotkeys-md-baac02c3.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Register multiple hotkeys
 
-When a component has more than one hotkey, use `createHotkeys`. It takes an array of definitions, each with a `hotkey`, a `callback`, and optional `options`:
+Use `createHotkeys` to register an array of `{ hotkey, callback, options? }` definitions in one call:
 
 ```ts
 init() {
@@ -17,9 +17,7 @@ init() {
 },
 ```
 
-Chords and sequences can share one array. Each definition's `options` are typed by its `hotkey`, as they are for `createHotkey`.
-
-A callback in the array receives a `context` that can belong to either kind of hotkey. Check `context.kind` before reading `context.parsedChord`:
+Chords and sequences can share the same array. Inside `createHotkeys` callbacks, `context` can be either a chord or a sequence, so check `context.kind` before reading `context.parsedChord`:
 
 ```ts
 this.hotkeys.createHotkeys([
@@ -32,9 +30,9 @@ this.hotkeys.createHotkeys([
 ])
 ```
 
-### Share options
+### Share options across the list
 
-Pass options for every definition as the second argument. A definition's own options override them:
+Pass shared options (or a getter) as the second argument. Options merge in layers: owner defaults first, then shared `createHotkeys` options, then per-item options:
 
 ```ts
 Alpine.data('richTextEditor', () => ({
@@ -62,13 +60,9 @@ Alpine.data('richTextEditor', () => ({
 </div>
 ```
 
-The shared `target` makes every hotkey in the list listen on the editor only. [Hotkey targets](./hotkeys-docs-framework-alpine-guides-hotkeys-md-baac02c3.md#hotkey-targets) explains targets. Passing the array as a getter lets `enabled` follow `canUndo`.
+### Build the list from dynamic data
 
-Options merge in this order: the owner's defaults, then the shared options, then each definition's options.
-
-### Build the list from data
-
-`init()` runs once, so a plain array never changes after it registers. Pass a getter for any list whose length can change:
+Because `init()` runs once, pass a getter to `createHotkeys` whenever your shortcuts come from reactive Alpine state whose length or items can change:
 
 ```ts
 this.hotkeys.createHotkeys(() =>
@@ -80,4 +74,31 @@ this.hotkeys.createHotkeys(() =>
 )
 ```
 
-The owner compares the array each time it changes, by position and hotkey. It registers new hotkeys and unregisters removed ones. Reordering the array registers the moved hotkeys again.
+The owner diffs the array by index and hotkey whenever state updates, adding new entries, removing deleted ones, and re-registering items that moved.
+
+### Strict typing and reusable definitions with `defineHotkey`
+
+Because a `createHotkeys([...])` array can mix chords and sequences, plain objects in the array accept options for both kinds and leave `context` as a union. Wrap an entry in `defineHotkey` to restore strict per-hotkey checking (rejecting `timeout` on chords, `requireReset` on sequences, and invalid platform keys, while narrowing `context` automatically), whether inline or extracted into a reusable variable or helper function:
+
+```ts
+import { defineHotkey } from '@tanstack/alpine-hotkeys'
+
+const redo = defineHotkey({
+  hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' },
+  callback: (event, context) => console.log(context.parsedChord.modifiers),
+  options: { requireReset: true }, // `timeout` here would be a type error
+})
+
+// Inside init():
+this.hotkeys.createHotkeys([
+  redo,
+  defineHotkey({
+    hotkey: ['G', 'G'],
+    callback: (event, context) => console.log(context.parsedSequence.length),
+    options: { timeout: 500 }, // `requireReset` here would be a type error
+  }),
+  { hotkey: 'Mod+S', callback: () => save() },
+])
+```
+
+`defineHotkey` returns the definition unchanged at runtime, and you can mix it freely with plain objects in the same array. As in the array, its `hotkey` and `options` are plain values (not getters); pass a getter for the entire array to `createHotkeys` when definitions depend on reactive state.

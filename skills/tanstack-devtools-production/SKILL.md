@@ -7,7 +7,7 @@ metadata:
   tanstack-library: "@tanstack/devtools"
   tanstack-library-version: "0.10.12"
   tanstack-package: "@tanstack/devtools"
-  tanstack-package-version: "0.17.0"
+  tanstack-package-version: "0.17.2"
   tanstack-requires: "[\"tanstack-devtools-app-setup\"]"
   tanstack-source-skill: "devtools-production"
   tanstack-sources: "[\"docs/production.md\",\"docs/vite-plugin.md\",\"packages/devtools-vite/src/plugin.ts\",\"packages/devtools-vite/src/remove-devtools.ts\",\"packages/devtools/package.json\",\"packages/devtools/tsup.config.ts\",\"packages/devtools-utils/src/react/plugin.tsx\",\"packages/devtools-utils/src/react/panel.tsx\"]"
@@ -50,13 +50,7 @@ function App() {
   return (
     <>
       <YourApp />
-      <TanStackDevtools
-        plugins={
-          [
-            /* ... */
-          ]
-        }
-      />
+      <TanStackDevtools plugins={[/* ... */]} />
     </>
   )
 }
@@ -122,13 +116,7 @@ function App() {
   return (
     <>
       <YourApp />
-      <TanStackDevtools
-        plugins={
-          [
-            /* ... */
-          ]
-        }
-      />
+      <TanStackDevtools plugins={[/* ... */]} />
     </>
   )
 }
@@ -173,13 +161,7 @@ function App() {
   return (
     <>
       <YourApp />
-      <TanStackDevtools
-        plugins={
-          [
-            /* ... */
-          ]
-        }
-      />
+      <TanStackDevtools plugins={[/* ... */]} />
     </>
   )
 }
@@ -195,11 +177,7 @@ You can combine this with `requireUrlFlag` from the shell config to hide the dev
     requireUrlFlag: true,
     urlFlag: 'debug', // visit ?debug to show devtools
   }}
-  plugins={
-    [
-      /* ... */
-    ]
-  }
+  plugins={[/* ... */]}
 />
 ```
 
@@ -218,11 +196,9 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 export default function Devtools() {
   return (
     <TanStackDevtools
-      plugins={
-        [
-          // your plugins
-        ]
-      }
+      plugins={[
+        // your plugins
+      ]}
     />
   )
 }
@@ -257,15 +233,7 @@ let DevtoolsComponent: React.ComponentType = () => null
 
 if (__DEV__) {
   const { TanStackDevtools } = await import('@tanstack/react-devtools')
-  DevtoolsComponent = () => (
-    <TanStackDevtools
-      plugins={
-        [
-          /* ... */
-        ]
-      }
-    />
-  )
+  DevtoolsComponent = () => <TanStackDevtools plugins={[/* ... */]} />
 }
 
 function App() {
@@ -397,13 +365,7 @@ function App() {
   return (
     <>
       <YourApp />
-      <TanStackDevtools
-        plugins={
-          [
-            /* ... */
-          ]
-        }
-      />
+      <TanStackDevtools plugins={[/* ... */]} />
     </>
   )
 }

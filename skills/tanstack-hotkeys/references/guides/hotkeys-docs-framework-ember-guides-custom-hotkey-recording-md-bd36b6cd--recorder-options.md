@@ -1,27 +1,27 @@
 # Custom Hotkey Recording — Recorder options
 
-[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Recorder options
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `onRecord` | Required | Called with the recorded hotkey when a recording commits, and with the same context as `validate` |
-| `onCancel` | None | Called when the user presses Escape, Tab, or Shift+Tab, when the window loses focus, or when you call `cancelRecording()` |
-| `cancelOnBlur` | `true` | Cancels the recording when the window loses focus. Set `false` to keep recording. |
-| `target` | `window` | The window, or its document, to record in, such as a Picture-in-Picture window. |
-| `onClear` | None | Called when the user presses Backspace or Delete with nothing recorded |
-| `maxSteps` | `1` | `1` records a chord. `Infinity` records a sequence. |
-| `commitKeys` | `'enter'` | With `maxSteps: Infinity`, whether plain Enter commits (`'enter'`) or records as a step (`'none'`) |
-| `idleTimeoutMs` | None | With `maxSteps: Infinity`, commits after this many milliseconds without a new step. The timer starts after the first chord. |
-| `recordBy` | `'auto'` | Records what the key typed, written as by hand, and by position where that changes with the platform or layout (`'auto'`), always by position (`'code'`), or always by the character it types (`'key'`) |
+| `onRecord` | Required | Called with `(hotkey, context)` when committed |
+| `onCancel` | None | Called on `Escape`, `Tab`, `Shift+Tab`, window blur, or `cancelRecording()` |
+| `cancelOnBlur` | `true` | Cancels when the window loses focus |
+| `target` | `window` | Window or document to listen on |
+| `onClear` | None | Called when `Backspace` or `Delete` is pressed with no recorded steps |
+| `maxSteps` | `1` | `1` for chords, `Infinity` for sequences |
+| `commitKeys` | `'enter'` | With `maxSteps: Infinity`, whether `Enter` commits (`'enter'`) or records (`'none'`) |
+| `idleTimeoutMs` | None | With `maxSteps: Infinity`, auto-commits after idle ms following the first chord |
+| `recordBy` | `'auto'` | `'auto'` (portable names with physical fallbacks), `'code'` (physical), or `'key'` (typed char) |
 | `ignoreInputs` | `true` | Lets typing in text fields pass through while recording |
-| `recordTab` | `false` | Records Tab and Shift+Tab instead of letting them cancel and move focus |
-| `validate` | None | Accepts or rejects a recording. See [Reject hotkeys you don't want](./hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd.md#reject-hotkeys-you-dont-want). |
-| `detectConflicts` | `false` | Rejects a recording that collides with a registered hotkey. See [Check for conflicts](./hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd.md#check-for-conflicts). |
-| `onReject` | None | Called with the reason when a recording is rejected |
-| `platform` | Detected | The platform that decides what `Mod` means |
+| `recordTab` | `false` | Records `Tab` and `Shift+Tab` instead of cancelling |
+| `validate` | None | Custom validator returning `true`, `false`, or an error message |
+| `detectConflicts` | `false` | Rejects conflicts with rendered registrations |
+| `onReject` | None | Called with `{ reason, hotkey?, conflicts?, message? }` when rejected |
+| `platform` | Detected | Override `'mac'`, `'windows'`, or `'linux'` for `Mod` output |
 
-To change the defaults for several recorders, pass `hotkeyRecorder` options to `createHotkeysScope`, and pass the scope as the third argument: `useHotkeyRecorder(this, options, createHotkeysScope({ hotkeyRecorder: { idleTimeoutMs: 2000 } }))`. Options you pass to `useHotkeyRecorder` take precedence. The [`useHotkeyRecorder` reference](https://github.com/TanStack/hotkeys/blob/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/docs/framework/ember/reference/functions/useHotkeyRecorder.md) lists the types.
+Set defaults for multiple recorders via `createHotkeysScope({ hotkeyRecorder: { idleTimeoutMs: 2000 } })` and pass the scope as the third argument to `useHotkeyRecorder(this, options, scope)`. See [`useHotkeyRecorder`](https://github.com/TanStack/hotkeys/blob/bb097e91c5d9b62346f41a96785246d232c148d9/docs/framework/ember/reference/functions/useHotkeyRecorder.md).
 
-The [useHotkeyRecorder example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/ember/useHotkeyRecorder) records chords, and the [sequences example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/ember/useHotkeyRecorder-sequences) records sequences.
+Try the [useHotkeyRecorder example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/ember/useHotkeyRecorder) or [sequences recorder example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/ember/useHotkeyRecorder-sequences).

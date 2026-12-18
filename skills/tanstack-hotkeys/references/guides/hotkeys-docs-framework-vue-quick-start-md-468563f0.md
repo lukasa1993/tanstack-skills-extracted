@@ -2,15 +2,15 @@
 
 <a id="source-hotkeys-docs-framework-vue-quick-start-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-vue.md) · [Source provenance](../SOURCES.md)
 
-This guide adds keyboard shortcuts to a Vue app. If you haven't installed TanStack Hotkeys yet, see [Installation](./hotkeys-docs-installation-md-bb05b3dc.md#source-hotkeys-docs-installation-md).
+This guide walks through adding keyboard shortcuts to a Vue app. If you have not installed `@tanstack/vue-hotkeys` yet, start with [Installation](./hotkeys-docs-installation-md-bb05b3dc.md#source-hotkeys-docs-installation-md).
 
-## Register a hotkey
+## Register your first hotkey
 
-TanStack Hotkeys needs no special setup. To register a keyboard shortcut, call `useHotkey` in the component that owns the action:
+You do not need a provider or global setup to start. Call `useHotkey` inside the component that owns the action:
 
 ```vue
 <script setup lang="ts">
@@ -24,13 +24,13 @@ useHotkey('Mod+S', () => saveDocument())
 </template>
 ```
 
-`Mod` is Command on macOS and Control on Windows and Linux, so `Mod+S` is the save shortcut each user already knows. The browser's Save dialog stays closed, and the shortcut still works while the user types in the textarea. [Sensible Defaults](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) explains these defaults.
+With no extra options, this single call handles the common edge cases for you. `Mod` resolves to Command on macOS and Control on Windows and Linux. Pressing `Mod+S` runs `saveDocument()`, blocks the browser's Save Page dialog, and still works while the user is typing inside the `<textarea>`. When the component unmounts, the listener cleans itself up.
 
-That's all a hotkey needs. Providers, scopes, and the other features later in this guide are optional, so add them as your app grows.
+See [Sensible Defaults](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for every built-in rule and how to change it.
 
-## Register several hotkeys
+## Register several hotkeys at once
 
-When a component has more than one hotkey, register them together with `useHotkeys`:
+When a component needs more than one shortcut, register them together with `useHotkeys`:
 
 ```vue
 <script setup lang="ts">
@@ -42,21 +42,23 @@ useHotkeys([
   { hotkey: 'Mod+D', callback: () => duplicate() },
 ])
 </script>
+
+<template>
+  <textarea />
+</template>
 ```
 
-`useHotkeys` also accepts a ref or getter that returns the array, so the list can come from reactive state and change length over time.
+Because `useHotkeys` also accepts a ref or getter returning the array, you can generate shortcuts from reactive data whose length changes over time.
 
-## Sequences
+## Register a sequence
 
-Pass an array of chords to register a sequence, pressed one after another:
+Pass an array of chords anywhere a hotkey is accepted to create a multi-step sequence, pressed one key after another:
 
 ```ts
 useHotkey(['G', 'G'], () => scrollToTop())
 ```
 
-Each step must follow the previous one within a second.
-
-`useHotkeys` accepts chords and sequences in the same array:
+By default, the user has 1 second between steps. `useHotkeys` accepts chords and sequences in the same array:
 
 ```ts
 useHotkeys([
@@ -66,9 +68,9 @@ useHotkeys([
 ])
 ```
 
-## Show the shortcut
+## Show shortcuts in your UI
 
-Label a button or menu item with `useFormatForDisplay`. Format the same value that is registered, so the label always matches the binding:
+Keep your UI labels in sync with your registered shortcuts by passing the same binding to `useFormatForDisplay`:
 
 ```vue
 <script setup lang="ts">
@@ -88,13 +90,13 @@ const formatForDisplay = useFormatForDisplay()
 </template>
 ```
 
-The label is `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. `HotkeyChord` checks the string, so a typo in the binding is a type error. Use `Hotkey` for a value that can also be a sequence.
+This renders `⌘ S` on macOS and `Ctrl+S` on Windows and Linux. Typing the constant as `HotkeyChord` catches typos and invalid modifier order at compile time. Use `Hotkey` if the binding can also be a sequence.
 
-In server-rendered apps such as Nuxt, pass the request's platform to `HotkeysProvider` so server HTML matches the browser without hydration errors. See [SSR & Hydration](./hotkeys-docs-framework-vue-guides-ssr-md-5b06541c.md#source-hotkeys-docs-framework-vue-guides-ssr-md).
+In server-rendered apps such as Nuxt, Vite SSR, or Astro, pass the request's platform to `HotkeysProvider` so server HTML matches the browser on the first paint. See [SSR & Hydration](./hotkeys-docs-framework-vue-guides-ssr-md-5b06541c.md#source-hotkeys-docs-framework-vue-guides-ssr-md).
 
-## Hotkeys follow your components
+## Control when hotkeys run
 
-A hotkey is registered when the component that calls the composable is set up, and unregistered when that component unmounts. A hotkey with an element `target` waits until its element exists. Put each hotkey in the component it belongs to, so it is active only while that component is mounted:
+Hotkeys follow component lifecycles (and also clean up automatically inside a Vue `effectScope`). Put a shortcut inside the component it belongs to so it only exists while that UI is on screen:
 
 ```vue
 <!-- App.vue -->
@@ -118,7 +120,7 @@ import { useHotkey } from '@tanstack/vue-hotkeys'
 
 const emit = defineEmits<{ close: [] }>()
 
-// Registered only while the dialog is mounted
+// Active only while the dialog is open
 useHotkey('Escape', () => emit('close'))
 </script>
 
@@ -127,21 +129,15 @@ useHotkey('Escape', () => emit('close'))
 </template>
 ```
 
-For a condition that doesn't match a component, pass `enabled`. It accepts a ref or a getter:
+When a component stays mounted but its shortcut should pause under certain conditions, pass `enabled` as a ref or getter:
 
 ```ts
 useHotkey('Mod+S', () => save(), { enabled: hasUnsavedChanges })
 ```
 
-When a group of hotkeys turns on and off together, put them in a scope instead. See [Add providers and scopes](./hotkeys-docs-framework-vue-quick-start-md-468563f0.md#add-providers-and-scopes-optional).
+### Limit a hotkey to one element
 
-The composables also work outside a component, in an `effectScope`, such as a shared composable or a module-level store. Their hotkeys unregister when the scope stops.
-
-During server rendering, the composables return the current state and register nothing, so they are safe to call in Nuxt and other SSR apps.
-
-## Element hotkeys
-
-A hotkey's default `target` is `document`, so it works wherever focus is on the page. To limit it to one element, pass a template ref as `target`:
+Hotkeys listen on `document` by default so they work regardless of focus. To limit a shortcut to a single region of the page, pass a template ref as `target`:
 
 ```vue
 <script setup lang="ts">
@@ -150,7 +146,7 @@ import { useHotkey } from '@tanstack/vue-hotkeys'
 
 const panel = ref<HTMLDivElement | null>(null)
 
-// Fires only while the panel, or something inside it, has focus
+// Fires only while the panel or something inside it has focus
 useHotkey('Escape', () => closePanel(), { target: panel })
 </script>
 
@@ -159,13 +155,13 @@ useHotkey('Escape', () => closePanel(), { target: panel })
 </template>
 ```
 
-The hotkey fires while focus is on the element or inside it. If nothing there can take focus, give the element a `tabindex`.
+An element only receives keyboard events while it or a descendant has focus, so add `tabindex="0"` if the container is not natively focusable. See [Hotkey targets](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md#source-hotkeys-docs-framework-vue-guides-hotkeys-md) for component refs and elements mounted conditionally.
 
 ## Add providers and scopes (optional)
 
-So far, every hotkey uses the built-in defaults and belongs to the global scope, so it is active whenever its component is mounted. That needs no provider.
+Everything above works without a provider. Add `HotkeysProvider` when you want to change defaults across your app or group shortcuts into scopes.
 
-Add `HotkeysProvider` at the root to set default options for every hotkey inside it, such as more time between sequence steps:
+To change default options globally, wrap your app at the root:
 
 ```vue
 <!-- App.vue -->
@@ -180,7 +176,7 @@ import { HotkeysProvider } from '@tanstack/vue-hotkeys'
 </template>
 ```
 
-Add more providers deeper in your app to group hotkeys into scopes. Every hotkey inside a provider with a `scope` belongs to that scope. Make the scope `exclusive`, and while it is mounted, only its hotkeys work. Use one for dialogs and popups that should own the keyboard:
+To turn a group of shortcuts on and off together, nest a `HotkeysProvider` with a `scope`. Adding `exclusive` suspends every other scope while that subtree is mounted, which keeps modals and confirmation dialogs from triggering background shortcuts:
 
 ```vue
 <!-- DocumentView.vue -->
@@ -218,32 +214,44 @@ useHotkeys([
 </template>
 ```
 
-While the dialog is open, `Enter` and `Escape` confirm and cancel it, and every hotkey outside the dialog is suspended. When the dialog closes, they work again.
+While `ConfirmDialog` is open, `Enter` and `Escape` belong exclusively to it, and background shortcuts resume automatically when it closes.
 
-A composable uses the nearest provider above the component that calls it, so put the provider around the dialog component, not inside its template. [HotkeysProvider & Scopes](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md#source-hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md) covers nested scopes, precedence, and turning a scope off without unmounting it.
+> [!NOTE]
+> Composables read the nearest provider *above* the component calling them, so register the dialog's hotkeys inside a child of its `HotkeysProvider`.
 
-## Next steps
+See [HotkeysProvider & Scopes](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md#source-hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md) for `provideHotkeysContext`, `<KeepAlive>`, nested scope precedence, and toggling scopes with `enabled`.
+
+## Where to go next
 
 Core guides:
 
-- [Hotkeys](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md#source-hotkeys-docs-framework-vue-guides-hotkeys-md): chords and sequences, options, and element hotkeys
-- [Sequences](./hotkeys-docs-framework-vue-guides-sequences-md-9eb4426e.md#source-hotkeys-docs-framework-vue-guides-sequences-md): Vim-style multi-key shortcuts
-- [Sensible Defaults](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md): what hotkeys do without options, and keyboard layouts
-- [Formatting & Display](./hotkeys-docs-framework-vue-guides-formatting-display-md-60ef242e.md#source-hotkeys-docs-framework-vue-guides-formatting-display-md): labels and keycaps for every platform
-- [HotkeysProvider & Scopes](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md#source-hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md): set default options, and turn groups of hotkeys on and off with dialogs, panes, and tabs
-- [Devtools](./hotkeys-docs-devtools-md-3036b65e.md#source-hotkeys-docs-devtools-md): inspect registered hotkeys, scopes, and held keys while you develop
+- [Hotkeys](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md#source-hotkeys-docs-framework-vue-guides-hotkeys-md): chords, options, dynamic lists, targets, platform overrides, and alternates
+- [Sequences](./hotkeys-docs-framework-vue-guides-sequences-md-9eb4426e.md#source-hotkeys-docs-framework-vue-guides-sequences-md): multi-key shortcuts, timeouts, and overlapping prefixes
+- [HotkeysProvider & Scopes](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md#source-hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md): shared defaults and scoped shortcut groups
+- [Choosing Valid Hotkeys](./hotkeys-docs-framework-vue-guides-choosing-valid-hotkeys-md-4eb134f7.md#source-hotkeys-docs-framework-vue-guides-choosing-valid-hotkeys-md): why some strings are type errors and which keys browsers reserve
+
+Sensible defaults:
+
+- [Defaults Overview](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md): what works out of the box and how to override it
+- [Inputs & Browser Behavior](./hotkeys-docs-guides-inputs-and-browser-defaults-md-3a8c8c9b.md#source-hotkeys-docs-guides-inputs-and-browser-defaults-md): text fields, native controls, and `preventDefault`
+- [Key Matching & Layouts](./hotkeys-docs-guides-key-matching-and-layouts-md-d49c59c5.md#source-hotkeys-docs-guides-key-matching-and-layouts-md): `Mod`, exact modifiers, physical keys, and layout fallbacks
 
 App Hotkeys & UI:
 
-- [App Hotkeys](./hotkeys-docs-framework-vue-guides-app-hotkeys-md-a950ea41.md#source-hotkeys-docs-framework-vue-guides-app-hotkeys-md): declare hotkeys in one place and let users change them
-- [Hotkey Recording](./hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132.md#source-hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md): record the shortcut a user presses
-- [Cheat Sheets](./hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md-fb272afb.md#source-hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md): list your shortcuts in a help dialog
-- [Hotkey Hints](./hotkeys-docs-framework-vue-guides-hotkey-hints-md-bd147de8.md#source-hotkeys-docs-framework-vue-guides-hotkey-hints-md): show a button's shortcut while the user holds its modifiers
-- [Held Keys](./hotkeys-docs-framework-vue-guides-held-key-state-helpers-md-c74aa1be.md#source-hotkeys-docs-framework-vue-guides-held-key-state-helpers-md): show which keys are held
+- [App (Global) Hotkeys](./hotkeys-docs-framework-vue-guides-app-hotkeys-md-a950ea41.md#source-hotkeys-docs-framework-vue-guides-app-hotkeys-md): declare shortcuts in one place across routes
+- [Custom (User) Hotkeys](./hotkeys-docs-framework-vue-guides-custom-hotkeys-md-b3e36b7c.md#source-hotkeys-docs-framework-vue-guides-custom-hotkeys-md): let users rebind, reset, and persist custom shortcuts
+- [Hotkey Recording](./hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132.md#source-hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md): let users record custom shortcuts by pressing keys
+- [Formatting & Display](./hotkeys-docs-framework-vue-guides-formatting-display-md-60ef242e.md#source-hotkeys-docs-framework-vue-guides-formatting-display-md): platform labels, keycaps, RTL pages, and `aria-keyshortcuts`
+- [Cheat Sheets & Command Palettes](./hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md-fb272afb.md#source-hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md): list shortcuts and trigger actions from a palette
+- [Hotkey Hints](./hotkeys-docs-framework-vue-guides-hotkey-hints-md-bd147de8.md#source-hotkeys-docs-framework-vue-guides-hotkey-hints-md): reveal shortcut badges while holding a modifier or partway through a sequence
+- [Held Keys](./hotkeys-docs-framework-vue-guides-held-key-state-helpers-md-c74aa1be.md#source-hotkeys-docs-framework-vue-guides-held-key-state-helpers-md) & [Lock Keys](./hotkeys-docs-framework-vue-guides-key-lock-state-md-85cd38f6.md#source-hotkeys-docs-framework-vue-guides-key-lock-state-md): track live key and lock state
+- [Accessibility](./hotkeys-docs-framework-vue-guides-accessibility-md-1f6185d7.md#source-hotkeys-docs-framework-vue-guides-accessibility-md): screen readers and WCAG 2.1.4 compliance
 
 Advanced & Integration:
 
-- [SSR & Hydration](./hotkeys-docs-framework-vue-guides-ssr-md-5b06541c.md#source-hotkeys-docs-framework-vue-guides-ssr-md): server-render platform labels in Nuxt, Vite SSR, and Astro
+- [SSR & Hydration](./hotkeys-docs-framework-vue-guides-ssr-md-5b06541c.md#source-hotkeys-docs-framework-vue-guides-ssr-md): server-render platform labels in Nuxt, Vite SSR, VitePress, and Astro
 - [Keyboard Layouts](./hotkeys-docs-framework-vue-guides-keyboard-layouts-md-d2fcb108.md#source-hotkeys-docs-framework-vue-guides-keyboard-layouts-md): type-check keys from international layouts
-- [Testing](./hotkeys-docs-framework-vue-guides-testing-md-003301b8.md#source-hotkeys-docs-framework-vue-guides-testing-md): reset singleton state and fix the target platform in unit tests
-- [Hotkey Manager](./hotkeys-docs-framework-vue-guides-hotkey-manager-md-0dad2837.md#source-hotkeys-docs-framework-vue-guides-hotkey-manager-md): register and inspect hotkeys outside components
+- [Testing](./hotkeys-docs-framework-vue-guides-testing-md-003301b8.md#source-hotkeys-docs-framework-vue-guides-testing-md): reset singletons, pin platforms, and test lock keys
+- [Hotkey Manager](./hotkeys-docs-framework-vue-guides-hotkey-manager-md-0dad2837.md#source-hotkeys-docs-framework-vue-guides-hotkey-manager-md): register hotkeys and use core utilities outside Vue
+- [UI Libraries & Overlays](./hotkeys-docs-guides-ui-libraries-and-overlays-md-6fab8fb2.md#source-hotkeys-docs-guides-ui-libraries-and-overlays-md): coordinate with Radix Vue, Reka UI, Headless UI, and editors
+- [Devtools](./hotkeys-docs-devtools-md-3036b65e.md#source-hotkeys-docs-devtools-md): inspect registered hotkeys, scopes, and held keys live

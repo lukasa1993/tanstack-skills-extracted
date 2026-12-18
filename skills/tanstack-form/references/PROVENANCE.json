@@ -1321,7 +1321,7 @@
     }
   ],
   "documentationVerification": {
-    "catalogSha256": "1325bc1066d08c80adefa787ad9205f4d24d01a5c1cf837e0b370cdb96ca8c92",
+    "catalogSha256": "1351fd30b2061cece6e292fcc90c4439e1fd2b0a011f8aeb05778c45812a4a73",
     "verification": {
       "npmTarballs": "sha512 integrity verified against npm registry metadata",
       "provenancePayloads": "SLSA subject digest, package identity, repository, and Git commit validated",

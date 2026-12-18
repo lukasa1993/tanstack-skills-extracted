@@ -1,6 +1,6 @@
 # Devtools Marketplace — Plugin ID Matching
 
-[Guide and prerequisites](./tanstack-devtools-marketplace-8bf06759.md) · Published skill · `@tanstack/devtools@0.17.0`.
+[Guide and prerequisites](./tanstack-devtools-marketplace-8bf06759.md) · Published skill · `@tanstack/devtools@0.17.2`.
 
 ## Plugin ID Matching
 

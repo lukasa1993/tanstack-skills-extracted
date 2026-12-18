@@ -2,13 +2,13 @@
 
 <a id="source-hotkeys-docs-framework-lit-guides-sequences-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 
-A sequence is a hotkey made of chords pressed one after another, such as `G` then `H` to go home. Vim-style navigation, two-step commands such as VS Code's `Ctrl+K` then `Ctrl+C`, and cheat codes are all sequences.
+A sequence is a shortcut made of chords pressed one after another, such as `G` then `H` to navigate home, VS Code's `Ctrl+K` then `Ctrl+C`, or Vim-style commands.
 
-Sequences are ordinary hotkeys. Register them with `@hotkey` and `HotkeyController`. Options, targets, `enabled`, and `meta` work as they do in [Hotkeys](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md#source-hotkeys-docs-framework-lit-guides-hotkeys-md). This guide covers what is different about sequences.
+`@hotkey` and `HotkeyController` accept sequences anywhere a chord is accepted, with the same `target`, `enabled`, `scope`, and `meta` options. This guide covers what is specific to sequences.
 
 ## Register a sequence
 
@@ -21,7 +21,8 @@ import { hotkey } from '@tanstack/lit-hotkeys'
 
 @customElement('my-app')
 class MyApp extends LitElement {
-  @hotkey(['G', 'H']) // Press G, then H
+  // Press G, then H
+  @hotkey(['G', 'H'])
   goHome() {
     navigateHome()
   }
@@ -41,9 +42,11 @@ goHome() {}
 goToSettings() {}
 ```
 
-The method's `context` has `kind: 'sequence'`, the registered `hotkey` array, and `parsedSequence`, with each step parsed. Type it as `HotkeySequenceCallbackContext`:
+In a sequence callback, `context.kind` is `'sequence'` and `context.parsedSequence` holds each parsed step. Type `context` as `HotkeySequenceCallbackContext`:
 
 ```ts
+import type { HotkeySequenceCallbackContext } from '@tanstack/lit-hotkeys'
+
 @hotkey(['Mod+K', 'Mod+C'])
 commentLine(event: KeyboardEvent, context: HotkeySequenceCallbackContext) {
   console.log(context.hotkey) // ['Mod+K', 'Mod+C']
@@ -51,79 +54,67 @@ commentLine(event: KeyboardEvent, context: HotkeySequenceCallbackContext) {
 }
 ```
 
-### Write sequence steps
+### Writing sequence steps
 
-Each step is a chord, written the same way as any other chord:
+Each step uses the exact same chord syntax as a single hotkey: strings, physical codes, or `RawHotkeyChord` objects.
 
 ```ts
-@hotkey(['G', 'H']) // The G key, then the H key, on any layout
+@hotkey(['G', 'H']) // G then H on any layout
 goHome() {}
 
-@hotkey(['[KeyG]', '[KeyH]']) // The G and H positions, whatever they type
+@hotkey(['[KeyG]', '[KeyH]']) // Physical G and H positions
 goHomeByPosition() {}
 
-@hotkey(['Mod+K', 'Mod+C']) // Command+K then Command+C on macOS, Control elsewhere
+@hotkey(['Mod+K', 'Mod+C']) // Command+K then Command+C on macOS
 commentLine() {}
 
-@hotkey(['G', 'Shift+G']) // Each step has its own modifiers
+@hotkey(['G', 'Shift+G']) // Different modifiers per step
 scrollToBottom() {}
 
-@hotkey(['Shift+R', 'Shift+T']) // Shift can stay held between steps
+@hotkey(['Shift+R', 'Shift+T']) // Modifiers can stay held between steps
 runTests() {}
 
-@hotkey([{ key: 'K', mod: true }, 'C']) // A step can be a chord object
+@hotkey([{ key: 'K', mod: true }, 'C']) // Mix objects and strings
 openChat() {}
 ```
 
-A one-step array, such as `['Escape']`, registers as the chord `'Escape'`. [Write a chord as a string or an object](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md#source-hotkeys-docs-framework-lit-guides-hotkeys-md) covers chord syntax.
+A single-element array like `['Escape']` normalizes to a plain chord `'Escape'`.
 
 ## Time between steps
 
-Each step must follow the previous one within `timeout` milliseconds, 1000 by default. Set it for one sequence:
+Each step must follow the previous one within `timeout` milliseconds (`1000` by default). Set `timeout` on individual sequences, or share an options object across sequences (see [Share options across hotkeys](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md#source-hotkeys-docs-framework-lit-guides-hotkeys-md)):
 
 ```ts
-@hotkey(['D', 'D'], { timeout: 500 }) // A quick double press
+@hotkey(['D', 'D'], { timeout: 500 }) // Snappier double-tap
 deleteLine() {}
 
-@hotkey(['G', 'G'], { timeout: 2000 }) // More time between steps
+@hotkey(['G', 'G'], { timeout: 2000 }) // More forgiving gap
 scrollToTop() {}
 ```
 
-Lit has no provider for shared defaults, so pass `timeout` to each sequence, or share an options object. See [Share options](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md#source-hotkeys-docs-framework-lit-guides-hotkeys-md).
+Standalone modifiers, lock keys, and dead keys do not interrupt a sequence unless they match a step of some sequence, and key auto-repeat never advances one. Pressing a mismatched key that starts the sequence immediately begins a fresh attempt (`G X G G` still fires `['G', 'G']`). See [Sequences allow 1 second between steps](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for the full timing rules.
 
-While the user works through a sequence:
+## Sequence-specific option behavior
 
-- A key that doesn't continue the sequence starts it over. If that key is the sequence's first step, it begins a new attempt, so `G X G G` completes `['G', 'G']`.
-- Holding a key doesn't count as pressing it again, so holding `G` doesn't complete `['G', 'G']`.
-- Pressing a modifier alone, such as Shift, neither advances the sequence nor starts it over.
-- Lock keys such as CapsLock and NumLock, Fn, and dead keys count only when they match a step. Otherwise they don't start the sequence over, unless they match a step of another sequence. A dead key that matches no step leaves the sequence to the next key, which types its character.
+Most options from [Hotkey options](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md#source-hotkeys-docs-framework-lit-guides-hotkeys-md) work the same way as on chords, with a few sequence-specific rules:
 
-[Sequences allow 1 second between steps](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) explains the default.
-
-## Options for sequences
-
-Sequences take the same options as chords, listed in [Hotkey options](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md#source-hotkeys-docs-framework-lit-guides-hotkeys-md), with these differences:
-
-- `timeout` applies only to sequences, and `requireReset` only to chords. The decorator's option types reject each one on the other kind.
-- Every step that advances a sequence calls `preventDefault`, so in `['Mod+K', 'Mod+C']`, the browser doesn't act on `Mod+K`. `stopPropagation` applies only on the last step, so earlier steps still reach other listeners, such as a focused widget.
-- With the default `ignoreInputs: 'auto'`, the first step decides whether a sequence works while the user types in a text field. `['G', 'G']` doesn't, and `['Mod+K', 'Mod+C']` does. A sequence that starts with a function key, such as `['F2', 'R']`, also works in a text field, and its later keys don't type into the field.
-- A sequence with a `target` advances only on key presses inside the target.
-- With `capture: true`, every step is matched in the capture phase.
-
-`enabled`, `scope`, and `meta` work as they do for chords. A disabled sequence ignores its steps.
+- **Kind-checked options.** `timeout` applies only to sequences, and `requireReset` applies only to chords. TypeScript rejects each on the wrong kind.
+- **Event prevention.** `preventDefault` runs on every step that advances the sequence, while `stopPropagation` runs only on the final step so earlier keys can still reach other listeners.
+- **Input protection.** `ignoreInputs: 'auto'` inspects the first step: `['G', 'G']` stays quiet inside text fields, while `['Mod+K', 'Mod+C']` and function-key sequences like `['F2', 'R']` still fire (and their follow-up keys will not type into the input).
+- **Targets and capture.** With a `target`, only key presses inside that element advance the sequence. With `capture: true`, every step matches in the capture phase.
 
 ## Sequences that share keys
 
+Apps often register families of related sequences (such as `G H`, `G S`, and `G I`). Here is how overlapping bindings behave at runtime:
+
 | Pattern | Example | Behavior |
 | --- | --- | --- |
-| Shared prefix | `['D', 'D']` and `['D', 'W']` | Both track progress independently until the next key decides, with no warning |
-| Prefix of a longer sequence | `['G', 'G']` and `['G', 'G', 'G']` | The shorter one runs on step 2, and the longer one runs on step 3 |
-| Chord and sequence on the same key | `'G'` and `['G', 'G']` | The first `G` runs the chord. Once a sequence is underway, the keys that continue it belong to it |
-| Sequence that ends a longer one | `['A', 'B', 'C']` and `['B', 'C']` | Typing A B C runs only the longer one. A key that continues a sequence can't start another |
+| Shared prefix | `['D', 'D']` and `['D', 'W']` | Both track progress independently until the next key decides (no warning) |
+| Prefix of a longer sequence | `['G', 'G']` and `['G', 'G', 'G']` | Shorter fires on step 2; longer fires on step 3 |
+| Chord and sequence on same key | `'G'` and `['G', 'G']` | First `G` fires the chord; once a sequence is underway, continuing keys belong to it |
+| Sequence ending a longer one | `['A', 'B', 'C']` and `['B', 'C']` | Typing `A B C` runs only the longer sequence, because a key continuing one sequence cannot start another |
 
-### Sequences that start the same way
-
-Sequences can share their first steps. Each one tracks its own progress, and the next key decides which one completes:
+### Shared prefixes (recommended)
 
 ```ts
 @hotkey(['D', 'D'])
@@ -136,58 +127,50 @@ deleteWord() {}
 deleteInnerWord() {}
 ```
 
-Sharing first steps isn't a duplicate, so TanStack Hotkeys doesn't warn. Two sequences with all the same steps are duplicates. See [Handle duplicate hotkeys](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md#source-hotkeys-docs-framework-lit-guides-hotkeys-md).
+Sharing leading steps is expected and never triggers a duplicate warning. Two sequences are duplicates only when every step matches.
 
-### A sequence that starts a longer one
+### Strict prefixes (avoid when possible)
 
-When one sequence is the start of another, such as `['G', 'G']` and `['G', 'G', 'G']`, the shorter one doesn't wait to see whether the user is typing the longer one. It runs as soon as its last key is pressed:
+If one sequence is a strict prefix of another, such as `['G', 'G']` and `['G', 'G', 'G']`, the shorter one fires immediately on the second `G` without waiting to see whether a third press arrives. Pressing a third `G` then fires `['G', 'G', 'G']`.
 
-- The second G runs `['G', 'G']`.
-- The third G runs `['G', 'G', 'G']`. The user gets both actions.
-- The third G belongs to `['G', 'G', 'G']`, so `['G', 'G']` starts over on the fourth G and runs on the fifth.
+Prefer distinct endings such as `['G', 'G']` and `['G', 'B']`. Both [Custom (User) Hotkeys](./hotkeys-docs-framework-lit-guides-custom-hotkeys-md-572b350d.md#source-hotkeys-docs-framework-lit-guides-custom-hotkeys-md) and [Hotkey Recording](./hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md-7d47b3ce.md#source-hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md) (`detectConflicts`) treat strict prefix overlaps as conflicts.
 
-TanStack Hotkeys doesn't warn about this. Choose sequences where neither one starts the other, such as `['G', 'G']` and `['G', 'B']`. [App hotkeys](./hotkeys-docs-framework-lit-guides-app-hotkeys-md-6d116aa2.md#source-hotkeys-docs-framework-lit-guides-app-hotkeys-md) report these pairs as conflicts, and so does the [hotkey recorder](./hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md-7d47b3ce.md#source-hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md) with `detectConflicts` on.
+### Mixing chords and sequences on the same key
 
-### Sequences and chords on the same key
-
-A key that continues a sequence belongs to the sequence, so a chord on the same key doesn't run:
+Once a sequence is underway, a key that continues it claims that press and blocks any standalone chord on the same key:
 
 ```ts
-@hotkey('C') // C on its own
+@hotkey('C') // Standalone C
 compose() {}
 
-@hotkey(['G', 'C']) // G, then C. compose() doesn't run.
+@hotkey(['G', 'C']) // Pressing G then C will not trigger compose()
 goToContacts() {}
 ```
 
-A sequence's first step doesn't belong to it yet, because the user may not be starting the sequence:
+The first step of a sequence does *not* block a standalone chord on that key, because the user may only want the single key:
 
 ```ts
-@hotkey('G') // Runs on the first G
+@hotkey('G') // Runs on first G
 openGoMenu() {}
 
-@hotkey(['G', 'G']) // Runs on the second G
+@hotkey(['G', 'G']) // Runs on second G
 scrollToTop() {}
 ```
 
-A sequence that has timed out, is disabled, or skips the focused text field doesn't claim the key.
+Timed-out, disabled, or input-ignored sequences never claim keys. Note that [Custom (User) Hotkeys](./hotkeys-docs-framework-lit-guides-custom-hotkeys-md-572b350d.md#source-hotkeys-docs-framework-lit-guides-custom-hotkeys-md) and [Hotkey Recording](./hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md-7d47b3ce.md#source-hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md) with `detectConflicts` check conflicts more strictly and flag `G` against `['G', 'H']`.
 
-The [hotkey recorder](./hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md-7d47b3ce.md#source-hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md) and [app hotkeys](./hotkeys-docs-framework-lit-guides-app-hotkeys-md-6d116aa2.md#source-hotkeys-docs-framework-lit-guides-app-hotkeys-md) check conflicts more strictly. There, a hotkey conflicts with any sequence that starts with it, so `G` conflicts with `['G', 'H']`, and `['G', 'H']` conflicts with `['G', 'H', 'J']`.
+## Show sequences and pending keys in your UI
 
-## Show sequences in your UI
-
-The `format` function of a `FormatForDisplayController` formats each step and joins them with a space:
+`FormatForDisplayController` formats each step and joins them with spaces by default, or with a custom `sequenceSeparator`:
 
 ```ts
-const formatForDisplay = this.formatForDisplay.format
-
-formatForDisplay(['Mod+K', 'Mod+C'], { platform: 'mac' }) // '⌘ K ⌘ C'
-formatForDisplay(['G', 'H'], { sequenceSeparator: ' then ' }) // 'G then H'
+this.formatForDisplay.format(['Mod+K', 'Mod+C'], { platform: 'mac' }) // '⌘ K ⌘ C'
+this.formatForDisplay.format(['G', 'H'], { sequenceSeparator: ' then ' }) // 'G then H'
 ```
 
-[Formatting & Display](./hotkeys-docs-framework-lit-guides-formatting-display-md-6f8642f5.md#source-hotkeys-docs-framework-lit-guides-formatting-display-md) covers labels and keycaps.
+See [Formatting & Display](./hotkeys-docs-framework-lit-guides-formatting-display-md-6f8642f5.md#source-hotkeys-docs-framework-lit-guides-formatting-display-md) for individual keycaps and layout options.
 
-A sequence's first steps have no visible effect, so show users what they've pressed so far, as VS Code does after `Ctrl+K`. Registration views report each sequence's progress in `matchedStepCount`:
+Because the first key of a sequence produces no immediate action, showing pending keys in a status bar (like VS Code after pressing `Ctrl+K`) makes sequences much easier to discover. Read `matchedStepCount` from `HotkeyRegistrationsController`:
 
 ```ts
 import { LitElement, html, nothing } from 'lit'
@@ -214,19 +197,17 @@ class PendingKeys extends LitElement {
 
     const pressed = longest.hotkey.slice(0, longest.matchedStepCount)
 
-    return html`<p role="status">
-      <kbd>${this.formatForDisplay.format(pressed)}</kbd> was pressed. Waiting for the next
-      key.
-    </p>`
+    return html`
+      <p role="status">
+        <kbd>${this.formatForDisplay.format(pressed)}</kbd> was pressed. Waiting
+        for the next key.
+      </p>
+    `
   }
 }
 ```
 
-Progress clears when the sequence completes, when the user presses a key that doesn't continue it, and when the timeout passes, so the message goes away on its own. When several sequences are in progress, the one with the most matched steps shows the most of what the user pressed. [Cheat Sheets](./hotkeys-docs-framework-lit-guides-cheat-sheet-ui-helpers-md-a557e5c4.md#source-hotkeys-docs-framework-lit-guides-cheat-sheet-ui-helpers-md) covers listing hotkeys.
-
-## Letter sequences need an off switch
-
-A sequence made only of letter, number, or symbol keys, such as `G` then `H`, counts as a character key shortcut for accessibility, just like a single-key hotkey. Speech input can type it by accident. Let users turn such sequences off with `enabled`, or change them with [app hotkeys](./hotkeys-docs-framework-lit-guides-app-hotkeys-md-6d116aa2.md#source-hotkeys-docs-framework-lit-guides-app-hotkeys-md). See [Single-key shortcuts need an off switch](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md).
+`matchedStepCount` resets automatically on completion, mismatch, or timeout, so the status clears itself. To list every key the user can press next, once they pause, see [Show what the user can press next](./hotkeys-docs-framework-lit-guides-hotkey-hints-md-581ca99a.md#source-hotkeys-docs-framework-lit-guides-hotkey-hints-md).
 
 ## Common patterns
 
@@ -268,9 +249,7 @@ class VimNavigation extends LitElement {
 enableEasterEgg() {}
 ```
 
-To record a sequence the user presses, see [Hotkey Recording](./hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md-7d47b3ce.md#source-hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md). To match a sequence without the hotkey manager, see [Match a sequence on your own](./hotkeys-docs-framework-lit-guides-hotkey-manager-md-506c8dcc.md#source-hotkeys-docs-framework-lit-guides-hotkey-manager-md).
-
-## Migrating from v0.14 and earlier
-
 > [!NOTE]
-> `@hotkeySequence`, `HotkeySequenceController`, and `HotkeySequenceRecorderController` were removed in `@tanstack/lit-hotkeys` v0.15.0. Pass a sequence to `@hotkey` or `HotkeyController` instead, and record one with `HotkeyRecorderController` and `maxSteps: Infinity`.
+> Sequences made only of letters, numbers, or symbols (such as `['G', 'H']`) count as character-key shortcuts under WCAG 2.1.4. They need an off switch, a way to remap them to include a modifier such as `Control` or `Alt`, or a target so they fire only while one widget has focus. See [Accessibility](./hotkeys-docs-framework-lit-guides-accessibility-md-fbdd0cf1.md#source-hotkeys-docs-framework-lit-guides-accessibility-md).
+
+To let users record sequences in settings, see [Hotkey Recording](./hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md-7d47b3ce.md#source-hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md). To match a sequence outside `HotkeyManager`, see [Match a sequence on your own](./hotkeys-docs-framework-lit-guides-hotkey-manager-md-506c8dcc.md#source-hotkeys-docs-framework-lit-guides-hotkey-manager-md).

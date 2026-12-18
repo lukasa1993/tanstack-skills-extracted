@@ -2,7 +2,7 @@
 
 <a id="source-intent-docs-overview-md"></a>
 
-Release-matched documentation · `@tanstack/intent@0.5.6`.
+Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 [Topic index](../trust-configuration.md) · [Source provenance](../SOURCES.md)
 
@@ -31,7 +31,7 @@ Intent provides tooling for two workflows:
 - Ship skills in the same release pipeline as code
 - Review version, source, artifact, and package coverage signals
 
-## Keep the workflow boundaries clear
+## Workflow stages
 
 | Stage | Who runs it | Result |
 | --- | --- | --- |
@@ -105,7 +105,7 @@ The commands identify work, align generated metadata, and prepare source-review 
 
 <!-- ::start:tabs variant="package-manager" mode="local-install" -->
 
-@tanstack/intent@latest stale
+@tanstack/intent@latest maintainer stale
 
 <!-- ::end:tabs -->
 

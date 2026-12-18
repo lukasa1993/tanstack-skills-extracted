@@ -1,9 +1,9 @@
 # SKILL — Phase 3 — Deep read (autonomous)
 
-[Guide and prerequisites](./intent-packages-intent-meta-domain-discovery-skill-md-0976b3f5.md) · Release-matched documentation · `@tanstack/intent@0.5.6`.
+[Guide and prerequisites](./intent-packages-intent-meta-domain-discovery-skill-md-0976b3f5.md) · Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 ## Phase 3 — Deep read (autonomous)
 
-Before the deep read, load [the Phase 3 procedure](https://github.com/TanStack/intent/blob/b9f205d69ba2bec93954508ff76281ae2178062c/packages/intent/meta/domain-discovery/references/deep-read.md). Follow its reading order and steps 3a–3i to extract sourced failure modes, domains, task-focused skills, tensions, references, gaps, and compositions. Use [the artifact formats](https://github.com/TanStack/intent/blob/b9f205d69ba2bec93954508ff76281ae2178062c/packages/intent/meta/domain-discovery/references/artifacts.md) for the draft.
+Before the deep read, load [the Phase 3 procedure](https://github.com/TanStack/intent/blob/ecfcc5a541873c5b0dd95413967cf4ead8f4167c/packages/intent/meta/domain-discovery/references/deep-read.md). Follow its reading order and steps 3a–3i to extract sourced failure modes, domains, task-focused skills, tensions, references, gaps, and compositions. Use [the artifact formats](https://github.com/TanStack/intent/blob/ecfcc5a541873c5b0dd95413967cf4ead8f4167c/packages/intent/meta/domain-discovery/references/artifacts.md) for the draft.
 
 **── STOP ── Present the draft and wait for the maintainer's review before starting Phase 4.**

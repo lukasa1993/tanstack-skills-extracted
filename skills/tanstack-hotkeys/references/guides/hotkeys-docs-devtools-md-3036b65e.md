@@ -2,11 +2,11 @@
 
 <a id="source-hotkeys-docs-devtools-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../foundations.md) · [Source provenance](../SOURCES.md)
 
-TanStack Hotkeys ships a devtools panel inside the [TanStack Devtools](https://tanstack.com/devtools) multi-panel UI so you can inspect shortcuts, scopes, and key state live while developing.
+TanStack Hotkeys ships a panel for [TanStack Devtools](https://tanstack.com/devtools) so you can inspect active shortcuts, scopes, and key state live while developing.
 
 > [!NOTE]
 > Devtools exports are automatic no-ops outside development mode. To embed the panel in production, see [Production builds](./hotkeys-docs-devtools-md-3036b65e.md#production-builds).
@@ -15,20 +15,21 @@ TanStack Hotkeys ships a devtools panel inside the [TanStack Devtools](https://t
 
 Use the Hotkeys panel to:
 
-- Inspect every registered chord and sequence along with its options and status (`active`, `suspended`, `disabled`)
+- Inspect every registered chord and sequence along with its options, target, event type, conflict behavior, and status (`active`, `suspended`, `disabled`)
+- See why a hotkey is suspended: another scope is exclusive, nothing has activated its scope, or `suspendCharacterKeys` is on
 - Watch multi-step sequence progress live as keys are pressed
-- See declared [app hotkeys](./hotkeys-docs-overview-md-64fd9600.md#source-hotkeys-docs-overview-md) before their components mount, including user-customized bindings
-- Monitor held keys in real time
-- Check whether Caps Lock, Num Lock, and Scroll Lock are on, off, or unknown (`?`) in the **Locks** group of the top bar. Num Lock and Scroll Lock show `n/a` on macOS and iOS, where browsers don't report them
-- Trigger hotkey callbacks from the UI without pressing physical keys
-- Inspect each registration's target, event type, and conflict behavior
+- View declared [app hotkeys](./hotkeys-docs-overview-md-64fd9600.md#source-hotkeys-docs-overview-md) before their components mount, including custom user overrides
+- Find app hotkeys that collide on any platform, including collisions that custom hotkeys create
+- Inspect platform-specific bindings and alternate hotkeys on each registration
+- Monitor held keys and lock key states (Caps Lock, Num Lock, and Scroll Lock) in real time
+- Trigger hotkey callbacks directly from the panel without pressing physical keys
 
 ## Installation
 
 Install both the TanStack Devtools host package and the Hotkeys devtools adapter for your framework.
 
 > [!NOTE]
-> Keep your TanStack Devtools host package up to date, such as `@tanstack/react-devtools` 0.10.14 or newer. Older hosts pass a theme string instead of props, which causes theme issues and TypeScript errors. Both libraries are in beta, so upgrade them together.
+> Keep your TanStack Devtools host package up to date, such as `@tanstack/react-devtools` 0.10.14 or newer. Older hosts pass a theme string instead of props, which causes theme issues and TypeScript errors. Upgrade the host and the Hotkeys adapter together.
 
 <!-- ::start:framework -->
 
@@ -232,7 +233,7 @@ Both `theme` and `devtoolsOpen` are optional. `theme` defaults to `'dark'`, and 
 
 # Preact
 
-`HotkeysDevtoolsPanel` renders the panel without the TanStack Devtools dock:
+`HotkeysDevtoolsPanel` renders the panel directly without the TanStack Devtools dock:
 
 ```tsx
 import { HotkeysDevtoolsPanel } from '@tanstack/preact-hotkeys-devtools'
@@ -246,7 +247,7 @@ Both props are optional: `theme` defaults to `'dark'` and `devtoolsOpen` default
 
 # Solid
 
-`HotkeysDevtoolsPanel` renders the panel without the TanStack Devtools dock:
+`HotkeysDevtoolsPanel` renders the panel directly without the TanStack Devtools dock:
 
 ```tsx
 import { HotkeysDevtoolsPanel } from '@tanstack/solid-hotkeys-devtools'
@@ -279,7 +280,7 @@ The `HotkeysDevtoolsPanel` component in the setup above is the standalone panel.
 
 # Svelte
 
-`HotkeysDevtoolsPanel` renders the panel without the TanStack Devtools dock:
+`HotkeysDevtoolsPanel` renders the panel directly without the TanStack Devtools dock:
 
 ```svelte
 <script lang="ts">

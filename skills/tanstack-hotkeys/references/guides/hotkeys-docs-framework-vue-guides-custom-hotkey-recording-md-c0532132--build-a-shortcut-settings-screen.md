@@ -1,12 +1,12 @@
 # Custom Hotkey Recording — Build a shortcut settings screen
 
-[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-custom-hotkey-recording-md-c0532132.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Build a shortcut settings screen
 
-For app-wide settings, pair [App Hotkeys](./hotkeys-docs-framework-vue-guides-app-hotkeys-md-a950ea41.md#source-hotkeys-docs-framework-vue-guides-app-hotkeys-md) with `setCustomHotkey` so cheat sheets, persistence, and conflict checks for unmounted routes stay in one place.
+For app-wide settings screens that persist overrides to `localStorage` or a backend and check conflicts across unmounted routes, pair `useHotkeyRecorder` with [Custom (User) Hotkeys](./hotkeys-docs-framework-vue-guides-custom-hotkeys-md-b3e36b7c.md#source-hotkeys-docs-framework-vue-guides-custom-hotkeys-md).
 
-For a few hotkeys in one component, refs are enough:
+For shortcuts that live in one component and are not saved, Vue refs are enough:
 
 ```vue
 <script setup lang="ts">
@@ -32,13 +32,14 @@ const editing = ref<Action | null>(null)
 const { isRecording, startRecording } = useHotkeyRecorder({
   maxSteps: Infinity,
   onRecord: (hotkey) => {
-    if (editing.value) shortcuts.value = { ...shortcuts.value, [editing.value]: hotkey }
+    if (editing.value) {
+      shortcuts.value = { ...shortcuts.value, [editing.value]: hotkey }
+    }
     editing.value = null
   },
   onCancel: () => (editing.value = null),
 })
 
-// Register each action with its current hotkey
 useHotkeys(() =>
   Object.entries(shortcuts.value).map(([action, hotkey]) => ({
     hotkey,
@@ -54,9 +55,17 @@ function edit(action: Action) {
 
 <template>
   <div>
-    <button v-for="(hotkey, action) in shortcuts" :key="action" @click="edit(action)">
+    <button
+      v-for="(hotkey, action) in shortcuts"
+      :key="action"
+      @click="edit(action)"
+    >
       {{ action }}:
-      {{ editing === action && isRecording ? 'Press keys...' : formatForDisplay(hotkey) }}
+      {{
+        editing === action && isRecording
+          ? 'Press keys...'
+          : formatForDisplay(hotkey)
+      }}
     </button>
   </div>
 </template>

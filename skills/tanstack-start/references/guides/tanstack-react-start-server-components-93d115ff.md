@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-react-start-server-components"></a>
 
-Published skill · `@tanstack/react-start@1.170.0`.
+Published skill · `@tanstack/react-start@1.170.1`.
 
 [Topic index](../deployment-rendering.md) · [Source provenance](../SOURCES.md)
 

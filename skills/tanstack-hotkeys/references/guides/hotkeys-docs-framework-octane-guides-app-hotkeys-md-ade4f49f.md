@@ -2,17 +2,17 @@
 
 <a id="source-hotkeys-docs-framework-octane-guides-app-hotkeys-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-octane.md) · [Source provenance](../SOURCES.md)
 
-App hotkeys are optional. Plain `useHotkey` calls are enough until you need an app-wide cheat sheet or a shortcut settings screen. Because `useHotkey` registers shortcuts only while its component is mounted, a cheat sheet built purely from active registrations misses shortcuts on unmounted routes and has no single store to edit them.
+App (Global) Hotkeys are optional. Plain `useHotkey` calls are all you need until you want a single source of truth for your app's shortcuts, an app-wide cheat sheet, or user-customizable bindings. Because component-level hooks only exist while their components are mounted, a cheat sheet built purely from active registrations misses shortcuts on unloaded routes and has no central store to edit them.
 
-App hotkeys solve both. Declare every shortcut's ID, default binding, and metadata once with `defineAppHotkeys`, pass it to `HotkeysProvider`, and attach callbacks where the actions live.
+App (Global) Hotkeys solve that by separating **declaration** from **handling**. Declare every shortcut's ID, default binding, and metadata once with `defineAppHotkeys`, pass that map to `HotkeysProvider`, and attach callbacks in the components that own each action.
 
 ## Declare app hotkeys
 
-Create a dedicated module for declarations without importing components or handlers, since this file loads with your app shell:
+Create a dedicated module for declarations without importing components or handlers, because this file loads with your app shell:
 
 ```ts
 // app-hotkeys.ts
@@ -40,16 +40,76 @@ declare module '@tanstack/octane-hotkeys' {
 }
 ```
 
-- **IDs are your storage contract.** Keep object keys (`'doc.save'`) stable because persisted user overrides key off them.
-- **Defaults (`hotkey`).** Pass a chord, a sequence, or `null` for an unassigned action that registers nothing until the user sets one.
-- **Options (`options`).** Accepts hotkey behavior options (`capture`, `conflictBehavior`, `eventType`, `ignoreInputs`, `preventDefault`, `stopPropagation`, plus `requireReset` for chords or `timeout` for sequences). Options mismatched to the default's kind are type errors. Pass `target` and `enabled` at registration time instead.
-- **Scopes (`scope`).** Overrides the scope of whichever provider the hotkey registers under. Declarations in different scopes can share keys.
+Augmenting the `Register` interface enables autocomplete and type checking across `useAppHotkeys()`, `useCustomHotkeys()`, and `CustomHotkeys`.
 
-The `Register` module augmentation enables autocomplete and type checking for `useAppHotkeys()`, `useCustomHotkeys()`, and `CustomHotkeys`.
+Each declaration accepts:
 
-### Split declarations across files
+- **Stable IDs.** Object keys like `'doc.save'` are your storage contract. Keep them stable if you plan to persist user overrides.
+- **Default binding (`hotkey`).** Pass a chord, a sequence, `null` (unassigned until the user sets one), or a [platform/alternates object](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md#source-hotkeys-docs-framework-octane-guides-hotkeys-md) such as `{ default: 'Mod+Y', mac: 'Mod+Shift+Z' }` or `{ default: 'Space', alternates: ['K'] }`.
+- **Behavior options (`options`).** Accepts shared behavior options (`capture`, `conflictBehavior`, `eventType`, `ignoreInputs`, `preventDefault`, `stopPropagation`, plus `requireReset` for chords or `timeout` for sequences). Options mismatched to the default's kind are type errors. Pass runtime-specific options like `target` and `enabled` at the call site instead.
+- **Scope (`scope`).** Overrides whichever provider scope the hotkey registers under. Declarations in different named scopes are allowed to share the same key.
+- **Metadata (`meta`).** Accepts `name`, `description`, `group`, or any custom properties you added via [declaration merging](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md#source-hotkeys-docs-framework-octane-guides-hotkeys-md).
 
-A large app can declare its hotkeys next to the features that own them. Call `defineAppHotkeys` in each file, then spread the results into the one object you register:
+> [!NOTE]
+> `defineAppHotkeys` declarations that include anything besides `hotkey`, such as `options`, `meta`, or `scope`, require TypeScript 6.0 or later.
+
+## Provide app hotkeys
+
+Pass your declarations to the root `HotkeysProvider`:
+
+```tsx
+import { HotkeysProvider } from '@tanstack/octane-hotkeys'
+import { appHotkeys } from './app-hotkeys'
+
+function Root() @{
+  <HotkeysProvider appHotkeys={appHotkeys}>
+    <App />
+  </HotkeysProvider>
+}
+```
+
+## Register app hotkeys
+
+Pass an entry from `useAppHotkeys()` (or a direct import of `appHotkeys`) anywhere `useHotkey` or `useHotkeys` accepts a hotkey:
+
+```tsx
+import { useAppHotkeys, useHotkey } from '@tanstack/octane-hotkeys'
+
+function Editor() @{
+  const appHotkeys = useAppHotkeys()
+
+  useHotkey(appHotkeys['doc.save'], () => save(), { enabled: isDirty })
+
+  <div>...</div>
+}
+```
+
+Inside `HotkeysProvider`, both `useAppHotkeys()` and direct imports resolve to the user's current custom binding (if any) and update active registrations immediately whenever a shortcut is rebound, even when switching between a chord and a sequence. Outside a provider, direct imports fall back to declared defaults, while `useAppHotkeys()` requires a provider with `appHotkeys`.
+
+You can mix app hotkeys with regular local hotkeys in `useHotkeys`:
+
+```tsx
+useHotkeys([
+  { hotkey: appHotkeys['doc.save'], callback: save },
+  { hotkey: appHotkeys['nav.home'], callback: () => navigate({ to: '/' }) },
+  { hotkey: 'Escape', callback: close },
+])
+```
+
+- **Option merging:** options merge in order from provider `defaultOptions`, then declared `options`, then call-site options.
+- **Call-site `meta`:** `meta` comes from the declaration by default. Passing `meta` at the call site merges over it for that registration only (for example, labeling a shared `list.focus-search` hotkey as `'Search tables'` on one page). Registration lists show the merged metadata, while app hotkey lists and settings keep the declared metadata.
+
+## List every app hotkey
+
+Call `useAppHotkeyList()` to render an app-wide cheat sheet or settings table. It returns every declared app hotkey in declaration order (even for routes that have not mounted yet), along with its live status (`'active'`, `'suspended'`, `'disabled'`, `'inactive'`, or `'unbound'`) and `isCustom` flag. See [List every app hotkey](./hotkeys-docs-framework-octane-guides-cheat-sheet-ui-helpers-md-3e802195.md#source-hotkeys-docs-framework-octane-guides-cheat-sheet-ui-helpers-md).
+
+## Let users customize shortcuts
+
+Once your shortcuts are declared with `defineAppHotkeys`, you can let users rebind, unbind, reset, and persist their own overrides with `customHotkeys`, `onCustomHotkeysChange`, and `useCustomHotkeys()`. See [Custom (User) Hotkeys](./hotkeys-docs-framework-octane-guides-custom-hotkeys-md-ce5d5493.md#source-hotkeys-docs-framework-octane-guides-custom-hotkeys-md) for the full persistence, conflict-checking, and settings-screen guide.
+
+## Split declarations across files
+
+In larger apps, you can keep hotkey declarations alongside each feature and spread them into one root object:
 
 ```ts
 // features/editor/hotkeys.ts
@@ -71,142 +131,6 @@ export const appHotkeys = defineAppHotkeys({
 })
 ```
 
-Each file's call checks its own declarations, so a mismatched option is a type error in that file. Spread-in entries keep their id and the kind of their default. Register and provide only the combined object, since a file's own object lists only that file's hotkeys. A later spread replaces an entry with the same id without an error, so keep ids unique across files.
+Each feature file still type-checks its own declarations, and spread entries keep their IDs and chord/sequence types. Register and pass only the combined object to `HotkeysProvider` and `Register`, and keep IDs unique across files (a later spread overwrites an earlier key of the same name).
 
-## Provide app hotkeys
-
-Pass your declarations to the root `HotkeysProvider` (see [Provide app hotkeys](./hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md-886d843a.md#source-hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md)):
-
-```tsx
-import { HotkeysProvider } from '@tanstack/octane-hotkeys'
-import { appHotkeys } from './app-hotkeys'
-
-function Root() @{
-  <HotkeysProvider appHotkeys={appHotkeys}>
-    <App />
-  </HotkeysProvider>
-}
-```
-
-## Register app hotkeys
-
-Pass an app hotkey from `useAppHotkeys()`, or from a direct import of `appHotkeys`, anywhere `useHotkey` accepts a hotkey:
-
-```tsx
-import { useAppHotkeys, useHotkey } from '@tanstack/octane-hotkeys'
-
-function Editor() @{
-  const appHotkeys = useAppHotkeys()
-
-  useHotkey(appHotkeys['doc.save'], () => save(), { enabled: isDirty })
-  <div>...</div>
-}
-```
-
-Inside `HotkeysProvider`, `useAppHotkeys()` and direct imports both resolve to the user's current custom binding. Without a provider, direct imports fall back to the declared defaults, while `useAppHotkeys()` requires a provider with `appHotkeys`. When a user rebinds an app hotkey, active registrations update immediately, even when switching between a chord and a sequence.
-
-- **Option merging.** Options merge in order from provider `defaultOptions`, then declared `options`, then call-site options. Call-site options are typed against the declared default's kind.
-- **Metadata.** `meta` comes from the declaration. Pass `meta` at the call site to add to it for that registration only, such as `{ name: 'Search tables' }` on one page of a shared `list.focus-search` hotkey. Registration lists show the merged meta; app hotkey lists and settings keep the declared one.
-
-Mix app hotkeys and regular hotkeys freely in `useHotkeys`:
-
-```tsx
-useHotkeys([
-  { hotkey: appHotkeys['doc.save'], callback: save },
-  { hotkey: appHotkeys['nav.home'], callback: () => navigate('/') },
-  { hotkey: 'Escape', callback: close },
-])
-```
-
-## List app hotkeys
-
-`useAppHotkeyList()` returns every declared app hotkey, even on routes that haven't mounted, along with its live registration status and `isCustom` flag. See [List every app hotkey](./hotkeys-docs-framework-octane-guides-cheat-sheet-ui-helpers-md-3e802195.md#source-hotkeys-docs-framework-octane-guides-cheat-sheet-ui-helpers-md).
-
-## Customize and persist hotkeys
-
-TanStack Hotkeys leaves storage up to your app. Pass saved overrides into `customHotkeys` and save updates in `onCustomHotkeysChange`:
-
-```tsx
-import { HotkeysProvider } from '@tanstack/octane-hotkeys'
-import type { CustomHotkeys } from '@tanstack/octane-hotkeys'
-
-const saved: CustomHotkeys = JSON.parse(localStorage.getItem('hotkeys') ?? '{}')
-
-function Root() @{
-  <HotkeysProvider
-    appHotkeys={appHotkeys}
-    customHotkeys={saved}
-    onCustomHotkeysChange={(custom) =>
-      localStorage.setItem('hotkeys', JSON.stringify(custom))
-    }
-  >
-    <App />
-  </HotkeysProvider>
-}
-```
-
-- **Stores diffs only.** `customHotkeys` contains only entries that differ from your defaults, with `null` meaning explicitly unbound. Users who haven't customized a binding automatically receive updated defaults when your app changes them.
-- **Persisting updates.** `onCustomHotkeysChange` fires with the full `CustomHotkeys` map whenever the user updates or resets a binding.
-
-How incoming `customHotkeys` prop updates behave:
-
-- **Changed values.** Replaces current overrides without firing `onCustomHotkeysChange` (for example, when async settings finish loading or the user switches accounts).
-- **Deeply equal data on re-render.** Ignored, keeping in-memory edits intact even if you re-parse `localStorage` each render.
-- **`undefined`.** Leaves current overrides unchanged while async settings are still loading.
-- **`null`.** Clears all overrides without calling `onCustomHotkeysChange` when it differs from the last non-`undefined` value passed in, which is useful on sign-out. If the last non-`undefined` value was already `null` and the user made in-memory edits, remount the provider (or pass `{}`) instead. Calling `resetCustomHotkeys()` triggers `onCustomHotkeysChange` and is intended for user-initiated resets.
-- **Unknown IDs or invalid bindings.** Silently ignored so older saved data won't crash after app updates.
-
-Because the [hotkey recorder](./hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md-b8f4a757.md#source-hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md) emits `Mod` rather than OS-specific `Meta` or `Control`, shortcuts saved on macOS sync cleanly to Windows and Linux too.
-
-### Change hotkeys
-
-Use `useCustomHotkeys()` alongside `useHotkeyRecorder()` to build a shortcut settings row:
-
-```tsx
-import {
-  useAppHotkeys,
-  useCustomHotkeys,
-  useFormatForDisplay,
-  useHotkeyRecorder,
-} from '@tanstack/octane-hotkeys'
-import type { AppHotkeyId } from '@tanstack/octane-hotkeys'
-
-function ShortcutRow({ id }: { id: AppHotkeyId }) @{
-  const formatForDisplay = useFormatForDisplay()
-  const appHotkey = useAppHotkeys()[id]
-  const { setCustomHotkey, resetCustomHotkey, findConflicts } = useCustomHotkeys()
-
-  const recorder = useHotkeyRecorder({
-    maxSteps: Infinity,
-    validate: (hotkey, context) => {
-      const conflicts = findConflicts(id, hotkey, context)
-      return conflicts.length === 0 || `Used by ${conflicts[0]?.meta?.name}`
-    },
-    onRecord: (hotkey, context) => setCustomHotkey(id, hotkey, context),
-    onClear: () => setCustomHotkey(id, null),
-  })
-
-  <div>
-    {appHotkey.meta?.name}:{' '}
-    {appHotkey.hotkey ? formatForDisplay(appHotkey.hotkey) : 'Unassigned'}
-    <button onClick={recorder.startRecording}>Change</button>
-    <button onClick={() => resetCustomHotkey(id)}>Reset</button>
-  </div>
-}
-```
-
-Pass the recorder's `context` into `findConflicts` and `setCustomHotkey` so conflict detection compares the physical keypresses too. That catches differently spelled bindings that fire for the same press, like `Shift+[Slash]`, recorded by code, against a declared `?` on US keyboards.
-
-| Member | Description |
-| --- | --- |
-| `customHotkeys` | Current overrides differing from declared defaults |
-| `setCustomHotkey(id, hotkey, context?)` | Assigns a hotkey, or unbinds with `null`. Returns any conflicting app hotkeys and aborts the update if found. |
-| `findConflicts(id, hotkey, context?)` | Returns app hotkeys that collide with assigning `hotkey` to `id`. |
-| `resetCustomHotkey(id)` | Restores a single app hotkey to its default |
-| `resetCustomHotkeys()` | Restores all app hotkeys to their defaults |
-
-Two app hotkeys conflict when their scopes overlap (matching scopes, or either is in `'global'` or has no declared scope) and their bindings collide (equal chords, or one sequence starting with the other chord or sequence). Conflict checks scan every declaration, mounted or not.
-
-Each app hotkey exposes `defaultHotkey`, and `useAppHotkeyList` includes `isCustom` to highlight modified rows. For imperative usage outside components, see [`AppHotkeysStore`](https://github.com/TanStack/hotkeys/blob/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/docs/reference/classes/AppHotkeysStore.md).
-
-See the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/examples/octane/kitchen-sink) for app hotkeys, grouped cheat sheets, and customization wired together.
+For imperative access outside Octane components, see [`AppHotkeysStore`](https://github.com/TanStack/hotkeys/blob/bb097e91c5d9b62346f41a96785246d232c148d9/docs/reference/classes/AppHotkeysStore.md). Try the [App Hotkeys example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/octane/app-hotkeys) for a complete single-page setup, and the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/octane/kitchen-sink) for app hotkeys spanning multiple routes.

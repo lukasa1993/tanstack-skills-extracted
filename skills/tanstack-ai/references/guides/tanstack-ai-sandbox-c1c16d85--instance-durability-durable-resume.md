@@ -1,6 +1,6 @@
 # Ai Sandbox — Instance durability (durable resume)
 
-[Guide and prerequisites](./tanstack-ai-sandbox-c1c16d85.md) · Published skill · `@tanstack/ai-sandbox@1.7.0`.
+[Guide and prerequisites](./tanstack-ai-sandbox-c1c16d85.md) · Published skill · `@tanstack/ai-sandbox@1.7.3`.
 
 ## Instance durability (durable resume)
 

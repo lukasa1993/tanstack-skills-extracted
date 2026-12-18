@@ -1,6 +1,6 @@
 # Chat Experience — Core Patterns: 1. Streaming Chat with SSE
 
-[Guide and prerequisites](./tanstack-ai-core-chat-experience-6cd3502a.md) · Published skill · `@tanstack/ai@1.11.0`.
+[Guide and prerequisites](./tanstack-ai-core-chat-experience-6cd3502a.md) · Published skill · `@tanstack/ai@1.15.0`.
 
 ## Core Patterns: 1. Streaming Chat with SSE
 
@@ -22,7 +22,6 @@ export async function POST(request: Request) {
     messages,
     threadId,
     modelOptions: {
-      temperature: 0.7,
       max_tokens: 2000, // Anthropic-native key
     },
     systemPrompts: ['You are a helpful assistant.'],

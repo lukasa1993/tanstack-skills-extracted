@@ -1,10 +1,10 @@
 # Hotkeys — Register multiple hotkeys
 
-[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-hotkeys-md-defb12a7.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-hotkeys-md-defb12a7.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Register multiple hotkeys
 
-Use `injectHotkeys` to register an array of `{ hotkey, callback, options? }` entries in one call:
+Use `injectHotkeys` to register an array of `{ hotkey, callback, options? }` definitions in one call:
 
 ```ts
 import { Component } from '@angular/core'
@@ -26,7 +26,7 @@ export class EditorComponent {
 }
 ```
 
-Chords and sequences can share the same array, and each item's `options` are typed against its own `hotkey`. Inside the array, `context` can belong to either kind, so check `context.kind` before reading `context.parsedChord`:
+Chords and sequences can share the same array. Inside `injectHotkeys` callbacks, `context` can be either a chord or a sequence, so check `context.kind` before reading `context.parsedChord`:
 
 ```ts
 injectHotkeys([
@@ -39,9 +39,9 @@ injectHotkeys([
 ])
 ```
 
-### Share options
+### Share options across the list
 
-Pass shared options as the second argument. Individual definitions override them:
+Pass shared options as the second argument. Options merge in layers: provider defaults first, then shared `injectHotkeys` options, then per-item options:
 
 ```ts
 import { Component, ElementRef, viewChild } from '@angular/core'
@@ -59,7 +59,11 @@ export class RichTextEditorComponent {
       () => [
         { hotkey: 'Mod+B', callback: () => this.toggleBold() },
         { hotkey: 'Mod+I', callback: () => this.toggleItalic() },
-        { hotkey: 'Mod+Z', callback: () => this.undo(), options: { enabled: this.canUndo() } },
+        {
+          hotkey: 'Mod+Z',
+          callback: () => this.undo(),
+          options: { enabled: this.canUndo() },
+        },
       ],
       { target: this.editor },
     )
@@ -67,15 +71,18 @@ export class RichTextEditorComponent {
 }
 ```
 
-The shared `target` makes every hotkey in the list listen on the editor only. [Hotkey targets](./hotkeys-docs-framework-angular-guides-hotkeys-md-defb12a7.md#hotkey-targets) explains targets. Passing the array as a function lets `enabled` follow the `canUndo` signal.
+### Build the list from dynamic data
 
-Options merge in layers: defaults from the provider first, then the shared options, then per-item options.
-
-### Build the list from data
-
-The constructor runs once, so a plain array never changes after it registers. Pass a function that reads your signals for any list whose length can change:
+Because a component constructor runs once, pass a getter function that reads signals whenever your shortcuts come from dynamic data whose length can change:
 
 ```ts
+import { Component, input } from '@angular/core'
+import { injectHotkeys } from '@tanstack/angular-hotkeys'
+
+@Component({
+  selector: 'app-menu-shortcuts',
+  template: ``,
+})
 export class MenuShortcutsComponent {
   readonly items = input.required<Array<MenuItem>>()
 
@@ -91,4 +98,39 @@ export class MenuShortcutsComponent {
 }
 ```
 
-`injectHotkeys` compares the array each time it changes, by position and hotkey. It registers new hotkeys and unregisters removed ones. Reordering the array registers the moved hotkeys again.
+`injectHotkeys` diffs the array by index and hotkey whenever the signal changes, adding new entries, removing deleted ones, and re-registering items that moved.
+
+### Strict typing and reusable definitions with `defineHotkey`
+
+Because an `injectHotkeys([...])` array can mix chords and sequences, plain objects in the array accept options for both kinds and leave `context` as a union. Wrap an entry in `defineHotkey` to restore strict per-hotkey checking (rejecting `timeout` on chords, `requireReset` on sequences, and invalid platform keys, while narrowing `context` automatically), whether inline or extracted into a reusable variable or helper function:
+
+```ts
+import { Component } from '@angular/core'
+import { defineHotkey, injectHotkeys } from '@tanstack/angular-hotkeys'
+
+const redo = defineHotkey({
+  hotkey: { default: 'Mod+Y', mac: 'Mod+Shift+Z' },
+  callback: (event, context) => console.log(context.parsedChord.modifiers),
+  options: { requireReset: true }, // `timeout` here would be a type error
+})
+
+@Component({
+  selector: 'app-editor',
+  template: `<textarea></textarea>`,
+})
+export class EditorComponent {
+  constructor() {
+    injectHotkeys([
+      redo,
+      defineHotkey({
+        hotkey: ['G', 'G'],
+        callback: (event, context) => console.log(context.parsedSequence.length),
+        options: { timeout: 500 }, // `requireReset` here would be a type error
+      }),
+      { hotkey: 'Mod+S', callback: () => this.save() },
+    ])
+  }
+}
+```
+
+`defineHotkey` returns the definition unchanged at runtime, and you can mix it freely with plain objects in the same array. As in the array itself, the hotkey and options inside `defineHotkey` are values, not getters; for a reactive list, pass a getter for the whole array to `injectHotkeys`.

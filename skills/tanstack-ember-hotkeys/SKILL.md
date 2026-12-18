@@ -1,85 +1,100 @@
 ---
 name: tanstack-ember-hotkeys
-description: "Use when adding or fixing keyboard shortcuts in an Ember app with @tanstack/ember-hotkeys: the useHotkey and useHotkeys template helpers, onHotkey and onHotkeys element modifiers, createHotkeysScope defaults, scopes activated from the hotkey manager, app hotkeys, recorders, and held keys in strict-mode .gts components, or replacing keydown event listeners."
+description: "For Ember features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes, including command palettes, shortcut hints on buttons, dialog controls, held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup."
 license: "MIT"
 metadata:
   internal: true
   tanstack-framework: "ember"
   tanstack-library: "@tanstack/ember-hotkeys"
-  tanstack-library-version: "0.4.0"
+  tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/ember-hotkeys"
-  tanstack-package-version: "0.16.5"
-  tanstack-purpose: "Ember bindings for TanStack Hotkeys: template helpers, element modifiers, owner-bound state readers, manager-activated scopes, and the Ember-specific mistakes to avoid."
+  tanstack-package-version: "1.0.1"
+  tanstack-purpose: "Ember bindings for TanStack Hotkeys: template helpers, element modifiers, owner-bound state readers, manager-activated scopes, and Ember-specific pitfalls to avoid."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "ember-hotkeys"
-  tanstack-sources: "[\"src/useHotkey.ts\",\"src/useHotkeys.ts\",\"src/onHotkey.ts\",\"src/onHotkeys.ts\",\"src/createHotkeysScope.ts\",\"src/useHotkeyRecorder.ts\",\"src/useAppHotkeys.ts\",\"TanStack/hotkeys:docs/framework/ember/quick-start.md\",\"TanStack/hotkeys:docs/framework/ember/guides/app-hotkeys.md\"]"
+  tanstack-sources: "[\"src/useHotkey.ts\",\"src/useHotkeys.ts\",\"src/onHotkey.ts\",\"src/onHotkeys.ts\",\"src/createHotkeysScope.ts\",\"src/useHotkeyRecorder.ts\",\"src/useAppHotkeys.ts\",\"TanStack/hotkeys:docs/framework/ember/quick-start.md\",\"TanStack/hotkeys:docs/framework/ember/guides/app-hotkeys.md\",\"TanStack/hotkeys:docs/framework/ember/guides/custom-hotkeys.md\"]"
   tanstack-type: "framework"
 ---
 
 # TanStack Hotkeys in Ember
 
-Before starting, load the `@tanstack/hotkeys#hotkeys-core` skill (`npx @tanstack/intent@latest load @tanstack/hotkeys#hotkeys-core`).
+Use TanStack Ember Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
+
+## API discovery
+
+Find the public export in `node_modules/@tanstack/ember-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `useHotkey.d.ts`. See `types.d.ts` for state shapes.
+
+Helpers are template helpers, not plain JS functions. State readers take the component (`this`) as owner and expose `.value` (or `.hotkeys` for registrations).
+
+- **Template helpers & element modifiers:** `{{useHotkey}}`, `{{useHotkeys}}` (document), `{{onHotkey}}`, `{{onHotkeys}}` (element-scoped modifiers), `defineHotkey` (type-checks standalone items for `useHotkeys`/`onHotkeys`).
+- **Shared defaults & startup:** `createHotkeysScope(defaults?)` (returns default-configured `useHotkey`/`useHotkeys`/`onHotkey`/`onHotkeys`), `provideAppHotkeys(appHotkeys, options?)` (call before app boot), `getHotkeyManager().activateScope(scope, options?)` (returns release function).
+- **Labels:** `useFormatForDisplay(scope?)`, `useFormatForAria(scope?)`.
+- **App catalog & recording:** `useAppHotkeys(this)`, `useAppHotkeyList(this)`, `useCustomHotkeys(this)`, `useHotkeyRecorder(this, options, scope?)` (standalone function, not on `createHotkeysScope`).
+- **Live inspection & key state:** `useHotkeyRegistrations(this)` (`.hotkeys`), `useHotkeyScopesState(this)`, `useHotkeyHint(this, hotkey, options?)`, `useHotkeyHints(this)` (`.hotkeys`: every hint showing now, for a list of next keys), `useKeyHold(this, key)`, `useKeyLockState(this, key)` (use for Caps/Num/Scroll Lock instead of `useKeyHold`), `useHeldKeys(this)`, `useHeldKeyCodes(this)`.
+- **App-wide preferences:** `useHotkeyHintMode(this)` (`'off'`, `'matching'`, `'active'`, or `'all'`) and `useSuspendCharacterKeys(this)`. Assign `.value` to change one, and save it yourself.
+
+Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
+
+## Register and Display keyboard shortcuts
+
+Use the template helper in an Ember 4.12+ strict-mode component. Import `hash` and `array` from `@ember/helper` for object and array arguments.
+
+- String `{{useHotkey 'Mod+S' this.save}}`
+- Raw object (`RawHotkeyChord`) `{{useHotkey (hash key='S' mod=true) this.save}}`
+- Platform override `{{useHotkey (hash default='Mod+Y' mac='Mod+Shift+Z') this.redo}}`
+- One action, two keys `{{useHotkey (hash default='Space' alternates=(array 'K')) this.togglePlay}}`
+- Multiple actions `{{useHotkeys this.shortcuts requireReset=true}}`
+
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```gts
 import Component from '@glimmer/component'
-import { tracked } from '@glimmer/tracking'
-import { array } from '@ember/helper'
-import { onHotkey, useHotkey } from '@tanstack/ember-hotkeys'
+import { on } from '@ember/modifier'
+import {
+  useFormatForAria,
+  useFormatForDisplay,
+  useHotkey,
+  type HotkeyChord,
+} from '@tanstack/ember-hotkeys'
 
-export default class Editor extends Component {
-  @tracked dirty = false
-  save = () => saveDocument()
-  close = () => closePanel()
-  scrollToTop = () => window.scrollTo({ top: 0 })
+export default class SaveButton extends Component<{ Args: { save: () => void } }> {
+  binding: HotkeyChord = 'Mod+S'
+  formatForDisplay = useFormatForDisplay()
+  formatForAria = useFormatForAria()
 
   <template>
-    {{useHotkey "Mod+S" this.save enabled=this.dirty}}
-    {{useHotkey (array "G" "G") this.scrollToTop}}
-    <div tabindex="0" {{onHotkey "Escape" this.close}}>Panel</div>
+    {{useHotkey this.binding @save}}
+    <button type="button" {{on "click" @save}} aria-keyshortcuts={{this.formatForAria this.binding}}>
+      Save <kbd>{{this.formatForDisplay this.binding}}</kbd>
+    </button>
   </template>
 }
 ```
 
-## API
+For separate keycaps, render each part of `formatForDisplay(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
 
-| API                                                 | What it's for                                                                                                                                                                                                                                                                                                                                                                                     |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `{{useHotkey hotkey callback ...options}}`          | Register one chord, sequence, or app hotkey while the template renders the helper.                                                                                                                                                                                                                                                                                                                |
-| `{{useHotkeys definitions}}`                        | Register several hotkeys, or a list built from data, in one helper.                                                                                                                                                                                                                                                                                                                               |
-| `{{onHotkey hotkey callback ...options}}`           | Attach a hotkey to the element the modifier is on, so it fires while focus is inside that element.                                                                                                                                                                                                                                                                                                |
-| `{{onHotkeys definitions}}`                         | Attach several hotkeys to one element.                                                                                                                                                                                                                                                                                                                                                            |
-| `createHotkeysScope(defaults?)`                     | Create `useHotkey`, `useHotkeys`, `onHotkey`, and `onHotkeys` that share default options.                                                                                                                                                                                                                                                                                                         |
-| `useFormatForDisplay(scope?)`                       | Get the function that formats a hotkey as a label, with the scope's `platform` and the user's keyboard layout filled in. Only Chromium browsers report a layout, so physical keys keep their US labels in Firefox and Safari. Use it for every label in a component: `formatForDisplay = useFormatForDisplay()` as a class field, then `{{this.formatForDisplay hotkey}}`.                        |
-| `useFormatForAria(scope?)`                          | Get the function that formats a hotkey for `aria-keyshortcuts`, with the scope's `platform` and the user's keyboard layout filled in. Returns `undefined` for a multi-step sequence, no hotkey, or a hotkey that can't fire right now, such as a disabled or suspended one, so the attribute is omitted. Set `aria-keyshortcuts` on every control that has a shortcut, next to the visible label. |
-| `provideAppHotkeys(appHotkeys, options?)`           | Declare app hotkeys and load the user's custom hotkeys before the app boots, since Ember has no provider.                                                                                                                                                                                                                                                                                         |
-| `getHotkeyManager().activateScope(scope, options?)` | Turn on a scope, such as an exclusive one for a dialog; it returns the function that turns the scope off.                                                                                                                                                                                                                                                                                         |
-| `useAppHotkeys(this)`                               | Get the declared app hotkeys with the user's custom hotkeys applied.                                                                                                                                                                                                                                                                                                                              |
-| `useAppHotkeyList(this)`                            | List every app hotkey with its status, for a cheat sheet or settings screen.                                                                                                                                                                                                                                                                                                                      |
-| `useCustomHotkeys(this)`                            | Read, change, and reset the user's custom hotkeys, and check a new one for conflicts.                                                                                                                                                                                                                                                                                                             |
-| `useHotkeyRecorder(this, options, scope?)`          | Record a chord or sequence the user presses, for a settings screen. Pass a `createHotkeysScope` result to apply its `hotkeyRecorder` defaults.                                                                                                                                                                                                                                                    |
-| `useHotkeyRegistrations(this)`                      | Read `.hotkeys`, every registered hotkey with its options, `meta`, and `status` (whether it's enabled and in an active scope).                                                                                                                                                                                                                                                                    |
-| `useHotkeyScopesState(this)`                        | Get the active scopes and the exclusive scope that owns the keyboard.                                                                                                                                                                                                                                                                                                                             |
-| `useHotkeyHint(this, hotkey, options?)`             | Get whether held modifiers should reveal a shortcut's hint. False unless a registration of the hotkey can fire: enabled, in an active scope, and with focus inside its element target.                                                                                                                                                                                                            |
-| `useKeyHold(this, key)`                             | Get whether one key is held. Letters match in any case; other names, such as `Shift`, are case-sensitive.                                                                                                                                                                                                                                                                                         |
-| `useKeyLockState(this, key)`                        | Read `.value`, whether `'CapsLock'`, `'NumLock'`, or `'ScrollLock'` is on: `true`, `false`, or `null` until a key press, click, or mouse move reports it. Resets to `null` when the window loses focus. Num Lock and Scroll Lock are always `null` on macOS and iOS. Use it for lock state, not `useKeyHold`, which is true only while the key is down.                                           |
-| `useHeldKeys(this)`                                 | Get every key that's held right now.                                                                                                                                                                                                                                                                                                                                                              |
-| `useHeldKeyCodes(this)`                             | Map each held key to its physical `event.code`.                                                                                                                                                                                                                                                                                                                                                   |
+## Keep defaults unless the shortcut needs an override
 
-The package also re-exports `@tanstack/hotkeys`, such as `matchesKeyboardEvent` and `defineAppHotkeys`. Its plain `formatForDisplay` export is deprecated: use `useFormatForDisplay()` in components. Outside a component, call the plain function and pass `platform`. The plain `formatForAria` export is deprecated the same way, in favor of `useFormatForAria()`.
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field.
 
-The helpers are template helpers, not JavaScript functions. State readers take the component as their owner, and their state is read through `.value`, or `.hotkeys` for registrations. Use Ember 4.12 or newer and strict-mode `.gts` components.
+```hbs
+{{useHotkey 'Mod+K' this.openCommands}}
+{{useHotkey 'Mod+Z' this.undo ignoreInputs=true}}
+<textarea {{onHotkey 'Enter' this.send}}></textarea>
+```
 
-## Pitfalls
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
 
-- **Use arrow-function fields, or `@action`, for callbacks.** The helpers call a callback without the component as `this`, so a plain method throws when the key is pressed.
-- **Build template sequences with `array`.** `{{useHotkey "G G" ...}}` registers a single key named `G G`, which never matches.
-- **`createHotkeysScope` isn't a hotkey scope.** It only sets defaults for its helpers. For a dialog, call `getHotkeyManager().activateScope(name, { exclusive: true })` in the constructor, pass the result to `registerDestructor(this, release)`, and put `scope=name` on the dialog's hotkeys. Give each open dialog its own name.
-- **Read app hotkeys through getters.** Template paths can't index ids that contain dots.
-- **Scopes have no `useHotkeyRecorder`** since v0.9.0. Call `useHotkeyRecorder(this, options, this.hotkeys)`, so apps that set defaults but don't record don't ship the recorder.
-- **Server-rendered labels need the user's platform.** The server can't see the user's OS, so without a platform it renders Linux labels that differ after hydration for Mac and Windows users. Pass `platform: detectPlatform(userAgent)` to `createHotkeysScope`, with the user agent from FastBoot's request, and pass the scope to the utility: `formatForDisplay = useFormatForDisplay(this.hotkeys)`.
+## Template helpers, callbacks and FastBoot
 
-When declaring app hotkeys, building a cheat sheet, or letting users rebind shortcuts, load `@tanstack/hotkeys#app-hotkeys` and read [app hotkeys in Ember](./references/app-hotkeys.md).
+- **Bind callbacks with arrow-function fields or `@action`.** Helpers invoke callbacks without the component as `this`, so plain methods throw on keypress.
+- **Build sequences in templates with `array`.** `{{useHotkey "G G" ...}}` registers a single key literally named `"G G"`; use `{{useHotkey (array "G" "G") ...}}`.
+- **`createHotkeysScope` is not a hotkey scope.** It only shares default options for its helpers. For a dialog, call `const release = getHotkeyManager().activateScope(name, { exclusive: true })` in the constructor, register cleanup with `registerDestructor(this, release)`, and pass `scope=name` to the dialog's hotkeys. Use a unique name per open dialog.
+- **Read dotted app hotkey IDs through class getters.** Glimmer templates cannot index IDs containing dots directly.
+- **Wrap external `useHotkeys`/`onHotkeys` items in `defineHotkey`.** Call `defineHotkey({ hotkey, callback, options })` for items defined outside inline arrays.
+- **UI libraries that call `preventDefault()`.** With `ember-headlessui` menus, pass `ignoreDefaultPrevented: true` via `createHotkeysScope({ hotkey: { ignoreDefaultPrevented: true } })`.
+- **FastBoot SSR platform.** Pass `platform: detectPlatform(userAgent)` to `createHotkeysScope` from FastBoot's request header, then pass that scope to `useFormatForDisplay(this.hotkeys)`.
 
-## API discovery and docs
+## App hotkeys
 
-Signatures: `node_modules/@tanstack/ember-hotkeys/dist/*.d.ts`, with state shapes in `types.d.ts`. Guides: `https://tanstack.com/hotkeys/latest/docs/framework/ember/guides/<page>.md`, such as `hotkeys` or `app-hotkeys`.
+- App hotkeys, cheat sheets, command palettes, and user rebinding in Ember -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Ember](./references/app-hotkeys.md).

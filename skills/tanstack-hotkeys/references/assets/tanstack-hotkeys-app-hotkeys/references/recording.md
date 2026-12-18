@@ -1,9 +1,8 @@
 # Recording a shortcut
 
-Use the adapter's recorder instead of a `keydown` listener that builds a string. The recorder already handles the hard parts:
+Use the adapter recorder. Read `hotkey-recorder.d.ts` for options and callback signatures. The recorder pauses registered shortcuts while capturing. Save its output unchanged, including any physical brackets.
 
-- It pauses registered hotkeys while recording, so pressing `Mod+S` to record it doesn't save. Leave your hotkeys enabled.
-- It records `Mod` rather than Command or Control, and writes keys by name, such as `Mod+S`, on any keyboard layout. It writes what the press typed, as by hand: `?` for Shift+/, `Mod+?` for Ctrl+Shift+/ and Cmd+Shift+/, and `Mod+1` for AZERTY Ctrl+&. A press whose character changes with the platform or layout records the key's position in brackets: `Alt+[Slash]` for macOS Option+/ instead of `÷`. Save the recorded value as it is; `formatForDisplay` hides the brackets.
-- Escape alone cancels, and so do Tab and Shift+Tab, which move focus so keyboard users can leave. Escape with a modifier, such as `Mod+Escape`, is recorded, except in a text field with the default `ignoreInputs`, where it passes through to the field like other keys. Set `recordTab: true` to record Tab, and show "Press Escape to cancel". Backspace or Delete removes the last step, or with nothing recorded calls `onClear`, which changes nothing on its own: decide whether clearing unbinds (`setCustomHotkey(id, null)`) or resets (`resetCustomHotkey(id)`).
-- With `maxSteps: Infinity`, the user can record a sequence, which commits on Enter or after `idleTimeoutMs`.
-- `detectConflicts: true` checks only hotkeys registered right now. For app hotkeys, call `findConflicts(id, hotkey, context)` in `validate`, with the `context` that `validate` receives, and return a message to reject; a rejected recording keeps listening.
+- For catalog conflicts call `findConflicts(id, hotkey, context)` inside `validate`. Return a message to reject the binding and allow another attempt. `detectConflicts: true` checks only mounted registrations.
+- Escape alone, Tab and Shift+Tab cancel by default. Modified Escape can be recorded outside text fields. If Tab must be recordable, set `recordTab: true` and show "Press Escape to cancel".
+- Backspace or Delete removes the last step. When empty, handle `onClear` with `setCustomHotkey(id, null)` to unbind or `resetCustomHotkey(id)` to restore the default.
+- For sequences set `maxSteps: Infinity`. Enter or `idleTimeoutMs` commits the sequence.

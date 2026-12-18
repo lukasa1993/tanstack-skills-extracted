@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-vue-guides-hotkeys-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-vue.md) · [Source provenance](../SOURCES.md)
 
@@ -12,26 +12,36 @@ Read the overview or setup when it is a prerequisite, then the section needed fo
 
 - [Overview](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--overview.md) — 1 KiB
 - [Chords and sequences](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--chords-and-sequences.md) — 1 KiB
-- [Register a hotkey](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--register-a-hotkey.md) — 5 KiB
-- [Hotkey options](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--hotkey-options.md) — 5 KiB
-- [Register multiple hotkeys](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--register-multiple-hotkeys.md) — 3 KiB
-- [Enable and disable hotkeys](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--enable-and-disable-hotkeys.md) — 2 KiB
+- [Register a hotkey](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--register-a-hotkey.md) — 3 KiB
+- [Write a chord as a string or an object](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--write-a-chord-as-a-string-or-an-object.md) — 3 KiB
+- [Options and shared defaults](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--options-and-shared-defaults.md) — 4 KiB
+- [Register multiple hotkeys](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--register-multiple-hotkeys.md) — 4 KiB
+- [Enable and disable hotkeys](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--enable-and-disable-hotkeys.md) — 3 KiB
 - [Hotkey targets](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--hotkey-targets.md) — 3 KiB
+- [Platform-specific hotkeys and alternates](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--platform-specific-hotkeys-and-alternates.md) — 5 KiB
 - [Handle duplicate hotkeys](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--handle-duplicate-hotkeys.md) — 2 KiB
-- [Describe hotkeys with `meta`](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--describe-hotkeys-with-meta.md) — 1 KiB
+- [Attach custom metadata with `meta`](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c--attach-custom-metadata-with-meta.md) — 3 KiB
 
 <!-- Original source anchors retained for inbound links. -->
 <a id="chords-and-sequences"></a>
 <a id="register-a-hotkey"></a>
 <a id="optional-hotkeys"></a>
 <a id="write-a-chord-as-a-string-or-an-object"></a>
-<a id="hotkey-options"></a>
-<a id="chord-and-sequence-options"></a>
+<a id="options-and-shared-defaults"></a>
+<a id="set-shared-defaults-with-hotkeysprovider"></a>
 <a id="register-multiple-hotkeys"></a>
-<a id="share-options"></a>
-<a id="build-the-list-from-data"></a>
+<a id="share-options-across-the-list"></a>
+<a id="build-the-list-from-dynamic-data"></a>
+<a id="strict-typing-and-reusable-definitions-with-definehotkey"></a>
 <a id="enable-and-disable-hotkeys"></a>
+<a id="blocking-browser-defaults-while-disabled"></a>
 <a id="hotkey-targets"></a>
-<a id="a-target-is-not-a-scope"></a>
+<a id="component-template-refs"></a>
+<a id="target-vs-scope"></a>
+<a id="platform-specific-hotkeys-and-alternates"></a>
+<a id="give-each-platform-its-own-hotkey"></a>
+<a id="add-more-hotkeys-for-one-action"></a>
+<a id="define-a-hotkey-once-with-hotkey"></a>
 <a id="handle-duplicate-hotkeys"></a>
-<a id="describe-hotkeys-with-meta"></a>
+<a id="attach-custom-metadata-with-meta"></a>
+<a id="extending-meta-with-custom-properties"></a>

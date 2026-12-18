@@ -1,15 +1,15 @@
 ---
 name: tanstack-solid-hotkeys
-description: "Use when adding or fixing keyboard shortcuts in a SolidJS app with @tanstack/solid-hotkeys: createHotkey and createHotkeys, accessor options and signal targets, HotkeysProvider defaults and dialog scopes, app hotkey primitives, recorders, held-key and hint primitives, or replacing onMount keydown listeners."
+description: "For Solid features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes, including command palettes, shortcut hints on buttons, dialog controls, held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup."
 license: "MIT"
 metadata:
   internal: true
   tanstack-framework: "solid"
   tanstack-library: "@tanstack/solid-hotkeys"
-  tanstack-library-version: "0.15.0"
+  tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/solid-hotkeys"
-  tanstack-package-version: "0.28.5"
-  tanstack-purpose: "Solid bindings for TanStack Hotkeys: primitives, accessors, providers, and the Solid-specific reactivity mistakes to avoid."
+  tanstack-package-version: "1.0.1"
+  tanstack-purpose: "Solid bindings for TanStack Hotkeys: primitives, accessors, providers, and Solid-specific reactivity pitfalls to avoid."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "solid-hotkeys"
   tanstack-sources: "[\"src/createHotkey.ts\",\"src/createHotkeys.ts\",\"src/HotkeysProvider.tsx\",\"src/appHotkeys.ts\",\"TanStack/hotkeys:docs/framework/solid/quick-start.md\",\"TanStack/hotkeys:docs/framework/solid/guides/hotkeys-provider-and-scopes.md\"]"
@@ -18,72 +18,90 @@ metadata:
 
 # TanStack Hotkeys in Solid
 
-Before starting, load the `@tanstack/hotkeys#hotkeys-core` skill (`npx @tanstack/intent@latest load @tanstack/hotkeys#hotkeys-core`).
+Use TanStack Solid Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
 
-This adapter needs Solid 2 (`solid-js` 2 with `@solidjs/web`), so write Solid 2 code: two-function `createEffect`, `onSettled` instead of `onMount`, `<Context value>`, and lowercase attributes such as `tabindex`. Solid 1 apps use `@tanstack/solid-hotkeys@0.25`, the last release for Solid 1.
+## API discovery
+
+Find the public export in `node_modules/@tanstack/solid-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `createHotkey.d.ts`.
+
+No provider is required for basic registration. Returned state (including recorder fields) is reactive accessors.
+
+- **Registration:** `createHotkey`, `createHotkeys` (accept accessors for changing hotkeys, definitions, and options), `defineHotkey` (type-checks standalone items for `createHotkeys`).
+- **Providers & context:** `<HotkeysProvider>` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys`, `hotkeyHintMode`, `appHotkeys`), `useHotkeysContext`, `useDefaultHotkeysOptions`.
+- **Labels:** `createFormatForDisplay`, `createFormatForAria`.
+- **App catalog & recording:** `useAppHotkeys`, `createAppHotkeyList`, `useCustomHotkeys`, `createHotkeyRecorder`.
+- **Live inspection & key state:** `createHotkeyRegistrations`, `createHotkeyScopesState`, `createHotkeyHint`, `createHotkeyHints` (every hint showing now, for a list of next keys), `createKeyHold`, `createKeyLockState` (use for Caps/Num/Scroll Lock instead of `createKeyHold`), `createHeldKeys`, `createHeldKeyCodes`.
+- **App-wide preferences:** `createHotkeyHintMode` (`'off'`, `'matching'`, `'active'`, or `'all'`) and `createSuspendCharacterKeys`. Each returns `[accessor, setValue]`.
+
+Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
+
+## Register and Display keyboard shortcuts
+
+This adapter targets Solid 2 (`solid-js` 2 with `@solidjs/web`): use two-function `createEffect`, `onSettled` instead of `onMount`, `<Context value>`, and lowercase HTML attributes such as `tabindex`. Solid 1 apps use `@tanstack/solid-hotkeys@0.25`.
+
+Call the primitives in the component that owns the action.
+
+- String `createHotkey('Mod+S', save)`
+- Raw object (`RawHotkeyChord`) `createHotkey({ key: 'S', mod: true }, save)`
+- Platform override `createHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`
+- One action, two keys `createHotkey({ default: 'Space', alternates: ['K'] }, togglePlay)`
+- Multiple actions `createHotkeys(definitions, commonOptions)`
+
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```tsx
-import { createHotkey } from '@tanstack/solid-hotkeys'
-import { createSignal } from 'solid-js'
+import {
+  createFormatForAria,
+  createFormatForDisplay,
+  createHotkey,
+  type HotkeyChord,
+} from '@tanstack/solid-hotkeys'
 
-export function Editor() {
-  const [isDirty, setIsDirty] = createSignal(false)
-  const [panel, setPanel] = createSignal<HTMLDivElement | null>(null)
+const binding: HotkeyChord = 'Mod+S'
 
-  createHotkey(
-    'Mod+S',
-    () => save(),
-    () => ({ enabled: isDirty() }),
+export function SaveButton(props: { save: () => void }) {
+  const formatForDisplay = createFormatForDisplay()
+  const formatForAria = createFormatForAria()
+  createHotkey(binding, () => props.save())
+
+  return (
+    <button
+      type="button"
+      onClick={() => props.save()}
+      aria-keyshortcuts={formatForAria(binding)}
+    >
+      Save <kbd>{formatForDisplay(binding)}</kbd>
+    </button>
   )
-  createHotkey(
-    'Escape',
-    () => closePanel(),
-    () => ({ target: panel() }),
-  )
-
-  return <div ref={setPanel} tabindex={0} onInput={() => setIsDirty(true)} />
 }
 ```
 
-## API
+For separate keycaps, render each part of `formatForDisplay(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
 
-| API                                          | What it's for                                                                                                                                                                                                                                                                                                                                                                                        |
-| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `createHotkey(hotkey, callback, options?)`   | Register one chord, sequence, or app hotkey for the owning component's lifetime; the hotkey and options can be accessors.                                                                                                                                                                                                                                                                            |
-| `createHotkeys(definitions, commonOptions?)` | Register several hotkeys, or an accessor of a list built from data, in one call.                                                                                                                                                                                                                                                                                                                     |
-| `<HotkeysProvider>`                          | Set default options, a scope (`exclusive` for dialogs), `enabled`, `suspendCharacterKeys` (set from a user setting that turns off single-key shortcuts; it applies app-wide while the provider is mounted), and app hotkeys for the components inside it.                                                                                                                                            |
-| `useHotkeysContext()`                        | Read the nearest provider's merged defaults and enabled state, or `null` outside a provider.                                                                                                                                                                                                                                                                                                         |
-| `useDefaultHotkeysOptions()`                 | Read the default options merged from every provider above.                                                                                                                                                                                                                                                                                                                                           |
-| `createFormatForDisplay()`                   | Get the function that formats a hotkey as a label, with the provider's `platform` and the user's keyboard layout filled in. Only Chromium browsers report a layout, so physical keys keep their US labels in Firefox and Safari. Use it for every label in a component: `const formatForDisplay = createFormatForDisplay()` in the component, then `formatForDisplay(hotkey)`.                       |
-| `createFormatForAria()`                      | Get the function that formats a hotkey for `aria-keyshortcuts`, with the provider's `platform` and the user's keyboard layout filled in. Returns `undefined` for a multi-step sequence, no hotkey, or a hotkey that can't fire right now, such as a disabled or suspended one, so the attribute is omitted. Set `aria-keyshortcuts` on every control that has a shortcut, next to the visible label. |
-| `useAppHotkeys()`                            | Get an accessor of the declared app hotkeys with the user's custom hotkeys applied.                                                                                                                                                                                                                                                                                                                  |
-| `createAppHotkeyList()`                      | Get an accessor listing every app hotkey with its status, for a cheat sheet or settings screen.                                                                                                                                                                                                                                                                                                      |
-| `useCustomHotkeys()`                         | Read, change, and reset the user's custom hotkeys, and check a new one for conflicts.                                                                                                                                                                                                                                                                                                                |
-| `createHotkeyRecorder(options)`              | Record a chord or sequence the user presses; its state fields are accessors.                                                                                                                                                                                                                                                                                                                         |
-| `createHotkeyRegistrations()`                | Get an accessor listing every registered hotkey with its options, `meta`, and `status` (whether it's enabled and in an active scope).                                                                                                                                                                                                                                                                |
-| `createHotkeyScopesState()`                  | Get an accessor of the active scopes and the exclusive scope that owns the keyboard.                                                                                                                                                                                                                                                                                                                 |
-| `createHotkeyHint(hotkey, options?)`         | Get an accessor of whether held modifiers should reveal a shortcut's hint. False unless a registration of the hotkey can fire: enabled, in an active scope, and with focus inside its element target.                                                                                                                                                                                                |
-| `createKeyHold(key)`                         | Get an accessor of whether one key is held. Letters match in any case; other names, such as `Shift`, are case-sensitive.                                                                                                                                                                                                                                                                             |
-| `createKeyLockState(key)`                    | Get an accessor of whether `'CapsLock'`, `'NumLock'`, or `'ScrollLock'` is on: `true`, `false`, or `null` until a key press, click, or mouse move reports it. Resets to `null` when the window loses focus. Num Lock and Scroll Lock are always `null` on macOS and iOS. Use it for lock state, not `createKeyHold`, which is true only while the key is down.                                       |
-| `createHeldKeys()`                           | Get an accessor of every key that's held right now.                                                                                                                                                                                                                                                                                                                                                  |
-| `createHeldKeyCodes()`                       | Get an accessor mapping each held key to its physical `event.code`.                                                                                                                                                                                                                                                                                                                                  |
+## Keep defaults unless the shortcut needs an override
 
-The package also re-exports `@tanstack/hotkeys`, such as `matchesKeyboardEvent` and `defineAppHotkeys`. Its plain `formatForDisplay` export is deprecated: use `createFormatForDisplay()` in components. Outside a component, call the plain function and pass `platform`. The plain `formatForAria` export is deprecated the same way, in favor of `createFormatForAria()`.
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field.
 
-The state these return is accessors, including the recorder's fields. No provider is required.
+```ts no-check
+createHotkey('Mod+K', openCommands)
+createHotkey('Mod+Z', undo, { ignoreInputs: true })
+createHotkey('Enter', send, () => ({ target: messageRef() }))
+```
 
-## Pitfalls
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
 
-- **Pass options as an accessor.** `{ enabled: isDirty() }` is read once, during setup, so the hotkey never follows the signal. Use `() => ({ enabled: isDirty() })`. The hotkey and `createHotkeys`' definitions also accept accessors.
-- **Keep element targets in a signal.** A `let el` variable is still `undefined` when the options are read, and nothing tracks it, so the hotkey waits and never registers. Use `ref={setEl}` and `() => ({ target: el() })`; a `null` or `undefined` target waits for the element.
-- **Give removable elements their own component.** For an element inside `<Show>` or `<For>`, call `createHotkey` with a signal `target` in a component that renders the element, so the hotkey unregisters when Solid removes the component. Don't call `createHotkey` in a `ref` callback: Solid 2 runs it outside the component's owner, and it throws.
-- **The callback isn't tracked.** Read props inside it, as `() => props.onClose()`, rather than passing `props.onClose` itself.
-- **Register a dialog's hotkeys in a child of its provider.** A primitive uses the nearest `HotkeysProvider` above its component, so a dialog that renders `<HotkeysProvider scope={...} exclusive>` and creates `Escape` itself puts it in the suspended outer scope. Give each open dialog its own scope name, such as `` `dialog-${createUniqueId()}` ``.
-- **Call the primitives directly.** A `createShortcut(keys: string)` wrapper has to cast strings to hotkeys, which turns off type checking and drops sequences, accessor options, and app hotkeys.
-- **Server-rendered labels need the user's platform.** The server can't see the user's OS, so without a platform it renders Linux labels, and Solid keeps them after hydration for Mac and Windows users. Set the provider's `defaultOptions.platform` to `detectPlatform(userAgent)` from the request's `User-Agent` header. `createFormatForDisplay()` reads it.
+## Reactive options, element targets and providers
 
-When declaring app hotkeys, building a cheat sheet, or letting users rebind shortcuts, load `@tanstack/hotkeys#app-hotkeys` and read [app hotkeys in Solid](./references/app-hotkeys.md).
+- **Pass reactive options as an accessor.** `{ enabled: isDirty() }` is read once during setup and never tracks signal changes. Pass `() => ({ enabled: isDirty() })`. Hotkeys and `createHotkeys` definitions also accept accessors.
+- **Keep element targets in a signal.** A plain `let el` variable is `undefined` during setup and never tracked, so the hotkey waits and never registers. Use `const [el, setEl] = createSignal<HTMLElement | null>(null)` with `ref={setEl}` and `() => ({ target: el() })`.
+- **Give removable elements their own component.** For an element inside `<Show>` or `<For>`, call `createHotkey` inside a component that renders that element so cleanup runs on removal. Do not call `createHotkey` inside a `ref` callback (Solid 2 runs it outside the component owner and throws).
+- **Read props inside the callback.** Callbacks are not tracked; write `() => props.onClose()` rather than passing `props.onClose` directly.
+- **Register dialog hotkeys in a child of `<HotkeysProvider>`.** Primitives read the nearest provider above their component, so a dialog rendering `<HotkeysProvider scope={...} exclusive>` must register `Escape` in a child component and give each dialog a unique scope such as `` `dialog-${createUniqueId()}` ``.
+- **Wrap external `createHotkeys` items in `defineHotkey`.** `createHotkeys` checks inline definitions; wrap external items in `defineHotkey({ hotkey, callback, options })` so callback context and options stay type-checked.
+- **UI libraries that call `preventDefault()`.** If using Ark UI, set `<HotkeysProvider defaultOptions={{ hotkey: { ignoreDefaultPrevented: true } }}>`. (Kobalte and Corvu handle `Escape` via automatic overlay detection.)
+- **Tests and SSR platform.** Set `<HotkeysProvider defaultOptions={{ platform: 'mac' }}>` in tests (or `detectPlatform(userAgent)` in SSR layouts, since Solid keeps server-rendered labels after hydration).
 
-## API discovery and docs
+## App hotkeys and devtools
 
-Signatures: `node_modules/@tanstack/solid-hotkeys/dist/*.d.ts`. Guides: `https://tanstack.com/hotkeys/latest/docs/framework/solid/guides/<page>.md`, such as `hotkeys`, `hotkeys-provider-and-scopes`, or `app-hotkeys`. Devtools: `hotkeysDevtoolsPlugin()` from `@tanstack/solid-hotkeys-devtools` in `@tanstack/solid-devtools`.
+- App hotkeys, cheat sheets, command palettes, and user rebinding in Solid -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Solid](./references/app-hotkeys.md).
+- Devtools -> `hotkeysDevtoolsPlugin()` from `@tanstack/solid-hotkeys-devtools` in `@tanstack/solid-devtools`.

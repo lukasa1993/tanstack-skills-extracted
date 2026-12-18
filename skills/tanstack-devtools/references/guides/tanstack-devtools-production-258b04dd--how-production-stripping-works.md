@@ -1,6 +1,6 @@
 # Devtools Production — How Production Stripping Works
 
-[Guide and prerequisites](./tanstack-devtools-production-258b04dd.md) · Published skill · `@tanstack/devtools@0.17.0`.
+[Guide and prerequisites](./tanstack-devtools-production-258b04dd.md) · Published skill · `@tanstack/devtools@0.17.2`.
 
 ## How Production Stripping Works
 
@@ -34,13 +34,7 @@ function App() {
   return (
     <>
       <YourApp />
-      <TanStackDevtools
-        plugins={
-          [
-            /* ... */
-          ]
-        }
-      />
+      <TanStackDevtools plugins={[/* ... */]} />
     </>
   )
 }

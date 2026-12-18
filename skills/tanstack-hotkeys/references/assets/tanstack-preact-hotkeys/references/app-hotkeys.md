@@ -1,6 +1,6 @@
 # App hotkeys in Preact
 
-The `@tanstack/hotkeys#app-hotkeys` skill owns the rules. This is the Preact wiring.
+For conflict and persistence rules see `@tanstack/hotkeys#app-hotkeys`.
 
 ```ts
 // app-hotkeys.ts
@@ -72,7 +72,7 @@ export function ShortcutRow({ id }: { id: AppHotkeyId }) {
   return (
     <div>
       {appHotkey.meta?.name}:{' '}
-      {appHotkey.hotkey ? formatForDisplay(appHotkey.hotkey) : 'Unassigned'}
+      {(appHotkey.hotkey && formatForDisplay(appHotkey.hotkey)) || 'Unassigned'}
       <button onClick={recorder.startRecording}>Change</button>
       <button onClick={() => resetCustomHotkey(id)}>Reset</button>
     </div>

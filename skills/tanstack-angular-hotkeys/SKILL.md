@@ -1,15 +1,15 @@
 ---
 name: tanstack-angular-hotkeys
-description: "Use when adding or fixing keyboard shortcuts in an Angular app with @tanstack/angular-hotkeys: injectHotkey and injectHotkeys in an injection context, signal-driven options, viewChild targets, provideHotkeys defaults and component scopes, app hotkey injectors, recorders, held-key and hint injectors, or replacing @HostListener keydown handlers."
+description: "For Angular features that respond to key presses or show keyboard shortcuts in the UI or ARIA attributes, including command palettes, shortcut hints on buttons, dialog controls, held keys, and rebinding. Use this skill when considering adding event listeners for keydown or keyup."
 license: "MIT"
 metadata:
   internal: true
   tanstack-framework: "angular"
   tanstack-library: "@tanstack/angular-hotkeys"
-  tanstack-library-version: "0.15.0"
+  tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/angular-hotkeys"
-  tanstack-package-version: "0.27.5"
-  tanstack-purpose: "Angular bindings for TanStack Hotkeys: inject functions, signal-driven options, provideHotkeys scopes, and the Angular-specific mistakes to avoid."
+  tanstack-package-version: "1.0.1"
+  tanstack-purpose: "Angular bindings for TanStack Hotkeys: inject functions, signal-driven options, provideHotkeys scopes, and Angular-specific pitfalls to avoid."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "angular-hotkeys"
   tanstack-sources: "[\"src/injectHotkey.ts\",\"src/injectHotkeys.ts\",\"src/hotkeys-provider.ts\",\"src/injectAppHotkeys.ts\",\"src/injectHotkeyRecorder.ts\",\"TanStack/hotkeys:docs/framework/angular/quick-start.md\",\"TanStack/hotkeys:docs/framework/angular/guides/provide-hotkeys-and-scopes.md\"]"
@@ -18,63 +18,81 @@ metadata:
 
 # TanStack Hotkeys in Angular
 
-Before starting, load the `@tanstack/hotkeys#hotkeys-core` skill (`npx @tanstack/intent@latest load @tanstack/hotkeys#hotkeys-core`).
+Use TanStack Angular Hotkeys for keyboard shortcuts and keydown or keyup handlers. If users can rebind shortcuts, read the active binding from the app catalog for both registration and labels.
+
+## API discovery
+
+Find the public export in `node_modules/@tanstack/angular-hotkeys/dist/index.d.ts`. Read the declaration with its JSDoc. For registration see `injectHotkey.d.ts`.
+
+No provider is required for basic registration. State injectors return Angular signals.
+
+- **Registration:** `injectHotkey`, `injectHotkeys` (accept functions that read signals), `defineHotkey` (type-checks standalone items for `injectHotkeys`).
+- **Providers & context:** `provideHotkeys(options)` (`defaultOptions`, `scope`, `exclusive`, `enabled`, `suspendCharacterKeys` and `hotkeyHintMode` on app-level provider, `appHotkeys`), `injectHotkeysContext`, `injectDefaultHotkeysOptions`.
+- **Labels:** `injectFormatForDisplay`, `injectFormatForAria`.
+- **App catalog & recording:** `injectAppHotkeys`, `injectAppHotkeyList`, `injectCustomHotkeys`, `injectHotkeyRecorder`.
+- **Live inspection & key state:** `injectHotkeyRegistrations`, `injectHotkeyScopesState`, `injectHotkeyHint`, `injectHotkeyHints` (every hint showing now, for a list of next keys), `injectKeyHold`, `injectKeyLockState` (use for Caps/Num/Scroll Lock instead of `injectKeyHold`), `injectHeldKeys`, `injectHeldKeyCodes`.
+- **App-wide preferences:** `injectHotkeyHintMode` (`'off'`, `'matching'`, `'active'`, or `'all'`) and `injectSuspendCharacterKeys`. Each returns a writable signal.
+
+Follow `HotkeyOptions` to `@tanstack/hotkeys/dist/hotkey-manager.d.ts` for `ignoreInputs`. With pnpm, resolve core from the adapter. For binding and focus rules load `@tanstack/hotkeys#hotkeys-core`.
+
+## Register and Display keyboard shortcuts
+
+Register in the constructor and inject the formatters in field initializers.
+
+- String `injectHotkey('Mod+S', save)`
+- Raw object (`RawHotkeyChord`) `injectHotkey({ key: 'S', mod: true }, save)`
+- Platform override `injectHotkey({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, redo)`
+- One action, two keys `injectHotkey({ default: 'Space', alternates: ['K'] }, togglePlay)`
+- Multiple actions `injectHotkeys(definitions, commonOptions)`
+
+Reuse the registered binding for the visible label and, when appropriate, `aria-keyshortcuts`.
 
 ```ts
-import { Component, ElementRef, signal, viewChild } from '@angular/core'
-import { injectHotkey } from '@tanstack/angular-hotkeys'
+import { Component, output } from '@angular/core'
+import {
+  injectFormatForAria,
+  injectFormatForDisplay,
+  injectHotkey,
+  type HotkeyChord,
+} from '@tanstack/angular-hotkeys'
 
 @Component({
-  selector: 'app-panel',
-  template: `<div #panel tabindex="0" (input)="isDirty.set(true)">Panel</div>`,
+  selector: 'app-save-button',
+  template: `<button
+    type="button"
+    (click)="save.emit()"
+    [attr.aria-keyshortcuts]="formatForAria(binding)"
+  >
+    Save <kbd>{{ formatForDisplay(binding) }}</kbd>
+  </button>`,
 })
-export class PanelComponent {
-  readonly isDirty = signal(false)
-  private readonly panel = viewChild<ElementRef<HTMLDivElement>>('panel')
+export class SaveButton {
+  readonly save = output<void>()
+  readonly binding: HotkeyChord = 'Mod+S'
+  readonly formatForDisplay = injectFormatForDisplay()
+  readonly formatForAria = injectFormatForAria()
 
   constructor() {
-    injectHotkey(
-      'Mod+S',
-      () => this.save(),
-      () => ({ enabled: this.isDirty() }),
-    )
-    // A viewChild signal target registers once the element renders.
-    injectHotkey('Escape', () => this.close(), { target: this.panel })
+    injectHotkey(this.binding, () => this.save.emit())
   }
-
-  save() {}
-  close() {}
 }
 ```
 
-## API
+For separate keycaps, render each part of `formatForDisplay(binding, { parts: true })` in a `<kbd>`. Include `layoutMap` for physical keys if supplied.
 
-| API                                          | What it's for                                                                                                                                                                                                                                                                                                                                                                                        |
-| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `injectHotkey(hotkey, callback, options?)`   | Register one chord, sequence, or app hotkey for the component's or service's lifetime; options can be a function that reads signals.                                                                                                                                                                                                                                                                 |
-| `injectHotkeys(definitions, commonOptions?)` | Register several hotkeys, or a function returning a list built from data, in one call.                                                                                                                                                                                                                                                                                                               |
-| `provideHotkeys(options)`                    | Set default options, a scope (`exclusive` for dialogs), `enabled`, `suspendCharacterKeys` (set from a user setting that turns off single-key shortcuts; it applies app-wide once the provider is created, so set it on the application's `provideHotkeys`), and app hotkeys in the app config or a component's `providers`.                                                                          |
-| `injectHotkeysContext()`                     | Read the nearest provided defaults and enabled state. Activates that provider's scope.                                                                                                                                                                                                                                                                                                               |
-| `injectDefaultHotkeysOptions()`              | Read the default options merged from every provider above.                                                                                                                                                                                                                                                                                                                                           |
-| `injectFormatForDisplay()`                   | Get the function that formats a hotkey as a label, with the provider's `platform` and the user's keyboard layout filled in. Only Chromium browsers report a layout, so physical keys keep their US labels in Firefox and Safari. Use it for every label in a component: `readonly formatForDisplay = injectFormatForDisplay()` as a field, then `formatForDisplay(hotkey)` in the template.          |
-| `injectFormatForAria()`                      | Get the function that formats a hotkey for `aria-keyshortcuts`, with the provider's `platform` and the user's keyboard layout filled in. Returns `undefined` for a multi-step sequence, no hotkey, or a hotkey that can't fire right now, such as a disabled or suspended one, so the attribute is omitted. Set `aria-keyshortcuts` on every control that has a shortcut, next to the visible label. |
-| `injectAppHotkeys()`                         | Get a signal of the declared app hotkeys with the user's custom hotkeys applied.                                                                                                                                                                                                                                                                                                                     |
-| `injectAppHotkeyList()`                      | Get a signal listing every app hotkey with its status, for a cheat sheet or settings screen.                                                                                                                                                                                                                                                                                                         |
-| `injectCustomHotkeys()`                      | Read, change, and reset the user's custom hotkeys, and check a new one for conflicts.                                                                                                                                                                                                                                                                                                                |
-| `injectHotkeyRecorder(options)`              | Record a chord or sequence the user presses, for a settings screen.                                                                                                                                                                                                                                                                                                                                  |
-| `injectHotkeyRegistrations()`                | Get a signal listing every registered hotkey with its options, `meta`, and `status` (whether it's enabled and in an active scope).                                                                                                                                                                                                                                                                   |
-| `injectHotkeyScopesState()`                  | Get a signal of the active scopes and the exclusive scope that owns the keyboard.                                                                                                                                                                                                                                                                                                                    |
-| `injectHotkeyHint(hotkey, options?)`         | Get a signal of whether held modifiers should reveal a shortcut's hint. False unless a registration of the hotkey can fire: enabled, in an active scope, and with focus inside its element target.                                                                                                                                                                                                   |
-| `injectKeyHold(key)`                         | Get a signal of whether one key is held. Letters match in any case; other names, such as `Shift`, are case-sensitive.                                                                                                                                                                                                                                                                                |
-| `injectKeyLockState(key)`                    | Get a signal of whether `'CapsLock'`, `'NumLock'`, or `'ScrollLock'` is on: `true`, `false`, or `null` until a key press, click, or mouse move reports it. Resets to `null` when the window loses focus. Num Lock and Scroll Lock are always `null` on macOS and iOS. Use it for lock state, not `injectKeyHold`, which is true only while the key is down.                                          |
-| `injectHeldKeys()`                           | Get a signal of every key that's held right now.                                                                                                                                                                                                                                                                                                                                                     |
-| `injectHeldKeyCodes()`                       | Get a signal mapping each held key to its physical `event.code`.                                                                                                                                                                                                                                                                                                                                     |
+## Keep defaults unless the shortcut needs an override
 
-The package also re-exports `@tanstack/hotkeys`, such as `matchesKeyboardEvent` and `defineAppHotkeys`. Its plain `formatForDisplay` export is deprecated: use `injectFormatForDisplay()` in an injection context. Outside an injection context, call the plain function and pass `platform`. The plain `formatForAria` export is deprecated the same way, in favor of `injectFormatForAria()`.
+`Mod+K` works while typing. Keep native text undo and target Enter to the message field.
 
-No provider is required. Call the inject functions in a constructor or field initializer.
+```ts no-check
+injectHotkey('Mod+K', openCommands)
+injectHotkey('Mod+Z', undo, { ignoreInputs: true })
+injectHotkey('Enter', send, { target: this.messageRef })
+```
 
-## A dialog that owns the keyboard
+For focus rules and overrides, read `references/inputs-and-browser-defaults.md` in `@tanstack/hotkeys#hotkeys-core`.
+
+## Dialog scopes in Angular
 
 ```ts
 import { Component, InjectionToken, inject, output } from '@angular/core'
@@ -100,22 +118,21 @@ export class DialogComponent {
 }
 ```
 
-A component's `providers` apply to the component itself, so it can register its own scoped hotkeys. A fixed `scope: 'dialog'` would give every open dialog the same scope; the per-instance token gives each its own.
+Component `providers` apply to the component itself. Use a per-instance `InjectionToken` so stacked dialog instances get distinct exclusive scopes.
 
-## Pitfalls
+## Injection contexts, signals and providers
 
-- **Pass options as a function.** `{ enabled: this.isDirty() }` is read once, in the constructor. Use `() => ({ ... })`.
-- **Pass the `viewChild` signal as `target`, not its value.** `{ target: this.panel() }` reads the signal once in the constructor, where it is `undefined`, so the hotkey waits and never registers. `{ target: this.panel }` waits for the element and follows it. Reading the value inside an options function, such as `() => ({ target: this.panel()?.nativeElement })`, also works.
-- **An exclusive provider with no hotkeys or labels never activates.** Angular creates providers lazily, when something under them injects a hotkey or `injectFormatForDisplay()`. With neither, call `injectHotkeysContext()` in the component's constructor to activate the scope.
-- **Put scoped providers in a component's `providers`, not `Route.providers`.** The router keeps a route's injector after navigation, so its scope stays active on the next page, and an exclusive one suspends every other hotkey. Provide the scope on the page component. On Angular 22.2 or later, `withAutoCleanupInjectors()` in `provideRouter` also works, as long as the route reuse strategy's `shouldDestroyInjector` returns `true` (the default strategy does) and it reports stored pages through `retrieveStoredRouteHandles()`. A stored page keeps its injector and its scope, so disable that scope with `enabled` on the outlet's `(detach)` and restore it on `(attach)`.
-- **Replace `@HostListener('document:keydown')` and `(keydown.control.s)` bindings with `injectHotkey`.**
-- **Hotkeys in a service outside any component can't update a view through plain fields.** Callbacks registered in a component or directive mark that component for check, so field changes render in OnPush and zoneless apps. A root or route-level service has no component to mark; store the state its hotkeys change in signals.
-- **Register runtime lists in the constructor.** `injectHotkey` throws outside an injection context, such as in `ngOnInit`. For hotkeys from data, use `injectHotkeys(() => this.items().map(...))`.
-- **Call the inject functions directly.** A shortcut service or `injectShortcut(keys: string)` wrapper has to cast strings to hotkeys, which turns off type checking and drops sequences, signal options, and app hotkeys.
-- **Server-rendered labels need the user's platform.** The server can't see the user's OS, so without a platform it renders Linux labels that differ after hydration for Mac and Windows users. Pass `provideHotkeys({ defaultOptions: () => ({ platform: detectPlatform(inject(REQUEST)?.headers.get('user-agent')) }) })`. `injectFormatForDisplay()` reads it.
+- **Pass reactive options as a function.** `{ enabled: this.isDirty() }` reads once in the constructor and never updates. Use `() => ({ enabled: this.isDirty() })`.
+- **Pass the `viewChild` signal as `target`, not its value.** `{ target: this.panel() }` evaluates to `undefined` in the constructor so the hotkey waits forever. Pass `{ target: this.panel }` or `() => ({ target: this.panel()?.nativeElement })`.
+- **Call `inject*` inside an injection context.** `injectHotkey` throws in `ngOnInit` or event handlers. For runtime lists from signals, call `injectHotkeys(() => this.items().map(...))` in the constructor.
+- **Wrap external `injectHotkeys` items in `defineHotkey`.** `injectHotkeys` checks inline definitions; wrap external items in `defineHotkey({ hotkey, callback, options })` so callback context and options stay type-checked.
+- **Lazy component providers need an injection to activate.** Angular creates providers lazily; an exclusive `provideHotkeys` on a component that calls neither `injectHotkey` nor `injectFormatForDisplay()` never activates unless the constructor calls `injectHotkeysContext()`.
+- **Put scoped `provideHotkeys` in component `providers`, not `Route.providers`.** By default the router keeps route environment injectors after navigation, leaving the scope active on later pages. (On Angular 22.2+, `withAutoCleanupInjectors()` destroys injectors when `shouldDestroyInjector` returns `true`, though stored routes still need `enabled` toggled on `(detach)`/`(attach)`.)
+- **Use signals in root/route services.** Callbacks registered in a component mark that component for check (supporting OnPush and zoneless), while root or route services have no component to mark; mutate signals there instead of plain fields.
+- **UI libraries that call `preventDefault()`.** With Angular Material, Angular CDK, `spartan/ui`, or `ng-zorro-antd`, set `provideHotkeys({ defaultOptions: { hotkey: { ignoreDefaultPrevented: true } } })`.
+- **Tests and SSR platform.** Provide `platform: 'mac'` in test defaults, or `provideHotkeys({ defaultOptions: () => ({ platform: detectPlatform(inject(REQUEST)?.headers.get('user-agent')) }) })` for SSR.
 
-When declaring app hotkeys, building a cheat sheet, or letting users rebind shortcuts, load `@tanstack/hotkeys#app-hotkeys` and read [app hotkeys in Angular](./references/app-hotkeys.md).
+## App hotkeys and devtools
 
-## API discovery and docs
-
-Signatures: `node_modules/@tanstack/angular-hotkeys/dist/*.d.ts`. Guides: `https://tanstack.com/hotkeys/latest/docs/framework/angular/guides/<page>.md`, such as `hotkeys`, `provide-hotkeys-and-scopes`, or `app-hotkeys`. Devtools (Angular 21+): `hotkeysDevtoolsPlugin()` from `@tanstack/angular-hotkeys-devtools` with `provideTanStackDevtools`.
+- App hotkeys, cheat sheets, command palettes, and user rebinding in Angular -> load `@tanstack/hotkeys#app-hotkeys` and read [App hotkeys in Angular](./references/app-hotkeys.md).
+- Devtools (Angular 21+) -> `hotkeysDevtoolsPlugin()` from `@tanstack/angular-hotkeys-devtools` with `provideTanStackDevtools`.

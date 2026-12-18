@@ -1,6 +1,6 @@
 # Middleware — Hooks Reference
 
-[Guide and prerequisites](./tanstack-ai-core-middleware-b87affa9.md) · Published skill · `@tanstack/ai@1.11.0`.
+[Guide and prerequisites](./tanstack-ai-core-middleware-b87affa9.md) · Published skill · `@tanstack/ai@1.15.0`.
 
 ## Hooks Reference
 
@@ -8,21 +8,22 @@ Every hook receives a `ChatMiddlewareContext` as its first argument, which provi
 `requestId`, `streamId`, `phase`, `iteration`, `chunkIndex`, `callMetadata`, `model`, `provider`,
 `signal`, `abort()`, `defer()`, and more. `parentRunId` names the run this one continues. `subagentRunId` is set only inside a subagent and names its card.
 
-| Hook                       | When                                                                                                     | Second Argument                                     |
-| -------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `onConfig`                 | Once at startup (`init`) + once per iteration (`beforeModel`) + once at a separate-finalization boundary | `ChatMiddlewareConfig` (return partial to merge)    |
-| `onStructuredOutputConfig` | Once at the separate-finalization boundary                                                               | `StructuredOutputMiddlewareConfig` (return partial) |
-| `onStart`                  | Once after initial `onConfig`                                                                            | none                                                |
-| `onIteration`              | Start of each agent loop iteration                                                                       | `IterationInfo`                                     |
-| `onShouldContinue`         | Whether to start another agent-loop iteration (AND with strategy; `false` stops)                         | `AgentLoopState`                                    |
-| `onChunk`                  | Every streamed chunk                                                                                     | `StreamChunk` (return void/chunk/chunk[]/null)      |
-| `onBeforeToolCall`         | Before each tool executes                                                                                | `ToolCallHookContext` (return decision or void)     |
-| `onAfterToolCall`          | After each tool executes                                                                                 | `AfterToolCallInfo`                                 |
-| `onToolPhaseComplete`      | After all tool calls in an iteration                                                                     | `ToolPhaseCompleteInfo`                             |
-| `onUsage`                  | When `RUN_FINISHED` includes usage data                                                                  | `UsageInfo`                                         |
-| `onFinish`                 | Run completed normally                                                                                   | `FinishInfo`                                        |
-| `onAbort`                  | Run was aborted, including a consumer `break` or `return()`                                              | `AbortInfo`                                         |
-| `onError`                  | Unhandled error occurred                                                                                 | `ErrorInfo`                                         |
+| Hook                       | When                                                                                                     | Second Argument                                        |
+| -------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `onConfig`                 | Once at startup (`init`) + once per iteration (`beforeModel`) + once at a separate-finalization boundary | `ChatMiddlewareConfig` (return partial to merge)       |
+| `onStructuredOutputConfig` | Once at the separate-finalization boundary                                                               | `StructuredOutputMiddlewareConfig` (return partial)    |
+| `onStart`                  | Once after initial `onConfig`                                                                            | none                                                   |
+| `onIteration`              | Start of each agent loop iteration                                                                       | `IterationInfo`                                        |
+| `onShouldContinue`         | Whether to start another agent-loop iteration (AND with strategy; `false` stops)                         | `AgentLoopState`                                       |
+| `onChunk`                  | Every streamed chunk                                                                                     | `StreamChunk` (return void/chunk/chunk[]/null)         |
+| `onBeforeToolCall`         | Before each tool executes                                                                                | `ToolCallHookContext` (return decision or void)        |
+| `onAfterToolCall`          | After each tool executes                                                                                 | `AfterToolCallInfo`                                    |
+| `onToolPhaseComplete`      | After all tool calls in an iteration                                                                     | `ToolPhaseCompleteInfo`                                |
+| `onUsage`                  | When `RUN_FINISHED` includes usage data                                                                  | `UsageInfo`                                            |
+| `onSubagentUsage`          | When a subagent that a tool call started ends. `onUsage` never gets the usage of a child                 | `SubagentUsageInfo` (`subagentRunId`, `name`, `usage`) |
+| `onFinish`                 | Run completed normally                                                                                   | `FinishInfo`                                           |
+| `onAbort`                  | Run was aborted, including a consumer `break` or `return()`                                              | `AbortInfo`                                            |
+| `onError`                  | Unhandled error occurred                                                                                 | `ErrorInfo`                                            |
 
 Terminal hooks (`onFinish`, `onAbort`, `onError`) are **mutually exclusive** -- exactly
 one fires per `chat()` invocation.

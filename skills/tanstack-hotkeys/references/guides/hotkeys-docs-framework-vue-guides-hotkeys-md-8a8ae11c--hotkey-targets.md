@@ -1,10 +1,10 @@
 # Hotkeys — Hotkey targets
 
-[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Hotkey targets
 
-A hotkey listens on `document` by default, so it works wherever focus is on the page. Set `target` to a template ref, an element, `document`, or `window` to listen somewhere else:
+Hotkeys listen on `document` by default. Pass a template ref, DOM element, component ref, `document`, or `window` as `target` to limit a shortcut to one area of the page:
 
 ```vue
 <script setup lang="ts">
@@ -13,7 +13,7 @@ import { useHotkey } from '@tanstack/vue-hotkeys'
 
 const panel = ref<HTMLDivElement | null>(null)
 
-// Fires only while the panel, or something inside it, has focus
+// Fires only while the panel or a descendant has focus
 useHotkey('Escape', () => closePanel(), { target: panel })
 </script>
 
@@ -22,9 +22,16 @@ useHotkey('Escape', () => closePanel(), { target: panel })
 </template>
 ```
 
-A target that is `null` or `undefined` waits until the element is mounted. Only an omitted `target` listens on `document`, so a wrapper that forwards an unset `target` waits too. Set `target: document` to choose the document explicitly.
+> [!NOTE]
+> An element only receives key events while it or a descendant has focus. Add `tabindex="0"` if the container is not natively focusable.
 
-A template ref on a component listens on the component's root element:
+Passing `null`, `undefined`, or an unset template ref registers nothing until an element exists. Because Vue template refs are reactive, elements mounted conditionally with `v-if` attach and detach automatically when the ref updates. Only omitting `target` (or passing `document` explicitly) listens on `document`.
+
+When focus is inside a targeted element, its hotkeys run before `document` hotkeys. With the default `stopPropagation: true`, a matching `document` hotkey for the same key will not fire. Sequences with a `target` advance only on key presses inside that element.
+
+### Component template refs
+
+A template ref on a child component listens on that component's root element (`$el`):
 
 ```vue
 <script setup lang="ts">
@@ -42,18 +49,13 @@ useHotkey('Escape', () => closePanel(), { target: card })
 </template>
 ```
 
-The hotkey reads the root element when the ref is set and doesn't follow later changes inside the component. A component whose template has more than one root node, or only text, has no root element, so its hotkey registers nothing. A root element that the component adds or replaces later, such as one behind `v-if`, isn't picked up. Put the ref on an element instead.
+The composable reads the root element when the component ref is set and does not track root elements that swap later behind an internal `v-if`. A component with multiple root nodes (a fragment) or only text has no single root element, so it registers nothing; put the ref directly on an element instead.
 
-> [!NOTE]
-> An element receives key presses only while it, or something inside it, has focus. Give it a `tabindex` if it isn't focusable already.
-
-While focus is inside the element, its hotkeys run before hotkeys on `document`. With the default `stopPropagation: true`, a `document` hotkey for the same key doesn't run at all. A sequence with a target advances only on key presses inside the target.
-
-### A target is not a scope
+### Target vs. scope
 
 Both limit when a hotkey fires, using different signals:
 
-- **`target`** filters by DOM focus, checking which element received the key event.
-- **`scope`** filters by UI state, checking which mounted [provider scopes](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md#source-hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md) are active regardless of focus.
+- **`target`** filters by DOM focus (which element received the event).
+- **`scope`** filters by UI state (which [provider scopes](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md#source-hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md) are active regardless of focus).
 
-A single hotkey can use both.
+A single hotkey can use both together.

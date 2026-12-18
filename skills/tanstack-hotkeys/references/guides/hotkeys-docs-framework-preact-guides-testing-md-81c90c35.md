@@ -2,17 +2,17 @@
 
 <a id="source-hotkeys-docs-framework-preact-guides-testing-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-preact.md) · [Source provenance](../SOURCES.md)
 
-Because TanStack Hotkeys uses page-level singletons for the [hotkey manager](./hotkeys-docs-framework-preact-guides-hotkey-manager-md-60f997b1.md#source-hotkeys-docs-framework-preact-guides-hotkey-manager-md) and held-key tracker, two practices keep component and hook tests deterministic across operating systems and test files: resetting those singletons after each test, and pinning `platform`.
+Because TanStack Hotkeys uses page-level singletons for the [hotkey manager](./hotkeys-docs-framework-preact-guides-hotkey-manager-md-60f997b1.md#source-hotkeys-docs-framework-preact-guides-hotkey-manager-md) and held-key tracker, two habits keep component and hook tests deterministic across operating systems and test files: resetting those singletons after each test, and pinning `platform`.
 
 ## Reset singletons between tests
 
-Unmounting a component cleans up its `useHotkey` registrations, but registrations added via `manager.register`, scopes from `activateScope`, and registrations left behind by failed tests stay in the singleton instances.
+Unmounting a component cleans up its `useHotkey` registrations, but imperative registrations (`manager.register`), manual scopes (`activateScope`), held-key state, and registrations left behind by failed tests remain in the singleton instances.
 
-Reset `HotkeyManager` in `afterEach` (and `KeyStateTracker` if testing held keys), and unmount rendered components with `cleanup()`:
+Reset `HotkeyManager` and `KeyStateTracker` in `afterEach`, and unmount rendered components with `cleanup()`:
 
 ```tsx
 import { afterEach, expect, it, vi } from 'vitest'
@@ -46,11 +46,11 @@ it('saves with Mod+S', () => {
 })
 ```
 
-`resetInstance()` removes all listeners and registrations so the next call creates a fresh manager.
+`resetInstance()` tears down all listeners and clears registrations so the next test starts fresh.
 
 ## Pin the platform
 
-Simulated DOMs don't always reflect the development or CI operating system. For instance, `happy-dom` on macOS detects `'windows'`, which changes what `Mod` resolves to. Pass `platform: 'mac'` (or `'windows'` or `'linux'`) on the hook, or set it once for the entire test tree through [`HotkeysProvider`](./hotkeys-docs-framework-preact-guides-hotkeys-provider-and-scopes-md-830bfdea.md#source-hotkeys-docs-framework-preact-guides-hotkeys-provider-and-scopes-md):
+Simulated DOM environments do not always match your dev machine or CI runner (for example, `happy-dom` on macOS detects `'windows'`), which changes what `Mod` resolves to. Pass `platform` on the hook or wrap your test tree in [`HotkeysProvider`](./hotkeys-docs-framework-preact-guides-hotkeys-provider-and-scopes-md-830bfdea.md#source-hotkeys-docs-framework-preact-guides-hotkeys-provider-and-scopes-md):
 
 ```tsx
 <HotkeysProvider defaultOptions={{ platform: 'mac' }}>
@@ -58,9 +58,11 @@ Simulated DOMs don't always reflect the development or CI operating system. For 
 </HotkeysProvider>
 ```
 
-## Dispatching keyboard events
+## Dispatch keyboard events
 
-- **Include `bubbles: true` and `cancelable: true`.** Listeners sit on `document` or target elements, and checking `event.defaultPrevented` requires `cancelable: true`.
+Keep five details in mind when creating synthetic `KeyboardEvent` instances:
+
+- **Set `bubbles: true` and `cancelable: true`.** Listeners attach to `document` or target elements, and asserting `event.defaultPrevented` requires `cancelable: true`.
 - **Include `code` for physical bindings.** Bindings like `[KeyS]` match `event.code`, not `event.key`:
 
 ```ts
@@ -75,13 +77,13 @@ document.dispatchEvent(event)
 expect(event.defaultPrevented).toBe(true)
 ```
 
-- **Dispatch `keydown` before `keyup`.** Hotkeys with `eventType: 'keyup'` fire only for the release of a matching press they observed.
-- **Simulate key repeat.** Pass `repeat: true` to test `requireReset: true` chords (repeats don't advance sequences). A non-repeat `keydown` counts as a fresh press even without an intervening `keyup`.
-- **Flush state updates with `act`.** When a callback sets state, wrap the dispatch in `act` from `preact/test-utils` before asserting on the DOM. `fireEvent` from `@testing-library/preact` does this automatically.
+- **Dispatch `keydown` before `keyup`.** Hotkeys with `eventType: 'keyup'` only fire on the release of a matching press they observed.
+- **Simulate key repeat.** Pass `repeat: true` to test `requireReset: true` chords (repeats never advance sequences). A non-repeat `keydown` counts as a fresh press even without an intervening `keyup`.
+- **Flush state updates with `act`.** When a callback sets state, wrap the dispatch in `act` from `@testing-library/preact` (or `preact/test-utils`) before asserting on the DOM. `fireEvent` from `@testing-library/preact` does this automatically.
 
-## Testing sequences and timeouts
+## Test sequences and timeouts
 
-Dispatch each step in order, and use fake timers to verify the sequence `timeout` (`1000` ms by default):
+Dispatch each step in order and use fake timers to test the sequence `timeout` (`1000` ms by default):
 
 ```tsx
 vi.useFakeTimers()
@@ -95,14 +97,62 @@ try {
 }
 ```
 
-## Testing element targets and inputs
+## Test hotkey hints
 
-For hotkeys scoped to an element `target`, or to verify `ignoreInputs` inside an `<input>` or `<textarea>`, focus the element first and dispatch the event directly on it with `bubbles: true`:
+[`useHotkeyHint`](./hotkeys-docs-framework-preact-guides-hotkey-hints-md-8045d200.md#source-hotkeys-docs-framework-preact-guides-hotkey-hints-md) waits 250 milliseconds before it shows a hint. Hold the modifier without pressing another key, then advance fake timers past the delay, or pass `delay: 0` to the hint. The hint mode outlives `resetInstance()`, so if a test changes it, call `setHotkeyHintMode('matching')` afterwards.
+
+## Test element targets and inputs
+
+To test element-scoped hotkeys or `ignoreInputs` inside an `<input>` or `<textarea>`, focus the element first and dispatch the event directly on it with `bubbles: true`:
 
 ```ts
-const { getByRole } = render(<Search />)
-const input = getByRole('textbox')
+const input = screen.getByRole('textbox')
 input.focus()
 input.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', bubbles: true }))
 expect(shortcutCallback).not.toHaveBeenCalled()
 ```
+
+## Test lock keys
+
+Simulated DOMs such as `happy-dom` ignore `modifierCapsLock` in `KeyboardEvent` init options, and the key state tracker only reads trusted events. To test components using [`useKeyLockState`](./hotkeys-docs-framework-preact-guides-key-lock-state-md-7b74664c.md#source-hotkeys-docs-framework-preact-guides-key-lock-state-md), define `isTrusted` and `getModifierState` on the test event before dispatching:
+
+```tsx
+import { afterEach, expect, it } from 'vitest'
+import { act, cleanup, render, screen } from '@testing-library/preact'
+import { KeyStateTracker } from '@tanstack/preact-hotkeys'
+import type { LockKey } from '@tanstack/preact-hotkeys'
+import { PasswordField } from './PasswordField'
+
+afterEach(() => {
+  cleanup()
+  KeyStateTracker.resetInstance()
+})
+
+function withLocks<TEvent extends Event>(
+  event: TEvent,
+  locks: Partial<Record<LockKey, boolean>>,
+): TEvent {
+  Object.defineProperty(event, 'isTrusted', { value: true })
+  Object.defineProperty(event, 'getModifierState', {
+    value: (key: string) => locks[key as LockKey] === true,
+  })
+  return event
+}
+
+it('warns when Caps Lock is on', () => {
+  render(<PasswordField />)
+
+  act(() => {
+    document.dispatchEvent(
+      withLocks(
+        new KeyboardEvent('keydown', { key: 'A', code: 'KeyA', bubbles: true }),
+        { CapsLock: true },
+      ),
+    )
+  })
+
+  expect(screen.getByRole('status').textContent).toBe('Caps Lock is on')
+})
+```
+
+This helper works in `happy-dom`. Real browsers and `jsdom` do not let scripts redefine `isTrusted`.

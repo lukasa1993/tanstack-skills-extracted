@@ -7,7 +7,7 @@ metadata:
   tanstack-library: "tanstack-ai"
   tanstack-library-version: "0.42.0"
   tanstack-package: "@tanstack/ai"
-  tanstack-package-version: "1.11.0"
+  tanstack-package-version: "1.15.0"
   tanstack-source-skill: "ai-core/chat-experience"
   tanstack-sources: "[\"TanStack/ai:docs/getting-started/quick-start.md\",\"TanStack/ai:docs/chat/streaming.md\",\"TanStack/ai:docs/transports/overview.md\",\"TanStack/ai:docs/transports/sse.md\",\"TanStack/ai:docs/chat/thinking-content.md\",\"TanStack/ai:docs/advanced/multimodal-content.md\",\"TanStack/ai:docs/resumable-streams/overview.md\",\"TanStack/ai:docs/persistence/client-persistence.md\"]"
   tanstack-type: "sub-skill"
@@ -140,7 +140,6 @@ export async function POST(request: Request) {
     messages,
     threadId,
     modelOptions: {
-      temperature: 0.7,
       max_tokens: 2000, // Anthropic-native key
     },
     systemPrompts: ['You are a helpful assistant.'],
@@ -878,9 +877,10 @@ import { openaiText } from '@tanstack/ai-openai'
 const messages = [{ role: 'user' as const, content: 'Hello' }]
 
 chat({
-  adapter: openaiText('gpt-6.1-sol'),
+  adapter: openaiText('gpt-6.1-terra'),
   messages,
   threadId: 'thread-1',
+  reasoning: 'off',
   modelOptions: { temperature: 0.7, max_output_tokens: 1000 },
 })
 ```

@@ -1,6 +1,6 @@
 # Collection Setup — References
 
-[Guide and prerequisites](./tanstack-db-core-collection-setup-883eba1c.md) · Published skill · `@tanstack/db@1.0.0-rc.1.6`.
+[Guide and prerequisites](./tanstack-db-core-collection-setup-883eba1c.md) · Published skill · `@tanstack/db@1.0.0-rc.1.10`.
 
 ## References
 
@@ -9,6 +9,7 @@
 - [PowerSync adapter](../assets/tanstack-db-core-collection-setup/references/powersync-adapter.md)
 - [RxDB adapter](../assets/tanstack-db-core-collection-setup/references/rxdb-adapter.md)
 - [TrailBase adapter](../assets/tanstack-db-core-collection-setup/references/trailbase-adapter.md)
+- [Supabase adapter](../assets/tanstack-db-core-collection-setup/references/supabase-adapter.md)
 - [Local adapters (local-only, localStorage)](../assets/tanstack-db-core-collection-setup/references/local-adapters.md)
 - [Schema validation patterns](../assets/tanstack-db-core-collection-setup/references/schema-patterns.md)
 

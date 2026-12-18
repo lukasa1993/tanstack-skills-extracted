@@ -1,15 +1,13 @@
 # Hotkeys Provider And Scopes — Nested scopes win
 
-[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Nested scopes win
 
-When several active scopes register the same chord, or a sequence that completes in more than one of them, only the highest-precedence scope runs:
+When two active scopes bind the same chord on the same target (or a sequence that completes in both), only the highest-precedence scope runs:
 
 1. A nested scope beats its parent scopes.
-2. Among scopes that are not nested, the most recently activated scope wins.
-
-Every matching hotkey in the winning scope runs, and hotkeys in other scopes do not.
+2. Sibling scopes resolve by activation order, so the most recently activated scope wins.
 
 ```vue
 <!-- DocumentView.vue, rendered inside <HotkeysProvider scope="document"> -->
@@ -27,8 +25,4 @@ useHotkey('Mod+S', () => saveDocument())
 </template>
 ```
 
-When the comment box unmounts, `Mod+S` saves the document again.
-
-Precedence compares hotkeys on the same [`target`](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md#source-hotkeys-docs-framework-vue-guides-hotkeys-md). A hotkey bound to an element still handles events from inside that element before document hotkeys do, as long as its scope is active.
-
-Two registrations of the same hotkey in different scopes are not a conflict, so `conflictBehavior` does not warn about them.
+When `CommentBox` unmounts, `Mod+S` immediately returns to saving the document. Because registrations in different scopes do not collide, `conflictBehavior` never warns about them. Element-targeted hotkeys still fire before `document` hotkeys when focus is inside that element, as long as their scope is active.

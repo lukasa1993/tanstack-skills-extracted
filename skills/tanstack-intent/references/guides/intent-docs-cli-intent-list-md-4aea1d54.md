@@ -2,7 +2,7 @@
 
 <a id="source-intent-docs-cli-intent-list-md"></a>
 
-Release-matched documentation · `@tanstack/intent@0.5.6`.
+Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 [Topic index](../consumer-workflow.md) · [Source provenance](../SOURCES.md)
 
@@ -31,7 +31,7 @@ Release-matched documentation · `@tanstack/intent@0.5.6`.
 ## Behavior
 
 > [!NOTE]
-> `list` is the consumer catalog for skills shipped by project and workspace dependencies. Library maintainers load Intent's packaged authoring procedures through `intent meta` or the installed maintainer block; `intent maintainer` handles setup, registration, synchronization, and checks.
+> `list` is the consumer catalog for skills shipped by project and workspace dependencies. Library maintainers load Intent's packaged authoring procedures through `intent maintainer meta` or the installed maintainer block; `intent maintainer` handles setup, registration, synchronization, and checks.
 
 ### Default list
 
@@ -167,7 +167,7 @@ JSON includes diagnostics in the object instead of printing separate warning or 
 
 - [intent install](./intent-docs-cli-intent-install-md-9e9b9fd2.md#source-intent-docs-cli-intent-install-md)
 - [intent load](./intent-docs-cli-intent-load-md-40c79fd4.md#source-intent-docs-cli-intent-load-md)
-- [intent meta](./intent-docs-cli-intent-meta-md-6ce60220.md#source-intent-docs-cli-intent-meta-md)
+- [intent maintainer meta](./intent-docs-cli-intent-meta-md-6ce60220.md#source-intent-docs-cli-intent-meta-md)
 - [intent exclude](./intent-docs-cli-intent-exclude-md-0db9f5a4.md#source-intent-docs-cli-intent-exclude-md)
 - [Configuration](./intent-docs-concepts-configuration-md-138c87c1.md#source-intent-docs-concepts-configuration-md)
 - [Trust model](./intent-docs-concepts-trust-model-md-2527dceb.md#source-intent-docs-concepts-trust-model-md)

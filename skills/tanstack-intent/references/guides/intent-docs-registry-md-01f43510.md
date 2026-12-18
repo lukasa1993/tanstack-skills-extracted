@@ -2,7 +2,7 @@
 
 <a id="source-intent-docs-registry-md"></a>
 
-Release-matched documentation · `@tanstack/intent@0.5.6`.
+Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 [Topic index](../trust-configuration.md) · [Source provenance](../SOURCES.md)
 
@@ -30,7 +30,7 @@ For a one-off authoring session, tell the agent to run:
 
 <!-- ::start:tabs variant="package-manager" mode="local-install" -->
 
-@tanstack/intent@latest meta generate-skill
+@tanstack/intent@latest maintainer meta generate-skill
 
 <!-- ::end:tabs -->
 
@@ -54,7 +54,7 @@ This adds the `tanstack-intent` keyword and registered skill directories to exis
 
 <!-- ::end:tabs -->
 
-Save the report under `.intent/`, assess the pending items, and annotate completed outcomes with their reasons and actual evidence. Record the report with `intent maintainer review --record <report.json>`, then run `intent maintainer check`. This checks skill structure, registration, generated files, and pending reviews together. See the [source-review reference](./intent-docs-cli-intent-review-md-9cfadc0a.md#source-intent-docs-cli-intent-review-md) for report fields and recording.
+Save the report under `.intent/`, assess the pending items, and annotate completed outcomes with their reasons and evidence. Record the report with `intent maintainer review --record <report.json>`, then run `intent maintainer check`. This checks skill structure, registration, generated files, and pending reviews together. See the [source-review reference](./intent-docs-cli-intent-review-md-9cfadc0a.md#source-intent-docs-cli-intent-review-md) for report fields and recording.
 
 ### 4. Publish
 
@@ -80,7 +80,7 @@ Uses Git changes and recorded content fingerprints to identify skills, planning 
 
 <!-- ::start:tabs variant="package-manager" mode="local-install" -->
 
-@tanstack/intent@latest stale
+@tanstack/intent@latest maintainer stale
 
 <!-- ::end:tabs -->
 

@@ -1,6 +1,6 @@
 # Devtools Production — Non-Vite Projects
 
-[Guide and prerequisites](./tanstack-devtools-production-258b04dd.md) · Published skill · `@tanstack/devtools@0.17.0`.
+[Guide and prerequisites](./tanstack-devtools-production-258b04dd.md) · Published skill · `@tanstack/devtools@0.17.2`.
 
 ## Non-Vite Projects
 
@@ -17,11 +17,9 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 export default function Devtools() {
   return (
     <TanStackDevtools
-      plugins={
-        [
-          // your plugins
-        ]
-      }
+      plugins={[
+        // your plugins
+      ]}
     />
   )
 }
@@ -56,15 +54,7 @@ let DevtoolsComponent: React.ComponentType = () => null
 
 if (__DEV__) {
   const { TanStackDevtools } = await import('@tanstack/react-devtools')
-  DevtoolsComponent = () => (
-    <TanStackDevtools
-      plugins={
-        [
-          /* ... */
-        ]
-      }
-    />
-  )
+  DevtoolsComponent = () => <TanStackDevtools plugins={[/* ... */]} />
 }
 
 function App() {

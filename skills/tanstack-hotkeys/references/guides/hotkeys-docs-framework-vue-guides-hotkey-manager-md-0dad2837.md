@@ -2,13 +2,13 @@
 
 <a id="source-hotkeys-docs-framework-vue-guides-hotkey-manager-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-vue.md) · [Source provenance](../SOURCES.md)
 
-This is an advanced guide. In Vue components, the hotkey manager is rarely needed directly. `useHotkey` and `useHotkeys` register hotkeys with it, unregister them when the component unmounts, apply provider defaults and scopes, and follow your refs. Use the manager directly only for code that runs outside components.
+Inside Vue components, `useHotkey` and `useHotkeys` handle registration, cleanup, provider defaults, scopes, and reactive options for you. Reach for `HotkeyManager` directly only outside Vue components, such as inside a third-party chart, canvas library, or imperative modal wrapper.
 
-Every hotkey goes to one `HotkeyManager`, shared by the whole page. The manager attaches the keyboard listeners, matches key presses to hotkeys, tracks sequence progress, and decides which scopes are active. Get it with `getHotkeyManager()`:
+Every shortcut on the page shares a single `HotkeyManager` instance that owns the DOM event listeners, matches key presses, tracks sequence progress, and evaluates scopes. Access it with `getHotkeyManager()`:
 
 ```ts
 import { getHotkeyManager } from '@tanstack/vue-hotkeys'
@@ -18,25 +18,24 @@ const manager = getHotkeyManager()
 
 ## Register a hotkey
 
-`manager.register` takes the same hotkeys and options as `useHotkey`, and returns a handle:
+`manager.register` accepts the same hotkeys and options as `useHotkey` and returns a handle you can update or unregister:
 
 ```ts
 const handle = manager.register('Mod+K', () => openCommandPalette())
 
-handle.setOptions({ enabled: false }) // Merges new options into the registration
-handle.callback = () => openSearch() // Replaces the callback
-handle.unregister() // Removes the hotkey
+handle.setOptions({ enabled: false }) // Merges updated options
+handle.callback = () => openSearch() // Updates callback in place
+handle.unregister() // Removes the registration
 ```
 
-A hotkey registered with the manager differs from one registered with a composable:
+Keep these differences from `useHotkey` in mind:
 
-- It stays registered until `unregister()` runs.
-- Provider defaults and scopes don't apply. It uses the built-in defaults and belongs to the `'global'` scope, unless you pass `scope`.
-- Its hotkey and options are plain values, not refs or getters. To change options later, call `handle.setOptions`.
-- During server rendering, `register` returns a handle that does nothing.
-- A `null` target, such as a `querySelector` result that found nothing, also returns a handle that does nothing. The handle doesn't wait for the element, so call `register` again once it exists. Omit `target` to listen on `document`. `register` treats `target: undefined` as omitted, so it listens on `document` too.
+- **Manual cleanup:** registrations stay active until you call `handle.unregister()`.
+- **No Vue context or reactivity:** `HotkeysProvider` defaults and scopes do not apply automatically (registrations use built-in defaults and `'global'` unless you pass `scope`), and hotkeys/options must be plain values rather than refs or getters.
+- **DOM targets only:** pass a DOM element, `document`, or `window` (not a Vue template ref). A `null` target returns a no-op handle, while omitting `target` listens on `document`.
+- **SSR safe:** during server rendering, `register` returns a no-op handle.
 
-For example, code that sets up a chart library outside Vue can register the chart's hotkeys and return a function that removes them:
+For example, attaching shortcuts inside a vanilla chart plugin:
 
 ```ts
 import { getHotkeyManager } from '@tanstack/vue-hotkeys'
@@ -54,19 +53,17 @@ export function attachChartHotkeys(chart: Chart, element: HTMLElement) {
 
 ## Read registrations
 
-In a component, read registrations with `useHotkeyRegistrations`. See [List the hotkeys on screen](./hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md-fb272afb.md#source-hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md).
-
-Outside components, ask the manager:
+Inside components, subscribe with `useHotkeyRegistrations` (see [Cheat Sheets & Command Palettes](./hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md-fb272afb.md#source-hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md)). Outside Vue, query or subscribe to the manager directly:
 
 ```ts
-manager.getRegistrationCount() // How many hotkeys are registered
+manager.getRegistrationCount() // Total registered hotkeys
 manager.isRegistered('Mod+S') // Whether any registration matches
 manager.isRegistered('Escape', panelElement) // Whether one matches on that target
 ```
 
-`isRegistered` compares hotkeys the way [duplicate detection](./hotkeys-docs-framework-vue-guides-hotkeys-md-8a8ae11c.md#source-hotkeys-docs-framework-vue-guides-hotkeys-md) does, so `Meta+S` matches a `Mod+S` registration on macOS.
+`isRegistered` uses canonical matching just like duplicate detection, so `'Meta+S'` matches a `'Mod+S'` registration on macOS.
 
-`manager.registrations` is a store that holds every registration in a `Map`, keyed by id. It reads and subscribes like a [TanStack Store](https://tanstack.com/store), so it also works with TanStack Store's framework adapters. Subscribe to it to run code when registrations change:
+`manager.registrations` is a [TanStack Store](https://tanstack.com/store) holding a `Map` of registrations by ID:
 
 ```ts
 const subscription = manager.registrations.subscribe((registrations) => {
@@ -76,11 +73,11 @@ const subscription = manager.registrations.subscribe((registrations) => {
 subscription.unsubscribe()
 ```
 
-The store also updates each time a hotkey fires and each time a sequence advances, so keep subscribers fast. Registrations in the store include their callbacks. To get the view that `useHotkeyRegistrations` returns, without the callback, pass a registration to `toHotkeyRegistrationView`.
+Keep subscribers lightweight because this store updates whenever a hotkey fires or a sequence step advances. Raw registrations include `callback`; pass one to `toHotkeyRegistrationView` if you want the callback-free view shape returned by `useHotkeyRegistrations`.
 
 ## Activate a scope
 
-In components, create scopes with `HotkeysProvider` or `provideHotkeysContext`. See [HotkeysProvider & Scopes](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md#source-hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md). For UI that Vue doesn't render, such as a dialog from another library, activate the scope on the manager, and pass `scope` to the hotkeys that belong to it:
+Inside Vue, define scopes with `HotkeysProvider` or `provideHotkeysContext` (see [HotkeysProvider & Scopes](./hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md-4da595cd.md#source-hotkeys-docs-framework-vue-guides-hotkeys-provider-and-scopes-md)). For non-Vue UI such as an imperative dialog library, activate a scope directly on the manager and pass that `scope` to its registrations:
 
 ```ts
 const releaseScope = manager.activateScope('image-viewer', { exclusive: true })
@@ -88,28 +85,24 @@ const close = manager.register('Escape', () => viewer.close(), {
   scope: 'image-viewer',
 })
 
-// When the viewer closes
+// Clean up when the viewer closes
 close.unregister()
 releaseScope()
 ```
 
-`activateScope` returns a function that releases the scope. A scope stays active until every activation of it is released. `activateScope` takes these options:
-
-- `exclusive` suspends every other scope, including `'global'`, while this scope is active. Pass `{ allow: ['global'] }` to keep the listed scopes working.
-- `parent` names the scope this one is nested in, so this scope takes precedence over it. The default is `'global'`.
+`activateScope` returns a release function, and a scope stays active until every activation of it is released. It accepts `exclusive` (`true` or `{ allow: [...] }`) and `parent` (to give it precedence over an ancestor scope, defaulting to `'global'`).
 
 ### Read scope state
 
-`manager.isScopeActive(scope)` returns whether hotkeys in a scope can fire. To list which registered hotkeys are on, read each registration's `status`. See [List the hotkeys on screen](./hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md-fb272afb.md#source-hotkeys-docs-framework-vue-guides-cheat-sheet-ui-helpers-md).
+Call `manager.isScopeActive(scope)` to check whether a scope can currently fire, or read the reactive `manager.scopes` store:
 
-`manager.scopes` is a store with these fields:
+- `active`: active scopes ordered lowest-to-highest precedence (`'global'` is always active and omitted here)
+- `exclusive`: currently controlling exclusive scope, or `null`
+- `allowed`: active scopes permitted by the exclusive scope
+- `suspended`: active scopes paused by an exclusive scope (may include `'global'`)
+- `characterKeysSuspended`: whether character-key shortcuts are suspended
 
-- `active` lists the activated scopes, lowest precedence first. `'global'` is always active, so it isn't listed.
-- `exclusive` is the exclusive scope that owns the keyboard, or `null`.
-- `allowed` lists the active scopes that the exclusive scope allows.
-- `suspended` lists the active scopes that can't fire because another scope is exclusive. It can include `'global'`.
-
-To read it in a component, use `useHotkeyScopesState`. It updates when scopes activate or release:
+Inside Vue components, subscribe to the same state with `useHotkeyScopesState`:
 
 ```vue
 <script setup lang="ts">
@@ -123,26 +116,24 @@ const scopes = useHotkeyScopesState()
 </template>
 ```
 
-The [devtools](./hotkeys-docs-devtools-md-3036b65e.md#source-hotkeys-docs-devtools-md) show the same scope state without any code.
+### Suspend character-key shortcuts
 
-## Suspend character key shortcuts
-
-Call `manager.suspendCharacterKeys()` to pause document-level hotkeys made only of keys that type a character, such as `K`, `Shift+/`, or `['G', 'H']`. Hotkeys with `Control`, `Alt`, or `Meta`, non-character keys such as `Escape`, and hotkeys targeted at an element keep working. Suspensions are counted like scope activations, so character key shortcuts stay suspended until every returned resume function runs:
+Call `manager.setSuspendCharacterKeys(true)` to pause document-level character-key shortcuts (`K`, `?`, `['G', 'H']`), and pass `false` to turn them back on:
 
 ```ts
-const resume = manager.suspendCharacterKeys()
-resume()
+manager.setSuspendCharacterKeys(true)
+manager.setSuspendCharacterKeys(false)
 ```
 
-Read `manager.scopes.state.characterKeysSuspended` to check whether character keys are suspended. Inside components, pass `suspend-character-keys` to `HotkeysProvider` (or `suspendCharacterKeys` to `provideHotkeysContext`) instead. See [Accessibility](./hotkeys-docs-framework-vue-guides-accessibility-md-1f6185d7.md#source-hotkeys-docs-framework-vue-guides-accessibility-md).
+The setting is app-wide, and the last write wins, including `:suspend-character-keys` on `HotkeysProvider`. Read it from `manager.scopes.state.characterKeysSuspended`. Inside Vue, use `useSuspendCharacterKeys` instead (see [Accessibility](./hotkeys-docs-framework-vue-guides-accessibility-md-1f6185d7.md#source-hotkeys-docs-framework-vue-guides-accessibility-md)).
 
 ## Reset sequence progress
 
-`manager.resetSequenceProgress()` clears the steps the user has pressed in every sequence. Call it when an action in your app should cancel a sequence the user has started.
+Call `manager.resetSequenceProgress()` to clear partial progress on all active sequences (for example, when an external UI action cancels a pending command).
 
 ## Match a sequence on your own
 
-`createSequenceMatcher` matches one sequence against keyboard events you pass it, without registering anything with the manager. Use it in a keyboard listener you already own:
+To match a multi-step sequence inside your own `keydown` listener without registering on `HotkeyManager`, use `createSequenceMatcher`:
 
 ```ts
 import { createSequenceMatcher } from '@tanstack/vue-hotkeys'
@@ -154,10 +145,29 @@ document.addEventListener('keydown', (event) => {
 })
 ```
 
-The matcher tracks its own progress. `getProgress()` returns the number of steps matched so far, and `reset()` starts over. It doesn't skip text fields, prevent the browser's action, or check scopes, so handle those in your listener when needed.
+The matcher tracks its own state via `getProgress()` and `reset()`. Standalone matchers do not check `ignoreInputs`, call `preventDefault()`, or evaluate scopes, so handle those in your listener if needed.
 
-## Testing
+## Core hotkey utilities
 
-For resetting `HotkeyManager` and `KeyStateTracker` between tests and pinning the platform, see [Testing](./hotkeys-docs-framework-vue-guides-testing-md-003301b8.md#source-hotkeys-docs-framework-vue-guides-testing-md).
+When building custom persistence, import/export flows, or validation outside components, `@tanstack/vue-hotkeys` re-exports the core string helpers:
 
-See the [`HotkeyManager` reference](https://github.com/TanStack/hotkeys/blob/ae620714c86f3a9d9ee96804c3b6ecf8b02693b8/docs/reference/classes/HotkeyManager.md) for the full method list.
+```ts
+import {
+  areHotkeysEqual,
+  normalizeHotkey,
+  parseHotkey,
+  validateHotkey,
+} from '@tanstack/vue-hotkeys'
+
+const parsed = parseHotkey('Mod+[KeyS]', 'mac')
+if (parsed.code !== undefined) {
+  console.log(parsed.code) // 'KeyS' (parsed.key is undefined)
+}
+const stored = normalizeHotkey(parsed, 'mac') // 'Mod+[KeyS]'
+```
+
+- **Normalize before saving:** `parseHotkey` resolves `Mod` for a specific platform (`meta: true` on macOS). Pass that same platform to `normalizeHotkey` to restore `'Mod+...'` before saving portable bindings. (Keep the original string if an explicit `Meta+S` must stay platform-specific.)
+- **Compare and narrow bindings:** `areHotkeysEqual(a, b)` checks semantic equality after resolving modifiers (`'Mod+S'` equals `'Meta+S'` on macOS). `isHotkeySequence` narrows a `Hotkey` to a sequence, and `simplifyHotkey` unwraps a one-step sequence into a chord.
+- **Validate untrusted strings:** `validateHotkey` checks syntax on strings loaded from storage or user input and returns `{ valid, errors, warnings }`, where each issue includes a machine-readable `reason` (such as `'unknown-modifier'`), the offending `part`, and the zero-based `step` index for sequences.
+
+For resetting singletons in unit tests, see [Testing](./hotkeys-docs-framework-vue-guides-testing-md-003301b8.md#source-hotkeys-docs-framework-vue-guides-testing-md). For the complete method list, see the [`HotkeyManager` reference](https://github.com/TanStack/hotkeys/blob/bb097e91c5d9b62346f41a96785246d232c148d9/docs/reference/classes/HotkeyManager.md).

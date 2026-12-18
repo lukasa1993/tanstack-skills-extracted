@@ -1,12 +1,12 @@
 # Custom Hotkey Recording — Build a shortcut settings screen
 
-[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-custom-hotkey-recording-md-bc85dc89.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-custom-hotkey-recording-md-bc85dc89.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Build a shortcut settings screen
 
-For app-wide settings, pair [App Hotkeys](./hotkeys-docs-framework-solid-guides-app-hotkeys-md-acd9069d.md#source-hotkeys-docs-framework-solid-guides-app-hotkeys-md) with `setCustomHotkey` so cheat sheets, persistence, and unmounted-route conflict checks stay unified.
+For app-wide settings screens that persist overrides to `localStorage` or a backend and check conflicts across unmounted routes, pair `createHotkeyRecorder` with [Custom (User) Hotkeys](./hotkeys-docs-framework-solid-guides-custom-hotkeys-md-a733bc4f.md#source-hotkeys-docs-framework-solid-guides-custom-hotkeys-md).
 
-For a few hotkeys in one component, signals are enough:
+For shortcuts that live in one component and are not saved, Solid signals are enough:
 
 ```tsx
 import { For, createSignal } from 'solid-js'
@@ -39,7 +39,6 @@ function ShortcutSettings() {
     onCancel: () => setEditing(null),
   })
 
-  // Register each action with its current hotkey
   createHotkeys(() =>
     Object.entries(shortcuts()).map(([action, hotkey]) => ({
       hotkey,

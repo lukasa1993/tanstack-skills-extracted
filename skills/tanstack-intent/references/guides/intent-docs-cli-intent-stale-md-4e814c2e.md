@@ -2,16 +2,18 @@
 
 <a id="source-intent-docs-cli-intent-stale-md"></a>
 
-Release-matched documentation · `@tanstack/intent@0.5.6`.
+Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 [Topic index](../maintainer-workflow.md) · [Source provenance](../SOURCES.md)
 
-`intent stale` reports whether shipped skills may need review.
+`intent maintainer stale` reports whether shipped skills may need review.
+
+Earlier versions listed this command as `intent stale`. That name still runs, so existing scripts and CI jobs keep working.
 
 <!-- ::start:tabs variant="package-manager" mode="local-install" -->
 
 ```text
-@tanstack/intent@latest stale [dir] [--json] [--github-review] [--package-label <label>]
+@tanstack/intent@latest maintainer stale [dir] [--json] [--check] [--github-review] [--package-label <label>]
 ```
 
 <!-- ::end:tabs -->
@@ -19,6 +21,7 @@ Release-matched documentation · `@tanstack/intent@0.5.6`.
 ## Options
 
 - `--json`: print JSON array of staleness reports
+- `--check`: exit 1 after the report when any skill or review signal needs review; cannot be combined with `--github-review`
 - `--github-review`: write review-reminder files and GitHub Actions output for the generated setup workflow
 - `--package-label <label>`: set the fallback library label in generated reminder items
 
@@ -44,6 +47,7 @@ Release-matched documentation · `@tanstack/intent@0.5.6`.
 - Text output lists flagged skills and review signals with their reasons; JSON contains only report data
 - Prints a non-failing workflow update reminder when `.github/workflows/check-skills.yml` is missing the current `intent-workflow-version` stamp
 - If no packages are found, prints `No intent-enabled packages found.`
+- Exits 0 after a report, even when skills need review. Pass `--check` to fail instead. Any version change, including a patch release, flags each skill whose `library_version` is older, so `--check` fails until `maintainer validate --set-version` records the new version.
 
 Artifact coverage ignores can be recorded in `_artifacts/*skill_tree.yaml` or `_artifacts/*domain_map.yaml`:
 
@@ -124,14 +128,14 @@ Reason generation:
 
 The existing `--github-review` workflow mode writes `review-items.json` and, when there are items, `pr-body.md`. Its Agent Review instructions route to `generate-skill` and its conditional review-signals reference. The command itself does not create a remote PR or edit skills; the installed GitHub workflow handles the review reminder.
 
-Version drift and missing stored source SHAs do not prove that guidance is wrong. Review actual source changes before editing. Missing evidence stays unresolved, and an evidence-backed no-op may leave a signal flagged. Failed checks require logs; workflow advisories are separate maintenance items. Neither is a reason to rewrite skills.
+Version drift and missing stored source SHAs do not prove that guidance is wrong. Review the source changes before editing. Missing evidence stays unresolved, and an evidence-backed no-op may leave a signal flagged. Failed checks require logs; workflow advisories are separate maintenance items. Neither is a reason to rewrite skills.
 
 ### `stale` and `review` serve different checks
 
 | Command | Evidence | Persistent result |
 | --- | --- | --- |
-| `intent stale` | Installed or registry package versions, stored source sync SHAs, artifacts, workflow version, and workspace package coverage. | Reports conservative signals; it does not record semantic review. |
-| `intent review` | Git changes plus recorded source, skill, and planning-record fingerprints. | Records evidence-backed outcomes in `.intent/review-state.json` and reopens them when tracked content changes. |
+| `intent maintainer stale` | Installed or registry package versions, stored source sync SHAs, artifacts, workflow version, and workspace package coverage. | Reports conservative signals; it does not record semantic review. |
+| `intent maintainer review` | Git changes plus recorded source, skill, and planning-record fingerprints. | Records evidence-backed outcomes in `.intent/review-state.json` and reopens them when tracked content changes. |
 
 ## Common errors
 
@@ -145,5 +149,5 @@ Version drift and missing stored source SHAs do not prove that guidance is wrong
 ## Related
 
 - [Maintainer quick start](./intent-docs-getting-started-quick-start-maintainers-md-0ea73e8c.md#source-intent-docs-getting-started-quick-start-maintainers-md)
-- [intent review](./intent-docs-cli-intent-review-md-9cfadc0a.md#source-intent-docs-cli-intent-review-md)
+- [intent maintainer review](./intent-docs-cli-intent-review-md-9cfadc0a.md#source-intent-docs-cli-intent-review-md)
 - [intent list](./intent-docs-cli-intent-list-md-4aea1d54.md#source-intent-docs-cli-intent-list-md)

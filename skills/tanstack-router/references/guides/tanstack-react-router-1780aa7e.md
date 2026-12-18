@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-react-router"></a>
 
-Published skill · `@tanstack/react-router@1.170.46`.
+Published skill · `@tanstack/react-router@1.171.0`.
 
 [Topic index](../additional-guidance.md) · [Source provenance](../SOURCES.md)
 

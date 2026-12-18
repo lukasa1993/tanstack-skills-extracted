@@ -2,13 +2,13 @@
 
 <a id="source-hotkeys-docs-framework-octane-guides-sequences-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 [Topic index](../framework-octane.md) · [Source provenance](../SOURCES.md)
 
-A sequence is a hotkey made of chords pressed one after another, like `G` then `H` to go home, VS Code's `Ctrl+K` then `Ctrl+C`, or Vim commands.
+A sequence is a shortcut made of chords pressed one after another, such as `G` then `H` to navigate home, VS Code's `Ctrl+K` then `Ctrl+C`, or Vim-style commands.
 
-`useHotkey` and `useHotkeys` accept sequences just like chords, with the same options, targets, `enabled`, and `meta`. This guide covers what's specific to sequences.
+`useHotkey` and `useHotkeys` accept sequences anywhere a chord is accepted, with the same `target`, `enabled`, `scope`, and `meta` options. This guide covers what is specific to sequences.
 
 ## Register a sequence
 
@@ -25,7 +25,7 @@ function App() @{
 }
 ```
 
-Mix chords and sequences freely in `useHotkeys`:
+You can mix chords and sequences in the same `useHotkeys` call:
 
 ```tsx
 useHotkeys([
@@ -35,7 +35,7 @@ useHotkeys([
 ])
 ```
 
-In the callback, `context.kind` is `'sequence'` and `context.parsedSequence` holds each parsed step:
+In a sequence callback, `context.kind` is `'sequence'` and `context.parsedSequence` holds each parsed step:
 
 ```tsx
 useHotkey(['Mod+K', 'Mod+C'], (event, context) => {
@@ -44,24 +44,24 @@ useHotkey(['Mod+K', 'Mod+C'], (event, context) => {
 })
 ```
 
-### Write sequence steps
+### Writing sequence steps
 
-Every step uses the same chord syntax: strings, physical codes, or `RawHotkeyChord` objects.
+Each step uses the exact same chord syntax as a single hotkey: strings, physical codes, or `RawHotkeyChord` objects.
 
 ```tsx
 useHotkey(['G', 'H'], () => goHome()) // G then H on any layout
 useHotkey(['[KeyG]', '[KeyH]'], () => goHome()) // Physical G and H positions
 useHotkey(['Mod+K', 'Mod+C'], () => commentLine()) // Command+K then Command+C on macOS
-useHotkey(['G', 'Shift+G'], () => scrollToBottom()) // Separate modifiers per step
+useHotkey(['G', 'Shift+G'], () => scrollToBottom()) // Different modifiers per step
 useHotkey(['Shift+R', 'Shift+T'], () => runTests()) // Modifiers can stay held between steps
 useHotkey([{ key: 'K', mod: true }, 'C'], () => openChat()) // Mix objects and strings
 ```
 
-A single-item array like `['Escape']` normalizes to a plain chord `'Escape'`. See [Write a chord as a string or an object](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md#source-hotkeys-docs-framework-octane-guides-hotkeys-md).
+A single-element array like `['Escape']` normalizes to a plain chord `'Escape'`.
 
 ## Time between steps
 
-Each step must follow the previous one within `timeout` milliseconds (`1000` by default). Set `timeout` per sequence or globally via `HotkeysProvider`:
+Each step must follow the previous one within `timeout` milliseconds (`1000` by default). Set `timeout` on individual sequences or change the default across your app via `HotkeysProvider`:
 
 ```tsx
 useHotkey(['D', 'D'], () => deleteLine(), { timeout: 500 }) // Snappier double-tap
@@ -74,34 +74,29 @@ useHotkey(['G', 'G'], () => scrollToTop(), { timeout: 2000 }) // More forgiving 
 </HotkeysProvider>
 ```
 
-While the user types through a sequence:
+Standalone modifiers, lock keys, and dead keys do not interrupt a sequence unless they match a step of some sequence, and key auto-repeat never advances one. Pressing a mismatched key that starts the sequence immediately begins a fresh attempt (`G X G G` still fires `['G', 'G']`). See [Sequences allow 1 second between steps](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for the full timing rules.
 
-- A wrong key resets progress, unless it matches the sequence's first step. If it does, it starts a new attempt immediately, so `G X G G` still triggers `['G', 'G']`.
-- Holding a key down doesn't auto-repeat steps. Holding `G` won't trigger `['G', 'G']`.
-- Standalone modifier presses (`Shift`), lock keys (`CapsLock`, `NumLock`), `Fn`, and dead keys don't interrupt progress unless they match a step in another sequence.
+## Sequence-specific option behavior
 
-See [Sequences allow 1 second between steps](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for details.
+Most options from [Options and shared defaults](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md#source-hotkeys-docs-framework-octane-guides-hotkeys-md) work the same way as on chords, with a few sequence-specific rules:
 
-## Options for sequences
-
-Most options from [Hotkey options](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md#source-hotkeys-docs-framework-octane-guides-hotkeys-md) behave identically, with a few sequence-specific details:
-
-- `timeout` applies only to sequences, and `requireReset` applies only to chords. TypeScript rejects each on the wrong kind.
-- `preventDefault` runs on every step that advances the sequence, while `stopPropagation` runs only on the final step so earlier keys still reach other listeners.
-- `ignoreInputs: 'auto'` checks the first step, so `['G', 'G']` is ignored in inputs while `['Mod+K', 'Mod+C']` still fires. A sequence that starts with a function key, such as `['F2', 'R']`, also works in a text field, and its later keys don't type into the field.
-- With a `target`, only key presses inside that element advance the sequence.
-- `capture: true` matches every step in the capture phase.
+- **Kind-checked options.** `timeout` applies only to sequences, and `requireReset` applies only to chords. TypeScript rejects each on the wrong kind.
+- **Event prevention.** `preventDefault` runs on every step that advances the sequence, while `stopPropagation` runs only on the final step so earlier keys can still reach other listeners.
+- **Input protection.** `ignoreInputs: 'auto'` inspects the first step: `['G', 'G']` stays quiet inside text fields, while `['Mod+K', 'Mod+C']` and function-key sequences like `['F2', 'R']` still fire (and their follow-up keys will not type into the input).
+- **Targets and capture.** With a `target`, only key presses inside that element advance the sequence. With `capture: true`, every step matches in the capture phase.
 
 ## Sequences that share keys
+
+Apps often register families of related sequences (such as `G H`, `G S`, and `G I`). Here is how overlapping bindings behave at runtime:
 
 | Pattern | Example | Behavior |
 | --- | --- | --- |
 | Shared prefix | `['D', 'D']` and `['D', 'W']` | Both track progress independently until the next key decides (no warning) |
-| Prefix of a longer sequence | `['G', 'G']` and `['G', 'G', 'G']` | Shorter fires immediately on step 2, and longer fires on step 3 |
-| Chord and sequence on same key | `'G'` and `['G', 'G']` | First `G` fires the chord. Once a sequence is active, continuing keys belong to it |
-| Sequence that ends a longer one | `['A', 'B', 'C']` and `['B', 'C']` | Typing A B C runs only the longer one. A key that continues a sequence can't start another |
+| Prefix of a longer sequence | `['G', 'G']` and `['G', 'G', 'G']` | Shorter fires on step 2; longer fires on step 3 |
+| Chord and sequence on same key | `'G'` and `['G', 'G']` | First `G` fires the chord; once a sequence is underway, continuing keys belong to it |
+| Sequence ending a longer one | `['A', 'B', 'C']` and `['B', 'C']` | Typing `A B C` runs only the longer sequence, because a key continuing one sequence cannot start another |
 
-### Sequences that start the same way
+### Shared prefixes (recommended)
 
 ```tsx
 useHotkeys([
@@ -111,26 +106,26 @@ useHotkeys([
 ])
 ```
 
-Sharing leading steps is expected and never triggers a duplicate warning. Two sequences are duplicates only if all steps match. See [Handle duplicate hotkeys](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md#source-hotkeys-docs-framework-octane-guides-hotkeys-md).
+Sharing leading steps is expected and never triggers a duplicate warning. Two sequences are duplicates only when every step matches.
 
-### A sequence that starts a longer one
+### Strict prefixes (avoid when possible)
 
-If one sequence is a strict prefix of another, such as `['G', 'G']` and `['G', 'G', 'G']`, the shorter sequence fires immediately on the second `G` without waiting to see if a third follows. The third `G` fires `['G', 'G', 'G']`. That `G` belongs to the longer sequence, so `['G', 'G']` starts over on the fourth `G` and fires on the fifth.
+If one sequence is a strict prefix of another, such as `['G', 'G']` and `['G', 'G', 'G']`, the shorter one fires immediately on the second `G` without waiting to see whether a third press arrives. Pressing a third `G` then fires `['G', 'G', 'G']`.
 
-Prefer non-overlapping sequences such as `['G', 'G']` and `['G', 'B']`. [App Hotkeys](./hotkeys-docs-framework-octane-guides-app-hotkeys-md-ade4f49f.md#source-hotkeys-docs-framework-octane-guides-app-hotkeys-md) and [Hotkey Recording](./hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md-b8f4a757.md#source-hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md) (`detectConflicts`) treat prefix overlaps as conflicts.
+Prefer distinct endings such as `['G', 'G']` and `['G', 'B']`. Both [Custom (User) Hotkeys](./hotkeys-docs-framework-octane-guides-custom-hotkeys-md-ce5d5493.md#source-hotkeys-docs-framework-octane-guides-custom-hotkeys-md) and [Hotkey Recording](./hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md-b8f4a757.md#source-hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md) (`detectConflicts`) treat strict prefix overlaps as conflicts.
 
-### Sequences and chords on the same key
+### Mixing chords and sequences on the same key
 
-Once a sequence is underway, a key that continues it belongs to the sequence and blocks any standalone chord on that key:
+Once a sequence is underway, a key that continues it claims that press and blocks any standalone chord on the same key:
 
 ```tsx
 useHotkeys([
   { hotkey: 'C', callback: () => compose() }, // Standalone C
-  { hotkey: ['G', 'C'], callback: () => goToContacts() }, // Pressing G then C won't trigger compose()
+  { hotkey: ['G', 'C'], callback: () => goToContacts() }, // Pressing G then C will not trigger compose()
 ])
 ```
 
-By contrast, the first step doesn't block a chord on the same key because the user might just want the single key:
+The first step of a sequence does *not* block a standalone chord on that key, because the user may only want the single key:
 
 ```tsx
 useHotkeys([
@@ -139,20 +134,20 @@ useHotkeys([
 ])
 ```
 
-Timed-out, disabled, or input-ignored sequences never claim keys. Note that [App Hotkeys](./hotkeys-docs-framework-octane-guides-app-hotkeys-md-ade4f49f.md#source-hotkeys-docs-framework-octane-guides-app-hotkeys-md) and [Hotkey Recording](./hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md-b8f4a757.md#source-hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md) check conflicts more strictly and flag `G` versus `['G', 'H']` as colliding.
+Timed-out, disabled, or input-ignored sequences never claim keys. Note that [Custom (User) Hotkeys](./hotkeys-docs-framework-octane-guides-custom-hotkeys-md-ce5d5493.md#source-hotkeys-docs-framework-octane-guides-custom-hotkeys-md) and [Hotkey Recording](./hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md-b8f4a757.md#source-hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md) with `detectConflicts` check conflicts more strictly and flag `G` against `['G', 'H']`.
 
-## Show sequences in your UI
+## Show sequences and pending keys in your UI
 
-`useFormatForDisplay` formats each step and joins them with spaces by default, customizable via `sequenceSeparator`:
+`useFormatForDisplay` formats each step and joins them with spaces by default, or with a custom `sequenceSeparator`:
 
 ```tsx
 formatForDisplay(['Mod+K', 'Mod+C'], { platform: 'mac' }) // '⌘ K ⌘ C'
 formatForDisplay(['G', 'H'], { sequenceSeparator: ' then ' }) // 'G then H'
 ```
 
-See [Formatting & Display](./hotkeys-docs-framework-octane-guides-formatting-display-md-13293bb7.md#source-hotkeys-docs-framework-octane-guides-formatting-display-md) for keycaps and layout options.
+See [Formatting & Display](./hotkeys-docs-framework-octane-guides-formatting-display-md-13293bb7.md#source-hotkeys-docs-framework-octane-guides-formatting-display-md) for individual keycaps and layout options.
 
-Because the first key of a sequence has no immediate effect, showing pending keys in a status banner (like VS Code after `Ctrl+K`) makes sequences discoverable. Read `matchedStepCount` from `useHotkeyRegistrations`:
+Because the first key of a sequence produces no immediate action, showing pending keys in a status bar (like VS Code after pressing `Ctrl+K`) makes sequences much easier to discover. Read `matchedStepCount` from `useHotkeyRegistrations`:
 
 ```tsx
 import {
@@ -163,8 +158,8 @@ import type { HotkeySequenceRegistrationView } from '@tanstack/octane-hotkeys'
 
 function PendingKeys() @{
   const formatForDisplay = useFormatForDisplay()
-  const registrations = useHotkeyRegistrations()
-  const longest = registrations.hotkeys
+  const hotkeys = useHotkeyRegistrations()
+  const longest = hotkeys
     .filter(
       (reg): reg is HotkeySequenceRegistrationView =>
         reg.kind === 'sequence' && reg.matchedStepCount > 0,
@@ -180,24 +175,24 @@ function PendingKeys() @{
 }
 ```
 
-`matchedStepCount` resets automatically on completion, mismatch, or timeout, so the status clears itself. See [Cheat Sheets](./hotkeys-docs-framework-octane-guides-cheat-sheet-ui-helpers-md-3e802195.md#source-hotkeys-docs-framework-octane-guides-cheat-sheet-ui-helpers-md) for displaying full shortcut lists.
-
-## Letter sequences need an off switch
-
-A sequence made only of letters, numbers, or symbols (like `['G', 'H']`) is treated as a character-key shortcut under accessibility guidelines. Give users a way to turn it off via `enabled` or remap it with [App Hotkeys](./hotkeys-docs-framework-octane-guides-app-hotkeys-md-ade4f49f.md#source-hotkeys-docs-framework-octane-guides-app-hotkeys-md). See [Single-key shortcuts need an off switch](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md).
+`matchedStepCount` resets automatically on completion, mismatch, or timeout, so the status clears itself. To list every key the user can press next, once they pause, see [Show what the user can press next](./hotkeys-docs-framework-octane-guides-hotkey-hints-md-9965291c.md#source-hotkeys-docs-framework-octane-guides-hotkey-hints-md).
 
 ## Common patterns
 
 ### Vim-style navigation
 
 ```tsx
-useHotkeys([
-  { hotkey: ['G', 'G'], callback: () => scrollToTop() },
-  { hotkey: ['G', 'Shift+G'], callback: () => scrollToBottom() },
-  { hotkey: ['D', 'D'], callback: () => deleteLine() },
-  { hotkey: ['D', 'W'], callback: () => deleteWord() },
-  { hotkey: ['C', 'I', 'W'], callback: () => changeInnerWord() },
-])
+function VimNavigation() @{
+  useHotkeys([
+    { hotkey: ['G', 'G'], callback: () => scrollToTop() },
+    { hotkey: ['G', 'Shift+G'], callback: () => scrollToBottom() },
+    { hotkey: ['D', 'D'], callback: () => deleteLine() },
+    { hotkey: ['D', 'W'], callback: () => deleteWord() },
+    { hotkey: ['C', 'I', 'W'], callback: () => changeInnerWord() },
+  ])
+
+  <div>...</div>
+}
 ```
 
 ### Konami code
@@ -216,9 +211,7 @@ useHotkey(
 )
 ```
 
-To let users record sequences in settings, see [Hotkey Recording](./hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md-b8f4a757.md#source-hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md). To match sequences outside the hotkey manager, see [Match a sequence on your own](./hotkeys-docs-framework-octane-guides-hotkey-manager-md-1ee89e7f.md#source-hotkeys-docs-framework-octane-guides-hotkey-manager-md).
-
-## Migrating from v0.3 and earlier
-
 > [!NOTE]
-> `useHotkeySequence`, `useHotkeySequences`, and `useHotkeySequenceRecorder` were removed in `@tanstack/octane-hotkeys` v0.4.0. Pass sequence arrays directly to `useHotkey` or `useHotkeys`, and pass `maxSteps: Infinity` to `useHotkeyRecorder`.
+> Sequences made only of letters, numbers, or symbols (such as `['G', 'H']`) count as character-key shortcuts under WCAG 2.1.4. They need an off switch, a way to remap them to include a modifier such as `Control` or `Alt`, or a target so they fire only while one widget has focus. See [Accessibility](./hotkeys-docs-framework-octane-guides-accessibility-md-283ada15.md#source-hotkeys-docs-framework-octane-guides-accessibility-md).
+
+To let users record sequences in settings, see [Hotkey Recording](./hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md-b8f4a757.md#source-hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md). To match a sequence outside `HotkeyManager`, see [Match a sequence on your own](./hotkeys-docs-framework-octane-guides-hotkey-manager-md-1ee89e7f.md#source-hotkeys-docs-framework-octane-guides-hotkey-manager-md).

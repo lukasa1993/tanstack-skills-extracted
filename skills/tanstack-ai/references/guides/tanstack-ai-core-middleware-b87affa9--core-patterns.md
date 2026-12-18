@@ -1,6 +1,6 @@
 # Middleware — Core Patterns
 
-[Guide and prerequisites](./tanstack-ai-core-middleware-b87affa9.md) · Published skill · `@tanstack/ai@1.11.0`.
+[Guide and prerequisites](./tanstack-ai-core-middleware-b87affa9.md) · Published skill · `@tanstack/ai@1.15.0`.
 
 ## Core Patterns
 
@@ -254,4 +254,5 @@ export async function POST(request: Request) {
 | `onBeforeToolCall`         | **First-win** -- first non-void decision wins | Earlier middleware has priority            |
 | `onAfterToolCall`          | Sequential                                    | All run in order                           |
 | `onUsage`                  | Sequential                                    | All run in order                           |
+| `onSubagentUsage`          | Sequential                                    | All run in order                           |
 | `onFinish/onAbort/onError` | Sequential                                    | All run in order                           |

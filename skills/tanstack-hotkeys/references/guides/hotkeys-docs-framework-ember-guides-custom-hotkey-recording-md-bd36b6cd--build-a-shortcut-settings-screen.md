@@ -1,12 +1,12 @@
 # Custom Hotkey Recording — Build a shortcut settings screen
 
-[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd.md) · Release-matched documentation · `@tanstack/hotkeys@0.40.2`.
+[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
 
 ## Build a shortcut settings screen
 
-For an app-wide settings screen, declare your hotkeys as [app hotkeys](./hotkeys-docs-framework-ember-guides-app-hotkeys-md-c66d9482.md#source-hotkeys-docs-framework-ember-guides-app-hotkeys-md), and save each recording with `setCustomHotkey`. That keeps cheat sheets, conflict checks, and saved choices in one place. [Change hotkeys](./hotkeys-docs-framework-ember-guides-app-hotkeys-md-c66d9482.md#source-hotkeys-docs-framework-ember-guides-app-hotkeys-md) shows a settings row built that way.
+For app-wide settings screens that persist overrides to `localStorage` or a backend and check conflicts across unrendered routes, pair `useHotkeyRecorder` with [Custom (User) Hotkeys](./hotkeys-docs-framework-ember-guides-custom-hotkeys-md-f16b83fd.md#source-hotkeys-docs-framework-ember-guides-custom-hotkeys-md).
 
-For a few hotkeys in one component, tracked state is enough:
+For shortcuts that live in one component and are not saved, tracked component state is enough:
 
 ```gts
 import Component from '@glimmer/component'
@@ -34,13 +34,14 @@ export default class ShortcutSettings extends Component {
   recorder = useHotkeyRecorder(this, {
     maxSteps: Infinity,
     onRecord: (hotkey) => {
-      if (this.editing) this.shortcuts = { ...this.shortcuts, [this.editing]: hotkey }
+      if (this.editing) {
+        this.shortcuts = { ...this.shortcuts, [this.editing]: hotkey }
+      }
       this.editing = null
     },
     onCancel: () => (this.editing = null),
   })
 
-  // Register each action with its current hotkey
   get definitions(): Array<EmberHotkeyDefinition> {
     return Object.entries(this.shortcuts).map(([action, hotkey]) => ({
       hotkey,
@@ -69,11 +70,13 @@ export default class ShortcutSettings extends Component {
 
   <template>
     {{useHotkeys this.definitions}}
-    {{#each this.entries as |entry|}}
-      <button type='button' {{on 'click' (fn this.edit entry.action)}}>
-        {{entry.action}}: {{entry.label}}
-      </button>
-    {{/each}}
+    <div>
+      {{#each this.entries as |entry|}}
+        <button type="button" {{on 'click' (fn this.edit entry.action)}}>
+          {{entry.action}}: {{entry.label}}
+        </button>
+      {{/each}}
+    </div>
   </template>
 }
 ```

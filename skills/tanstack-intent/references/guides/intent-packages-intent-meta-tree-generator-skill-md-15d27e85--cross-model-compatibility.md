@@ -1,10 +1,8 @@
 # SKILL — Cross-model compatibility
 
-[Guide and prerequisites](./intent-packages-intent-meta-tree-generator-skill-md-15d27e85.md) · Release-matched documentation · `@tanstack/intent@0.5.6`.
+[Guide and prerequisites](./intent-packages-intent-meta-tree-generator-skill-md-15d27e85.md) · Release-matched documentation · `@tanstack/intent@0.5.7`.
 
 ## Cross-model compatibility
-
-Output is consumed by all major AI coding agents. To ensure consistency:
 
 - Markdown with YAML frontmatter — universally parsed
 - No XML tags in generated skill content

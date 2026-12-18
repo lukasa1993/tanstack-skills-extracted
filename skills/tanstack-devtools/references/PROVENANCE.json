@@ -8,81 +8,81 @@
       "kind": "atomic",
       "theme": "setup-production",
       "package": "@tanstack/devtools",
-      "version": "0.17.0",
+      "version": "0.17.2",
       "sourcePath": "devtools-app-setup",
-      "sha256": "00067d85cbee56121d73d6f7d5739649d3af004ca0240d3a8eb1e17fd1b16cd4"
+      "sha256": "0174a71e67d4d5e582a14ad9071b0804fbda140e37a243d9fd5f900488a7822b"
     },
     {
       "id": "tanstack-devtools-production",
       "kind": "atomic",
       "theme": "setup-production",
       "package": "@tanstack/devtools",
-      "version": "0.17.0",
+      "version": "0.17.2",
       "sourcePath": "devtools-production",
-      "sha256": "8998a55578db40939259d31563cfafb216e2b26ea8d4e6199e6fc957e8b9a54f"
+      "sha256": "dcf423e8366508b16134e6823e21a9023059a5b810ba4f953e715087eee149a2"
     },
     {
       "id": "tanstack-devtools-vite-plugin",
       "kind": "atomic",
       "theme": "setup-production",
       "package": "@tanstack/devtools-vite",
-      "version": "0.8.7",
+      "version": "0.8.8",
       "sourcePath": "devtools-vite-plugin",
-      "sha256": "bbcfb22b6b56646f7eaef6ba3426e7b8a016297330bb3210eedf18a3a1127968"
+      "sha256": "2db79437b8de3edb9c797eb2fcb6e0ea639b8ccf29c74d1c6acb418c3319e00f"
     },
     {
       "id": "tanstack-devtools-marketplace",
       "kind": "atomic",
       "theme": "plugins-marketplace",
       "package": "@tanstack/devtools",
-      "version": "0.17.0",
+      "version": "0.17.2",
       "sourcePath": "devtools-marketplace",
-      "sha256": "25fa90ebc4bbdc2c208e42616bc9fef2d999274d3a37ec941a3fe12896f90985"
+      "sha256": "a760c9345087b46cafb3ca28fdf84f1450cc0fb5c15802eac92d0c1dccfc2f09"
     },
     {
       "id": "tanstack-devtools-plugin-panel",
       "kind": "atomic",
       "theme": "plugins-marketplace",
       "package": "@tanstack/devtools",
-      "version": "0.17.0",
+      "version": "0.17.2",
       "sourcePath": "devtools-plugin-panel",
-      "sha256": "4980698f37308b9b2cd6e2e91842ffebff0e4e447bf93583a97aec2e8fca1c6b"
+      "sha256": "a3377ab635dcfd71aa53425c4726f69e6bd1514d2ad1f4a5aa4f04197b4fede1"
     },
     {
       "id": "tanstack-devtools-utils-devtools-framework-adapters",
       "kind": "atomic",
       "theme": "plugins-marketplace",
       "package": "@tanstack/devtools-utils",
-      "version": "0.8.0",
+      "version": "0.9.0",
       "sourcePath": "devtools-framework-adapters",
-      "sha256": "6330ad2de1652ec873435d14b829120f8c1145f3240a3917024ea733a46e1411"
+      "sha256": "81f034bb81641fe18ddd84af130e9c0a2afe275ad5fb1d9404271834c8561fdd"
     },
     {
       "id": "tanstack-devtools-event-client",
       "kind": "atomic",
       "theme": "events-instrumentation",
       "package": "@tanstack/devtools-event-client",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "sourcePath": "devtools-event-client",
-      "sha256": "521946271ed6a70c312f5fc15a3ac1a4f41ae1461f73fc473dca76d191c67889"
+      "sha256": "6a590e6158b491a5faab240a3f082c572ff73b76e98c60bcf1a720a3232323fe"
     },
     {
       "id": "tanstack-devtools-event-client-devtools-bidirectional",
       "kind": "atomic",
       "theme": "events-instrumentation",
       "package": "@tanstack/devtools-event-client",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "sourcePath": "devtools-bidirectional",
-      "sha256": "b243c16e8fe9b709b44d42ddf3360873e3ab0bf67d658676fd6382c2674ed96e"
+      "sha256": "6b576a03a455f677f053fd589acda2ac2484cc17f2364030df1ffa7c2c0e1ecb"
     },
     {
       "id": "tanstack-devtools-event-client-devtools-instrumentation",
       "kind": "atomic",
       "theme": "events-instrumentation",
       "package": "@tanstack/devtools-event-client",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "sourcePath": "devtools-instrumentation",
-      "sha256": "b2527814f225c1f845316e06f3e6fa1cdeae4068dbe3b8905ebf24f8b6b80ffe"
+      "sha256": "5847f380fc61e6f1b8243783e50055fb548d564c26ffcb1a185978e73c6a23d0"
     },
     {
       "id": "tanstack-devtools-webmcp",
