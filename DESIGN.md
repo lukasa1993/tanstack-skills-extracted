@@ -32,7 +32,9 @@ should require little routine maintainer intervention.
   tasks navigable without reading broad, unrelated collections of guidance.
 - **Maintainable freshness:** discover upstream changes, validate their effect on
   the installed skills, and publish useful updates. Keep the last validated
-  catalog available when a new candidate cannot be produced.
+  catalog available when a new candidate cannot be produced. Isolate this per
+  product: one product's upstream drift freezes that product at its last
+  validated release and raises an alert, without blocking the others.
 
 ## Implemented behavior and evidence
 

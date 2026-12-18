@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import test from 'node:test'
-import { buildAtomicOriginMaps, rewriteAtomicAssets, rewriteLinks, validateProduct } from './build-groups.mjs'
+import { buildAtomicOriginMaps, rewriteAtomicAssets, rewriteLinks, validateProduct, withoutHeldSkills } from './build-groups.mjs'
 import { reachableFiles } from './validate-guidance.mjs'
 
 function atomicSource(name, packageName, sourcePath) {
@@ -156,4 +156,25 @@ test('supplemental Router links use the destination product unless a guide is bu
   context.sourceOutputMap.clear()
   await assert.rejects(rewriteAtomicAssets([owner], { ...context, productId: 'router' }),
     /in-product atomic link was not bundled/)
+})
+
+test('drops held-back skills from the exporter manifest', () => {
+  const manifest = [
+    '# exporter_version=6.0.0',
+    'package\tversion\tlicense\tpublished_skill_files\texported_skills\toutput_skills',
+    '@tanstack/ai\t1.0.0\tMIT\t2\t2\ttanstack-ai-core,tanstack-ai-core-locks',
+    '@tanstack/oracles\t0.0.1\tMIT\t2\t2\ttanstack-oracles-design,tanstack-oracles-api',
+    '@tanstack/mixed\t0.0.1\tMIT\t2\t2\ttanstack-mixed-a,tanstack-mixed-b',
+    '',
+  ].join('\n')
+  assert.equal(
+    withoutHeldSkills(manifest, ['tanstack-oracles-design', 'tanstack-oracles-api', 'tanstack-mixed-b']),
+    [
+      '# exporter_version=6.0.0',
+      'package\tversion\tlicense\tpublished_skill_files\texported_skills\toutput_skills',
+      '@tanstack/ai\t1.0.0\tMIT\t2\t2\ttanstack-ai-core,tanstack-ai-core-locks',
+      '@tanstack/mixed\t0.0.1\tMIT\t2\t1\ttanstack-mixed-a',
+      '',
+    ].join('\n'),
+  )
 })

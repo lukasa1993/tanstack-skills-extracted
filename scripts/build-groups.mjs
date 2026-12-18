@@ -17,9 +17,16 @@ import { dirname, join, posix, relative, resolve, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { categoryGroups, expectedCatalogIds } from './catalog-config.mjs'
-import { createThemeBuckets, resolveProduct, selectTheme, withDocumentedFrameworkThemes } from './product-routing.mjs'
+import {
+  awaitingConfigurationProduct,
+  createThemeBuckets,
+  resolveProduct,
+  selectTheme,
+  withDocumentedFrameworkThemes,
+} from './product-routing.mjs'
 import { guideId, planGuide, sourceStatus } from './guide-layout.mjs'
 import { rewriteRepositoryLinks } from './repository-links.mjs'
+import { validateProductGuidance } from './validate-guidance.mjs'
 
 const root = resolve(process.env.TANSTACK_BUILD_ROOT || resolve(dirname(fileURLToPath(import.meta.url)), '..'))
 const exampleDir = join(dirname(fileURLToPath(import.meta.url)), 'examples')
@@ -27,6 +34,10 @@ const examples = JSON.parse(await readFile(join(exampleDir, 'manifest.json'), 'u
 const skillsDir = join(root, 'skills')
 const docSourceDir = join(root, '.tanstack-doc-sources')
 const exportManifestPath = join(skillsDir, '.tanstack-skills-export.tsv')
+// The last validated catalog. When set, a product that cannot be rebuilt keeps
+// its previous release instead of blocking every other product's refresh.
+const previousRoot = process.env.TANSTACK_PREVIOUS_ROOT ? resolve(process.env.TANSTACK_PREVIOUS_ROOT) : null
+export const degradedReportName = '.tanstack-degraded-products.json'
 const productMarker = '.tanstack-product-skill.json'
 const legacyMarker = '.tanstack-framework-pack.json'
 const generator = 'scripts/build-groups.mjs'
@@ -476,9 +487,11 @@ function readExportedNames(text) {
   return names.sort(ascii)
 }
 
-async function readAtomicSkills(docPackageOwners) {
+async function readAtomicSkills(docPackageOwners, awaitingIds = []) {
   const names = readExportedNames(await readFile(exportManifestPath, 'utf8'))
   const skills = []
+  const held = []
+  const unrouted = []
   for (const name of names) {
     const directory = join(skillsDir, name)
     const skillPath = join(directory, 'SKILL.md')
@@ -486,16 +499,26 @@ async function readAtomicSkills(docPackageOwners) {
     const parsed = parseFrontmatter(text, skillPath)
     if (parsed.name !== name) throw new Error(`atomic skill name does not match directory: ${skillPath}`)
     const packageName = parsed.metadata.get('tanstack-package')
-    const productSpec = resolveProduct(
-      productSpecs,
-      {
-        id: name,
-        name,
-        packageName,
-        libraryName: parsed.metadata.get('tanstack-library'),
-      },
-      docPackageOwners,
-    )
+    const routingSource = {
+      id: name,
+      name,
+      packageName,
+      libraryName: parsed.metadata.get('tanstack-library'),
+    }
+    const awaitingId = awaitingConfigurationProduct(productSpecs, routingSource, awaitingIds, docPackageOwners)
+    if (awaitingId) {
+      held.push({ name, directory, packageName, productId: awaitingId, kind: 'awaiting', reason: `upstream product ${awaitingId} awaits configuration` })
+      continue
+    }
+    let productSpec = null
+    try {
+      productSpec = resolveProduct(productSpecs, routingSource, docPackageOwners)
+    } catch (error) {
+      // Stays installable by exact name; products that used to bundle it keep
+      // their previous release until routing is fixed.
+      if (!previousRoot) throw error
+      unrouted.push({ name, reason: error.message })
+    }
     skills.push({
       kind: 'atomic',
       id: name,
@@ -507,7 +530,7 @@ async function readAtomicSkills(docPackageOwners) {
       description: parsed.description,
       license: parsed.license,
       metadata: parsed.metadata,
-      productId: productSpec.id,
+      productId: productSpec?.id ?? null,
       supplemental: false,
       frameworks: [],
       outputPath: '',
@@ -519,7 +542,44 @@ async function readAtomicSkills(docPackageOwners) {
       sha256: sha256(Buffer.from(normalizeText(text.replace(/^  internal:\s*true\s*\n/m, '')))),
     })
   }
-  return skills
+  return { skills, held, unrouted }
+}
+
+export function readSkippedPackages(manifestText) {
+  return manifestText.split('\n').flatMap((line) => {
+    const match = /^# skipped_package=(.+)@([^@\t]+)\t(.*)$/.exec(line)
+    return match ? [{ packageName: match[1], version: match[2], reason: match[3] }] : []
+  })
+}
+
+// Removes held-back skills from the candidate so every later stage (catalog
+// validation, guidance checks, acceptance, and publishing) sees one export set.
+export function withoutHeldSkills(manifestText, heldNames) {
+  const held = new Set(heldNames)
+  return manifestText
+    .split('\n')
+    .flatMap((line) => {
+      if (!line || line.startsWith('#') || line.startsWith('package\t')) return [line]
+      const fields = line.split('\t')
+      const kept = fields[5].split(',').filter((name) => name && !held.has(name))
+      if (!kept.length) return []
+      fields[4] = String(kept.length)
+      fields[5] = kept.join(',')
+      return [fields.join('\t')]
+    })
+    .join('\n')
+}
+
+async function holdBackAtomics(held) {
+  if (!held.length) return
+  const manifestText = await readFile(exportManifestPath, 'utf8')
+  for (const skill of held) await rm(skill.directory, { recursive: true, force: false })
+  await writeFile(exportManifestPath, withoutHeldSkills(manifestText, held.map((skill) => skill.name)))
+  const byReason = Map.groupBy(held, (skill) => skill.reason)
+  const lines = [...byReason].map(([reason, skills]) =>
+    `${reason}; held back ${skills.length} extracted skills: ${skills.map((skill) => skill.name).join(', ')}`)
+  // The refresh report, run summary, and health alert list these as well.
+  for (const line of lines) process.stderr.write(`WARNING: ${line}\n`)
 }
 
 function validateDocManifest(manifest) {
@@ -529,9 +589,18 @@ function validateDocManifest(manifest) {
   if (JSON.stringify(manifest.catalog?.ids) !== JSON.stringify(expectedCatalogIds)) {
     throw new Error('documentation source catalog does not match the expected public catalog')
   }
+  const awaiting = manifest.catalog.awaitingConfiguration ?? []
+  if (!Array.isArray(awaiting) || awaiting.some((id) => typeof id !== 'string' || !/^[a-z][a-z0-9-]*$/.test(id) || expectedCatalogIds.includes(id))) {
+    throw new Error('documentation source catalog has invalid products awaiting configuration')
+  }
+  const deferred = manifest.deferredProducts ?? []
+  if (!Array.isArray(deferred) || deferred.some((entry) => typeof entry?.id !== 'string' || typeof entry?.reason !== 'string')) {
+    throw new Error('documentation source manifest has invalid deferred products')
+  }
   const ids = manifest.products?.map((entry) => entry.id)
   const expected = productSpecs.filter((spec) => spec.docOnly || spec.docSupplement).map((spec) => spec.id).sort(ascii)
-  if (!Array.isArray(ids) || JSON.stringify([...ids].sort(ascii)) !== JSON.stringify(expected)) {
+  const accounted = Array.isArray(ids) ? [...ids, ...deferred.map((entry) => entry.id)] : null
+  if (!accounted || JSON.stringify(accounted.sort(ascii)) !== JSON.stringify(expected)) {
     throw new Error(`documentation source products must be exactly: ${expected.join(', ')}`)
   }
 }
@@ -833,6 +902,7 @@ function atomicTargetDestination(targetSource, context) {
   if (targetSource.productId === context.productId) {
     throw new Error(`in-product atomic link was not bundled: ${context.source.id} -> ${targetSource.id}`)
   }
+  if (!targetSource.productId) return `https://skills.sh/lukasa1993/tanstack-skills-extracted/${targetSource.name}`
   return `https://skills.sh/lukasa1993/tanstack-skills-extracted/tanstack-${targetSource.productId}`
 }
 
@@ -973,13 +1043,23 @@ function buildOpenAiYaml(spec) {
   ].join('\n')
 }
 
-export function buildAtomicOriginMaps(atomicSkills) {
+// With a conflicts collector, ambiguous paths are recorded and left unresolved
+// instead of thrown, so only the products that depend on them are affected.
+export function buildAtomicOriginMaps(atomicSkills, { conflicts } = {}) {
   const atomicOriginById = new Map()
   const atomicOriginMap = new Map()
+  const ambiguous = new Set()
   const addAtomicOrigin = (origin, source) => {
     const normalized = posix.normalize(origin)
+    if (ambiguous.has(normalized)) return
     const prior = atomicOriginMap.get(normalized)
-    if (prior && prior.id !== source.id) throw new Error(`ambiguous atomic source path: ${normalized}`)
+    if (prior && prior.id !== source.id) {
+      if (!conflicts) throw new Error(`ambiguous atomic source path: ${normalized}`)
+      conflicts.push({ reason: `ambiguous atomic source path: ${normalized}`, ids: [prior.id, source.id] })
+      atomicOriginMap.delete(normalized)
+      ambiguous.add(normalized)
+      return
+    }
     atomicOriginMap.set(normalized, source)
   }
   for (const source of atomicSkills) {
@@ -1014,7 +1094,11 @@ export function buildAtomicOriginMaps(atomicSkills) {
       .filter((path) => !atomicOriginMap.has(path))
     if (!missingOrigins.length) continue
     const source = atomicByName.get(name)
-    if (!source) throw new Error(`missing atomic alias target: ${name}`)
+    if (!source) {
+      if (!conflicts) throw new Error(`missing atomic alias target: ${name}`)
+      conflicts.push({ reason: `missing atomic alias target: ${name}`, ids: [] })
+      continue
+    }
     for (const path of missingOrigins) addAtomicOrigin(path, source)
   }
   return { atomicOriginById, atomicOriginMap }
@@ -1048,7 +1132,7 @@ async function buildProduct(spec, primaryAtomic, atomicSkills, docSources, stage
   const atomicAssetMap = await collectAtomicAssetMap(spec, sources, productDir)
   const docAssetMap = await collectDocAssetMap(docs, productDir)
   const atomicFileMap = new Map(atomicSkills.map((source) => [resolve(source.skillPath), source]))
-  const { atomicOriginById, atomicOriginMap } = buildAtomicOriginMaps(atomicSkills)
+  const { atomicOriginById, atomicOriginMap } = buildAtomicOriginMaps(atomicSkills, previousRoot ? { conflicts: [] } : {})
   const docPathMap = new Map((docs?.sources || []).map((source) => [posix.normalize(source.sourcePath), source]))
   const sourceOutputMap = new Map()
   for (const entry of usedThemes) {
@@ -1457,6 +1541,106 @@ async function installStage(stageRoot, results, atomicSkills) {
   }
 }
 
+// Maps each extracted skill to the products that bundled it in the last
+// validated catalog, so a routing regression degrades only those products.
+async function previousAtomicOwners() {
+  const owners = new Map()
+  if (!previousRoot) return owners
+  for (const spec of productSpecs) {
+    const file = join(previousRoot, 'skills', spec.name, 'references', 'PROVENANCE.json')
+    if (!(await exists(file))) continue
+    const { sources } = JSON.parse(await readFile(file, 'utf8'))
+    for (const source of sources ?? []) {
+      if (source.kind !== 'atomic') continue
+      const entry = owners.get(source.id) || { ids: new Set(), packageName: source.package }
+      entry.ids.add(spec.id)
+      owners.set(source.id, entry)
+    }
+  }
+  return owners
+}
+
+async function carryForwardProduct(spec, stageSkillsDir, reason) {
+  const source = join(previousRoot, 'skills', spec.name)
+  const markerPath = join(source, productMarker)
+  if (!(await exists(markerPath))) {
+    throw new Error(`${spec.id} cannot be rebuilt and has no previous release to keep: ${reason}`)
+  }
+  const marker = JSON.parse(await readFile(markerPath, 'utf8'))
+  if (marker?.generator !== generator || marker?.name !== spec.name || marker?.product !== spec.id) {
+    throw new Error(`${spec.id} cannot be rebuilt and its previous release is invalid: ${reason}`)
+  }
+  const target = join(stageSkillsDir, spec.name)
+  await rm(target, { recursive: true, force: true })
+  await cp(source, target, { recursive: true, errorOnExist: true, force: false, verbatimSymlinks: true })
+  await validateProductGuidance(target, spec.name)
+  return { spec, marker, themes: marker.themes, carriedForward: reason }
+}
+
+function currentOwners(source) {
+  return productSpecs
+    .filter((spec) => spec.id === source.productId || spec.supplementalAtomicMatch?.(source.name))
+    .map((spec) => spec.id)
+}
+
+async function buildOrKeepProducts(atomicSkills, { unrouted, held, skippedPackages, licenseBlocked }, docSources, stageSkillsDir) {
+  const forced = new Map()
+  const force = (ids, reason) => { for (const id of ids) if (!forced.has(id)) forced.set(id, reason) }
+  const owners = await previousAtomicOwners()
+  const previousOwners = (name) => [...(owners.get(name)?.ids || [])]
+  for (const entry of unrouted) {
+    const ids = previousOwners(entry.name)
+    process.stderr.write(`WARNING: ${entry.name} has no product route (${entry.reason}); ${ids.length ? `keeping the previous ${ids.join(', ')} release` : 'publishing it unbundled'}.\n`)
+    force(ids, `extracted skill ${entry.name} lost its product route: ${entry.reason}`)
+  }
+  // Products must not silently lose a skill that this pipeline removed, rather
+  // than upstream: keep their previous release until it is restored.
+  const heldReasons = new Map(held.map((entry) => [entry.name, entry.reason]))
+  const skipped = new Map(skippedPackages.map((entry) => [entry.packageName, entry.reason]))
+  for (const [name, entry] of owners) {
+    if (heldReasons.has(name)) force([...entry.ids], `extracted skill ${name} was held back: ${heldReasons.get(name)}`)
+    else if (skipped.has(entry.packageName)) force([...entry.ids], `package ${entry.packageName} was skipped: ${skipped.get(entry.packageName)}`)
+  }
+  if (previousRoot) {
+    const conflicts = []
+    buildAtomicOriginMaps(atomicSkills, { conflicts })
+    const byId = new Map(atomicSkills.map((source) => [source.id, source]))
+    for (const conflict of conflicts) {
+      const ids = conflict.ids.flatMap((id) => [...(byId.has(id) ? currentOwners(byId.get(id)) : []), ...previousOwners(id)])
+      process.stderr.write(`WARNING: ${conflict.reason}${ids.length ? `; keeping the previous ${[...new Set(ids)].join(', ')} release` : ''}.\n`)
+      force(ids, conflict.reason)
+    }
+  }
+  for (const [id, reason] of licenseBlocked) force([id], reason)
+  for (const entry of docSources.manifest.deferredProducts ?? []) force([entry.id], `documentation: ${entry.reason}`)
+  const results = []
+  const degraded = []
+  for (const spec of productSpecs) {
+    let reason = forced.get(spec.id)
+    if (!reason) {
+      try {
+        const result = await buildProduct(spec, atomicSkills, atomicSkills, docSources, stageSkillsDir)
+        await validateProductGuidance(join(stageSkillsDir, spec.name), spec.name)
+        results.push(result)
+        continue
+      } catch (error) {
+        if (!previousRoot) throw error
+        reason = error?.message ?? String(error)
+      }
+    }
+    if (!previousRoot) throw new Error(`${spec.id} cannot be built: ${reason}`)
+    process.stderr.write(`WARNING: keeping the previous ${spec.title} release: ${reason}\n`)
+    results.push(await carryForwardProduct(spec, stageSkillsDir, reason))
+    degraded.push({ id: spec.id, name: spec.name, reason })
+  }
+  // Upstream drift breaks individual products. Most products failing at once
+  // points at the pipeline or the network, which must fail loudly instead.
+  if (degraded.length * 2 > productSpecs.length) {
+    throw new Error(`${degraded.length} of ${productSpecs.length} products failed to build; refusing to publish a mostly stale catalog:\n${degraded.map((entry) => `${entry.id}: ${entry.reason}`).join('\n')}`)
+  }
+  return { results, degraded }
+}
+
 async function main() {
   if (process.argv.length > 2) {
     if (process.argv.length === 3 && ['-h', '--help'].includes(process.argv[2])) {
@@ -1469,31 +1653,50 @@ async function main() {
     throw new Error('product specification order does not match the public catalog')
   }
   const docSources = await readDocSources()
-  const atomicSkills = await readAtomicSkills(docSources.docPackageOwners)
+  const { skills: atomicSkills, held, unrouted } = await readAtomicSkills(
+    docSources.docPackageOwners,
+    docSources.manifest.catalog.awaitingConfiguration ?? [],
+  )
   const nonMitAtomics = atomicSkills.filter((source) => source.license.replace(/^['"]|['"]$/g, '') !== 'MIT')
   const nonMitDocuments = docSources.manifest.products.flatMap((entry) =>
-    entry.releasePackages.filter((release) => release.license !== 'MIT').map((release) => `${release.name}@${release.version}:${release.license}`))
+    entry.releasePackages.filter((release) => release.license !== 'MIT').map((release) => ({ id: entry.id, label: `${release.name}@${release.version}:${release.license}` })))
+  const licenseBlocked = new Map()
   if (nonMitAtomics.length || nonMitDocuments.length) {
-    throw new Error(`mixed source licenses need an explicit policy: ${[
+    const policy = `mixed source licenses need an explicit policy: ${[
       ...nonMitAtomics.map((source) => `${source.id}:${source.license}`),
-      ...nonMitDocuments,
-    ].join(', ')}`)
+      ...nonMitDocuments.map((entry) => entry.label),
+    ].join(', ')}`
+    if (!previousRoot) throw new Error(policy)
+    // Never republish a relicensed source; hold it back and keep the previous
+    // release of every product that bundled it.
+    for (const source of nonMitAtomics) {
+      held.push({ name: source.name, directory: source.directory, packageName: source.packageName, productId: source.productId,
+        kind: 'license', reason: `${source.packageName} is licensed ${source.license}, which needs an explicit policy` })
+    }
+    for (const entry of nonMitDocuments) licenseBlocked.set(entry.id, `documentation license needs an explicit policy: ${entry.label}`)
   }
+  const routedAtomics = atomicSkills.filter((source) => !nonMitAtomics.includes(source) || !previousRoot)
+  const skippedPackages = readSkippedPackages(await readFile(exportManifestPath, 'utf8'))
   const stageRoot = join(root, `.tanstack-product-build.tmp-${process.pid}`)
   if (await exists(stageRoot)) throw new Error(`refusing to overwrite stale stage: ${stageRoot}`)
   await mkdir(join(stageRoot, 'skills'), { recursive: true })
   let installed = false
   try {
-    const results = []
-    for (const spec of productSpecs) {
-      results.push(await buildProduct(spec, atomicSkills, atomicSkills, docSources, join(stageRoot, 'skills')))
-    }
+    await holdBackAtomics(held)
+    const { results, degraded } = await buildOrKeepProducts(routedAtomics,
+      { unrouted, held, skippedPackages, licenseBlocked }, docSources, join(stageRoot, 'skills'))
     const { skillsSh, marketplace } = buildCatalogFiles(results)
     await writeFile(join(stageRoot, 'skills.sh.json'), json(skillsSh))
     await writeFile(join(stageRoot, 'marketplace.json'), json(marketplace))
-    await installStage(stageRoot, results, atomicSkills)
+    await installStage(stageRoot, results, routedAtomics)
     installed = true
-    process.stdout.write(`Built ${results.length} product skills from ${atomicSkills.length} extracted skills and ${docSources.manifest.products.reduce((total, entry) => total + entry.documents.length, 0)} official documents.\n`)
+    await writeFile(join(root, degradedReportName), json({
+      degraded,
+      unrouted: unrouted.map(({ name, reason }) => ({ name, reason })),
+      held: held.map(({ name, packageName, productId, kind, reason }) => ({ name, packageName, productId, kind, reason })),
+      skippedPackages,
+    }))
+    process.stdout.write(`Built ${results.length} product skills from ${routedAtomics.length} extracted skills and ${docSources.manifest.products.reduce((total, entry) => total + entry.documents.length, 0)} official documents.\n`)
   } finally {
     if (!installed && (await exists(stageRoot))) await rm(stageRoot, { recursive: true, force: true })
     if (installed && (await exists(stageRoot))) await rm(stageRoot, { recursive: true, force: true })

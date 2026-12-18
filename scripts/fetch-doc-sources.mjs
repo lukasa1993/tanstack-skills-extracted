@@ -1503,10 +1503,14 @@ async function validateCatalog() {
     throw error
   }
   const catalog = assertPlainObject(parsedCatalog, 'TanStack public library catalog')
-  const { ids, additional } = inspectCatalogIds(catalog.libraries)
+  const tolerant = Boolean(process.env.TANSTACK_PREVIOUS_ROOT)
+  const { ids, additional, problems = new Map() } = inspectCatalogIds(catalog.libraries, { tolerant })
   if (additional.length) process.stderr.write(`WARNING: upstream catalog has products awaiting configuration: ${additional.join(', ')}\n`)
   const byId = new Map()
+  const configuredIds = new Set(products.map((product) => product.id))
   for (const library of catalog.libraries) {
+    // Unconfigured libraries are never read, so their metadata cannot block us.
+    if (tolerant && !configuredIds.has(library?.id)) continue
     assertPlainObject(library, 'TanStack public library')
     if (
       typeof library.name !== 'string' ||
@@ -1514,20 +1518,27 @@ async function validateCatalog() {
       library.frameworks.some((framework) => typeof framework !== 'string') ||
       new Set(library.frameworks).size !== library.frameworks.length
     ) {
-      fail(`TanStack public library ${library.id} has invalid metadata`)
+      if (!tolerant) fail(`TanStack public library ${library.id} has invalid metadata`)
+      problems.set(library.id, `TanStack public library ${library.id} has invalid metadata`)
+      continue
     }
     byId.set(library.id, library)
   }
   for (const product of products) {
+    if (problems.has(product.id)) continue
     const library = byId.get(product.id)
     if (!library || library.name !== product.name) {
-      fail(`${product.name} does not match the public library catalog`)
-    }
-    if (library.repo?.toLowerCase() !== product.repository.toLowerCase()) {
-      fail(`${product.name} catalog repository does not match ${product.repository}`)
+      if (!tolerant) fail(`${product.name} does not match the public library catalog`)
+      problems.set(product.id, `${product.name} does not match the public library catalog`)
+    } else if (library.repo?.toLowerCase() !== product.repository.toLowerCase()) {
+      if (!tolerant) fail(`${product.name} catalog repository does not match ${product.repository}`)
+      problems.set(product.id, `${product.name} catalog repository does not match ${product.repository}`)
     }
   }
-  return { ids, byId, bodySha256: sha256(catalogBytes) }
+  for (const [id, reason] of problems) {
+    if (!configuredIds.has(id)) process.stderr.write(`WARNING: ${reason}\n`)
+  }
+  return { ids, additional, byId, problems, bodySha256: sha256(catalogBytes) }
 }
 
 async function exists(path) {
@@ -1570,21 +1581,37 @@ async function main() {
     fail('Usage: node scripts/fetch-doc-sources.mjs')
   }
 
-  const { ids, byId, bodySha256 } = await validateCatalog()
+  const { ids, additional, byId, problems: catalogProblems, bodySha256 } = await validateCatalog()
   const stageDir = await mkdtemp(join(root, '.tanstack-doc-sources.tmp-'))
   const archiveDir = await mkdtemp(join(tmpdir(), 'tanstack-doc-source-archives-'))
   let installed = false
   try {
     const productManifests = []
+    const deferredProducts = []
+    // With a previous catalog to fall back on, one product's upstream drift
+    // defers only that product; the build keeps its last validated release.
+    const isolate = Boolean(process.env.TANSTACK_PREVIOUS_ROOT)
     for (const product of products) {
-      productManifests.push(
-        await buildProduct(
-          stageDir,
-          archiveDir,
-          product,
-          byId.get(product.id),
-        ),
-      )
+      try {
+        if (catalogProblems.has(product.id)) throw new Error(catalogProblems.get(product.id))
+        productManifests.push(
+          await buildProduct(
+            stageDir,
+            archiveDir,
+            product,
+            byId.get(product.id),
+          ),
+        )
+      } catch (error) {
+        if (!isolate) throw error
+        await rm(join(stageDir, 'products', product.id), { recursive: true, force: true })
+        const reason = error?.message ?? String(error)
+        deferredProducts.push({ id: product.id, reason })
+        process.stderr.write(`WARNING: deferring ${product.name} documentation: ${reason}\n`)
+      }
+    }
+    if (deferredProducts.length * 2 > products.length) {
+      fail(`documentation failed for ${deferredProducts.length} of ${products.length} products; refusing to treat a systemic failure as product drift:\n${deferredProducts.map((entry) => `${entry.id}: ${entry.reason}`).join('\n')}`)
     }
     const manifest = {
       schemaVersion: 1,
@@ -1596,8 +1623,9 @@ async function main() {
         provenanceSignatures:
           'not cryptographically verified because this repository has no local Sigstore verifier',
       },
-      catalog: { url: catalogUrl, sha256: bodySha256, ids },
+      catalog: { url: catalogUrl, sha256: bodySha256, ids, awaitingConfiguration: additional },
       products: productManifests,
+      deferredProducts,
     }
     await writeFile(join(stageDir, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`, {
       flag: 'wx',

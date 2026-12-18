@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+    outputs:
+      report: ${{ steps.health.outputs.report }}
     steps:
       - name: Check out main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -64,8 +66,28 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: refresh extracted TanStack skills"
-          # A concurrent edit to main rejects this push. Rebuild against it on rerun.
-          git -c credential.helper='!gh auth git-credential' push origin HEAD:main
+          # GitHub occasionally rejects pushes with transient server errors
+          # (for example "fatal error in commit_refs_rules"), so retry those.
+          # A concurrent edit to main is a non-fast-forward rejection: do not
+          # retry it. Rebuild against the new main on rerun instead.
+          for attempt in 1 2 3 4; do
+            if output=$(git -c credential.helper='!gh auth git-credential' push origin HEAD:main 2>&1); then
+              echo "$output"
+              exit 0
+            fi
+            echo "$output" >&2
+            if grep -qE 'non-fast-forward|\[rejected\]|fetch first' <<<"$output"; then
+              echo "::error::main moved during the refresh; rerun to rebuild against it."
+              exit 1
+            fi
+            if [ "$attempt" -lt 4 ]; then
+              delay=$((attempt * 20))
+              echo "::warning::Push attempt $attempt failed; retrying in ${delay}s."
+              sleep "$delay"
+            fi
+          done
+          echo "::error::Push failed after 4 attempts."
+          exit 1
 
       - name: Save verified downloads, including after failed builds
         if: always()
@@ -85,3 +107,47 @@ jobs:
             .tanstack-refresh/run-*/sources.lock.json
           include-hidden-files: true
           retention-days: 14
+
+      - name: Share refresh health with the alert job
+        id: health
+        if: always()
+        run: |
+          set -euo pipefail
+          report=.tanstack-refresh/report.json
+          {
+            echo 'report<<REFRESH_REPORT_EOF'
+            if [[ -f "$report" ]]; then node -e 'process.stdout.write(JSON.stringify(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))))' "$report"; fi
+            echo
+            echo 'REFRESH_REPORT_EOF'
+          } >> "$GITHUB_OUTPUT"
+
+  # Runs as its own job so a refresh that fails, times out, or loses its runner
+  # still raises an alert. Degraded refreshes stay green, so this issue is how
+  # maintainers learn that a product is frozen on its previous release.
+  alert:
+    needs: refresh
+    if: >-
+      always() &&
+      github.repository == 'lukasa1993/tanstack-skills-extracted' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '24'
+      - name: Open, update, or close the refresh alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          JOB_STATUS: ${{ needs.refresh.result }}
+          REFRESH_REPORT: ${{ needs.refresh.outputs.report }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/report-refresh-health.mjs

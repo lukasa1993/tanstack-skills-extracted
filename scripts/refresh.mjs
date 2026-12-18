@@ -56,6 +56,28 @@ export async function writeSourceLock(snapshotDir, destination) {
   return Object.keys(requests).length
 }
 
+export async function readHealth(candidate) {
+  const file = join(candidate, '.tanstack-degraded-products.json')
+  if (!(await exists(file))) return { degraded: [], unrouted: [], held: [], skippedPackages: [] }
+  const { degraded = [], unrouted = [], held = [], skippedPackages = [] } = JSON.parse(await readFile(file, 'utf8'))
+  return { degraded, unrouted, held, skippedPackages }
+}
+
+// Drop run-specific build paths so the same problem reads the same every night.
+export function scrubPaths(text) {
+  return String(text).replace(/(?:\/[^\s/]+)+\/(?:candidate|\.tanstack-product-build\.tmp-\d+)\//g, '')
+}
+
+export function healthLines(report) {
+  const heldByReason = Map.groupBy(report.held ?? [], (entry) => entry.reason ?? `upstream product ${entry.productId} awaits configuration`)
+  return [
+    ...(report.degraded ?? []).map((entry) => `${entry.name} kept its previous release: ${entry.reason}`),
+    ...(report.skippedPackages ?? []).map((entry) => `package ${entry.packageName}@${entry.version} was skipped: ${entry.reason}`),
+    ...(report.unrouted ?? []).map((entry) => `${entry.name} is published without a product route: ${entry.reason}`),
+    ...[...heldByReason].map(([reason, entries]) => `${reason}; held back ${entries.map((entry) => entry.name).join(', ')}`),
+  ].map(scrubPaths)
+}
+
 export async function runStep(command, args, { cwd, env, logFile }) {
   const log = createWriteStream(logFile)
   try {
@@ -81,6 +103,10 @@ export async function refresh({ offline = false, check = false, lockFile = join(
   const env = { ...process.env, TANSTACK_BUILD_ROOT: candidate, TANSTACK_SOURCE_SNAPSHOT: snapshotDir,
     TANSTACK_SOURCE_CACHE: resolve(process.env.TANSTACK_SOURCE_CACHE || join(repository, '.tanstack-source-cache')),
     TANSTACK_SOURCE_LOCK: resolve(lockFile), TANSTACK_OFFLINE: offline ? '1' : '0' }
+  // Live refreshes fall back to the last validated release of any product that
+  // upstream drift breaks. Offline replays must reproduce exactly, so they don't.
+  if (!offline) env.TANSTACK_PREVIOUS_ROOT = repository
+  else delete env.TANSTACK_PREVIOUS_ROOT
   const report = { status: 'running', offline, check, runDir, stages: [] }
   const reportPath = join(workRoot, 'report.json')
   const saveReport = () => writeFile(reportPath, `${JSON.stringify(report, null, 2)}\n`)
@@ -106,6 +132,7 @@ export async function refresh({ offline = false, check = false, lockFile = join(
       } catch (error) { stage.status = 'failed'; throw error }
       finally { stage.seconds = Math.round((Date.now() - started) / 1000) }
     }
+    Object.assign(report, await readHealth(candidate))
     report.sourceCount = await writeSourceLock(snapshotDir, join(candidate, 'sources.lock.json'))
     report.snapshotSha256 = sha256(await readFile(join(candidate, 'sources.lock.json')))
     if (!check) await promoteCandidate(candidate, repository)
@@ -119,8 +146,11 @@ export async function refresh({ offline = false, check = false, lockFile = join(
     await writeSourceLock(snapshotDir, join(runDir, 'sources.lock.json'))
     await saveReport()
     if (process.env.GITHUB_STEP_SUMMARY) {
-      const summary = [`### Skill refresh: ${report.status}`, '', ...report.stages.map((stage) => `- ${stage.name}: ${stage.status} (${stage.seconds ?? 0}s)`), '', report.error || `${report.sourceCount} source responses locked.`, '']
+      const summary = [`### Skill refresh: ${report.status}`, '', ...report.stages.map((stage) => `- ${stage.name}: ${stage.status} (${stage.seconds ?? 0}s)`), '', report.error || `${report.sourceCount} source responses locked.`, '', ...healthLines(report).map((line) => `- ${line}`), '']
       await writeFile(process.env.GITHUB_STEP_SUMMARY, summary.join('\n'), { flag: 'a' })
+    }
+    if (process.env.GITHUB_ACTIONS === 'true') {
+      for (const line of healthLines(report)) process.stdout.write(`::warning title=Skill refresh degraded::${line.replace(/\r?\n/g, ' ')}\n`)
     }
   }
   return report

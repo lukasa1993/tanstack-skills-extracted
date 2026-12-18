@@ -35,3 +35,13 @@ test('missing and duplicate upstream catalog identities remain failures', () => 
   assert.throws(() => inspectCatalogIds(libraries.slice(1)), /missing required/)
   assert.throws(() => inspectCatalogIds([...libraries, libraries[0]]), /duplicate/)
 })
+
+test('tolerant inspection reports per-product catalog problems instead of failing', () => {
+  const libraries = expectedCatalogIds.map((id) => ({ id }))
+  const { additional, problems } = inspectCatalogIds(
+    [...libraries.slice(1), libraries[2], { id: 'Bad Id' }, { id: 'oracles' }],
+    { tolerant: true },
+  )
+  assert.deepEqual(additional, ['oracles'])
+  assert.deepEqual([...problems.keys()].sort(), [expectedCatalogIds[0], expectedCatalogIds[2]].sort())
+})

@@ -24,29 +24,49 @@ export function withDocumentedFrameworkThemes(spec, sources) {
   return { ...spec, themes: [...additions, ...spec.themes] }
 }
 
-function productHintIds(productSpecs, libraryName) {
-  const tokens = String(libraryName || '')
+function nameTokens(name) {
+  return String(name || '')
     .replace(/^@tanstack\//i, '')
     .replace(/^tanstack(?:[\s-]+)?/i, '')
     .toLowerCase()
     .split(/[^a-z0-9]+/)
     .filter(Boolean)
-  const tokenSet = new Set(tokens)
+}
+
+function productHintIds(productSpecs, libraryName) {
+  const tokenSet = new Set(nameTokens(libraryName))
   return new Set(productSpecs.map((spec) => spec.id).filter((id) => tokenSet.has(id)))
 }
 
-export function resolveProduct(productSpecs, source, docPackageOwners = new Map()) {
+function authoritativeProducts(productSpecs, source, docPackageOwners) {
   const packageName = source.packageName || ''
   const packageNameAsSkill = packageSkillName(packageName)
   const documentedOwner = docPackageOwners.get(packageName)
-  // Names and documentation ownership are authoritative. Library metadata is
-  // only a fallback because adapter names can mention multiple products.
-  const authoritativeMatches = productSpecs.filter(
+  return productSpecs.filter(
     (spec) =>
       spec.atomicMatch(source.name) ||
       spec.atomicMatch(packageNameAsSkill) ||
       documentedOwner === spec.id,
   )
+}
+
+// A product that the upstream catalog lists but this repository has not curated
+// yet should not block refreshes of every configured product. Hold its skills
+// back only when no configured product has any claim on them, so a configured
+// product that loses its route still fails closed.
+export function awaitingConfigurationProduct(productSpecs, source, awaitingIds = [], docPackageOwners = new Map()) {
+  if (!awaitingIds.length) return null
+  if (authoritativeProducts(productSpecs, source, docPackageOwners).length) return null
+  if (productHintIds(productSpecs, source.libraryName).size) return null
+  const tokens = new Set([...nameTokens(source.packageName), ...nameTokens(source.libraryName)])
+  const matches = awaitingIds.filter((id) => tokens.has(id))
+  return matches.length === 1 ? matches[0] : null
+}
+
+export function resolveProduct(productSpecs, source, docPackageOwners = new Map()) {
+  // Names and documentation ownership are authoritative. Library metadata is
+  // only a fallback because adapter names can mention multiple products.
+  const authoritativeMatches = authoritativeProducts(productSpecs, source, docPackageOwners)
   if (authoritativeMatches.length === 1) return authoritativeMatches[0]
   if (authoritativeMatches.length > 1) {
     throw new Error(

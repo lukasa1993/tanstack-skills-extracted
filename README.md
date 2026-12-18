@@ -97,6 +97,24 @@ exporter configuration change. Their URLs are recorded in documentation
 provenance, and installed source notes explain this boundary. Corrupt sources,
 missing required guidance, and broken links inside an installation still fail.
 
+Live refreshes isolate upstream drift per product. When one product's
+documentation, catalog entry, extracted skills, build, or navigation checks
+fail, that product keeps its last validated release from the committed catalog
+while every other product refreshes. The pipeline also degrades instead of
+failing in three other cases:
+
+- A package that cannot be extracted is skipped. It is recorded as a
+  `# skipped_package=` line in the export manifest, and the products that
+  bundled it keep their previous release.
+- Skills from upstream products that are not configured yet are held back.
+- Relicensed sources are held back.
+
+If more than half of the products fail at once, the run fails: that is treated
+as a pipeline or network problem, not product drift. Offline replays
+(`--offline`) never degrade, because they must reproduce a snapshot exactly.
+The run summary, the report, and the alert issue described below list every
+degraded product and held-back skill.
+
 Rebuild the exact saved snapshot without network access:
 
 ```sh
@@ -122,8 +140,13 @@ Three workflows have separate responsibilities:
   production against local release tags, without sending test install telemetry.
 - **Refresh extracted skills** checks upstream sources daily on a hosted Ubuntu
   runner with Node 24, validates a candidate (including the publishing install),
-  and commits changed generated files plus the source lock. A concurrent edit to
-  main rejects the push; rerunning rebuilds against the new main.
+  and commits changed generated files plus the source lock. Transient push
+  errors are retried. A concurrent edit to main rejects the push; rerunning
+  rebuilds against the new main. A separate alert job keeps one
+  **Skill refresh needs attention** issue open while refreshes fail, time out,
+  degrade a product, or hold skills back. It comments when the problems change
+  and weekly while they persist, and closes the issue after a fully healthy
+  refresh.
 - **Publish skills** runs after a successful refresh, or through manual dispatch.
   It selects an immutable catalog commit, reconciles its GitHub release, then
   installs through the verified release tag to report product installs to skills.sh.

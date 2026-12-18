@@ -306,6 +306,22 @@ PACKAGES_TXT="$PACKS/packages.tsv"
 
 printf 'package\tversion\tlicense\tpublished_skill_files\texported_skills\toutput_skills\n' > "$MANIFEST"
 
+# A live refresh with a previous catalog to fall back on skips one broken
+# package instead of failing every product; the build keeps the previous
+# release of any product that bundled its skills. Without that fallback, any
+# broken package still fails the export.
+SKIPPED_PACKAGES="$TMP/skipped-packages.tsv"
+: > "$SKIPPED_PACKAGES"
+skip_package() {
+  if [[ -z "${TANSTACK_PREVIOUS_ROOT:-}" ]]; then
+    echo "ERROR: $1" >&2
+    exit 1
+  fi
+  echo "WARNING: skipping $pkg@$version: $1" >&2
+  printf '%s\t%s\t%s\n' "$pkg" "$version" "$(printf '%s' "$1" | tr '\t\n' '  ')" >> "$SKIPPED_PACKAGES"
+  rm -f "$tgz"
+}
+
 package_total="$(wc -l < "$PACKAGES_TXT" | tr -d ' ')"
 package_index=0
 skill_total=0
@@ -320,8 +336,8 @@ while IFS=$'\t' read -r pkg pack_filename version; do
   tar_list="$TMP/tar-$package_index.list"
 
   if ! tar -tzf "$tgz" > "$tar_list"; then
-    echo "ERROR: could not list npm tarball for $pkg@$version: $tgz" >&2
-    exit 1
+    skip_package "could not list npm tarball for $pkg@$version: $tgz"
+    continue
   fi
 
   if ! grep -Eq '^package/skills/.*/SKILL\.md$' "$tar_list"; then
@@ -333,12 +349,12 @@ while IFS=$'\t' read -r pkg pack_filename version; do
   fi
 
   if grep -Eq '(^|/)\.\.(/|$)|^/' "$tar_list"; then
-    echo "ERROR: unsafe absolute or parent-traversal path in $pkg@$version tarball" >&2
-    exit 1
+    skip_package "unsafe absolute or parent-traversal path in $pkg@$version tarball"
+    continue
   fi
   if ! grep -Fxq 'package/package.json' "$tar_list"; then
-    echo "ERROR: $pkg@$version tarball has skills but no package/package.json" >&2
-    exit 1
+    skip_package "$pkg@$version tarball has skills but no package/package.json"
+    continue
   fi
 
   license_entry="$(node - "$tar_list" <<'NODE'
@@ -362,19 +378,19 @@ NODE
     --no-same-owner \
     --no-same-permissions \
     "${extract_members[@]}"; then
-    echo "ERROR: could not extract skills and metadata from $pkg@$version" >&2
-    exit 1
+    skip_package "could not extract skills and metadata from $pkg@$version"
+    continue
   fi
   if [[ -L "$pkg_stage/package/package.json" || ! -f "$pkg_stage/package/package.json" ]]; then
-    echo "ERROR: package metadata is missing or is a symlink for $pkg@$version" >&2
-    exit 1
+    skip_package "package metadata is missing or is a symlink for $pkg@$version"
+    continue
   fi
   if [[ -n "$license_entry" && ( -L "$pkg_stage/$license_entry" || ! -f "$pkg_stage/$license_entry" ) ]]; then
-    echo "ERROR: upstream license is missing or is a symlink for $pkg@$version: $license_entry" >&2
-    exit 1
+    skip_package "upstream license is missing or is a symlink for $pkg@$version: $license_entry"
+    continue
   fi
 
-  license="$(node - "$pkg_stage/package/package.json" "$pkg" "$version" <<'NODE'
+  if ! license="$(node - "$pkg_stage/package/package.json" "$pkg" "$version" <<'NODE'
 const fs = require('fs')
 const file = process.argv[2]
 const expectedName = process.argv[3]
@@ -402,7 +418,10 @@ if (!license || /[\u0000-\u001f\u007f]/.test(license)) {
 }
 process.stdout.write(license)
 NODE
-  )"
+  )"; then
+    skip_package "$pkg@$version has invalid package metadata or license"
+    continue
+  fi
 
   upstream_license_file=""
   if [[ -n "$license_entry" ]]; then
@@ -410,8 +429,18 @@ NODE
   fi
 
   result_json="$TMP/result-$package_index.json"
-  node "$TRANSFORM_JS" \
-    "$pkg_stage/package/skills" "$STAGE" "$pkg" "$version" "$license" "$upstream_license_file" > "$result_json"
+  stage_before="$TMP/stage-before-$package_index.list"
+  ls -A "$STAGE" > "$stage_before"
+  if ! node "$TRANSFORM_JS" \
+    "$pkg_stage/package/skills" "$STAGE" "$pkg" "$version" "$license" "$upstream_license_file" > "$result_json"; then
+    # Remove whatever the failed transform wrote so later packages and the
+    # final validation see only complete packages.
+    while IFS= read -r partial; do
+      if [[ -n "$partial" ]]; then rm -rf -- "${STAGE:?}/$partial"; fi
+    done < <(ls -A "$STAGE" | grep -Fxv -f "$stage_before" || true)
+    skip_package "could not transform the skills published in $pkg@$version"
+    continue
+  fi
 
   node - "$result_json" >> "$MAPPINGS_JSONL" <<'NODE'
 const fs = require('fs')
@@ -586,6 +615,9 @@ fi
     printf '# supplemental_query_pr_state=%s\n' "$query_pr_state"
     printf '# supplemental_query_branch=%s\n' "$QUERY_DRAFT_REF"
   fi
+  while IFS=$'\t' read -r skipped_pkg skipped_version skipped_reason; do
+    printf '# skipped_package=%s@%s\t%s\n' "$skipped_pkg" "$skipped_version" "$skipped_reason"
+  done < "$SKIPPED_PACKAGES"
   cat "$MANIFEST"
 } > "$STAGE/$MARKER"
 

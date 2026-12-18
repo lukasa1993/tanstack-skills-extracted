@@ -3,6 +3,7 @@ import test from 'node:test'
 
 import {
   additionalGuidanceTheme,
+  awaitingConfigurationProduct,
   createThemeBuckets,
   packageSkillName,
   resolveProduct,
@@ -129,6 +130,34 @@ test('rejects a source with no product evidence', () => {
       }),
     /matched: none/,
   )
+})
+
+test('holds back a new upstream product that awaits configuration', () => {
+  const source = {
+    id: 'tanstack-oracles-design',
+    name: 'tanstack-oracles-design',
+    packageName: '@tanstack/oracles',
+    libraryName: 'tanstack-oracles',
+  }
+  assert.equal(awaitingConfigurationProduct(products, source, ['oracles', 'redact']), 'oracles')
+  assert.equal(awaitingConfigurationProduct(products, source, []), null)
+  assert.throws(() => resolveProduct(products, source), /matched: none/)
+})
+
+test('never holds back a skill that a configured product claims', () => {
+  const claimedByName = { id: 'tanstack-ai-oracles', name: 'tanstack-ai-oracles', packageName: '@tanstack/oracles' }
+  assert.equal(awaitingConfigurationProduct(products, claimedByName, ['oracles']), null)
+  const claimedByOwner = { id: 'oracles-guide', name: 'oracles-guide', packageName: '@tanstack/oracles' }
+  assert.equal(awaitingConfigurationProduct(products, claimedByOwner, ['oracles'], new Map([['@tanstack/oracles', 'form']])), null)
+  const claimedByHint = { id: 'x', name: 'x', packageName: '@tanstack/oracles', libraryName: 'TanStack DB Oracles' }
+  assert.equal(awaitingConfigurationProduct(products, claimedByHint, ['oracles']), null)
+})
+
+test('keeps unknown and ambiguous unconfigured sources fatal', () => {
+  const unknown = { id: 'unknown-guidance', name: 'unknown-guidance', packageName: '@tanstack/unknown' }
+  assert.equal(awaitingConfigurationProduct(products, unknown, ['oracles']), null)
+  const ambiguous = { id: 'x', name: 'x', packageName: '@tanstack/oracles-redact' }
+  assert.equal(awaitingConfigurationProduct(products, ambiguous, ['oracles', 'redact']), null)
 })
 
 test('keeps curated topic routing when a rule matches', () => {
