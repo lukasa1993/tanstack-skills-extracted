@@ -2,7 +2,7 @@
 
 <a id="source-query-docs-framework-lit-guides-queries-md"></a>
 
-Release-matched documentation · `@tanstack/lit-query@0.3.0`.
+Release-matched documentation · `@tanstack/lit-query@0.3.1`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 
@@ -12,7 +12,7 @@ New to Lit Query? Start with [Installation](./query-docs-framework-lit-installat
 
 A query is a declarative dependency on an asynchronous source of data tied to a unique key. Use queries for reading server state. If a function creates, updates, or deletes server data, use a [mutation](./query-docs-framework-lit-guides-mutations-md-38f7fec7.md#source-query-docs-framework-lit-guides-mutations-md) instead.
 
-In Lit, subscribe to a query with [`createQueryController`](https://github.com/TanStack/query/blob/fcb864f7d07295ecd65f5798d457a968f91f0c37/docs/framework/lit/reference/functions/createQueryController.md):
+In Lit, subscribe to a query with [`createQueryController`](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/docs/framework/lit/reference/functions/createQueryController.md):
 
 ```ts
 import { createQueryController } from '@tanstack/lit-query'
@@ -141,7 +141,7 @@ The accessor includes `refetch`:
 html`<button @click=${() => this.todos.refetch()}>Refetch</button>`
 ```
 
-For multiple queries that should run at the same time, see [Parallel Queries](https://github.com/TanStack/query/blob/fcb864f7d07295ecd65f5798d457a968f91f0c37/docs/framework/lit/guides/parallel-queries.md).
+For multiple queries that should run at the same time, see [Parallel Queries](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/docs/framework/lit/guides/parallel-queries.md).
 
 ## Rendering
 

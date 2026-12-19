@@ -2,7 +2,7 @@
 
 <a id="source-virtual-docs-framework-solid-solid-virtual-md"></a>
 
-Release-matched documentation · `@tanstack/virtual-core@3.22.1`.
+Release-matched documentation · `@tanstack/virtual-core@3.22.2`.
 
 [Topic index](../framework-solid.md) · [Source provenance](../SOURCES.md)
 
@@ -36,3 +36,23 @@ function createWindowVirtualizer<TItemElement = unknown>(
 ```
 
 This function returns a window-based `Virtualizer` instance configured to work with the window as the scrollElement.
+
+## Reactive options
+
+The virtualizer reads its options inside a Solid computation, so it updates when a signal that an option reads changes. Pass reactive values as getters:
+
+```tsx
+const [count, setCount] = createSignal(100)
+
+const virtualizer = createVirtualizer({
+  get count() {
+    return count()
+  },
+  getScrollElement: () => parentRef,
+  estimateSize: () => 35,
+})
+```
+
+`count: count()` reads the signal only once, when the virtualizer is created, so later changes to `count` don't update the list.
+
+A getter applies the new option value, but it doesn't recalculate item sizes the virtualizer already has. When `estimateSize` changes, call `virtualizer.measure({ keepMeasured: true })`. When the real sizes change, call `virtualizer.measure()`. A mounted row whose size didn't change then keeps the estimate until it renders again. See [`measure`](./virtual-docs-api-virtualizer-md-c3b477a3.md#source-virtual-docs-api-virtualizer-md).

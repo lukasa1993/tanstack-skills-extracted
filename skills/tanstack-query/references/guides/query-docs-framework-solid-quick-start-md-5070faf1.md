@@ -2,7 +2,7 @@
 
 <a id="source-query-docs-framework-solid-quick-start-md"></a>
 
-Release-matched documentation · `@tanstack/solid-query@5.108.8`.
+Release-matched documentation · `@tanstack/solid-query@5.108.9`.
 
 [Topic index](../framework-solid.md) · [Source provenance](../SOURCES.md)
 

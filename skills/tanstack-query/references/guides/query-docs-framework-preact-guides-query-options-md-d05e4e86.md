@@ -2,7 +2,7 @@
 
 <a id="source-query-docs-framework-preact-guides-query-options-md"></a>
 
-Release-matched documentation · `@tanstack/preact-query@5.108.8`.
+Release-matched documentation · `@tanstack/preact-query@5.108.9`.
 
 [Topic index](../framework-preact.md) · [Source provenance](../SOURCES.md)
 

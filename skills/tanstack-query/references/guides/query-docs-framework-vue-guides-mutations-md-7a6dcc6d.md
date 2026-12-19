@@ -2,7 +2,7 @@
 
 <a id="source-query-docs-framework-vue-guides-mutations-md"></a>
 
-Release-matched documentation · `@tanstack/vue-query@5.108.8`.
+Release-matched documentation · `@tanstack/vue-query@5.108.9`.
 
 [Topic index](../framework-vue.md) · [Source provenance](../SOURCES.md)
 
@@ -96,7 +96,7 @@ createApp(App).use(VueQueryPlugin, vueQueryOptions).mount('#app')
 [//]: # 'Example11'
 [//]: # 'OfflineExampleLink'
 
-We also have an extensive [offline example](https://github.com/TanStack/query/blob/fcb864f7d07295ecd65f5798d457a968f91f0c37/examples/vue/offline-vue-router/README.md) that covers both queries and mutations.
+We also have an extensive [offline example](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/examples/vue/offline-vue-router/README.md) that covers both queries and mutations.
 
 [//]: # 'OfflineExampleLink'
 [//]: # 'Materials'

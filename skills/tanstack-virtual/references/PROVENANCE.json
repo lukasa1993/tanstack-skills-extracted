@@ -8,14 +8,14 @@
       "kind": "document",
       "theme": "foundations",
       "package": "@tanstack/virtual-core",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "repository": "TanStack/virtual",
-      "commit": "f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
+      "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
       "sourcePath": "docs/api/virtual-item.md",
       "sha256": "1887b69d7190cdd5d134f2f76385d7a63af9b8ffd710af5dd175cc4b8d639b33",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "f0fd6d85e20f5c86291fcc4884a0de919a27a12d"
+        "8fdfad5ea9277a2fde2627e2b165068e69a27f6f"
       ]
     },
     {
@@ -23,14 +23,14 @@
       "kind": "document",
       "theme": "foundations",
       "package": "@tanstack/virtual-core",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "repository": "TanStack/virtual",
-      "commit": "f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
+      "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
       "sourcePath": "docs/api/virtualizer.md",
-      "sha256": "551503f8ac97a33ed0116a2f93fbe261c0bc2344728e36f5d4b7477ee195b01f",
+      "sha256": "6a63a3fa5605d18ca256dd0a39b507d173ce1f639f83da235bae939b1376fe35",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "f0fd6d85e20f5c86291fcc4884a0de919a27a12d"
+        "8fdfad5ea9277a2fde2627e2b165068e69a27f6f"
       ]
     },
     {
@@ -38,14 +38,14 @@
       "kind": "document",
       "theme": "foundations",
       "package": "@tanstack/virtual-core",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "repository": "TanStack/virtual",
-      "commit": "f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
+      "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
       "sourcePath": "docs/installation.md",
-      "sha256": "1e8c0d1d5c62dc9126c4a172db2132f118ce81520b90e413852fc0427234f17c",
+      "sha256": "1bbe4680da256a9d38e1eff7ccbe393751f8596f448bf3b1d7d2c3efe9b461dc",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "f0fd6d85e20f5c86291fcc4884a0de919a27a12d"
+        "8fdfad5ea9277a2fde2627e2b165068e69a27f6f"
       ]
     },
     {
@@ -53,14 +53,29 @@
       "kind": "document",
       "theme": "foundations",
       "package": "@tanstack/virtual-core",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "repository": "TanStack/virtual",
-      "commit": "f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
+      "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
       "sourcePath": "docs/introduction.md",
       "sha256": "fbd27549c7431898df970e5109482bce24816c492dfb578e67e50291eb21673c",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "f0fd6d85e20f5c86291fcc4884a0de919a27a12d"
+        "8fdfad5ea9277a2fde2627e2b165068e69a27f6f"
+      ]
+    },
+    {
+      "id": "virtual:docs/testing.md",
+      "kind": "document",
+      "theme": "foundations",
+      "package": "@tanstack/virtual-core",
+      "version": "3.22.2",
+      "repository": "TanStack/virtual",
+      "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
+      "sourcePath": "docs/testing.md",
+      "sha256": "760380d89317418fc278155676ee2ca876b44819fe1707d20144d5343b3433b4",
+      "sourceKind": "github-release-archive",
+      "verifiedCommits": [
+        "8fdfad5ea9277a2fde2627e2b165068e69a27f6f"
       ]
     },
     {
@@ -68,14 +83,14 @@
       "kind": "document",
       "theme": "measurement-feeds",
       "package": "@tanstack/virtual-core",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "repository": "TanStack/virtual",
-      "commit": "f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
+      "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
       "sourcePath": "docs/chat.md",
-      "sha256": "09cbaa666e9dcaa61e196e50ec1f34917d0ef031e4c8924367139136be621cb1",
+      "sha256": "b3a16aef57d0bb8abf9478dc88c177dc97b33a4071a6322575607485d84d8020",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "f0fd6d85e20f5c86291fcc4884a0de919a27a12d"
+        "8fdfad5ea9277a2fde2627e2b165068e69a27f6f"
       ]
     },
     {
@@ -83,14 +98,14 @@
       "kind": "document",
       "theme": "measurement-feeds",
       "package": "@tanstack/virtual-core",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "repository": "TanStack/virtual",
-      "commit": "f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
+      "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
       "sourcePath": "docs/pretext.md",
-      "sha256": "24c1aa5230d3f0900ae0d42ef497133a0771377f2f39539b9d3faef74d648ffc",
+      "sha256": "31d3a2a6490b83bd40746a23d2a5ced7aba632a59f2b4f8f07ae9c1a5acfd61f",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "f0fd6d85e20f5c86291fcc4884a0de919a27a12d"
+        "8fdfad5ea9277a2fde2627e2b165068e69a27f6f"
       ]
     },
     {
@@ -98,14 +113,14 @@
       "kind": "document",
       "theme": "framework-react",
       "package": "@tanstack/virtual-core",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "repository": "TanStack/virtual",
-      "commit": "f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
+      "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
       "sourcePath": "docs/framework/react/react-virtual.md",
       "sha256": "c6bfd6190505318349071557887338ba49fbb4ef3c8a6a34f44ce1957e8fd294",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "f0fd6d85e20f5c86291fcc4884a0de919a27a12d"
+        "8fdfad5ea9277a2fde2627e2b165068e69a27f6f"
       ]
     },
     {
@@ -113,14 +128,14 @@
       "kind": "document",
       "theme": "framework-solid",
       "package": "@tanstack/virtual-core",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "repository": "TanStack/virtual",
-      "commit": "f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
+      "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
       "sourcePath": "docs/framework/solid/solid-virtual.md",
-      "sha256": "75ecea032135c634cb4c6516a895129b26be4be9020c00916c08e05f881ae6b1",
+      "sha256": "14393cdc967c76bb6622b82312493cb06da57809ae9b2bdcc99aa74acf76567f",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "f0fd6d85e20f5c86291fcc4884a0de919a27a12d"
+        "8fdfad5ea9277a2fde2627e2b165068e69a27f6f"
       ]
     },
     {
@@ -128,14 +143,14 @@
       "kind": "document",
       "theme": "framework-vue",
       "package": "@tanstack/virtual-core",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "repository": "TanStack/virtual",
-      "commit": "f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
+      "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
       "sourcePath": "docs/framework/vue/vue-virtual.md",
       "sha256": "dd332f79be32c484f14827d6bca030b1692f5ecbf27d30e20c2b230bc281782d",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "f0fd6d85e20f5c86291fcc4884a0de919a27a12d"
+        "8fdfad5ea9277a2fde2627e2b165068e69a27f6f"
       ]
     },
     {
@@ -143,14 +158,14 @@
       "kind": "document",
       "theme": "framework-svelte",
       "package": "@tanstack/virtual-core",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "repository": "TanStack/virtual",
-      "commit": "f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
+      "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
       "sourcePath": "docs/framework/svelte/svelte-virtual.md",
       "sha256": "85bef92c0020d2d3488f616d195ce51d09a38a6f67285206b2f580b9c0a184df",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "f0fd6d85e20f5c86291fcc4884a0de919a27a12d"
+        "8fdfad5ea9277a2fde2627e2b165068e69a27f6f"
       ]
     },
     {
@@ -158,14 +173,14 @@
       "kind": "document",
       "theme": "framework-lit",
       "package": "@tanstack/virtual-core",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "repository": "TanStack/virtual",
-      "commit": "f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
+      "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
       "sourcePath": "docs/framework/lit/lit-virtual.md",
       "sha256": "025964ed5df05fc611f0aef2239da7703b87f4042dfe1f5961d597031c93bf5c",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "f0fd6d85e20f5c86291fcc4884a0de919a27a12d"
+        "8fdfad5ea9277a2fde2627e2b165068e69a27f6f"
       ]
     },
     {
@@ -173,14 +188,14 @@
       "kind": "document",
       "theme": "framework-angular",
       "package": "@tanstack/virtual-core",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "repository": "TanStack/virtual",
-      "commit": "f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
+      "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
       "sourcePath": "docs/framework/angular/angular-virtual.md",
       "sha256": "043ba7dcf7fa08a9bd3834b99a0d20b1c7e491f4d9517f3dcbc672d4a2c3b267",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "f0fd6d85e20f5c86291fcc4884a0de919a27a12d"
+        "8fdfad5ea9277a2fde2627e2b165068e69a27f6f"
       ]
     },
     {
@@ -188,14 +203,14 @@
       "kind": "document",
       "theme": "framework-marko",
       "package": "@tanstack/virtual-core",
-      "version": "3.22.1",
+      "version": "3.22.2",
       "repository": "TanStack/virtual",
-      "commit": "f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
+      "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
       "sourcePath": "docs/framework/marko/marko-virtual.md",
       "sha256": "60015a75b58e6448d3efcaea14e4d6592bcc21184bfc98897a2c0e13469a56fe",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "f0fd6d85e20f5c86291fcc4884a0de919a27a12d"
+        "8fdfad5ea9277a2fde2627e2b165068e69a27f6f"
       ]
     }
   ],
@@ -219,13 +234,13 @@
     },
     "repositoryArchives": [
       {
-        "url": "https://codeload.github.com/TanStack/virtual/tar.gz/f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
-        "commit": "f0fd6d85e20f5c86291fcc4884a0de919a27a12d",
-        "sha256": "e7c079da480c7f9e570a313428d521845b4957bddc4bcec9377d07955bca4291"
+        "url": "https://codeload.github.com/TanStack/virtual/tar.gz/8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
+        "commit": "8fdfad5ea9277a2fde2627e2b165068e69a27f6f",
+        "sha256": "4e04de3bfc38eda07b6b0da09b4f39ca3c6f77ca2f8d5f238e04c75cc6653179"
       }
     ],
     "linkValidation": {
-      "localDocuments": 9,
+      "localDocuments": 11,
       "localAssets": 0,
       "pinnedRepository": 2,
       "externalRepositoryReferences": [],

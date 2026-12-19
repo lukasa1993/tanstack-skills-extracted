@@ -2,7 +2,7 @@
 
 <a id="source-virtual-docs-introduction-md"></a>
 
-Release-matched documentation · `@tanstack/virtual-core@3.22.1`.
+Release-matched documentation · `@tanstack/virtual-core@3.22.2`.
 
 [Topic index](../foundations.md) · [Source provenance](../SOURCES.md)
 

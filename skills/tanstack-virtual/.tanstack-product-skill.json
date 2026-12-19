@@ -2,7 +2,7 @@
   "generator": "scripts/build-groups.mjs",
   "name": "tanstack-virtual",
   "product": "virtual",
-  "sourceCount": 13,
+  "sourceCount": 14,
   "themes": [
     "foundations",
     "measurement-feeds",
@@ -14,7 +14,7 @@
     "framework-angular",
     "framework-marko"
   ],
-  "guideCount": 13,
-  "largestGuideEntryBytes": 9229,
-  "inputSha256": "b52ec7f981be33e50d581d09ed1585563c81ee84bd8fcf4e24433081fabc92e8"
+  "guideCount": 14,
+  "largestGuideEntryBytes": 9308,
+  "inputSha256": "99f31a9f5fbb08c569b3730599711b846142efd7ab134961c6d6fb159a9074b9"
 }

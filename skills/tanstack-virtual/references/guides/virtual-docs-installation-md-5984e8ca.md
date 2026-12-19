@@ -2,7 +2,7 @@
 
 <a id="source-virtual-docs-installation-md"></a>
 
-Release-matched documentation · `@tanstack/virtual-core@3.22.1`.
+Release-matched documentation · `@tanstack/virtual-core@3.22.2`.
 
 [Topic index](../foundations.md) · [Source provenance](../SOURCES.md)
 
@@ -57,3 +57,7 @@ npm install @tanstack/marko-virtual
 ```bash
 npm install @tanstack/virtual-core
 ```
+
+## Supported Environments
+
+TanStack Virtual ships ES2020 code. Your browsers and build tools must support ES2020 syntax, or your bundler must transpile `@tanstack/virtual-core` and your adapter package.

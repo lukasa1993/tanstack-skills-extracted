@@ -2,7 +2,7 @@
 
 <a id="source-query-docs-framework-react-guides-query-keys-md"></a>
 
-Release-matched documentation · `@tanstack/react-query@5.108.8`.
+Release-matched documentation · `@tanstack/react-query@5.108.9`.
 
 [Topic index](../framework-react.md) · [Source provenance](../SOURCES.md)
 
@@ -94,13 +94,13 @@ function Todos({ todoId }) {
 
 [//]: # 'Example5'
 
-Note that query keys act as dependencies for your query functions. Adding dependent variables to your query key will ensure that queries are cached independently, and that any time a variable changes, _queries will be refetched automatically_ (depending on your `staleTime` settings). See the [exhaustive-deps](https://github.com/TanStack/query/blob/fcb864f7d07295ecd65f5798d457a968f91f0c37/docs/eslint/exhaustive-deps.md) section for more information and examples.
+Note that query keys act as dependencies for your query functions. Adding dependent variables to your query key will ensure that queries are cached independently, and that any time a variable changes, _queries will be refetched automatically_ (depending on your `staleTime` settings). See the [exhaustive-deps](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/docs/eslint/exhaustive-deps.md) section for more information and examples.
 
 [//]: # 'Materials'
 
 ## Further reading
 
 For tips on organizing Query Keys in larger applications, have a look at [Effective React Query Keys](https://tkdodo.eu/blog/effective-react-query-keys) and check the [Query Key Factory Package](https://github.com/lukemorales/query-key-factory) from
-the [Community Resources](https://github.com/TanStack/query/blob/fcb864f7d07295ecd65f5798d457a968f91f0c37/docs/community-resources.md).
+the [Community Resources](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/docs/community-resources.md).
 
 [//]: # 'Materials'

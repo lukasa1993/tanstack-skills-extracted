@@ -2,7 +2,7 @@
 
 <a id="source-virtual-docs-api-virtualizer-md"></a>
 
-Release-matched documentation · `@tanstack/virtual-core@3.22.1`.
+Release-matched documentation · `@tanstack/virtual-core@3.22.2`.
 
 [Topic index](../foundations.md) · [Source provenance](../SOURCES.md)
 
@@ -10,7 +10,7 @@ Release-matched documentation · `@tanstack/virtual-core@3.22.1`.
 
 Read the overview or setup when it is a prerequisite, then the section needed for the task.
 
-- [Overview](./virtual-docs-api-virtualizer-md-c3b477a3--overview.md) — 1 KiB
+- [Overview](./virtual-docs-api-virtualizer-md-c3b477a3--overview.md) — 4 KiB
 - [Required Options](./virtual-docs-api-virtualizer-md-c3b477a3--required-options.md) — 2 KiB
 - [Optional Options: `enabled`](./virtual-docs-api-virtualizer-md-c3b477a3--optional-options-enabled.md) — 1 KiB
 - [Optional Options: `debug`](./virtual-docs-api-virtualizer-md-c3b477a3--optional-options-debug.md) — 1 KiB
@@ -42,7 +42,7 @@ Read the overview or setup when it is a prerequisite, then the section needed fo
 - [Optional Options: `isRtl`](./virtual-docs-api-virtualizer-md-c3b477a3--optional-options-isrtl.md) — 1 KiB
 - [Optional Options: `initialMeasurementsCache`](./virtual-docs-api-virtualizer-md-c3b477a3--optional-options-initialmeasurementscache.md) — 1 KiB
 - [Optional Options: `useAnimationFrameWithResizeObserver`](./virtual-docs-api-virtualizer-md-c3b477a3--optional-options-useanimationframewithresizeobserver.md) — 2 KiB
-- [Optional Options: `useCachedMeasurements`](./virtual-docs-api-virtualizer-md-c3b477a3--optional-options-usecachedmeasurements.md) — 2 KiB
+- [Optional Options: `useCachedMeasurements`](./virtual-docs-api-virtualizer-md-c3b477a3--optional-options-usecachedmeasurements.md) — 3 KiB
 - [Virtualizer Instance](./virtual-docs-api-virtualizer-md-c3b477a3--virtualizer-instance.md) — 1 KiB
 - [Virtualizer Instance: `options`](./virtual-docs-api-virtualizer-md-c3b477a3--virtualizer-instance-options.md) — 1 KiB
 - [Virtualizer Instance: `scrollElement`](./virtual-docs-api-virtualizer-md-c3b477a3--virtualizer-instance-scrollelement.md) — 1 KiB
@@ -68,6 +68,8 @@ Read the overview or setup when it is a prerequisite, then the section needed fo
 - [Virtualizer Instance: `scrollOffset`](./virtual-docs-api-virtualizer-md-c3b477a3--virtualizer-instance-scrolloffset.md) — 2 KiB
 
 <!-- Original source anchors retained for inbound links. -->
+<a id="using-the-core-without-a-framework"></a>
+<a id="dynamic-row-sizes"></a>
 <a id="required-options"></a>
 <a id="count"></a>
 <a id="getscrollelement"></a>
