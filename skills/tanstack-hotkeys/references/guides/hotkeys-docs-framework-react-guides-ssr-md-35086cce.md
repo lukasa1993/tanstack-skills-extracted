@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-react-guides-ssr-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../framework-react.md) · [Source provenance](../SOURCES.md)
 
@@ -79,7 +79,7 @@ function RootComponent() {
 }
 ```
 
-See the [TanStack Start example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/react/useFormatForDisplay-tanstack-start).
+See the [TanStack Start example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/react/useFormatForDisplay-tanstack-start).
 
 ### Next.js (App Router)
 
@@ -107,7 +107,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
 Call `useFormatForDisplay()` inside `'use client'` components. In Server Components, call `formatForDisplay` directly (see [Format outside a component](./hotkeys-docs-framework-react-guides-formatting-display-md-9091ea8e.md#source-hotkeys-docs-framework-react-guides-formatting-display-md)). Because calling `headers()` opts a route into dynamic rendering, see [Static and prerendered pages](./hotkeys-docs-framework-react-guides-ssr-md-35086cce.md#static-and-prerendered-pages) if a route must stay static.
 
-See the [Next.js example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/react/useFormatForDisplay-nextjs).
+See the [Next.js example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/react/useFormatForDisplay-nextjs).
 
 ### React Router (framework mode)
 
@@ -132,7 +132,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
 }
 ```
 
-See the [React Router example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/react/useFormatForDisplay-react-router).
+See the [React Router example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/react/useFormatForDisplay-react-router).
 
 ### Astro
 
@@ -165,7 +165,7 @@ export default function Shortcuts({ platform }: { platform: HotkeyPlatform }) {
 }
 ```
 
-See the [Astro example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/react/useFormatForDisplay-astro).
+See the [Astro example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/react/useFormatForDisplay-astro).
 
 ### Static and prerendered pages
 

@@ -1,6 +1,6 @@
 # Custom Hotkey Recording — Recorder options
 
-[Guide and prerequisites](./hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md-7d47b3ce.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-lit-guides-custom-hotkey-recording-md-7d47b3ce.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Recorder options
 
@@ -22,6 +22,6 @@
 | `onReject` | None | Called with `{ reason, hotkey?, conflicts?, message? }` when rejected |
 | `platform` | Detected | Override `'mac'`, `'windows'`, or `'linux'` for `Mod` output |
 
-Lit has no provider component, so pass recorder options directly to each `HotkeyRecorderController`. See the [`HotkeyRecorderController` reference](https://github.com/TanStack/hotkeys/blob/bb097e91c5d9b62346f41a96785246d232c148d9/docs/framework/lit/reference/classes/HotkeyRecorderController.md) for full type definitions.
+Lit has no provider component, so pass recorder options directly to each `HotkeyRecorderController`. See the [`HotkeyRecorderController` reference](https://github.com/TanStack/hotkeys/blob/406dba96f729d0d8b4f022aa90de7b707228425c/docs/framework/lit/reference/classes/HotkeyRecorderController.md) for full type definitions.
 
-Try the [hotkey-recorder example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/lit/hotkey-recorder) or [sequences recorder example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/lit/hotkey-recorder-sequences).
+Try the [hotkey-recorder example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/lit/hotkey-recorder) or [sequences recorder example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/lit/hotkey-recorder-sequences).

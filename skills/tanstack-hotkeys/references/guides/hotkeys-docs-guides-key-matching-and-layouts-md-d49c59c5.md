@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-guides-key-matching-and-layouts-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../other-guides.md) · [Source provenance](../SOURCES.md)
 

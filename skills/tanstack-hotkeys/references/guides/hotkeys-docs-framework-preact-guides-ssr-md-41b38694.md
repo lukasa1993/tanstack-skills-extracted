@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-preact-guides-ssr-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../framework-preact.md) · [Source provenance](../SOURCES.md)
 
@@ -118,7 +118,7 @@ export default function Shortcuts({ platform }: { platform: HotkeyPlatform }) {
 }
 ```
 
-See the [Astro example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/preact/useFormatForDisplay-astro).
+See the [Astro example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/preact/useFormatForDisplay-astro).
 
 ### Vite server rendering
 
@@ -160,7 +160,7 @@ hydrate(<App platform={detectPlatform()} />, document.getElementById('app')!)
 
 Pass the request's `User-Agent` header into `render`: `request.headers.get('user-agent')` for a Fetch API `Request`, or `req.headers['user-agent']` in Express.
 
-See the [Vite SSR example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/preact/useFormatForDisplay-vite-ssr).
+See the [Vite SSR example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/preact/useFormatForDisplay-vite-ssr).
 
 ### Static and prerendered pages
 

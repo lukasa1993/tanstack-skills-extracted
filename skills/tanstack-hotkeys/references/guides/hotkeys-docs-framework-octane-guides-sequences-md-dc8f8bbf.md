@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-octane-guides-sequences-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../framework-octane.md) · [Source provenance](../SOURCES.md)
 

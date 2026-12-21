@@ -1,6 +1,6 @@
 # Overview — Start small, add more when you need it: Type-safe, cross-platform bindings
 
-[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Start small, add more when you need it: Type-safe, cross-platform bindings
 
@@ -205,5 +205,29 @@ useHotkey({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }, () => toggl
 ```
 
 See [Choosing Valid Hotkeys](./hotkeys-docs-framework-octane-guides-choosing-valid-hotkeys-md-f5e4a0b0.md#source-hotkeys-docs-framework-octane-guides-choosing-valid-hotkeys-md) and [Key Matching & Layouts](./hotkeys-docs-guides-key-matching-and-layouts-md-d49c59c5.md#source-hotkeys-docs-guides-key-matching-and-layouts-md).
+
+# Vanilla
+
+```ts
+import { getHotkeyManager } from '@tanstack/hotkeys'
+
+const manager = getHotkeyManager()
+
+// Logical binding follows the character printed on the user's keyboard
+manager.register('Mod+S', () => save())
+
+// Physical binding follows the US W key position (Z on French AZERTY)
+manager.register('[KeyW]', () => moveUp())
+
+// Different defaults per OS, plus alternates that fire the same callback
+manager.register({ default: 'Mod+Y', mac: 'Mod+Shift+Z' }, () => redo())
+manager.register({ default: 'Space', alternates: ['K', 'MediaPlayPause'] }, () => togglePlay())
+
+// Compile-time errors catch mistakes before runtime:
+// manager.register('Shift+Mod+S', ...) -> Mod must come before Shift
+// manager.register('Shift+/', ...) -> write '?' for the character or 'Shift+[Slash]' for position
+```
+
+See [Choosing Valid Hotkeys](./hotkeys-docs-framework-vanilla-guides-choosing-valid-hotkeys-md-082fa30c.md#source-hotkeys-docs-framework-vanilla-guides-choosing-valid-hotkeys-md) and [Key Matching & Layouts](./hotkeys-docs-guides-key-matching-and-layouts-md-d49c59c5.md#source-hotkeys-docs-guides-key-matching-and-layouts-md).
 
 <!-- ::end:framework -->

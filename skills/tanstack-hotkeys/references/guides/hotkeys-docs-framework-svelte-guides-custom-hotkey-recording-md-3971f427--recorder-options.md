@@ -1,6 +1,6 @@
 # Custom Hotkey Recording — Recorder options
 
-[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-custom-hotkey-recording-md-3971f427.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-custom-hotkey-recording-md-3971f427.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Recorder options
 
@@ -22,6 +22,6 @@
 | `onReject` | None | Called with `{ reason, hotkey?, conflicts?, message? }` when rejected |
 | `platform` | Detected | Override `'mac'`, `'windows'`, or `'linux'` for `Mod` output |
 
-Set defaults for all recorders via `HotkeysProvider` using `defaultOptions.hotkeyRecorder`. See [Set default options](./hotkeys-docs-framework-svelte-guides-hotkeys-provider-and-scopes-md-e8237f03.md#source-hotkeys-docs-framework-svelte-guides-hotkeys-provider-and-scopes-md) and [`createHotkeyRecorder`](https://github.com/TanStack/hotkeys/blob/bb097e91c5d9b62346f41a96785246d232c148d9/docs/framework/svelte/reference/functions/createHotkeyRecorder.md).
+Set defaults for all recorders via `HotkeysProvider` using `defaultOptions.hotkeyRecorder`. See [Set default options](./hotkeys-docs-framework-svelte-guides-hotkeys-provider-and-scopes-md-e8237f03.md#source-hotkeys-docs-framework-svelte-guides-hotkeys-provider-and-scopes-md) and [`createHotkeyRecorder`](https://github.com/TanStack/hotkeys/blob/406dba96f729d0d8b4f022aa90de7b707228425c/docs/framework/svelte/reference/functions/createHotkeyRecorder.md).
 
-Try the [create-hotkey-recorder example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/svelte/create-hotkey-recorder) or [sequences recorder example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/svelte/create-hotkey-recorder-sequences).
+Try the [create-hotkey-recorder example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/svelte/create-hotkey-recorder) or [sequences recorder example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/svelte/create-hotkey-recorder-sequences).

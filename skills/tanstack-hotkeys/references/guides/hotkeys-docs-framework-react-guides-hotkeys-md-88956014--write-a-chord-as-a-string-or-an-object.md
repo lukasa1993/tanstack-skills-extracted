@@ -1,6 +1,6 @@
 # Hotkeys — Write a chord as a string or an object
 
-[Guide and prerequisites](./hotkeys-docs-framework-react-guides-hotkeys-md-88956014.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-react-guides-hotkeys-md-88956014.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Write a chord as a string or an object
 

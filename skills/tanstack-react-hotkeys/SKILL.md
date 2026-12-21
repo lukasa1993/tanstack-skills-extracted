@@ -8,7 +8,7 @@ metadata:
   tanstack-library: "@tanstack/react-hotkeys"
   tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/react-hotkeys"
-  tanstack-package-version: "1.0.1"
+  tanstack-package-version: "1.1.0"
   tanstack-purpose: "React bindings for TanStack Hotkeys: hooks, providers, refs, and React-specific pitfalls to avoid."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "react-hotkeys"

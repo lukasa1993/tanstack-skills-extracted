@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-preact-guides-hotkeys-provider-and-scopes-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../framework-preact.md) · [Source provenance](../SOURCES.md)
 
@@ -268,4 +268,4 @@ These settings apply to the whole app, whichever provider sets them, so set them
 
 - Use the [Devtools](./hotkeys-docs-devtools-md-3036b65e.md#source-hotkeys-docs-devtools-md) to inspect active, suspended, allowed, and exclusive scopes live.
 - Read live scope state inside Preact with `useHotkeyScopesState` or activate scopes for non-Preact overlays with `manager.activateScope`. See [Activate a scope](./hotkeys-docs-framework-preact-guides-hotkey-manager-md-60f997b1.md#source-hotkeys-docs-framework-preact-guides-hotkey-manager-md).
-- See the [Scopes example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/preact/scopes) for nested, `enabled`, and `exclusive` scopes working together.
+- See the [Scopes example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/preact/scopes) for nested, `enabled`, and `exclusive` scopes working together.

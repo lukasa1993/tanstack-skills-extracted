@@ -1,6 +1,6 @@
 # Hotkeys — Platform-specific hotkeys and alternates
 
-[Guide and prerequisites](./hotkeys-docs-framework-preact-guides-hotkeys-md-c4606a30.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-preact-guides-hotkeys-md-c4606a30.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Platform-specific hotkeys and alternates
 

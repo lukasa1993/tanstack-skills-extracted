@@ -6,9 +6,9 @@ metadata:
   internal: true
   tanstack-framework: "react"
   tanstack-library: "@tanstack/react-table"
-  tanstack-library-version: "9.3.1"
+  tanstack-library-version: "9.3.3"
   tanstack-package: "@tanstack/react-table"
-  tanstack-package-version: "9.3.1"
+  tanstack-package-version: "9.3.3"
   tanstack-requires: "[\"tanstack-table-core-table-state\"]"
   tanstack-source-skill: "table-state"
   tanstack-sources: "[\"TanStack/table:docs/framework/react/guide/table-state.md\",\"TanStack/table:docs/framework/react/guide/react-compiler.md\",\"TanStack/table:examples/react/basic-subscribe\",\"TanStack/table:packages/react-table/src/Subscribe.ts\",\"TanStack/table:packages/react-table/src/useTable.ts\"]"
@@ -30,13 +30,13 @@ Use selected `table.state` in the owner render. For narrower boundaries, use `ta
 Keep features, columns, and data stable. Register the feature that owns the controlled slice. This example controls pagination without adding client row processing:
 
 ```tsx
-import { useState } from 'react'
 import {
   rowPaginationFeature,
   tableFeatures,
   useTable,
   type PaginationState,
 } from '@tanstack/react-table'
+import { useState } from 'react'
 
 const features = tableFeatures({ rowPaginationFeature })
 const columns = [{ accessorKey: 'name' }]

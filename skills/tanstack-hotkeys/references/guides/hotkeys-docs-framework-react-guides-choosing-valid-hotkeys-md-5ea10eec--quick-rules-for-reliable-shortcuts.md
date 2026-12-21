@@ -1,6 +1,6 @@
 # Choosing Valid Hotkeys — Quick rules for reliable shortcuts
 
-[Guide and prerequisites](./hotkeys-docs-framework-react-guides-choosing-valid-hotkeys-md-5ea10eec.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-react-guides-choosing-valid-hotkeys-md-5ea10eec.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Quick rules for reliable shortcuts
 

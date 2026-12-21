@@ -1,6 +1,6 @@
 # Choosing Valid Hotkeys — Physical codes name a physical key, not a character
 
-[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-choosing-valid-hotkeys-md-f7920e31.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-choosing-valid-hotkeys-md-f7920e31.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Physical codes name a physical key, not a character
 

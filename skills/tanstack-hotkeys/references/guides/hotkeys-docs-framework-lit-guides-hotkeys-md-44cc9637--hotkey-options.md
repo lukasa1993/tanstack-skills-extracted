@@ -1,6 +1,6 @@
 # Hotkeys — Hotkey options
 
-[Guide and prerequisites](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Hotkey options
 
@@ -29,6 +29,6 @@ toggleSidebar() {}
 | `platform` | Detected | Override `'mac'`, `'windows'`, or `'linux'` for `Mod` resolution (useful in tests and SSR). |
 | `meta` | None | Arbitrary metadata (`name`, `description`, `group`, or custom fields). See [Attach custom metadata with `meta`](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md#attach-custom-metadata-with-meta). |
 
-See [Sensible Defaults](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for why each default behaves the way it does, and [`HotkeyControllerOptions`](https://github.com/TanStack/hotkeys/blob/bb097e91c5d9b62346f41a96785246d232c148d9/docs/framework/lit/reference/type-aliases/HotkeyControllerOptions.md) for full type definitions. TypeScript enforces `requireReset` (chords only) and `timeout` (sequences only) per `@hotkey` or `HotkeyController` call; if a hotkey's kind is only known at runtime, only shared options are accepted.
+See [Sensible Defaults](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for why each default behaves the way it does, and [`HotkeyControllerOptions`](https://github.com/TanStack/hotkeys/blob/406dba96f729d0d8b4f022aa90de7b707228425c/docs/framework/lit/reference/type-aliases/HotkeyControllerOptions.md) for full type definitions. TypeScript enforces `requireReset` (chords only) and `timeout` (sequences only) per `@hotkey` or `HotkeyController` call; if a hotkey's kind is only known at runtime, only shared options are accepted.
 
 Lit has no provider component for app-wide defaults, so pass options to each hotkey or reuse a shared options object (see [Share options across hotkeys](./hotkeys-docs-framework-lit-guides-hotkeys-md-44cc9637.md#share-options-across-hotkeys)).

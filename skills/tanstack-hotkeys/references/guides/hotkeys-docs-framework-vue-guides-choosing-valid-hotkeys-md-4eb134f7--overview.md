@@ -1,6 +1,6 @@
 # Choosing Valid Hotkeys — Overview
 
-[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-choosing-valid-hotkeys-md-4eb134f7.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-choosing-valid-hotkeys-md-4eb134f7.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 You write a hotkey on your keyboard, and your users press it on theirs. Their keyboard can have a different layout, operating system, and browser, and each of those can change what a keypress produces. A shortcut that feels natural on your machine can trigger the wrong action for a German user, or fail to fire at all on a Mac.
 

@@ -1,6 +1,6 @@
 # Choosing Valid Hotkeys — Quick rules for reliable shortcuts
 
-[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-choosing-valid-hotkeys-md-d0c9fb96.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-choosing-valid-hotkeys-md-d0c9fb96.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Quick rules for reliable shortcuts
 

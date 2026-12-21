@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-alpine-table-table-state"></a>
 
-Published skill · `@tanstack/alpine-table@9.3.1`.
+Published skill · `@tanstack/alpine-table@9.3.3`.
 
 [Topic index](../framework-alpine.md) · [Source provenance](../SOURCES.md)
 
@@ -17,13 +17,13 @@ Alpine's table proxy makes reads inside `x-text`, `x-for`, `x-if`, bound attribu
 <!-- skill-snippet:check -->
 
 ```ts
-import Alpine from 'alpinejs'
 import {
   createTable,
   rowPaginationFeature,
   tableFeatures,
   type PaginationState,
 } from '@tanstack/alpine-table'
+import Alpine from 'alpinejs'
 
 const features = tableFeatures({ rowPaginationFeature })
 const columns = [{ accessorKey: 'name' }]

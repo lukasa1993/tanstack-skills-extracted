@@ -1,6 +1,6 @@
 # Choosing Valid Hotkeys — Appendix: Migrating existing `Shift+symbol` strings
 
-[Guide and prerequisites](./hotkeys-docs-framework-react-guides-choosing-valid-hotkeys-md-5ea10eec.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-react-guides-choosing-valid-hotkeys-md-5ea10eec.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Appendix: Migrating existing `Shift+symbol` strings
 

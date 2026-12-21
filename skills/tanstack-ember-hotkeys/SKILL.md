@@ -8,7 +8,7 @@ metadata:
   tanstack-library: "@tanstack/ember-hotkeys"
   tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/ember-hotkeys"
-  tanstack-package-version: "1.0.1"
+  tanstack-package-version: "1.1.0"
   tanstack-purpose: "Ember bindings for TanStack Hotkeys: template helpers, element modifiers, owner-bound state readers, manager-activated scopes, and Ember-specific pitfalls to avoid."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "ember-hotkeys"

@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-solid-guides-formatting-display-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../framework-solid.md) · [Source provenance](../SOURCES.md)
 

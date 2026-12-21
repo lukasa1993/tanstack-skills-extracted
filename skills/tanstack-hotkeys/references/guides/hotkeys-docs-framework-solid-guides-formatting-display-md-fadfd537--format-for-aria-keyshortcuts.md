@@ -1,6 +1,6 @@
 # Formatting Display — Format for `aria-keyshortcuts`
 
-[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-formatting-display-md-fadfd537.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-formatting-display-md-fadfd537.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Format for `aria-keyshortcuts`
 

@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-solid-guides-ssr-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../framework-solid.md) · [Source provenance](../SOURCES.md)
 
@@ -81,7 +81,7 @@ function RootComponent() {
 }
 ```
 
-See the [TanStack Start example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/solid/createFormatForDisplay-tanstack-start).
+See the [TanStack Start example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/solid/createFormatForDisplay-tanstack-start).
 
 ### SolidStart
 
@@ -111,7 +111,7 @@ export default function App() {
 }
 ```
 
-See the [SolidStart example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/solid/createFormatForDisplay-solid-start).
+See the [SolidStart example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/solid/createFormatForDisplay-solid-start).
 
 ### Astro
 
@@ -144,7 +144,7 @@ export default function Shortcuts(props: { platform: HotkeyPlatform }) {
 }
 ```
 
-See the [Astro example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/solid/createFormatForDisplay-astro).
+See the [Astro example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/solid/createFormatForDisplay-astro).
 
 ### Static and prerendered pages
 

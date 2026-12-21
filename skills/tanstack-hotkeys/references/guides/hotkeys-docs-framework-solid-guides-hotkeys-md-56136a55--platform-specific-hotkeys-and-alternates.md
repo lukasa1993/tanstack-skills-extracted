@@ -1,6 +1,6 @@
 # Hotkeys — Platform-specific hotkeys and alternates
 
-[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-hotkeys-md-56136a55.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-hotkeys-md-56136a55.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Platform-specific hotkeys and alternates
 

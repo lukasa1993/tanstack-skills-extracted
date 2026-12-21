@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-ember-guides-hotkey-manager-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../framework-ember.md) · [Source provenance](../SOURCES.md)
 
@@ -122,7 +122,7 @@ export default class KeyboardOwner extends Component {
 }
 ```
 
-See the [Scopes example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/ember/scopes) for nested, exclusive, and allowed scopes activated this way.
+See the [Scopes example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/ember/scopes) for nested, exclusive, and allowed scopes activated this way.
 
 ### Suspend character-key shortcuts
 
@@ -178,4 +178,4 @@ const stored = normalizeHotkey(parsed, 'mac') // 'Mod+[KeyS]'
 - **Compare and narrow bindings:** `areHotkeysEqual(a, b)` checks semantic equality after resolving modifiers (`'Mod+S'` equals `'Meta+S'` on macOS). `isHotkeySequence` narrows a `Hotkey` to a sequence, and `simplifyHotkey` unwraps a one-step sequence into a chord.
 - **Validate untrusted strings:** `validateHotkey` checks syntax on strings loaded from storage or user input and returns `{ valid, errors, warnings }`, where each issue includes a machine-readable `reason` (such as `'unknown-modifier'`), the offending `part`, and the zero-based `step` index for sequences.
 
-For resetting singletons in unit tests, see [Testing](./hotkeys-docs-framework-ember-guides-testing-md-db143563.md#source-hotkeys-docs-framework-ember-guides-testing-md). For the complete method list, see the [`HotkeyManager` reference](https://github.com/TanStack/hotkeys/blob/bb097e91c5d9b62346f41a96785246d232c148d9/docs/reference/classes/HotkeyManager.md).
+For resetting singletons in unit tests, see [Testing](./hotkeys-docs-framework-ember-guides-testing-md-db143563.md#source-hotkeys-docs-framework-ember-guides-testing-md). For the complete method list, see the [`HotkeyManager` reference](https://github.com/TanStack/hotkeys/blob/406dba96f729d0d8b4f022aa90de7b707228425c/docs/reference/classes/HotkeyManager.md).

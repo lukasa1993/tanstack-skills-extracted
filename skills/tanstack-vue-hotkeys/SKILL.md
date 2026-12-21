@@ -8,7 +8,7 @@ metadata:
   tanstack-library: "@tanstack/vue-hotkeys"
   tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/vue-hotkeys"
-  tanstack-package-version: "1.0.1"
+  tanstack-package-version: "1.1.0"
   tanstack-purpose: "Vue bindings for TanStack Hotkeys: composables, reactive options, providers, and Vue-specific reactivity pitfalls to avoid."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "vue-hotkeys"

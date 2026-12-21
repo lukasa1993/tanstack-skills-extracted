@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-solid-table-migrate-v8-to-v9"></a>
 
-Published skill · `@tanstack/solid-table@9.3.1`.
+Published skill · `@tanstack/solid-table@9.3.3`.
 
 [Topic index](../framework-solid.md) · [Source provenance](../SOURCES.md)
 

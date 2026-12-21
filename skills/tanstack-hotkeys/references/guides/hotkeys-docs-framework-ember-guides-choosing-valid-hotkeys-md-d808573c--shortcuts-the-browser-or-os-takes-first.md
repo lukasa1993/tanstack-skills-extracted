@@ -1,6 +1,6 @@
 # Choosing Valid Hotkeys — Shortcuts the browser or OS takes first
 
-[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-choosing-valid-hotkeys-md-d808573c.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-choosing-valid-hotkeys-md-d808573c.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Shortcuts the browser or OS takes first
 

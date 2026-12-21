@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-svelte-guides-app-hotkeys-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../framework-svelte.md) · [Source provenance](../SOURCES.md)
 
@@ -137,4 +137,4 @@ export const appHotkeys = defineAppHotkeys({
 
 Each feature file still type-checks its own declarations, and spread entries keep their IDs and chord/sequence types. Register and pass only the combined object to `HotkeysProvider` and `Register`, and keep IDs unique across files (a later spread overwrites an earlier key of the same name).
 
-For imperative access outside Svelte components, see [`AppHotkeysStore`](https://github.com/TanStack/hotkeys/blob/bb097e91c5d9b62346f41a96785246d232c148d9/docs/reference/classes/AppHotkeysStore.md). Try the [App Hotkeys example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/svelte/app-hotkeys) for a complete single-page setup, and the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/svelte/kitchen-sink) for app hotkeys spanning multiple routes.
+For imperative access outside Svelte components, see [`AppHotkeysStore`](https://github.com/TanStack/hotkeys/blob/406dba96f729d0d8b4f022aa90de7b707228425c/docs/reference/classes/AppHotkeysStore.md). Try the [App Hotkeys example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/svelte/app-hotkeys) for a complete single-page setup, and the [Kitchen Sink example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/svelte/kitchen-sink) for app hotkeys spanning multiple routes.

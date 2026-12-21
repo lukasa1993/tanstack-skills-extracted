@@ -1,6 +1,6 @@
 # Hotkeys — Attach custom metadata with `meta`
 
-[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-hotkeys-md-56136a55.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-hotkeys-md-56136a55.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Attach custom metadata with `meta`
 

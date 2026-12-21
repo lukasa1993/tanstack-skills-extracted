@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-react-guides-keyboard-layouts-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../framework-react.md) · [Source provenance](../SOURCES.md)
 
@@ -80,4 +80,4 @@ Identical layouts share a set under multiple aliases (such as `AustrianKeys` and
 
 Polish and Latvian share US QWERTY base keys without `AltGr`, and most Dutch users use US International, so they do not need separate sets.
 
-Try German layout bindings interactively in the [Keyboard Layouts example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/react/keyboard-layouts).
+Try German layout bindings interactively in the [Keyboard Layouts example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/react/keyboard-layouts).

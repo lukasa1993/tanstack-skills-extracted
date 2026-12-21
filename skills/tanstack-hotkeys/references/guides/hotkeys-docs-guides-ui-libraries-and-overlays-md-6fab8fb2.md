@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-guides-ui-libraries-and-overlays-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../other-guides.md) · [Source provenance](../SOURCES.md)
 
@@ -85,6 +85,12 @@ Turn on `ignoreDefaultPrevented: true` if you use `ember-headlessui` menus. `emb
 # Octane
 
 Turn on `ignoreDefaultPrevented: true` if a component library or editor in your app calls `preventDefault()` on handled keys without stopping propagation.
+
+# Vanilla
+
+Turn on `ignoreDefaultPrevented: true` if you use Tiptap, ProseMirror, CodeMirror, or Lexical, or another library that calls `preventDefault()` on handled keys without stopping propagation. Monaco calls `stopPropagation()` on the keys it handles, so your hotkeys never see those events.
+
+The core package has no shared defaults, so set the option on each hotkey or in an [options object you share](./hotkeys-docs-framework-vanilla-guides-hotkeys-md-5fdad949.md#source-hotkeys-docs-framework-vanilla-guides-hotkeys-md).
 
 <!-- ::end:framework -->
 
@@ -182,5 +188,11 @@ See [Activate a scope](./hotkeys-docs-framework-ember-guides-hotkey-manager-md-1
 Overlays that use native `<dialog>`, `popover`, or standard ARIA dialog/menu roles receive `Escape` automatically.
 
 See [Group hotkeys into scopes](./hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md-886d843a.md#source-hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md) to give a custom overlay its own scope.
+
+# Vanilla
+
+Overlays that use native `<dialog>`, `popover`, or standard ARIA dialog/menu roles receive `Escape` automatically. For custom dropdowns or modals without those roles, guard global `Escape` with a scope or `enabled`.
+
+See [Activate a scope](./hotkeys-docs-framework-vanilla-guides-hotkey-manager-md-1c78512d.md#source-hotkeys-docs-framework-vanilla-guides-hotkey-manager-md) to give a custom overlay its own scope.
 
 <!-- ::end:framework -->

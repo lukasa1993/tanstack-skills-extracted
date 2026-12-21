@@ -8,7 +8,7 @@ metadata:
   tanstack-library: "@tanstack/svelte-hotkeys"
   tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/svelte-hotkeys"
-  tanstack-package-version: "1.0.1"
+  tanstack-package-version: "1.1.0"
   tanstack-purpose: "Svelte 5 bindings for TanStack Hotkeys: getters, attachments, providers, and Svelte-specific reactivity pitfalls to avoid."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "svelte-hotkeys"

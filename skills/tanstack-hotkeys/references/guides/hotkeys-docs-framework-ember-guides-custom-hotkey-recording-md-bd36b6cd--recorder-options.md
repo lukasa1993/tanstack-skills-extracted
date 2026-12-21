@@ -1,6 +1,6 @@
 # Custom Hotkey Recording — Recorder options
 
-[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-custom-hotkey-recording-md-bd36b6cd.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Recorder options
 
@@ -22,6 +22,6 @@
 | `onReject` | None | Called with `{ reason, hotkey?, conflicts?, message? }` when rejected |
 | `platform` | Detected | Override `'mac'`, `'windows'`, or `'linux'` for `Mod` output |
 
-Set defaults for multiple recorders via `createHotkeysScope({ hotkeyRecorder: { idleTimeoutMs: 2000 } })` and pass the scope as the third argument to `useHotkeyRecorder(this, options, scope)`. See [`useHotkeyRecorder`](https://github.com/TanStack/hotkeys/blob/bb097e91c5d9b62346f41a96785246d232c148d9/docs/framework/ember/reference/functions/useHotkeyRecorder.md).
+Set defaults for multiple recorders via `createHotkeysScope({ hotkeyRecorder: { idleTimeoutMs: 2000 } })` and pass the scope as the third argument to `useHotkeyRecorder(this, options, scope)`. See [`useHotkeyRecorder`](https://github.com/TanStack/hotkeys/blob/406dba96f729d0d8b4f022aa90de7b707228425c/docs/framework/ember/reference/functions/useHotkeyRecorder.md).
 
-Try the [useHotkeyRecorder example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/ember/useHotkeyRecorder) or [sequences recorder example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/ember/useHotkeyRecorder-sequences).
+Try the [useHotkeyRecorder example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/ember/useHotkeyRecorder) or [sequences recorder example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/ember/useHotkeyRecorder-sequences).

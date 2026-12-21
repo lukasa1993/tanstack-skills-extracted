@@ -1,6 +1,6 @@
 # Overview — Start small, add more when you need it: App (Global) Hotkeys, cheat sheets, and command palettes
 
-[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Start small, add more when you need it: App (Global) Hotkeys, cheat sheets, and command palettes
 
@@ -188,5 +188,36 @@ function Editor() @{
 ```
 
 See [App (Global) Hotkeys](./hotkeys-docs-framework-octane-guides-app-hotkeys-md-ade4f49f.md#source-hotkeys-docs-framework-octane-guides-app-hotkeys-md), [Custom (User) Hotkeys](./hotkeys-docs-framework-octane-guides-custom-hotkeys-md-ce5d5493.md#source-hotkeys-docs-framework-octane-guides-custom-hotkeys-md), and [Cheat Sheets & Command Palettes](./hotkeys-docs-framework-octane-guides-cheat-sheet-ui-helpers-md-3e802195.md#source-hotkeys-docs-framework-octane-guides-cheat-sheet-ui-helpers-md).
+
+# Vanilla
+
+```ts
+// app-hotkeys.ts: declare IDs, defaults, and metadata once
+export const appHotkeys = defineAppHotkeys({
+  'doc.save': { hotkey: 'Mod+S', meta: { name: 'Save', group: 'Document' } },
+  'nav.home': { hotkey: ['G', 'H'], meta: { name: 'Go home', group: 'Navigation' } },
+})
+
+// Publish one store so cheat sheets, settings screens, and devtools see every shortcut
+export const { store: appHotkeysStore } = provideAppHotkeys(appHotkeys)
+
+// editor.ts: attach callbacks where actions live
+let saveHandle: HotkeyRegistrationHandle | undefined
+
+function registerSave() {
+  saveHandle?.unregister()
+  // The effective hotkey: the user's custom hotkey, or the default
+  const appHotkey = appHotkeysStore.appHotkeys['doc.save']
+  saveHandle = appHotkey.hotkey
+    ? getHotkeyManager().register(appHotkey.hotkey, () => saveDocument(), getAppHotkeyRegistrationOptions(appHotkey))
+    : undefined
+}
+
+registerSave()
+// Register again when the user rebinds a shortcut
+appHotkeysStore.store.subscribe(registerSave)
+```
+
+See [App (Global) Hotkeys](./hotkeys-docs-framework-vanilla-guides-app-hotkeys-md-9e09c403.md#source-hotkeys-docs-framework-vanilla-guides-app-hotkeys-md), [Custom (User) Hotkeys](./hotkeys-docs-framework-vanilla-guides-custom-hotkeys-md-8cd9e913.md#source-hotkeys-docs-framework-vanilla-guides-custom-hotkeys-md), and [Cheat Sheets & Command Palettes](./hotkeys-docs-framework-vanilla-guides-cheat-sheet-ui-helpers-md-a6e026b9.md#source-hotkeys-docs-framework-vanilla-guides-cheat-sheet-ui-helpers-md).
 
 <!-- ::end:framework -->

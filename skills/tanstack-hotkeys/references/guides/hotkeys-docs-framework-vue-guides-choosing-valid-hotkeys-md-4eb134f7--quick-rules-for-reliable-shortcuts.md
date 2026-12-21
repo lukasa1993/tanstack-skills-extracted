@@ -1,6 +1,6 @@
 # Choosing Valid Hotkeys — Quick rules for reliable shortcuts
 
-[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-choosing-valid-hotkeys-md-4eb134f7.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-choosing-valid-hotkeys-md-4eb134f7.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Quick rules for reliable shortcuts
 

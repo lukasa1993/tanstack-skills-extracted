@@ -1,6 +1,6 @@
 # Overview — Overview
 
-[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 TanStack Hotkeys is a type-safe, framework-agnostic keyboard shortcut library for modern web apps. It handles cross-platform modifiers, multi-key sequences, scopes, centralized app hotkeys, shortcut recording, display formatting, and live key state through one shared core, with first-class adapters for React, Preact, Solid, Angular, Vue, Svelte, Lit, Alpine, Ember, Octane, and vanilla JavaScript.
 
@@ -173,6 +173,19 @@ function Editor() @{
 
   <textarea />
 }
+```
+
+# Vanilla
+
+```ts
+import { getHotkeyManager } from '@tanstack/hotkeys'
+
+// Maps to Cmd+S on macOS and Ctrl+S on Windows/Linux, blocks the browser's
+// Save Page dialog, and still fires inside a textarea
+const saveHotkey = getHotkeyManager().register('Mod+S', () => saveDocument())
+
+// Later, when the editor goes away
+saveHotkey.unregister()
 ```
 
 <!-- ::end:framework -->

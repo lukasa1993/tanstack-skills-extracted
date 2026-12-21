@@ -1,6 +1,6 @@
 # Overview — Why not write your own `keydown` listeners?
 
-[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Why not write your own `keydown` listeners?
 

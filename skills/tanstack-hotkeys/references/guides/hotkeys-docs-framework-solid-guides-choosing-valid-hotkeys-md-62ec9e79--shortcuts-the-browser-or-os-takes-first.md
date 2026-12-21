@@ -1,6 +1,6 @@
 # Choosing Valid Hotkeys — Shortcuts the browser or OS takes first
 
-[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-choosing-valid-hotkeys-md-62ec9e79.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-solid-guides-choosing-valid-hotkeys-md-62ec9e79.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Shortcuts the browser or OS takes first
 

@@ -8,7 +8,7 @@ metadata:
   tanstack-library: "@tanstack/octane-hotkeys"
   tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/octane-hotkeys"
-  tanstack-package-version: "1.0.1"
+  tanstack-package-version: "1.1.0"
   tanstack-purpose: "Octane bindings for TanStack Hotkeys: hooks in compiler-enabled .tsrx components, element targets, providers, and Octane-specific pitfalls to avoid."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "octane-hotkeys"

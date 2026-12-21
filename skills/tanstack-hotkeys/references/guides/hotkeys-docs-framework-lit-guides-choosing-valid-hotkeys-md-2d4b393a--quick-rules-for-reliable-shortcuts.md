@@ -1,6 +1,6 @@
 # Choosing Valid Hotkeys — Quick rules for reliable shortcuts
 
-[Guide and prerequisites](./hotkeys-docs-framework-lit-guides-choosing-valid-hotkeys-md-2d4b393a.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-lit-guides-choosing-valid-hotkeys-md-2d4b393a.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Quick rules for reliable shortcuts
 

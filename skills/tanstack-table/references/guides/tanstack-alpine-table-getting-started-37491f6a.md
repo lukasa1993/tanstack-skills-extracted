@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-alpine-table-getting-started"></a>
 
-Published skill · `@tanstack/alpine-table@9.3.1`.
+Published skill · `@tanstack/alpine-table@9.3.3`.
 
 [Topic index](../framework-alpine.md) · [Source provenance](../SOURCES.md)
 
@@ -13,13 +13,13 @@ Load `intent load @tanstack/table-core#core` first for the headless model, stabl
 ## Setup
 
 ```ts
-import Alpine from 'alpinejs'
 import {
   FlexRender,
   createTable,
   tableFeatures,
   type ColumnDef,
 } from '@tanstack/alpine-table'
+import Alpine from 'alpinejs'
 
 type Person = { id: string; name: string }
 const features = tableFeatures({})

@@ -6,9 +6,9 @@ metadata:
   internal: true
   tanstack-framework: "alpine"
   tanstack-library: "@tanstack/alpine-table"
-  tanstack-library-version: "9.3.1"
+  tanstack-library-version: "9.3.3"
   tanstack-package: "@tanstack/alpine-table"
-  tanstack-package-version: "9.3.1"
+  tanstack-package-version: "9.3.3"
   tanstack-requires: "[\"tanstack-table-core-table-state\"]"
   tanstack-source-skill: "table-state"
   tanstack-sources: "[\"TanStack/table:docs/framework/alpine/guide/table-state.md\",\"TanStack/table:examples/alpine/basic-create-table\",\"TanStack/table:packages/alpine-table/src/createTable.ts\"]"
@@ -24,13 +24,13 @@ Alpine's table proxy makes reads inside `x-text`, `x-for`, `x-if`, bound attribu
 <!-- skill-snippet:check -->
 
 ```ts
-import Alpine from 'alpinejs'
 import {
   createTable,
   rowPaginationFeature,
   tableFeatures,
   type PaginationState,
 } from '@tanstack/alpine-table'
+import Alpine from 'alpinejs'
 
 const features = tableFeatures({ rowPaginationFeature })
 const columns = [{ accessorKey: 'name' }]

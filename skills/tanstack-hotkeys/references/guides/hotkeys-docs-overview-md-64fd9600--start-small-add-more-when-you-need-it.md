@@ -1,6 +1,6 @@
 # Overview — Start small, add more when you need it
 
-[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Start small, add more when you need it
 

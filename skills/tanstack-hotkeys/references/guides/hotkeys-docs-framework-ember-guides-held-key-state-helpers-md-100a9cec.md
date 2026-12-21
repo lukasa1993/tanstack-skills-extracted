@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-ember-guides-held-key-state-helpers-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../framework-ember.md) · [Source provenance](../SOURCES.md)
 
@@ -131,4 +131,4 @@ Browsers frequently drop `keyup` events when focus leaves the page or when OS sh
 
 Lock keys toggle on and off rather than staying physically held, so `useKeyHold(this, 'CapsLock').value` is only `true` while the key is pressed down. To check whether Caps Lock, Num Lock, or Scroll Lock is active, see [Lock Keys](./hotkeys-docs-framework-ember-guides-key-lock-state-md-096f3d16.md#source-hotkeys-docs-framework-ember-guides-key-lock-state-md).
 
-See the [useHeldKeys example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/ember/useHeldKeys) and [useKeyHold example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/ember/useKeyHold).
+See the [useHeldKeys example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/ember/useHeldKeys) and [useKeyHold example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/ember/useKeyHold).

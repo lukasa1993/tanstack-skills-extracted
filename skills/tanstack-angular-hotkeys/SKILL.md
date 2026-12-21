@@ -8,7 +8,7 @@ metadata:
   tanstack-library: "@tanstack/angular-hotkeys"
   tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/angular-hotkeys"
-  tanstack-package-version: "1.0.1"
+  tanstack-package-version: "1.1.0"
   tanstack-purpose: "Angular bindings for TanStack Hotkeys: inject functions, signal-driven options, provideHotkeys scopes, and Angular-specific pitfalls to avoid."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "angular-hotkeys"

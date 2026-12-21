@@ -1,6 +1,6 @@
 # Choosing Valid Hotkeys — Appendix: Migrating existing `Shift+symbol` strings
 
-[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-choosing-valid-hotkeys-md-3ef47b58.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-choosing-valid-hotkeys-md-3ef47b58.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Appendix: Migrating existing `Shift+symbol` strings
 

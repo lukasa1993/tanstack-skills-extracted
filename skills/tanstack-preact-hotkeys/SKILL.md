@@ -8,7 +8,7 @@ metadata:
   tanstack-library: "@tanstack/preact-hotkeys"
   tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/preact-hotkeys"
-  tanstack-package-version: "1.0.1"
+  tanstack-package-version: "1.1.0"
   tanstack-purpose: "Preact bindings for TanStack Hotkeys: hooks, providers, refs, and Preact-specific pitfalls to avoid."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "preact-hotkeys"

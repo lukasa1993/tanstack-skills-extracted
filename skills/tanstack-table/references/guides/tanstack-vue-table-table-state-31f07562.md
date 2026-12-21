@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-vue-table-table-state"></a>
 
-Published skill · `@tanstack/vue-table@9.3.1`.
+Published skill · `@tanstack/vue-table@9.3.3`.
 
 [Topic index](../framework-vue.md) · [Source provenance](../SOURCES.md)
 
@@ -23,7 +23,6 @@ Vue-backed atom reads track dependencies inside templates, `computed`, `watch`, 
 Keep features and columns stable. Preserve both the reactive value and its matching callback:
 
 ```ts
-import { computed, ref } from 'vue'
 import {
   rowPaginationFeature,
   tableFeatures,
@@ -31,6 +30,7 @@ import {
   type PaginationState,
   type Updater,
 } from '@tanstack/vue-table'
+import { computed, ref } from 'vue'
 
 const features = tableFeatures({ rowPaginationFeature })
 const columns = [{ accessorKey: 'name' }]

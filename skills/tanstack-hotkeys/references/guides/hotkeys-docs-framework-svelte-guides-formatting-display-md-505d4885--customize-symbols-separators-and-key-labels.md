@@ -1,6 +1,6 @@
 # Formatting Display — Customize symbols, separators, and key labels
 
-[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-formatting-display-md-505d4885.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-formatting-display-md-505d4885.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Customize symbols, separators, and key labels
 

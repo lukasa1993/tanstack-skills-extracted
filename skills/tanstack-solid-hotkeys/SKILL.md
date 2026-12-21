@@ -8,7 +8,7 @@ metadata:
   tanstack-library: "@tanstack/solid-hotkeys"
   tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/solid-hotkeys"
-  tanstack-package-version: "1.0.1"
+  tanstack-package-version: "1.1.0"
   tanstack-purpose: "Solid bindings for TanStack Hotkeys: primitives, accessors, providers, and Solid-specific reactivity pitfalls to avoid."
   tanstack-requires: "[\"tanstack-hotkeys-core\"]"
   tanstack-source-skill: "solid-hotkeys"

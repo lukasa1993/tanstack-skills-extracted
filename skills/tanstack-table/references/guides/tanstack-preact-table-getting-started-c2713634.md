@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-preact-table-getting-started"></a>
 
-Published skill · `@tanstack/preact-table@9.3.1`.
+Published skill · `@tanstack/preact-table@9.3.3`.
 
 [Topic index](../framework-preact.md) · [Source provenance](../SOURCES.md)
 
@@ -15,12 +15,12 @@ Before starting, run `intent load @tanstack/table-core#core` for the shared head
 ## Setup
 
 ```tsx
-import { useState } from 'preact/hooks'
 import {
   createColumnHelper,
   tableFeatures,
   useTable,
 } from '@tanstack/preact-table'
+import { useState } from 'preact/hooks'
 
 type Person = { name: string }
 const features = tableFeatures({})

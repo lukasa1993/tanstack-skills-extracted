@@ -1,6 +1,6 @@
 # Choosing Valid Hotkeys — Why `Shift+/` is a type error
 
-[Guide and prerequisites](./hotkeys-docs-framework-octane-guides-choosing-valid-hotkeys-md-f5e4a0b0.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-octane-guides-choosing-valid-hotkeys-md-f5e4a0b0.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Why `Shift+/` is a type error
 

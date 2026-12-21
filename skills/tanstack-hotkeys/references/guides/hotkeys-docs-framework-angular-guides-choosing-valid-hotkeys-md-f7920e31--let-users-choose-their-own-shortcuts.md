@@ -1,6 +1,6 @@
 # Choosing Valid Hotkeys — Let users choose their own shortcuts
 
-[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-choosing-valid-hotkeys-md-f7920e31.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-angular-guides-choosing-valid-hotkeys-md-f7920e31.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Let users choose their own shortcuts
 

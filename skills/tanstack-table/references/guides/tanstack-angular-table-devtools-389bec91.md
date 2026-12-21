@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-angular-table-devtools"></a>
 
-Published skill · `@tanstack/angular-table-devtools@9.3.2`.
+Published skill · `@tanstack/angular-table-devtools@9.3.3`.
 
 [Topic index](../framework-angular.md) · [Source provenance](../SOURCES.md)
 

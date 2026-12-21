@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-lit-table-table-state"></a>
 
-Published skill · `@tanstack/lit-table@9.3.1`.
+Published skill · `@tanstack/lit-table@9.3.3`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 
@@ -17,14 +17,14 @@ Load `intent load @tanstack/table-core#table-state` first for shared ownership, 
 <!-- skill-snippet:check tsconfig=examples/lit/basic-table-controller/tsconfig.json -->
 
 ```ts
-import { LitElement, html } from 'lit'
-import { customElement, state } from 'lit/decorators.js'
 import {
   TableController,
   rowPaginationFeature,
   tableFeatures,
   type PaginationState,
 } from '@tanstack/lit-table'
+import { LitElement, html } from 'lit'
+import { customElement, state } from 'lit/decorators.js'
 
 const features = tableFeatures({ rowPaginationFeature })
 const columns = [{ accessorKey: 'id' }]

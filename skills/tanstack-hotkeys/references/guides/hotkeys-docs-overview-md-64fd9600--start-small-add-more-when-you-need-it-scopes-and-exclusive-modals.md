@@ -1,6 +1,6 @@
 # Overview — Start small, add more when you need it: Scopes and exclusive modals
 
-[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Start small, add more when you need it: Scopes and exclusive modals
 
@@ -220,5 +220,22 @@ function ConfirmDialogBody({ onConfirm, onCancel }: ConfirmDialogProps) @{
 ```
 
 See [HotkeysProvider & Scopes](./hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md-886d843a.md#source-hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md).
+
+# Vanilla
+
+```ts
+import { getHotkeyManager } from '@tanstack/hotkeys'
+
+const manager = getHotkeyManager()
+// Suspends 'global' and outer scopes until released
+const release = manager.activateScope('confirm-dialog', { exclusive: true })
+const close = manager.register('Escape', () => closeDialog(), { scope: 'confirm-dialog' })
+
+// Clean up when the dialog closes
+close.unregister()
+release()
+```
+
+See [Activate a scope](./hotkeys-docs-framework-vanilla-guides-hotkey-manager-md-1c78512d.md#source-hotkeys-docs-framework-vanilla-guides-hotkey-manager-md).
 
 <!-- ::end:framework -->

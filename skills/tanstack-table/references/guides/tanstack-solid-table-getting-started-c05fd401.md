@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-solid-table-getting-started"></a>
 
-Published skill · `@tanstack/solid-table@9.3.1`.
+Published skill · `@tanstack/solid-table@9.3.3`.
 
 [Topic index](../framework-solid.md) · [Source provenance](../SOURCES.md)
 
@@ -15,12 +15,12 @@ Before starting, run `intent load @tanstack/table-core#core` for the shared head
 ## Setup
 
 ```tsx
-import { For, createSignal } from 'solid-js'
 import {
   createColumnHelper,
   createTable,
   tableFeatures,
 } from '@tanstack/solid-table'
+import { For, createSignal } from 'solid-js'
 
 type Person = { name: string }
 const features = tableFeatures({})

@@ -1,6 +1,6 @@
 # Choosing Valid Hotkeys — Why `Mod` with a symbol misses some Macs
 
-[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-choosing-valid-hotkeys-md-d0c9fb96.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-svelte-guides-choosing-valid-hotkeys-md-d0c9fb96.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Why `Mod` with a symbol misses some Macs
 

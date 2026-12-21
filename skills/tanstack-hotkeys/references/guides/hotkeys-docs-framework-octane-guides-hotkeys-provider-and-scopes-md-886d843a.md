@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-octane-guides-hotkeys-provider-and-scopes-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../framework-octane.md) · [Source provenance](../SOURCES.md)
 
@@ -255,4 +255,4 @@ These settings apply to the whole app, whichever provider sets them, so set them
 ## Inspecting and managing scopes outside Octane
 
 - Read live scope state inside Octane with `useHotkeyScopesState` or activate scopes for non-Octane overlays with `manager.activateScope`. See [Activate a scope](./hotkeys-docs-framework-octane-guides-hotkey-manager-md-1ee89e7f.md#source-hotkeys-docs-framework-octane-guides-hotkey-manager-md).
-- See the [Scopes example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/octane/scopes) for nested, `enabled`, and `exclusive` scopes working together.
+- See the [Scopes example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/octane/scopes) for nested, `enabled`, and `exclusive` scopes working together.

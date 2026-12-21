@@ -1,6 +1,6 @@
 # Overview — Start small, add more when you need it: Held keys, lock keys, and modifier hints
 
-[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Start small, add more when you need it: Held keys, lock keys, and modifier hints
 
@@ -276,5 +276,45 @@ function Toolbar() @{
 ```
 
 See [Hotkey Hints](./hotkeys-docs-framework-octane-guides-hotkey-hints-md-9965291c.md#source-hotkeys-docs-framework-octane-guides-hotkey-hints-md), [Held Keys](./hotkeys-docs-framework-octane-guides-held-key-state-helpers-md-8f82c6a9.md#source-hotkeys-docs-framework-octane-guides-held-key-state-helpers-md), and [Lock Keys](./hotkeys-docs-framework-octane-guides-key-lock-state-md-eb873088.md#source-hotkeys-docs-framework-octane-guides-key-lock-state-md).
+
+# Vanilla
+
+```ts
+import {
+  formatForDisplay,
+  getHotkeyHintStore,
+  getHotkeyManager,
+  getKeyStateTracker,
+  matchesHeldModifiers,
+} from '@tanstack/hotkeys'
+
+const manager = getHotkeyManager()
+const tracker = getKeyStateTracker()
+const hints = getHotkeyHintStore() // Lists held modifiers once held for 250 ms
+
+const saveKey = document.querySelector<HTMLElement>('#save kbd')!
+const deleteButton = document.querySelector<HTMLButtonElement>('#delete')!
+const capsLockWarning = document.querySelector<HTMLElement>('#caps-lock')!
+
+manager.register('Mod+S', () => save())
+saveKey.textContent = formatForDisplay('Mod+S')
+
+function render() {
+  // Shows the badge while Mod is held and the hotkey can fire
+  saveKey.hidden = !(
+    matchesHeldModifiers('Mod+S', hints.state.heldKeys) && manager.hasActiveRegistration('Mod+S')
+  )
+  deleteButton.textContent = tracker.isKeyHeld('Shift') ? 'Delete permanently' : 'Move to trash'
+  // true, false, or null until the browser reports it
+  capsLockWarning.hidden = tracker.store.state.locks.CapsLock !== true
+}
+
+render()
+hints.subscribe(render)
+manager.registrations.subscribe(render)
+tracker.store.subscribe(render)
+```
+
+See [Hotkey Hints](./hotkeys-docs-framework-vanilla-guides-hotkey-hints-md-99cb9100.md#source-hotkeys-docs-framework-vanilla-guides-hotkey-hints-md), [Held Keys](./hotkeys-docs-framework-vanilla-guides-held-key-state-helpers-md-70730f37.md#source-hotkeys-docs-framework-vanilla-guides-held-key-state-helpers-md), and [Lock Keys](./hotkeys-docs-framework-vanilla-guides-key-lock-state-md-c98360f2.md#source-hotkeys-docs-framework-vanilla-guides-key-lock-state-md).
 
 <!-- ::end:framework -->

@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-preact-hotkeys"></a>
 
-Published skill · `@tanstack/preact-hotkeys@1.0.1`.
+Published skill · `@tanstack/preact-hotkeys@1.1.0`.
 
 [Topic index](../foundations.md) · [Source provenance](../SOURCES.md)
 

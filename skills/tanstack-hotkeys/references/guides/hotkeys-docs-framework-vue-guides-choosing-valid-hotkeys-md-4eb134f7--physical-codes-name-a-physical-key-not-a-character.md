@@ -1,6 +1,6 @@
 # Choosing Valid Hotkeys — Physical codes name a physical key, not a character
 
-[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-choosing-valid-hotkeys-md-4eb134f7.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-vue-guides-choosing-valid-hotkeys-md-4eb134f7.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Physical codes name a physical key, not a character
 

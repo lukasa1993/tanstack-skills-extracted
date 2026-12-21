@@ -1,6 +1,6 @@
 # Hotkeys — Options and shared defaults
 
-[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Options and shared defaults
 
@@ -28,7 +28,7 @@ Pass options as named arguments to `useHotkey` (or `onHotkey`):
 | `platform` | Detected | Override `'mac'`, `'windows'`, or `'linux'` for `Mod` resolution (useful in tests and SSR). |
 | `meta` | None | Arbitrary metadata (`name`, `description`, `group`, or custom fields). See [Attach custom metadata with `meta`](./hotkeys-docs-framework-ember-guides-hotkeys-md-0dc069c5.md#attach-custom-metadata-with-meta). |
 
-See [Sensible Defaults](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for why each default behaves the way it does, and [`EmberHotkeyCommonOptions`](https://github.com/TanStack/hotkeys/blob/bb097e91c5d9b62346f41a96785246d232c148d9/docs/framework/ember/reference/type-aliases/EmberHotkeyCommonOptions.md) for full type definitions. Named arguments on `useHotkey` accept both `requireReset` and `timeout`, and each applies only to its matching kind.
+See [Sensible Defaults](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for why each default behaves the way it does, and [`EmberHotkeyCommonOptions`](https://github.com/TanStack/hotkeys/blob/406dba96f729d0d8b4f022aa90de7b707228425c/docs/framework/ember/reference/type-aliases/EmberHotkeyCommonOptions.md) for full type definitions. Named arguments on `useHotkey` accept both `requireReset` and `timeout`, and each applies only to its matching kind.
 
 ### Set shared defaults with `createHotkeysScope`
 

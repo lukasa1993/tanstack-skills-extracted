@@ -1,6 +1,6 @@
 # Overview — Start small, add more when you need it: Devtools
 
-[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Start small, add more when you need it: Devtools
 
@@ -115,5 +115,35 @@ Ember does not currently ship a dedicated Hotkeys devtools adapter. See [Devtool
 # Octane
 
 Octane does not currently ship a dedicated Hotkeys devtools adapter. See [Devtools](./hotkeys-docs-devtools-md-3036b65e.md#source-hotkeys-docs-devtools-md) for supported frameworks.
+
+# Vanilla
+
+```ts
+// devtools.ts: load it only in development, such as behind import.meta.env.DEV
+import { TanStackDevtoolsCore } from '@tanstack/devtools'
+import { HOTKEYS_DEVTOOLS_PLUGIN_NAME, HotkeysDevtoolsCore } from '@tanstack/hotkeys-devtools'
+
+let panel: InstanceType<typeof HotkeysDevtoolsCore> | undefined
+
+new TanStackDevtoolsCore({
+  plugins: [
+    {
+      name: HOTKEYS_DEVTOOLS_PLUGIN_NAME,
+      // The dock calls render again when its theme or open state changes
+      render: (el, props) => {
+        panel?.unmount()
+        panel = new HotkeysDevtoolsCore()
+        void panel.mount(el, props)
+      },
+      destroy: () => {
+        panel?.unmount()
+        panel = undefined
+      },
+    },
+  ],
+}).mount(document.body.appendChild(document.createElement('div')))
+```
+
+See [Devtools](./hotkeys-docs-devtools-md-3036b65e.md#source-hotkeys-docs-devtools-md).
 
 <!-- ::end:framework -->

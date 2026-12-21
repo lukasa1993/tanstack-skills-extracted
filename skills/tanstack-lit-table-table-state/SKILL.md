@@ -6,9 +6,9 @@ metadata:
   internal: true
   tanstack-framework: "lit"
   tanstack-library: "@tanstack/lit-table"
-  tanstack-library-version: "9.3.1"
+  tanstack-library-version: "9.3.3"
   tanstack-package: "@tanstack/lit-table"
-  tanstack-package-version: "9.3.1"
+  tanstack-package-version: "9.3.3"
   tanstack-requires: "[\"tanstack-table-core-table-state\"]"
   tanstack-source-skill: "table-state"
   tanstack-sources: "[\"TanStack/table:docs/framework/lit/guide/table-state.md\",\"TanStack/table:examples/lit/basic-external-state\",\"TanStack/table:packages/lit-table/src/TableController.ts\"]"
@@ -24,14 +24,14 @@ Load `intent load @tanstack/table-core#table-state` first for shared ownership, 
 <!-- skill-snippet:check tsconfig=examples/lit/basic-table-controller/tsconfig.json -->
 
 ```ts
-import { LitElement, html } from 'lit'
-import { customElement, state } from 'lit/decorators.js'
 import {
   TableController,
   rowPaginationFeature,
   tableFeatures,
   type PaginationState,
 } from '@tanstack/lit-table'
+import { LitElement, html } from 'lit'
+import { customElement, state } from 'lit/decorators.js'
 
 const features = tableFeatures({ rowPaginationFeature })
 const columns = [{ accessorKey: 'id' }]

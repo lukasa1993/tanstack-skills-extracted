@@ -1,6 +1,6 @@
 # Overview — Start small, add more when you need it: Hotkey recording
 
-[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Start small, add more when you need it: Hotkey recording
 
@@ -272,5 +272,34 @@ function ShortcutInput({ onSave }: { onSave: (hotkey: Hotkey) => void }) @{
 ```
 
 See [Hotkey Recording](./hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md-b8f4a757.md#source-hotkeys-docs-framework-octane-guides-custom-hotkey-recording-md).
+
+# Vanilla
+
+```ts
+import { HotkeyRecorder, formatForDisplay } from '@tanstack/hotkeys'
+
+const button = document.querySelector<HTMLButtonElement>('#record')!
+
+const recorder = new HotkeyRecorder({
+  maxSteps: Infinity, // Allow both single chords and sequences
+  detectConflicts: true, // Reject keys already registered on the page
+  onRecord: (hotkey) => console.log('Recorded:', hotkey),
+})
+
+button.addEventListener('click', () => recorder.start())
+recorder.store.subscribe(() => {
+  const { isRecording, recordedHotkey } = recorder.store.state
+  button.textContent = isRecording
+    ? 'Press keys...'
+    : recordedHotkey
+      ? formatForDisplay(recordedHotkey)
+      : 'Click to record'
+})
+
+// When the settings screen closes
+recorder.destroy()
+```
+
+See [Hotkey Recording](./hotkeys-docs-framework-vanilla-guides-custom-hotkey-recording-md-75135374.md#source-hotkeys-docs-framework-vanilla-guides-custom-hotkey-recording-md).
 
 <!-- ::end:framework -->

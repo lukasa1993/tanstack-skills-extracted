@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-vue-guides-ssr-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../framework-vue.md) · [Source provenance](../SOURCES.md)
 
@@ -82,7 +82,7 @@ const platform = detectPlatform(useRequestHeader('user-agent'))
 
 If your app uses layouts, wrap `<NuxtLayout>` instead of `<NuxtPage />`. For prerendered routes, see [Static and prerendered pages](./hotkeys-docs-framework-vue-guides-ssr-md-5b06541c.md#static-and-prerendered-pages).
 
-See the [Nuxt example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/vue/useFormatForDisplay-nuxt).
+See the [Nuxt example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/vue/useFormatForDisplay-nuxt).
 
 ### Vite SSR
 
@@ -135,7 +135,7 @@ defineProps<{ platform: HotkeyPlatform }>()
 </template>
 ```
 
-See the [Vite SSR example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/vue/useFormatForDisplay-vite-ssr).
+See the [Vite SSR example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/vue/useFormatForDisplay-vite-ssr).
 
 ### Astro
 
@@ -171,7 +171,7 @@ defineProps<{ platform: HotkeyPlatform }>()
 </template>
 ```
 
-See the [Astro example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/vue/useFormatForDisplay-astro).
+See the [Astro example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/vue/useFormatForDisplay-astro).
 
 ### Static and prerendered pages
 
@@ -207,7 +207,7 @@ Built-in wrappers such as `<ClientOnly>` (Nuxt and VitePress) and `client:only="
 </ClientOnly>
 ```
 
-VitePress's `<ClientOnly>` renders nothing on the server, and the label appears once the page hydrates. You can also register a global `<Shortcut>` component wrapping `<ClientOnly>` so Markdown pages can render platform-accurate labels directly. See the [VitePress example](https://github.com/TanStack/hotkeys/blob/bb097e91c5d9b62346f41a96785246d232c148d9/examples/vue/useFormatForDisplay-vitepress/index.md).
+VitePress's `<ClientOnly>` renders nothing on the server, and the label appears once the page hydrates. You can also register a global `<Shortcut>` component wrapping `<ClientOnly>` so Markdown pages can render platform-accurate labels directly. See the [VitePress example](https://github.com/TanStack/hotkeys/blob/406dba96f729d0d8b4f022aa90de7b707228425c/examples/vue/useFormatForDisplay-vitepress/index.md).
 
 > [!NOTE]
 > In development builds, formatting a label on the server without a provider `platform` logs a one-time warning naming the missing setting. This warning is stripped from production builds.

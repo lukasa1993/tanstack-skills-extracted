@@ -1,6 +1,6 @@
 # Overview — Start small, add more when you need it: Display formatting and accessibility
 
-[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Start small, add more when you need it: Display formatting and accessibility
 
@@ -241,5 +241,23 @@ function SaveButton() @{
 ```
 
 See [Formatting & Display](./hotkeys-docs-framework-octane-guides-formatting-display-md-13293bb7.md#source-hotkeys-docs-framework-octane-guides-formatting-display-md) and [Accessibility](./hotkeys-docs-framework-octane-guides-accessibility-md-283ada15.md#source-hotkeys-docs-framework-octane-guides-accessibility-md).
+
+# Vanilla
+
+```ts
+import { formatForAria, formatForDisplay, getHotkeyManager } from '@tanstack/hotkeys'
+
+const button = document.querySelector<HTMLButtonElement>('#save')!
+
+getHotkeyManager().register('Mod+S', () => save())
+button.addEventListener('click', () => save())
+
+// Renders "⌘ S" / "Ctrl+S" and announces "Meta+S" / "Control+S"
+button.querySelector('kbd')!.textContent = formatForDisplay('Mod+S')
+const ariaShortcut = formatForAria('Mod+S')
+if (ariaShortcut) button.setAttribute('aria-keyshortcuts', ariaShortcut)
+```
+
+See [Formatting & Display](./hotkeys-docs-framework-vanilla-guides-formatting-display-md-8f083d95.md#source-hotkeys-docs-framework-vanilla-guides-formatting-display-md) and [Accessibility](./hotkeys-docs-framework-vanilla-guides-accessibility-md-302278af.md#source-hotkeys-docs-framework-vanilla-guides-accessibility-md).
 
 <!-- ::end:framework -->

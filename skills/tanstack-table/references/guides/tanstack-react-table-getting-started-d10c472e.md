@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-react-table-getting-started"></a>
 
-Published skill · `@tanstack/react-table@9.3.1`.
+Published skill · `@tanstack/react-table@9.3.3`.
 
 [Topic index](../framework-react.md) · [Source provenance](../SOURCES.md)
 
@@ -15,12 +15,12 @@ Before starting, run `intent load @tanstack/table-core#core` for the shared head
 ## Setup
 
 ```tsx
-import { useState } from 'react'
 import {
   createColumnHelper,
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
+import { useState } from 'react'
 
 type Person = { name: string; age: number }
 const features = tableFeatures({})

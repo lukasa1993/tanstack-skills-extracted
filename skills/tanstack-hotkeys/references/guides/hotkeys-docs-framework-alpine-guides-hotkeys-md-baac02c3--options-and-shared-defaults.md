@@ -1,6 +1,6 @@
 # Hotkeys — Options and shared defaults
 
-[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-hotkeys-md-baac02c3.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-alpine-guides-hotkeys-md-baac02c3.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Options and shared defaults
 
@@ -30,7 +30,7 @@ this.hotkeys.createHotkey('Enter', () => send(), () => ({
 | `platform` | Detected | Override `'mac'`, `'windows'`, or `'linux'` for `Mod` resolution (useful in tests). |
 | `meta` | None | Arbitrary metadata (`name`, `description`, `group`, or custom fields). See [Attach custom metadata with `meta`](./hotkeys-docs-framework-alpine-guides-hotkeys-md-baac02c3.md#attach-custom-metadata-with-meta). |
 
-See [Sensible Defaults](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for why each default behaves the way it does, and [`AlpineHotkeyCommonOptions`](https://github.com/TanStack/hotkeys/blob/bb097e91c5d9b62346f41a96785246d232c148d9/docs/framework/alpine/reference/type-aliases/AlpineHotkeyCommonOptions.md) for full type definitions. TypeScript enforces `requireReset` (chords only) and `timeout` (sequences only) per `createHotkey` call; if a hotkey's kind is only known at runtime, only shared options are accepted.
+See [Sensible Defaults](./hotkeys-docs-guides-sensible-defaults-md-d1106b45.md#source-hotkeys-docs-guides-sensible-defaults-md) for why each default behaves the way it does, and [`AlpineHotkeyCommonOptions`](https://github.com/TanStack/hotkeys/blob/406dba96f729d0d8b4f022aa90de7b707228425c/docs/framework/alpine/reference/type-aliases/AlpineHotkeyCommonOptions.md) for full type definitions. TypeScript enforces `requireReset` (chords only) and `timeout` (sequences only) per `createHotkey` call; if a hotkey's kind is only known at runtime, only shared options are accepted.
 
 ### Set shared defaults with `createHotkeysScope`
 

@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-ember-guides-key-lock-state-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../framework-ember.md) · [Source provenance](../SOURCES.md)
 
@@ -140,4 +140,4 @@ export default class PasswordInput extends Component {
 
 Keep in mind that `event.getModifierState()` returns raw browser values without the tracker's macOS or synthetic-event guards. When you need the tracked value outside a key or mouse event (such as in a submit handler or timer), call `getKeyStateTracker().getKeyLockState('CapsLock')`.
 
-To test lock keys in Ember rendering and unit tests, see [Test lock keys](./hotkeys-docs-framework-ember-guides-testing-md-db143563.md#source-hotkeys-docs-framework-ember-guides-testing-md). Try lock indicators live in the [useKeyLockState example](https://github.com/TanStack/hotkeys/tree/bb097e91c5d9b62346f41a96785246d232c148d9/examples/ember/useKeyLockState).
+To test lock keys in Ember rendering and unit tests, see [Test lock keys](./hotkeys-docs-framework-ember-guides-testing-md-db143563.md#source-hotkeys-docs-framework-ember-guides-testing-md). Try lock indicators live in the [useKeyLockState example](https://github.com/TanStack/hotkeys/tree/406dba96f729d0d8b4f022aa90de7b707228425c/examples/ember/useKeyLockState).

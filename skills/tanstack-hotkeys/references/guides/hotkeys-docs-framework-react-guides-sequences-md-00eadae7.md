@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-framework-react-guides-sequences-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../framework-react.md) · [Source provenance](../SOURCES.md)
 

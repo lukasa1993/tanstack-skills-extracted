@@ -1,6 +1,6 @@
 # Overview — Start small, add more when you need it: Multiple shortcuts and multi-key sequences
 
-[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-overview-md-64fd9600.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Start small, add more when you need it: Multiple shortcuts and multi-key sequences
 
@@ -249,5 +249,25 @@ function Workspace({ isReadOnly }: { isReadOnly: boolean }) @{
 ```
 
 See [Hotkeys](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md#source-hotkeys-docs-framework-octane-guides-hotkeys-md) and [Sequences](./hotkeys-docs-framework-octane-guides-sequences-md-dc8f8bbf.md#source-hotkeys-docs-framework-octane-guides-sequences-md).
+
+# Vanilla
+
+```ts
+import { getHotkeyManager } from '@tanstack/hotkeys'
+
+const manager = getHotkeyManager()
+
+const handles = [
+  manager.register('Mod+K', () => openSearch()),
+  // Sequences press one step after another within 1 second by default
+  manager.register(['G', 'H'], () => goHome()),
+  manager.register(['Mod+K', 'Mod+C'], () => commentSelection()),
+]
+
+// Later, when the workspace goes away
+handles.forEach((handle) => handle.unregister())
+```
+
+See [Hotkeys](./hotkeys-docs-framework-vanilla-guides-hotkeys-md-5fdad949.md#source-hotkeys-docs-framework-vanilla-guides-hotkeys-md) and [Sequences](./hotkeys-docs-framework-vanilla-guides-sequences-md-bde749c8.md#source-hotkeys-docs-framework-vanilla-guides-sequences-md).
 
 <!-- ::end:framework -->

@@ -2,7 +2,7 @@
 
 <a id="source-hotkeys-docs-guides-sensible-defaults-md"></a>
 
-Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 [Topic index](../other-guides.md) · [Source provenance](../SOURCES.md)
 
@@ -137,5 +137,9 @@ Pass default options to `createHotkeysScope`. See [Options and shared defaults](
 # Octane
 
 Pass `defaultOptions` to `HotkeysProvider`. See [Options and shared defaults](./hotkeys-docs-framework-octane-guides-hotkeys-md-b84cce4e.md#source-hotkeys-docs-framework-octane-guides-hotkeys-md).
+
+# Vanilla
+
+The core package has no shared defaults. Pass options to each hotkey, and share an options object between hotkeys that need the same ones. See [Share options across hotkeys](./hotkeys-docs-framework-vanilla-guides-hotkeys-md-5fdad949.md#source-hotkeys-docs-framework-vanilla-guides-hotkeys-md).
 
 <!-- ::end:framework -->

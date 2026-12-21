@@ -6,9 +6,9 @@ metadata:
   internal: true
   tanstack-framework: "solid"
   tanstack-library: "@tanstack/solid-table"
-  tanstack-library-version: "9.3.1"
+  tanstack-library-version: "9.3.3"
   tanstack-package: "@tanstack/solid-table"
-  tanstack-package-version: "9.3.1"
+  tanstack-package-version: "9.3.3"
   tanstack-requires: "[\"tanstack-table-core-table-state\"]"
   tanstack-source-skill: "table-state"
   tanstack-sources: "[\"TanStack/table:docs/framework/solid/guide/table-state.md\",\"TanStack/table:examples/solid/basic-external-state\",\"TanStack/table:packages/solid-table/src/createTable.ts\"]"
@@ -30,13 +30,13 @@ The adapter backs table atoms with Solid signals and memos. Read `table.atoms.<s
 Keep features and columns stable. Expose changing data and controlled state through getters. Solid setters already accept Table's raw values and updater functions:
 
 ```tsx
-import { createMemo, createSignal } from 'solid-js'
 import {
   createTable,
   rowPaginationFeature,
   tableFeatures,
   type PaginationState,
 } from '@tanstack/solid-table'
+import { createMemo, createSignal } from 'solid-js'
 
 const features = tableFeatures({ rowPaginationFeature })
 const columns = [{ accessorKey: 'name' }]

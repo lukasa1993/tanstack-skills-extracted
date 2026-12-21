@@ -1,6 +1,6 @@
 # Formatting Display — Customize symbols, separators, and key labels
 
-[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-formatting-display-md-6723570e.md) · Release-matched documentation · `@tanstack/hotkeys@1.0.1`.
+[Guide and prerequisites](./hotkeys-docs-framework-ember-guides-formatting-display-md-6723570e.md) · Release-matched documentation · `@tanstack/hotkeys@1.1.0`.
 
 ## Customize symbols, separators, and key labels
 

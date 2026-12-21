@@ -7,7 +7,7 @@ metadata:
   tanstack-library: "@tanstack/hotkeys"
   tanstack-library-version: "1.0.0"
   tanstack-package: "@tanstack/hotkeys"
-  tanstack-package-version: "1.0.1"
+  tanstack-package-version: "1.1.0"
   tanstack-purpose: "Framework-neutral rules for TanStack Hotkeys: direct API usage, keeping sensible defaults unless an override is warranted, how hotkeys turn on and off, and progressive references for valid hotkeys, scopes, display, and testing."
   tanstack-source-skill: "hotkeys-core"
   tanstack-sources: "[\"src/hotkey-manager.ts\",\"src/match.ts\",\"TanStack/hotkeys:docs/guides/sensible-defaults.md\",\"TanStack/hotkeys:docs/guides/inputs-and-browser-defaults.md\",\"TanStack/hotkeys:docs/guides/key-matching-and-layouts.md\",\"TanStack/hotkeys:docs/guides/ui-libraries-and-overlays.md\",\"TanStack/hotkeys:docs/framework/react/guides/choosing-valid-hotkeys.md\",\"TanStack/hotkeys:packages/react-hotkeys/tests/skills/editor-shortcuts/**\"]"

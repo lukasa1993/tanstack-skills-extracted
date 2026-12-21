@@ -6,9 +6,9 @@ metadata:
   internal: true
   tanstack-framework: "svelte"
   tanstack-library: "@tanstack/svelte-table"
-  tanstack-library-version: "9.3.2"
+  tanstack-library-version: "9.3.3"
   tanstack-package: "@tanstack/svelte-table"
-  tanstack-package-version: "9.3.2"
+  tanstack-package-version: "9.3.3"
   tanstack-requires: "[\"tanstack-table-core\"]"
   tanstack-source-skill: "getting-started"
   tanstack-sources: "[\"TanStack/table:docs/framework/svelte/guide/migrating.md\",\"TanStack/table:examples/svelte/basic-create-table\",\"TanStack/table:packages/svelte-table/src/index.ts\",\"TanStack/table:docs/framework/svelte/guide/composable-tables.md\",\"TanStack/table:examples/svelte/composable-tables\",\"TanStack/table:packages/svelte-table/src/createTableHook.svelte.ts\",\"TanStack/table:examples/svelte/with-tanstack-query\",\"TanStack/table:docs/framework/svelte/guide/pagination.md\",\"TanStack/table:docs/framework/svelte/guide/virtualization.md\",\"TanStack/table:examples/svelte/virtualized-rows\",\"TanStack/table:examples/svelte/virtualized-columns\",\"TanStack/table:examples/svelte/virtualized-infinite-scrolling\"]"
@@ -51,20 +51,20 @@ Keep features and columns outside reactive work; expose changing rune values thr
 <table>
   <thead>
     {#each table.getHeaderGroups() as group (group.id)}
-      <tr
-        >{#each group.headers as header (header.id)}<th
-            >{#if !header.isPlaceholder}<FlexRender {header} />{/if}</th
-          >{/each}</tr
-      >
+      <tr>
+        {#each group.headers as header (header.id)}<th>
+            {#if !header.isPlaceholder}<FlexRender {header} />{/if}
+          </th>{/each}
+      </tr>
     {/each}
   </thead>
   <tbody>
     {#each table.getRowModel().rows as row (row.id)}
-      <tr
-        >{#each row.getAllCells() as cell (cell.id)}<td
-            ><FlexRender {cell} /></td
-          >{/each}</tr
-      >
+      <tr>
+        {#each row.getAllCells() as cell (cell.id)}<td>
+            <FlexRender {cell} />
+          </td>{/each}
+      </tr>
     {/each}
   </tbody>
 </table>

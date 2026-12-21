@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-lit-table-getting-started"></a>
 
-Published skill · `@tanstack/lit-table@9.3.1`.
+Published skill · `@tanstack/lit-table@9.3.3`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 
@@ -13,15 +13,15 @@ Load `intent load @tanstack/table-core#core` first for the headless model, stabl
 ## Setup
 
 ```ts
-import { LitElement, html } from 'lit'
-import { customElement, state } from 'lit/decorators.js'
-import { repeat } from 'lit/directives/repeat.js'
 import {
   FlexRender,
   TableController,
   createColumnHelper,
   tableFeatures,
 } from '@tanstack/lit-table'
+import { LitElement, html } from 'lit'
+import { customElement, state } from 'lit/decorators.js'
+import { repeat } from 'lit/directives/repeat.js'
 
 type Person = { id: string; name: string }
 
