@@ -10,16 +10,16 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/cli",
-      "version": "0.72.16",
+      "version": "0.73.1",
       "file": "references/guides/tanstack-cli-add-addons-existing-app-14730942.md",
       "sourcePath": "add-addons-existing-app",
-      "bytes": 2638,
+      "bytes": 2637,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Setup; Core Patterns; Common Mistakes",
           "file": "references/guides/tanstack-cli-add-addons-existing-app-14730942.md",
-          "bytes": 2638
+          "bytes": 2637
         }
       ],
       "examples": []
@@ -32,16 +32,16 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/cli",
-      "version": "0.72.16",
+      "version": "0.73.1",
       "file": "references/guides/tanstack-cli-create-app-scaffold-0edcdf66.md",
       "sourcePath": "create-app-scaffold",
-      "bytes": 5176,
+      "bytes": 5679,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Setup; Core Patterns; Common Mistakes; References",
           "file": "references/guides/tanstack-cli-create-app-scaffold-0edcdf66.md",
-          "bytes": 5176
+          "bytes": 5679
         }
       ],
       "examples": []
@@ -54,10 +54,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/cli",
-      "version": "0.72.16",
+      "version": "0.73.1",
       "file": "references/guides/tanstack-cli-choose-ecosystem-integrations-dc478cbd.md",
       "sourcePath": "choose-ecosystem-integrations",
-      "bytes": 4132,
+      "bytes": 4131,
       "prerequisites": [
         {
           "id": "tanstack-cli-create-app-scaffold",
@@ -72,7 +72,7 @@
         {
           "title": "Overview; Setup; Core Patterns; Common Mistakes; References",
           "file": "references/guides/tanstack-cli-choose-ecosystem-integrations-dc478cbd.md",
-          "bytes": 4132
+          "bytes": 4131
         }
       ],
       "examples": []
@@ -85,16 +85,16 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/cli",
-      "version": "0.72.16",
+      "version": "0.73.1",
       "file": "references/guides/tanstack-cli-query-docs-library-metadata-bf917a48.md",
       "sourcePath": "query-docs-library-metadata",
-      "bytes": 2687,
+      "bytes": 2686,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; Setup; Core Patterns; Common Mistakes; References",
           "file": "references/guides/tanstack-cli-query-docs-library-metadata-bf917a48.md",
-          "bytes": 2687
+          "bytes": 2686
         }
       ],
       "examples": []
@@ -107,10 +107,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/cli",
-      "version": "0.72.16",
+      "version": "0.73.1",
       "file": "references/guides/tanstack-cli-maintain-custom-addons-dev-watch-66140342.md",
       "sourcePath": "maintain-custom-addons-dev-watch",
-      "bytes": 3036,
+      "bytes": 3035,
       "prerequisites": [
         {
           "id": "tanstack-cli-add-addons-existing-app",
@@ -121,7 +121,7 @@
         {
           "title": "Overview; Setup; Core Patterns; Common Mistakes",
           "file": "references/guides/tanstack-cli-maintain-custom-addons-dev-watch-66140342.md",
-          "bytes": 3036
+          "bytes": 3035
         }
       ],
       "examples": []

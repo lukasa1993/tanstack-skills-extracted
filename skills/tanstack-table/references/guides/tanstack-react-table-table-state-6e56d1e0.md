@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-react-table-table-state"></a>
 
-Published skill · `@tanstack/react-table@9.3.3`.
+Published skill · `@tanstack/react-table@9.3.5`.
 
 [Topic index](../framework-react.md) · [Source provenance](../SOURCES.md)
 

@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-ember-table-table-state"></a>
 
-Published skill · `@tanstack/ember-table@9.3.3`.
+Published skill · `@tanstack/ember-table@9.3.5`.
 
 [Topic index](../framework-ember.md) · [Source provenance](../SOURCES.md)
 

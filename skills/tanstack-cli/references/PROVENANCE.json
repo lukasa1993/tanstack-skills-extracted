@@ -8,45 +8,45 @@
       "kind": "atomic",
       "theme": "projects-addons",
       "package": "@tanstack/cli",
-      "version": "0.72.16",
+      "version": "0.73.1",
       "sourcePath": "add-addons-existing-app",
-      "sha256": "13dcf4ab067a16e275bc645f1d3d05f5faa6e45e2db16e3fbafb1764c20b9af8"
+      "sha256": "60afdb45f3e7e1696e648878d4d9b38bbf3ac6e852f4cf0dcbc1826a91db759b"
     },
     {
       "id": "tanstack-cli-create-app-scaffold",
       "kind": "atomic",
       "theme": "projects-addons",
       "package": "@tanstack/cli",
-      "version": "0.72.16",
+      "version": "0.73.1",
       "sourcePath": "create-app-scaffold",
-      "sha256": "68f1049830d2108068fce2b98509dba8d803aa0fd132a89906440542c600bede"
+      "sha256": "43ef6a3b1154b73407470119ceca1fe0a67208016af91a439a5345bd5dea8cd1"
     },
     {
       "id": "tanstack-cli-choose-ecosystem-integrations",
       "kind": "atomic",
       "theme": "ecosystem-discovery",
       "package": "@tanstack/cli",
-      "version": "0.72.16",
+      "version": "0.73.1",
       "sourcePath": "choose-ecosystem-integrations",
-      "sha256": "4edc2491397803b7ed07c52ef19b013e9d4111debeb18143ce38621ed68ac7a0"
+      "sha256": "c22a3b733020990798e99fcb58a5d1d0fba01b2c767dac24ad38179426cae61d"
     },
     {
       "id": "tanstack-cli-query-docs-library-metadata",
       "kind": "atomic",
       "theme": "ecosystem-discovery",
       "package": "@tanstack/cli",
-      "version": "0.72.16",
+      "version": "0.73.1",
       "sourcePath": "query-docs-library-metadata",
-      "sha256": "d558821e51f2155f961b76ff0d6dcf67532df6e8a8581978ca3178806043b8a6"
+      "sha256": "b47d77cbb5908c10eb947272743ea662358f701d4378559e0190eb3336fe4153"
     },
     {
       "id": "tanstack-cli-maintain-custom-addons-dev-watch",
       "kind": "atomic",
       "theme": "addon-authoring",
       "package": "@tanstack/cli",
-      "version": "0.72.16",
+      "version": "0.73.1",
       "sourcePath": "maintain-custom-addons-dev-watch",
-      "sha256": "597d852dfb63450d207f34f26c8fe068116b962c271cd594a429acb4282b067c"
+      "sha256": "3d47d4dd3fd0ce679f8caf94721694577a35a9f7f07577dc78cce13251f6e85f"
     }
   ],
   "duplicateDocuments": [],

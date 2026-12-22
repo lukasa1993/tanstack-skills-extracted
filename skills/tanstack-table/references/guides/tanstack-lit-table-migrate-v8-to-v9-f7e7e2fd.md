@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-lit-table-migrate-v8-to-v9"></a>
 
-Published skill · `@tanstack/lit-table@9.3.3`.
+Published skill · `@tanstack/lit-table@9.3.5`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 

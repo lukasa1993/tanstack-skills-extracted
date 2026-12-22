@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-solid-table-table-state"></a>
 
-Published skill · `@tanstack/solid-table@9.3.3`.
+Published skill · `@tanstack/solid-table@9.3.5`.
 
 [Topic index](../framework-solid.md) · [Source provenance](../SOURCES.md)
 

@@ -1,6 +1,6 @@
 # TanStack Intent skill ID map
 
-Published package: @tanstack/angular-table-devtools@9.3.3
+Published package: @tanstack/angular-table-devtools@9.3.5
 
 | Original Intent ID | Exported Agent Skill |
 | --- | --- |

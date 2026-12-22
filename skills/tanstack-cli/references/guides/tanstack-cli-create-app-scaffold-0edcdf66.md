@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-cli-create-app-scaffold"></a>
 
-Published skill · `@tanstack/cli@0.72.16`.
+Published skill · `@tanstack/cli@0.73.1`.
 
 [Topic index](../projects-addons.md) · [Source provenance](../SOURCES.md)
 
@@ -133,7 +133,7 @@ Templates, examples, and `--tailwind` replace the output constraints that
 toolchain, and add-on selections remain supported; a selected styling add-on
 can opt the generated app back into Tailwind when it requires it.
 
-### CRITICAL Combine router-only with template/deployment/add-ons
+### CRITICAL Combine router-only with a template or deployment
 
 Wrong:
 ```bash
@@ -141,7 +141,6 @@ npx @tanstack/cli create my-app \
   --router-only \
   --template some-template \
   --deployment cloudflare \
-  --add-ons clerk \
   -y
 ```
 
@@ -150,13 +149,13 @@ Correct:
 npx @tanstack/cli create my-app --router-only --framework react -y
 ```
 
-Router-only compatibility mode ignores template, deployment, and add-on intent, so the command succeeds but produces a materially different scaffold.
+Router-only compatibility mode ignores template and deployment intent. Compatible add-ons can be selected interactively or passed with `--add-ons`; unsupported Start-dependent add-ons are rejected.
 
 Source: packages/cli/src/command-line.ts:343
 
 ### HIGH Tension: Compatibility mode vs explicit intent
 
-This domain's patterns conflict with choose-ecosystem-integrations. Commands optimized for compatibility-mode success tend to drop requested integrations because those flags are ignored under `--router-only`.
+This domain's patterns conflict with choose-ecosystem-integrations. Template and deployment flags are ignored under `--router-only`, so those requests need a full scaffold. Compatible add-on selections are retained; unsupported Start-dependent add-ons are rejected.
 
 See also: ./tanstack-cli-choose-ecosystem-integrations-dc478cbd.md#source-tanstack-cli-choose-ecosystem-integrations § Common Mistakes
 
@@ -173,3 +172,7 @@ See also: ./tanstack-cli-query-docs-library-metadata-bf917a48.md#source-tanstack
 - [Build tool options](../assets/tanstack-cli-create-app-scaffold/references/bundlers.md)
 - [Deployment provider options](../assets/tanstack-cli-create-app-scaffold/references/deployment-providers.md)
 - [Toolchain options](../assets/tanstack-cli-create-app-scaffold/references/toolchains.md)
+
+### Biome presets
+
+Biome keeps its recommended configuration by default. To select Ultracite while creating an app, use `--yes --toolchain biome --add-on-config '{"biome":{"preset":"ultracite"}}'`. Ultracite requires Node `^22.22.2 || >=24.15.0` in the generated app and uses its core and framework presets. Component filenames accept PascalCase and kebab-case. The selected preset is saved in the project configuration.

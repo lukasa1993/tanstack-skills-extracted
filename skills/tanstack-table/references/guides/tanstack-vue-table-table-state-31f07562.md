@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-vue-table-table-state"></a>
 
-Published skill · `@tanstack/vue-table@9.3.3`.
+Published skill · `@tanstack/vue-table@9.3.5`.
 
 [Topic index](../framework-vue.md) · [Source provenance](../SOURCES.md)
 

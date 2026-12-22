@@ -6,9 +6,9 @@ metadata:
   internal: true
   tanstack-framework: "vue"
   tanstack-library: "@tanstack/vue-table"
-  tanstack-library-version: "9.3.3"
+  tanstack-library-version: "9.3.5"
   tanstack-package: "@tanstack/vue-table"
-  tanstack-package-version: "9.3.3"
+  tanstack-package-version: "9.3.5"
   tanstack-requires: "[\"tanstack-table-core-table-state\"]"
   tanstack-source-skill: "table-state"
   tanstack-sources: "[\"TanStack/table:docs/framework/vue/guide/table-state.md\",\"TanStack/table:examples/vue/basic-external-state\",\"TanStack/table:packages/vue-table/src/useTable.ts\"]"
