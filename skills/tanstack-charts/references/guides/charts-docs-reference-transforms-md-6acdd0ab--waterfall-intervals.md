@@ -1,6 +1,6 @@
 # Transforms — Waterfall intervals
 
-[Guide and prerequisites](./charts-docs-reference-transforms-md-6acdd0ab.md) · Release-matched documentation · `@tanstack/charts@1.5.1`.
+[Guide and prerequisites](./charts-docs-reference-transforms-md-6acdd0ab.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
 
 ## Waterfall intervals
 

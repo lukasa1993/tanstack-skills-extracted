@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-vue-table-getting-started"></a>
 
-Published skill · `@tanstack/vue-table@9.3.5`.
+Published skill · `@tanstack/vue-table@9.3.7`.
 
 [Topic index](../framework-vue.md) · [Source provenance](../SOURCES.md)
 

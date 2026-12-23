@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-svelte-table-migrate-v8-to-v9"></a>
 
-Published skill · `@tanstack/svelte-table@9.3.5`.
+Published skill · `@tanstack/svelte-table@9.3.7`.
 
 [Topic index](../framework-svelte.md) · [Source provenance](../SOURCES.md)
 

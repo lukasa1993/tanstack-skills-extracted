@@ -1,6 +1,6 @@
 # Index — Import map
 
-[Guide and prerequisites](./charts-docs-reference-index-md-6fc2c6fc.md) · Release-matched documentation · `@tanstack/charts@1.5.1`.
+[Guide and prerequisites](./charts-docs-reference-index-md-6fc2c6fc.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
 
 ## Import map
 
@@ -98,6 +98,7 @@ aggregate `/scales` export.
 | `@tanstack/charts/stack`                | `stack`, `StackAnchor`, `StackLayout`, `StackOptions`, `StackOrder`, `StackOffset`                                                                                                                                              |
 | `@tanstack/charts/spring`               | `createChartSpring` and scalar spring types                                                                                                                                                                                     |
 | `@tanstack/charts/spatial/contour`      | `contour`, `ContourOptions`, and `ContourDatum`                                                                                                                                                                                 |
+| `@tanstack/charts/spatial/grid-index`   | `gridSpatialIndex`, a point-anchor `spatialIndex` factory                                                                                                                                                                       |
 | `@tanstack/charts/spatial/hexbin`       | `hexbin`, `HexbinOptions`, and `HexbinDatum`                                                                                                                                                                                    |
 | `@tanstack/charts/spatial/density`      | `densityContour`, `DensityContourOptions`, and `DensityContourDatum`                                                                                                                                                            |
 | `@tanstack/charts/spatial/delaunay`     | `delaunayLink`, `DelaunayLinkOptions`, and `DelaunayLinkDatum`                                                                                                                                                                  |

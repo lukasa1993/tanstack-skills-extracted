@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-table-core"></a>
 
-Published skill · `@tanstack/table-core@9.3.5`.
+Published skill · `@tanstack/table-core@9.3.7`.
 
 [Topic index](../foundations.md) · [Source provenance](../SOURCES.md)
 

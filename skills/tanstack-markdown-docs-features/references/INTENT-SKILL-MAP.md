@@ -1,6 +1,6 @@
 # TanStack Intent skill ID map
 
-Published package: @tanstack/markdown@1.2.3
+Published package: @tanstack/markdown@1.2.4
 
 | Original Intent ID | Exported Agent Skill |
 | --- | --- |

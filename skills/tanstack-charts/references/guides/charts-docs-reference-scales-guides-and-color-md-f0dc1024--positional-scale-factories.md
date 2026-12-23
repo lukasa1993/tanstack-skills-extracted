@@ -1,6 +1,6 @@
 # Scales Guides And Color — Positional scale factories
 
-[Guide and prerequisites](./charts-docs-reference-scales-guides-and-color-md-f0dc1024.md) · Release-matched documentation · `@tanstack/charts@1.5.1`.
+[Guide and prerequisites](./charts-docs-reference-scales-guides-and-color-md-f0dc1024.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
 
 ## Positional scale factories
 

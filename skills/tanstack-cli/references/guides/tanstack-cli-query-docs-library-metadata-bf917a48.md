@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-cli-query-docs-library-metadata"></a>
 
-Published skill · `@tanstack/cli@0.73.1`.
+Published skill · `@tanstack/cli@0.73.4`.
 
 [Topic index](../ecosystem-discovery.md) · [Source provenance](../SOURCES.md)
 

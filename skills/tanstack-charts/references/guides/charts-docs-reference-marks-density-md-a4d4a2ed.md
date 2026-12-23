@@ -2,7 +2,7 @@
 
 <a id="source-charts-docs-reference-marks-density-md"></a>
 
-Release-matched documentation · `@tanstack/charts@1.5.1`.
+Release-matched documentation · `@tanstack/charts@1.6.1`.
 
 [Topic index](../marks-cartesian-statistical.md) · [Source provenance](../SOURCES.md)
 

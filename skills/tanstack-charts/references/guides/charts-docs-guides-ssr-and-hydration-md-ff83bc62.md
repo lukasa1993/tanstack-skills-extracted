@@ -2,7 +2,7 @@
 
 <a id="source-charts-docs-guides-ssr-and-hydration-md"></a>
 
-Release-matched documentation · `@tanstack/charts@1.5.1`.
+Release-matched documentation · `@tanstack/charts@1.6.1`.
 
 [Topic index](../production.md) · [Source provenance](../SOURCES.md)
 

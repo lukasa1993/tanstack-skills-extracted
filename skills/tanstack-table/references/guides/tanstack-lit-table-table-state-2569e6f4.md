@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-lit-table-table-state"></a>
 
-Published skill · `@tanstack/lit-table@9.3.5`.
+Published skill · `@tanstack/lit-table@9.3.7`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 

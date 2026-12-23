@@ -8,18 +8,18 @@
       "kind": "atomic",
       "theme": "foundations",
       "package": "@tanstack/table-core",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "core",
-      "sha256": "46094a423c0ad1a2ba86e986f23b96cd452de9fc099a5149ab0dbb8a2916dd27"
+      "sha256": "3a27883204ca952f38bf194e929429d03ebd17050bb29443024e7c13c056f7d5"
     },
     {
       "id": "tanstack-table-core-table-features",
       "kind": "atomic",
       "theme": "foundations",
       "package": "@tanstack/table-core",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "table-features",
-      "sha256": "1474ec5019f7ecc0e883b1ed959bebe7e0b1eb071e9a1d08635cc43f048d0d04"
+      "sha256": "95fdc956ce326c265bc682e4ea4dc9cb5823ca9a5798285ff87c259c433c0255"
     },
     {
       "id": "tanstack-match-sorter-utils-fuzzy-ranking",
@@ -44,18 +44,18 @@
       "kind": "atomic",
       "theme": "advanced",
       "package": "@tanstack/table-core",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "custom-features",
-      "sha256": "e3727cf22cfeea7a960404a0fd905f8527b530d469b103f48fc62e2d102e0e4c"
+      "sha256": "04f94017f991385e6ab95ade59ad669c1e2f432adb04aa22615dbb065ba0962a"
     },
     {
       "id": "tanstack-table-core-migrate-v8-to-v9",
       "kind": "atomic",
       "theme": "advanced",
       "package": "@tanstack/table-core",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "migrate-v8-to-v9",
-      "sha256": "c118b637d6400b299831c4e4684a43c2503369bd1ccc8b8b135f3330b45759c1"
+      "sha256": "dd79c0896b8fcced6369938ff4fbcf8f152c79b5aca3626387fb16b2b0e50839"
     },
     {
       "id": "tanstack-react-table-devtools",
@@ -71,27 +71,27 @@
       "kind": "atomic",
       "theme": "framework-react",
       "package": "@tanstack/react-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "getting-started",
-      "sha256": "368d8c37fdba55ac011272200a329a799eb21de3b5decb7ea02cabf149f906be"
+      "sha256": "2ee30d4451424e6e20959af89a689df751814920970ba2897027414597c53fb1"
     },
     {
       "id": "tanstack-react-table-migrate-v8-to-v9",
       "kind": "atomic",
       "theme": "framework-react",
       "package": "@tanstack/react-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "migrate-v8-to-v9",
-      "sha256": "02af7acf88e9a2c91e9d7e82c5c224554157a3339c304f10792c7e0043669cd8"
+      "sha256": "2235647e6046e755fddc4f623b9d11f14eb21837e17aa6232ff33910239423ac"
     },
     {
       "id": "tanstack-react-table-table-state",
       "kind": "atomic",
       "theme": "framework-react",
       "package": "@tanstack/react-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "table-state",
-      "sha256": "baa5ea51ff48ed3b132dca111bf55149f12fc6d103507b939a73d1841fcda8cb"
+      "sha256": "6333ab9895947e9f5132c0ea374b511edfd060cf611459bb5c307d62ddc80950"
     },
     {
       "id": "tanstack-preact-table-devtools",
@@ -107,27 +107,27 @@
       "kind": "atomic",
       "theme": "framework-preact",
       "package": "@tanstack/preact-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "getting-started",
-      "sha256": "71bc0bc81de0458902a1ceec9df05df050123d944c41da187c2df7cefc75f712"
+      "sha256": "f66ae540708c5db99723f8ba64650652bf2a7eadaa7ede588f42a00eb37aba73"
     },
     {
       "id": "tanstack-preact-table-migrate-v8-to-v9",
       "kind": "atomic",
       "theme": "framework-preact",
       "package": "@tanstack/preact-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "migrate-v8-to-v9",
-      "sha256": "def4774a66d832444bd790dcef70adf43fce6a9603acbe631881424cec536e56"
+      "sha256": "58ce4ed02077b7875de120841eb4c125a5e18ce40fb9ed15b1ba94f6b585f5d0"
     },
     {
       "id": "tanstack-preact-table-table-state",
       "kind": "atomic",
       "theme": "framework-preact",
       "package": "@tanstack/preact-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "table-state",
-      "sha256": "b65ac60138f782b891713ede651396cacf47be3a6d666bea4566a89396bf1f59"
+      "sha256": "959897ff5bcf1141a9a9cc5b5dd2675fd3b0fd6bed807544724619e8c387b1a4"
     },
     {
       "id": "tanstack-vue-table-devtools",
@@ -143,27 +143,27 @@
       "kind": "atomic",
       "theme": "framework-vue",
       "package": "@tanstack/vue-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "getting-started",
-      "sha256": "1d6a06667743360c568a3b61ae1aaa962d3d2440074533adc5ac684c28b049a6"
+      "sha256": "c87b7f4b484df333cfb0f2dc7a8f35e2b104ae67af13e731c513ed9b6df409a4"
     },
     {
       "id": "tanstack-vue-table-migrate-v8-to-v9",
       "kind": "atomic",
       "theme": "framework-vue",
       "package": "@tanstack/vue-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "migrate-v8-to-v9",
-      "sha256": "ebc8c65ee248c980a7f0ac624171b339653643c112957a6da1d3ce9a853e7381"
+      "sha256": "0dffdfc83faf02f9a44e361caf7883147b84b64cfca36c67596b62fed05be2c8"
     },
     {
       "id": "tanstack-vue-table-table-state",
       "kind": "atomic",
       "theme": "framework-vue",
       "package": "@tanstack/vue-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "table-state",
-      "sha256": "375fad45f25fcc875f5d6106094e0743ede24a0c46d60a92b6899f43d3d99299"
+      "sha256": "d28c418133838b29d9c637bcdaa5623ea09068e6d4230a83881d4fbd51fac4b1"
     },
     {
       "id": "tanstack-solid-table-devtools",
@@ -179,180 +179,180 @@
       "kind": "atomic",
       "theme": "framework-solid",
       "package": "@tanstack/solid-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "getting-started",
-      "sha256": "c91add7630a9255d8693dd8270d33df4fb1167709cdc9809d5b10a15ce157155"
+      "sha256": "33099a54fda06dea72da069efb062b4fef758cc57df20fdbfcb96ee1f0ad5e09"
     },
     {
       "id": "tanstack-solid-table-migrate-v8-to-v9",
       "kind": "atomic",
       "theme": "framework-solid",
       "package": "@tanstack/solid-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "migrate-v8-to-v9",
-      "sha256": "d27876ecc8394595f0393af82e6af488199d8d179f2eb3b8c4ee6537d2e3ecd4"
+      "sha256": "ab56829d1f748fdf301f233b1de474e6b6d01a01f1299bbd8ec2b2b73f894e34"
     },
     {
       "id": "tanstack-solid-table-table-state",
       "kind": "atomic",
       "theme": "framework-solid",
       "package": "@tanstack/solid-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "table-state",
-      "sha256": "95613af4b8e168b362c154e5bccb71956c04ae64295ed4761a9333ba81201206"
+      "sha256": "4344300546fa21a9a9398072a1512d62bdbc6f1b005c0436755e6bea3094253d"
     },
     {
       "id": "tanstack-svelte-table-getting-started",
       "kind": "atomic",
       "theme": "framework-svelte",
       "package": "@tanstack/svelte-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "getting-started",
-      "sha256": "ef6f41f62a3c0521ff5a57eeca7f7cf8762d6aa67252cc35a7c7a7333547cc7d"
+      "sha256": "3768b2ac40263499597c620f211286f2c335bb6de8d83d15c2e3ae7fef3d6bfb"
     },
     {
       "id": "tanstack-svelte-table-migrate-v8-to-v9",
       "kind": "atomic",
       "theme": "framework-svelte",
       "package": "@tanstack/svelte-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "migrate-v8-to-v9",
-      "sha256": "a6189e503647e726498dc61557e395c184929bc467c277dfabfadd2b04f8c092"
+      "sha256": "c06982d7d5f7f5080bc55f6a4825036a490238b86a75b35f7bbd42b8c33078c3"
     },
     {
       "id": "tanstack-svelte-table-table-state",
       "kind": "atomic",
       "theme": "framework-svelte",
       "package": "@tanstack/svelte-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "table-state",
-      "sha256": "816243bcf72da7b6b4897921e592fcc33697456a6787273602acc9cb10b60ef7"
+      "sha256": "ee90284d5bc52218d7d69bedc644b1a3bdb342691e3b338ff43b3999b254c0e1"
     },
     {
       "id": "tanstack-angular-table-devtools",
       "kind": "atomic",
       "theme": "framework-angular",
       "package": "@tanstack/angular-table-devtools",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "devtools",
-      "sha256": "2f20d55086e2f9712779134b8c0dcd16c1319c789492f0e4b54fc4cfa5cbe125"
+      "sha256": "0d0183295ef6f2694f98ebfc771474f06ca531bd8c268f7d9d0564b2e1f305d4"
     },
     {
       "id": "tanstack-angular-table-getting-started",
       "kind": "atomic",
       "theme": "framework-angular",
       "package": "@tanstack/angular-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "getting-started",
-      "sha256": "51117d5ccc3fde06cf0ba075cdabd40a1123517c015c0abe1ccdceec2438bc0c"
+      "sha256": "94eeb7de6c72254ad8777f0e6c76d596312d4d3605def9d9f79b837db03d61eb"
     },
     {
       "id": "tanstack-angular-table-migrate-v8-to-v9",
       "kind": "atomic",
       "theme": "framework-angular",
       "package": "@tanstack/angular-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "migrate-v8-to-v9",
-      "sha256": "99a2da9567bf2463e4198bf34d4575f38fe7758198942ce8a155433cde62b9ff"
+      "sha256": "cfebad2b718b3b5f947228b9526bd8e150aab227deabefa5980c04c252a3ebb4"
     },
     {
       "id": "tanstack-angular-table-table-state",
       "kind": "atomic",
       "theme": "framework-angular",
       "package": "@tanstack/angular-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "table-state",
-      "sha256": "c5a16b59033c84b1642ee3e9fa0a4da85680f320a95c0d207aedc9604f8ec51e"
+      "sha256": "baca32e2e576213773f3a572b92214b990174b59826262bec71095131f26be55"
     },
     {
       "id": "tanstack-lit-table-getting-started",
       "kind": "atomic",
       "theme": "framework-lit",
       "package": "@tanstack/lit-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "getting-started",
-      "sha256": "6df379939eee84c34326fe020eac7999950958fad94cb0d86c8d0db2e5bd8f9f"
+      "sha256": "1d8c5c205c5bb3de8f6ae78773c22668eb9e43a3490f3b2dd45518cb381c08b7"
     },
     {
       "id": "tanstack-lit-table-migrate-v8-to-v9",
       "kind": "atomic",
       "theme": "framework-lit",
       "package": "@tanstack/lit-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "migrate-v8-to-v9",
-      "sha256": "87f181621f3b39e71ed24513ee22eefb9de2d68f28e90289a6e88bc0f4f1ce6c"
+      "sha256": "cb2e053b66386da3f487459f44b48c6ec0b0ca0516eaedf35a8e178a070d0268"
     },
     {
       "id": "tanstack-lit-table-table-state",
       "kind": "atomic",
       "theme": "framework-lit",
       "package": "@tanstack/lit-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "table-state",
-      "sha256": "5cd76a8d2208091a884011d739ad43197d2f4abd9b37f8a8be2ebd27669d4296"
+      "sha256": "49deb2b09dfa9a86b389d37d181ac03a9f5fa745e45fb7df5d5c7e08a09f5ef8"
     },
     {
       "id": "tanstack-alpine-table-getting-started",
       "kind": "atomic",
       "theme": "framework-alpine",
       "package": "@tanstack/alpine-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "getting-started",
-      "sha256": "ede91cf5657ce112981d720cb9f16e4488465fe1ab597365a0c397adfe959b35"
+      "sha256": "87b3d2a61a15eb0cea8fbcc53f3a59338050ff6266725c49c988c34da564fe68"
     },
     {
       "id": "tanstack-alpine-table-table-state",
       "kind": "atomic",
       "theme": "framework-alpine",
       "package": "@tanstack/alpine-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "table-state",
-      "sha256": "ac5d908020286d2922b49b79173e7a1569887de291bfeb08dc8e8459921e4562"
+      "sha256": "96bee60bf44f46abaff3b8295df71cc11401cc43e3f06b519720e32c5b5680e3"
     },
     {
       "id": "tanstack-ember-table-getting-started",
       "kind": "atomic",
       "theme": "framework-ember",
       "package": "@tanstack/ember-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "getting-started",
-      "sha256": "13db91fbd4b33c0a79ff7290ef8044269c69f6aed50c0fd168a9e5131a345af2"
+      "sha256": "43fcd61385079b6882e46a9d0366c04737e4237945a2db71dc7e5bc45f0699db"
     },
     {
       "id": "tanstack-ember-table-table-state",
       "kind": "atomic",
       "theme": "framework-ember",
       "package": "@tanstack/ember-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "table-state",
-      "sha256": "7a7950716d1ca14bbb1dc615660c82b11e5cedbca5bed4e73cfdaba274ab9cd3"
+      "sha256": "d168bd018e582a5b29a669a8332f4d77a1b7bc2f8fe1c464dc2cd387db192d82"
     },
     {
       "id": "tanstack-octane-table-getting-started",
       "kind": "atomic",
       "theme": "framework-octane",
       "package": "@tanstack/octane-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "getting-started",
-      "sha256": "f3781692f82e55f5541ae690a1910002b64af29e326d7cadadab178263668c37"
+      "sha256": "bf3f9d569d00438c434a98d415f5e32b98cc605dbe456f3472654a3491eb6577"
     },
     {
       "id": "tanstack-octane-table-table-state",
       "kind": "atomic",
       "theme": "framework-octane",
       "package": "@tanstack/octane-table",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "table-state",
-      "sha256": "e6daa0c71852a49ddd97618bfbab6bc85e8dba8e13e838e3647d12924f125c62"
+      "sha256": "ba6dfdddd8439cf60cd6d080ab370321cce48f3b4adbc7c72c7592cbb9a492f6"
     },
     {
       "id": "tanstack-table-core-table-state",
       "kind": "atomic",
       "theme": "additional-guidance",
       "package": "@tanstack/table-core",
-      "version": "9.3.5",
+      "version": "9.3.7",
       "sourcePath": "table-state",
-      "sha256": "bc401c7c821dfb7c6b03b5e5e815696ce898c965ebafc59ea88d210a27e3eb4f"
+      "sha256": "19a08cb5ba8931718902f86755a4163eca3ae44ebe6ac10c8962ba62bdb0ed9d"
     }
   ],
   "duplicateDocuments": [],

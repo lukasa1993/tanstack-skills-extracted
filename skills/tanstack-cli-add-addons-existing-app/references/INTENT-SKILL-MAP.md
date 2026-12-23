@@ -1,6 +1,6 @@
 # TanStack Intent skill ID map
 
-Published package: @tanstack/cli@0.73.1
+Published package: @tanstack/cli@0.73.4
 
 | Original Intent ID | Exported Agent Skill |
 | --- | --- |

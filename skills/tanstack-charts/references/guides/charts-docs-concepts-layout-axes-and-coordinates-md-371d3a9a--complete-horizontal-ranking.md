@@ -1,6 +1,6 @@
 # Layout Axes And Coordinates — Complete horizontal ranking
 
-[Guide and prerequisites](./charts-docs-concepts-layout-axes-and-coordinates-md-371d3a9a.md) · Release-matched documentation · `@tanstack/charts@1.5.1`.
+[Guide and prerequisites](./charts-docs-concepts-layout-axes-and-coordinates-md-371d3a9a.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
 
 ## Complete horizontal ranking
 

@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-preact-table-table-state"></a>
 
-Published skill · `@tanstack/preact-table@9.3.5`.
+Published skill · `@tanstack/preact-table@9.3.7`.
 
 [Topic index](../framework-preact.md) · [Source provenance](../SOURCES.md)
 

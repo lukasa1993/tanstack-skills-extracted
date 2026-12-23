@@ -2,7 +2,7 @@
 
 <a id="source-charts-docs-reference-custom-extensions-md"></a>
 
-Release-matched documentation · `@tanstack/charts@1.5.1`.
+Release-matched documentation · `@tanstack/charts@1.6.1`.
 
 [Topic index](../rendering-composition-reference.md) · [Source provenance](../SOURCES.md)
 
@@ -18,7 +18,7 @@ Read the overview or setup when it is a prerequisite, then the section needed fo
 - [Custom positional scales](./charts-docs-reference-custom-extensions-md-9e8eefa0--custom-positional-scales.md) — 1 KiB
 - [Custom color scales and legends](./charts-docs-reference-custom-extensions-md-9e8eefa0--custom-color-scales-and-legends.md) — 1 KiB
 - [Custom text measurement](./charts-docs-reference-custom-extensions-md-9e8eefa0--custom-text-measurement.md) — 1 KiB
-- [Spatial indexes](./charts-docs-reference-custom-extensions-md-9e8eefa0--spatial-indexes.md) — 1 KiB
+- [Spatial indexes](./charts-docs-reference-custom-extensions-md-9e8eefa0--spatial-indexes.md) — 2 KiB
 - [Custom focus and gestures](./charts-docs-reference-custom-extensions-md-9e8eefa0--custom-focus-and-gestures.md) — 1 KiB
 - [Custom renderers](./charts-docs-reference-custom-extensions-md-9e8eefa0--custom-renderers.md) — 3 KiB
 

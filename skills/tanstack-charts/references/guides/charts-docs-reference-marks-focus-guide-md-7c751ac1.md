@@ -2,7 +2,7 @@
 
 <a id="source-charts-docs-reference-marks-focus-guide-md"></a>
 
-Release-matched documentation · `@tanstack/charts@1.5.1`.
+Release-matched documentation · `@tanstack/charts@1.6.1`.
 
 [Topic index](../marks-spatial.md) · [Source provenance](../SOURCES.md)
 

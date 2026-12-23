@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-markdown-react-rendering"></a>
 
-Published skill · `@tanstack/markdown@1.2.3`.
+Published skill · `@tanstack/markdown@1.2.4`.
 
 [Topic index](../framework-react.md) · [Source provenance](../SOURCES.md)
 

@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-alpine-table-getting-started"></a>
 
-Published skill · `@tanstack/alpine-table@9.3.5`.
+Published skill · `@tanstack/alpine-table@9.3.7`.
 
 [Topic index](../framework-alpine.md) · [Source provenance](../SOURCES.md)
 

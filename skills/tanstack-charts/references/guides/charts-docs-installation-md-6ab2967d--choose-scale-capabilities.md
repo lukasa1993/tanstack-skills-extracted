@@ -1,6 +1,6 @@
 # Installation — Choose scale capabilities
 
-[Guide and prerequisites](./charts-docs-installation-md-6ab2967d.md) · Release-matched documentation · `@tanstack/charts@1.5.1`.
+[Guide and prerequisites](./charts-docs-installation-md-6ab2967d.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
 
 ## Choose scale capabilities
 

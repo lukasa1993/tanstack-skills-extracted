@@ -2,7 +2,7 @@
 
 <a id="source-charts-docs-reference-transforms-md"></a>
 
-Release-matched documentation · `@tanstack/charts@1.5.1`.
+Release-matched documentation · `@tanstack/charts@1.6.1`.
 
 [Topic index](../rendering-composition-reference.md) · [Source provenance](../SOURCES.md)
 
@@ -15,7 +15,7 @@ Read the overview or setup when it is a prerequisite, then the section needed fo
 - [Fold wide rows](./charts-docs-reference-transforms-md-6acdd0ab--fold-wide-rows.md) — 2 KiB
 - [Group fields](./charts-docs-reference-transforms-md-6acdd0ab--group-fields.md) — 1 KiB
 - [Reducers](./charts-docs-reference-transforms-md-6acdd0ab--reducers.md) — 2 KiB
-- [Ordering and flat rows](./charts-docs-reference-transforms-md-6acdd0ab--ordering-and-flat-rows.md) — 1 KiB
+- [Ordering and flat rows](./charts-docs-reference-transforms-md-6acdd0ab--ordering-and-flat-rows.md) — 2 KiB
 - [Mosaic intervals](./charts-docs-reference-transforms-md-6acdd0ab--mosaic-intervals.md) — 2 KiB
 - [Waterfall intervals](./charts-docs-reference-transforms-md-6acdd0ab--waterfall-intervals.md) — 2 KiB
 - [Tidy hierarchy trees](./charts-docs-reference-transforms-md-6acdd0ab--tidy-hierarchy-trees.md) — 3 KiB

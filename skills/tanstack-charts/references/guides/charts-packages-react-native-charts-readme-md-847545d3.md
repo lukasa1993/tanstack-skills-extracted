@@ -2,7 +2,7 @@
 
 <a id="source-charts-packages-react-native-charts-readme-md"></a>
 
-Release-matched documentation · `@tanstack/react-native-charts@1.5.1`.
+Release-matched documentation · `@tanstack/react-native-charts@1.6.1`.
 
 [Topic index](../framework-react-native.md) · [Source provenance](../SOURCES.md)
 

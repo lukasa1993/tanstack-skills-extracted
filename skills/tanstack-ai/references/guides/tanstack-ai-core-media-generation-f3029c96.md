@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-ai-core-media-generation"></a>
 
-Published skill · `@tanstack/ai@1.15.0`.
+Published skill · `@tanstack/ai@1.16.0`.
 
 [Topic index](../media.md) · [Source provenance](../SOURCES.md)
 

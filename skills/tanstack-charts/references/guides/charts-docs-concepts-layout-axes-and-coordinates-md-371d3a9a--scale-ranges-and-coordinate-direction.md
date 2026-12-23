@@ -1,6 +1,6 @@
 # Layout Axes And Coordinates — Scale ranges and coordinate direction
 
-[Guide and prerequisites](./charts-docs-concepts-layout-axes-and-coordinates-md-371d3a9a.md) · Release-matched documentation · `@tanstack/charts@1.5.1`.
+[Guide and prerequisites](./charts-docs-concepts-layout-axes-and-coordinates-md-371d3a9a.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
 
 ## Scale ranges and coordinate direction
 

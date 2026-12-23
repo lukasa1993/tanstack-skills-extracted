@@ -4,18 +4,18 @@ Imported material is tied to the versions and commits below. Outbound links to o
 
 | Source | Kind | Theme | Package or repository | Version or commit | Deduplicated into |
 | --- | --- | --- | --- | --- | --- |
-| `tanstack-ai-core` | atomic | `chat-providers` | `@tanstack/ai` | `1.15.0` |  |
-| `tanstack-ai-core-adapter-configuration` | atomic | `chat-providers` | `@tanstack/ai` | `1.15.0` |  |
-| `tanstack-ai-core-ag-ui-protocol` | atomic | `chat-providers` | `@tanstack/ai` | `1.15.0` |  |
-| `tanstack-ai-core-chat-experience` | atomic | `chat-providers` | `@tanstack/ai` | `1.15.0` |  |
-| `tanstack-ai-core-custom-backend-integration` | atomic | `chat-providers` | `@tanstack/ai` | `1.15.0` |  |
-| `tanstack-ai-core-debug-logging` | atomic | `chat-providers` | `@tanstack/ai` | `1.15.0` |  |
-| `tanstack-ai-core-middleware` | atomic | `tools-outputs-middleware` | `@tanstack/ai` | `1.15.0` |  |
-| `tanstack-ai-core-structured-outputs` | atomic | `tools-outputs-middleware` | `@tanstack/ai` | `1.15.0` |  |
-| `tanstack-ai-core-tool-calling` | atomic | `tools-outputs-middleware` | `@tanstack/ai` | `1.15.0` |  |
-| `tanstack-ai-core-media-generation` | atomic | `media` | `@tanstack/ai` | `1.15.0` |  |
-| `tanstack-ai-core-client-persistence` | atomic | `persistence-coordination` | `@tanstack/ai` | `1.15.0` |  |
-| `tanstack-ai-core-locks` | atomic | `persistence-coordination` | `@tanstack/ai` | `1.15.0` |  |
+| `tanstack-ai-core` | atomic | `chat-providers` | `@tanstack/ai` | `1.16.0` |  |
+| `tanstack-ai-core-adapter-configuration` | atomic | `chat-providers` | `@tanstack/ai` | `1.16.0` |  |
+| `tanstack-ai-core-ag-ui-protocol` | atomic | `chat-providers` | `@tanstack/ai` | `1.16.0` |  |
+| `tanstack-ai-core-chat-experience` | atomic | `chat-providers` | `@tanstack/ai` | `1.16.0` |  |
+| `tanstack-ai-core-custom-backend-integration` | atomic | `chat-providers` | `@tanstack/ai` | `1.16.0` |  |
+| `tanstack-ai-core-debug-logging` | atomic | `chat-providers` | `@tanstack/ai` | `1.16.0` |  |
+| `tanstack-ai-core-middleware` | atomic | `tools-outputs-middleware` | `@tanstack/ai` | `1.16.0` |  |
+| `tanstack-ai-core-structured-outputs` | atomic | `tools-outputs-middleware` | `@tanstack/ai` | `1.16.0` |  |
+| `tanstack-ai-core-tool-calling` | atomic | `tools-outputs-middleware` | `@tanstack/ai` | `1.16.0` |  |
+| `tanstack-ai-core-media-generation` | atomic | `media` | `@tanstack/ai` | `1.16.0` |  |
+| `tanstack-ai-core-client-persistence` | atomic | `persistence-coordination` | `@tanstack/ai` | `1.16.0` |  |
+| `tanstack-ai-core-locks` | atomic | `persistence-coordination` | `@tanstack/ai` | `1.16.0` |  |
 | `tanstack-ai-persistence` | atomic | `persistence-coordination` | `@tanstack/ai-persistence` | `1.2.0` |  |
 | `tanstack-ai-persistence-server` | atomic | `persistence-coordination` | `@tanstack/ai-persistence` | `1.2.0` |  |
 | `tanstack-ai-persistence-stores` | atomic | `persistence-coordination` | `@tanstack/ai-persistence` | `1.2.0` |  |
@@ -30,7 +30,7 @@ Imported material is tied to the versions and commits below. Outbound links to o
 | `tanstack-ai-memory-in-memory` | atomic | `memory` | `@tanstack/ai-memory` | `1.1.0` |  |
 | `tanstack-ai-memory-mem0` | atomic | `memory` | `@tanstack/ai-memory` | `1.1.0` |  |
 | `tanstack-ai-memory-redis` | atomic | `memory` | `@tanstack/ai-memory` | `1.1.0` |  |
-| `tanstack-ai-mcp` | atomic | `agent-runtimes` | `@tanstack/ai-mcp` | `1.5.0` |  |
+| `tanstack-ai-mcp` | atomic | `agent-runtimes` | `@tanstack/ai-mcp` | `1.5.1` |  |
 | `tanstack-ai-skills` | atomic | `agent-runtimes` | `@tanstack/ai-skills` | `1.0.8` |  |
 | `tanstack-ai-code-mode` | atomic | `code-execution` | `@tanstack/ai-code-mode` | `1.2.3` |  |
 | `tanstack-ai-sandbox` | atomic | `code-execution` | `@tanstack/ai-sandbox` | `1.7.3` |  |

@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-ai-core-client-persistence"></a>
 
-Published skill · `@tanstack/ai@1.15.0`.
+Published skill · `@tanstack/ai@1.16.0`.
 
 [Topic index](../persistence-coordination.md) · [Source provenance](../SOURCES.md)
 

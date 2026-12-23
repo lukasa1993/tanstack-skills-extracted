@@ -2,7 +2,7 @@
 
 <a id="source-charts-docs-reference-focus-and-interaction-md"></a>
 
-Release-matched documentation · `@tanstack/charts@1.5.1`.
+Release-matched documentation · `@tanstack/charts@1.6.1`.
 
 [Topic index](../interaction-motion-reference.md) · [Source provenance](../SOURCES.md)
 
@@ -24,7 +24,7 @@ Read the overview or setup when it is a prerequisite, then the section needed fo
 - [Custom focus strategies](./charts-docs-reference-focus-and-interaction-md-949b11fe--custom-focus-strategies.md) — 2 KiB
 - [Tooltips](./charts-docs-reference-focus-and-interaction-md-949b11fe--tooltips.md) — 9 KiB
 - [Callbacks](./charts-docs-reference-focus-and-interaction-md-949b11fe--callbacks.md) — 1 KiB
-- [Spatial indexes](./charts-docs-reference-focus-and-interaction-md-949b11fe--spatial-indexes.md) — 2 KiB
+- [Spatial indexes](./charts-docs-reference-focus-and-interaction-md-949b11fe--spatial-indexes.md) — 3 KiB
 - [Application-owned gestures](./charts-docs-reference-focus-and-interaction-md-949b11fe--application-owned-gestures.md) — 2 KiB
 - [Earlier pointer samples](./charts-docs-reference-focus-and-interaction-md-949b11fe--earlier-pointer-samples.md) — 1 KiB
 
@@ -47,5 +47,6 @@ Read the overview or setup when it is a prerequisite, then the section needed fo
 <a id="anchor-and-placement"></a>
 <a id="callbacks"></a>
 <a id="spatial-indexes"></a>
+<a id="grid-index"></a>
 <a id="application-owned-gestures"></a>
 <a id="earlier-pointer-samples"></a>
