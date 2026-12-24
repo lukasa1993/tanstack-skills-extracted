@@ -30,9 +30,9 @@ Imported material is tied to the versions and commits below. Outbound links to o
 | `tanstack-ai-memory-in-memory` | atomic | `memory` | `@tanstack/ai-memory` | `1.1.0` |  |
 | `tanstack-ai-memory-mem0` | atomic | `memory` | `@tanstack/ai-memory` | `1.1.0` |  |
 | `tanstack-ai-memory-redis` | atomic | `memory` | `@tanstack/ai-memory` | `1.1.0` |  |
-| `tanstack-ai-mcp` | atomic | `agent-runtimes` | `@tanstack/ai-mcp` | `1.5.1` |  |
-| `tanstack-ai-skills` | atomic | `agent-runtimes` | `@tanstack/ai-skills` | `1.0.8` |  |
-| `tanstack-ai-code-mode` | atomic | `code-execution` | `@tanstack/ai-code-mode` | `1.2.3` |  |
-| `tanstack-ai-sandbox` | atomic | `code-execution` | `@tanstack/ai-sandbox` | `1.7.3` |  |
+| `tanstack-ai-mcp` | atomic | `agent-runtimes` | `@tanstack/ai-mcp` | `1.5.2` |  |
+| `tanstack-ai-skills` | atomic | `agent-runtimes` | `@tanstack/ai-skills` | `1.0.9` |  |
+| `tanstack-ai-code-mode` | atomic | `code-execution` | `@tanstack/ai-code-mode` | `1.2.4` |  |
+| `tanstack-ai-sandbox` | atomic | `code-execution` | `@tanstack/ai-sandbox` | `1.7.4` |  |
 
 Exact duplicate documents replaced with canonical links: 0. Exact duplicate H2 sections replaced with canonical links: 1. No fuzzy deduplication is used.

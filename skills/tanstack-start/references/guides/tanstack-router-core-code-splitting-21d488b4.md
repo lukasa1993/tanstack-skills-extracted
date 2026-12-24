@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-router-core-code-splitting"></a>
 
-Published skill · `@tanstack/router-core@1.172.0`.
+Published skill · `@tanstack/router-core@1.173.1`.
 
 [Topic index](../router-ssr-tooling-adapters.md) · [Source provenance](../SOURCES.md)
 

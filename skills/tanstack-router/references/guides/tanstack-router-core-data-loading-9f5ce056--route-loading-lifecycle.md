@@ -1,6 +1,6 @@
 # Data Loading — Route Loading Lifecycle
 
-[Guide and prerequisites](./tanstack-router-core-data-loading-9f5ce056.md) · Published skill · `@tanstack/router-core@1.172.0`.
+[Guide and prerequisites](./tanstack-router-core-data-loading-9f5ce056.md) · Published skill · `@tanstack/router-core@1.173.1`.
 
 ## Route Loading Lifecycle
 

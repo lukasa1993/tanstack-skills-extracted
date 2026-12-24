@@ -6,6 +6,6 @@ Choose the guide for the task. Each guide records its source and package version
 
 | Guide | Source status | Package version |
 | --- | --- | --- |
-| [Auth And Guards](./guides/tanstack-router-core-auth-and-guards-fbf39499.md) | Published skill | `@tanstack/router-core@1.172.0` |
-| [Data Loading](./guides/tanstack-router-core-data-loading-9f5ce056.md) | Published skill | `@tanstack/router-core@1.172.0` |
-| [Not Found And Errors](./guides/tanstack-router-core-not-found-and-errors-9b2e7a89.md) | Published skill | `@tanstack/router-core@1.172.0` |
+| [Auth And Guards](./guides/tanstack-router-core-auth-and-guards-fbf39499.md) | Published skill | `@tanstack/router-core@1.173.1` |
+| [Data Loading](./guides/tanstack-router-core-data-loading-9f5ce056.md) | Published skill | `@tanstack/router-core@1.173.1` |
+| [Not Found And Errors](./guides/tanstack-router-core-not-found-and-errors-9b2e7a89.md) | Published skill | `@tanstack/router-core@1.173.1` |

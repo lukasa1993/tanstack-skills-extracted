@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-react-router-lifecycle-migrate-from-react-router"></a>
 
-Published skill · `@tanstack/react-router@1.171.0`.
+Published skill · `@tanstack/react-router@1.172.1`.
 
 [Topic index](../additional-guidance.md) · [Source provenance](../SOURCES.md)
 

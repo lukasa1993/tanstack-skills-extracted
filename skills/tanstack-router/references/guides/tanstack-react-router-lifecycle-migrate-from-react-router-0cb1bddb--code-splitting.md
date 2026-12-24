@@ -1,6 +1,6 @@
 # Migrate From React Router — Code Splitting
 
-[Guide and prerequisites](./tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb.md) · Published skill · `@tanstack/react-router@1.171.0`.
+[Guide and prerequisites](./tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb.md) · Published skill · `@tanstack/react-router@1.172.1`.
 
 ## Code Splitting
 

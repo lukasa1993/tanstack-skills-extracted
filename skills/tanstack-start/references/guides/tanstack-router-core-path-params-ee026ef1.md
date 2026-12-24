@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-router-core-path-params"></a>
 
-Published skill · `@tanstack/router-core@1.172.0`.
+Published skill · `@tanstack/router-core@1.173.1`.
 
 [Topic index](../router-essentials.md) · [Source provenance](../SOURCES.md)
 

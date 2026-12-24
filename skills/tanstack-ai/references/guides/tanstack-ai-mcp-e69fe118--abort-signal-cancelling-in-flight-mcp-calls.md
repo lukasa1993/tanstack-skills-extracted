@@ -1,6 +1,6 @@
 # Ai Mcp — Abort signal — cancelling in-flight MCP calls
 
-[Guide and prerequisites](./tanstack-ai-mcp-e69fe118.md) · Published skill · `@tanstack/ai-mcp@1.5.1`.
+[Guide and prerequisites](./tanstack-ai-mcp-e69fe118.md) · Published skill · `@tanstack/ai-mcp@1.5.2`.
 
 ## Abort signal — cancelling in-flight MCP calls
 

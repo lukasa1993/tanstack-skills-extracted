@@ -7,10 +7,10 @@ metadata:
   tanstack-library: "tanstack-start"
   tanstack-library-version: "1.168.32"
   tanstack-package: "@tanstack/react-start"
-  tanstack-package-version: "1.170.1"
+  tanstack-package-version: "1.170.3"
   tanstack-requires: "[\"tanstack-start-client-core-start-core\",\"tanstack-react-start\"]"
   tanstack-source-skill: "migrate-from-nextjs"
-  tanstack-sources: "[\"TanStack/router:docs/start/framework/react/guide/server-functions.md\",\"TanStack/router:docs/start/framework/react/guide/middleware.md\",\"TanStack/router:docs/start/framework/react/guide/execution-model.md\"]"
+  tanstack-sources: "[\"TanStack/router:docs/start/framework/react/migrate-from-next-js.md\",\"TanStack/router:docs/start/framework/react/guide/server-functions.md\",\"TanStack/router:docs/start/framework/react/guide/middleware.md\",\"TanStack/router:docs/start/framework/react/guide/execution-model.md\"]"
   tanstack-type: "lifecycle"
 ---
 
@@ -23,6 +23,16 @@ This is a step-by-step migration checklist. Complete tasks in order.
 > **CRITICAL**: TanStack Start uses `createServerFn`, NOT `"use server"` directives. Do not carry over any `"use server"` or `"use client"` directives.
 
 > **CRITICAL**: Types are FULLY INFERRED in TanStack Router/Start. Never cast, never annotate inferred values.
+
+## Optional: Automated First Pass (Experimental)
+
+For Next.js 16 App Router apps, the third-party `next-to-tanstack-start` codemod can report migration blockers without changing source:
+
+```bash
+npx codemod@latest next-to-tanstack-start --param reportOnly=true
+```
+
+TanStack does not maintain it and has not validated its output. Before applying it, get the user's approval and read the [codemod addendum](https://tanstack.com/start/latest/docs/framework/react/migrate-from-next-js#addendum-automate-a-first-pass-experimental) for its caveats and required follow-up checks. Run it before removing Next.js. Otherwise, continue with the checklist below.
 
 ## Pre-Migration
 

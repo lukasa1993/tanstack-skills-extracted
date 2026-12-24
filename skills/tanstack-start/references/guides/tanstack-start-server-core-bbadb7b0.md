@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-start-server-core"></a>
 
-Published skill · `@tanstack/start-server-core@1.169.46`.
+Published skill · `@tanstack/start-server-core@1.170.1`.
 
 [Topic index](../server-runtime.md) · [Source provenance](../SOURCES.md)
 

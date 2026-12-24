@@ -1,6 +1,6 @@
 # TanStack Intent skill ID map
 
-Published package: @tanstack/ai-sandbox@1.7.3
+Published package: @tanstack/ai-sandbox@1.7.4
 
 | Original Intent ID | Exported Agent Skill |
 | --- | --- |

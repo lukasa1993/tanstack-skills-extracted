@@ -10,7 +10,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/start-client-core",
-      "version": "1.170.40",
+      "version": "1.170.42",
       "file": "references/guides/tanstack-start-client-core-start-core-18293f60.md",
       "sourcePath": "start-core",
       "bytes": 8354,
@@ -32,7 +32,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/start-client-core",
-      "version": "1.170.40",
+      "version": "1.170.42",
       "file": "references/guides/tanstack-start-client-core-start-core-execution-model-6669e01c.md",
       "sourcePath": "execution-model",
       "bytes": 11740,
@@ -59,7 +59,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/start-client-core",
-      "version": "1.170.40",
+      "version": "1.170.42",
       "file": "references/guides/tanstack-start-client-core-start-core-server-functions-49d113b0.md",
       "sourcePath": "server-functions",
       "bytes": 2849,
@@ -136,7 +136,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/start-client-core",
-      "version": "1.170.40",
+      "version": "1.170.42",
       "file": "references/guides/tanstack-start-client-core-start-core-server-routes-6852c613.md",
       "sourcePath": "server-routes",
       "bytes": 8277,
@@ -163,16 +163,16 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/start-server-core",
-      "version": "1.169.46",
+      "version": "1.170.1",
       "file": "references/guides/tanstack-start-server-core-bbadb7b0.md",
       "sourcePath": "start-server-core",
-      "bytes": 10061,
+      "bytes": 10060,
       "prerequisites": [],
       "sections": [
         {
           "title": "Overview; `createStartHandler`; Request Utilities; Cookie Management; External Session Libraries; How Request Handling Works; Common Mistakes; Cross-References",
           "file": "references/guides/tanstack-start-server-core-bbadb7b0.md",
-          "bytes": 10061
+          "bytes": 10060
         }
       ],
       "examples": []
@@ -185,7 +185,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/start-client-core",
-      "version": "1.170.40",
+      "version": "1.170.42",
       "file": "references/guides/tanstack-start-client-core-start-core-auth-server-primitives-8c264874.md",
       "sourcePath": "auth-server-primitives",
       "bytes": 3246,
@@ -280,7 +280,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/start-client-core",
-      "version": "1.170.40",
+      "version": "1.170.42",
       "file": "references/guides/tanstack-start-client-core-start-core-middleware-4735b1c5.md",
       "sourcePath": "middleware",
       "bytes": 13224,
@@ -311,7 +311,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/react-start",
-      "version": "1.170.1",
+      "version": "1.170.3",
       "file": "references/guides/tanstack-react-start-server-components-93d115ff.md",
       "sourcePath": "server-components",
       "bytes": 6142,
@@ -346,7 +346,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/start-client-core",
-      "version": "1.170.40",
+      "version": "1.170.42",
       "file": "references/guides/tanstack-start-client-core-start-core-deployment-9cda074c.md",
       "sourcePath": "deployment",
       "bytes": 7877,
@@ -373,7 +373,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/react-start",
-      "version": "1.170.1",
+      "version": "1.170.3",
       "file": "references/guides/tanstack-react-start-d9f2ca2e.md",
       "sourcePath": "react-start",
       "bytes": 8373,
@@ -400,10 +400,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/react-start",
-      "version": "1.170.1",
+      "version": "1.170.3",
       "file": "references/guides/tanstack-react-start-lifecycle-migrate-from-nextjs-fcda4574.md",
       "sourcePath": "migrate-from-nextjs",
-      "bytes": 10870,
+      "bytes": 11523,
       "prerequisites": [
         {
           "id": "tanstack-start-client-core-start-core",
@@ -416,9 +416,9 @@
       ],
       "sections": [
         {
-          "title": "Overview; Pre-Migration; Concept Mapping; Step 1: Vite Configuration; Step 2: Router Factory; Step 3: Convert Layout → Root Route; Step 4: Convert Pages → File Routes; Step 5: Convert Server Actions → Server Functions; Step 6: Convert Data Fetching; Step 7: Convert API Routes → Server Routes; Step 8: Convert Navigation; Step 9: Convert Middleware; Step 10: Convert Metadata/SEO; Post-Migration Checklist; Common Mistakes; Cross-References",
+          "title": "Overview; Optional: Automated First Pass (Experimental); Pre-Migration; Concept Mapping; Step 1: Vite Configuration; Step 2: Router Factory; Step 3: Convert Layout → Root Route; Step 4: Convert Pages → File Routes; Step 5: Convert Server Actions → Server Functions; Step 6: Convert Data Fetching; Step 7: Convert API Routes → Server Routes; Step 8: Convert Navigation; Step 9: Convert Middleware; Step 10: Convert Metadata/SEO; Post-Migration Checklist; Common Mistakes; Cross-References",
           "file": "references/guides/tanstack-react-start-lifecycle-migrate-from-nextjs-fcda4574.md",
-          "bytes": 10870
+          "bytes": 11523
         }
       ],
       "examples": []
@@ -431,7 +431,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/solid-start",
-      "version": "1.170.1",
+      "version": "1.170.3",
       "file": "references/guides/tanstack-solid-start-20feb738.md",
       "sourcePath": "solid-start",
       "bytes": 7663,
@@ -458,7 +458,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/vue-start",
-      "version": "1.170.1",
+      "version": "1.170.3",
       "file": "references/guides/tanstack-vue-start-4bef1fbe.md",
       "sourcePath": "vue-start",
       "bytes": 7919,
@@ -485,7 +485,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "file": "references/guides/tanstack-router-core-3c7fd849.md",
       "sourcePath": "router-core",
       "bytes": 6907,
@@ -507,7 +507,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "file": "references/guides/tanstack-router-core-auth-and-guards-fbf39499.md",
       "sourcePath": "auth-and-guards",
       "bytes": 1614,
@@ -554,7 +554,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "file": "references/guides/tanstack-router-core-data-loading-9f5ce056.md",
       "sourcePath": "data-loading",
       "bytes": 2113,
@@ -611,7 +611,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "file": "references/guides/tanstack-router-core-navigation-ec84fd49.md",
       "sourcePath": "navigation",
       "bytes": 10310,
@@ -638,7 +638,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "file": "references/guides/tanstack-router-core-not-found-and-errors-9b2e7a89.md",
       "sourcePath": "not-found-and-errors",
       "bytes": 11287,
@@ -665,7 +665,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "file": "references/guides/tanstack-router-core-path-params-ee026ef1.md",
       "sourcePath": "path-params",
       "bytes": 8967,
@@ -692,7 +692,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "file": "references/guides/tanstack-router-core-search-params-5373becb.md",
       "sourcePath": "search-params",
       "bytes": 8653,
@@ -719,7 +719,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "file": "references/guides/tanstack-router-core-type-safety-d349a495.md",
       "sourcePath": "type-safety",
       "bytes": 3029,
@@ -791,7 +791,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "file": "references/guides/tanstack-router-core-code-splitting-21d488b4.md",
       "sourcePath": "code-splitting",
       "bytes": 8648,
@@ -818,7 +818,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "file": "references/guides/tanstack-router-core-ssr-e95e1bf1.md",
       "sourcePath": "ssr",
       "bytes": 2838,
@@ -904,7 +904,7 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/router-plugin",
-      "version": "1.170.1",
+      "version": "1.170.3",
       "file": "references/guides/tanstack-router-plugin-5aa7d950.md",
       "sourcePath": "router-plugin",
       "bytes": 8577,
@@ -926,10 +926,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/solid-router",
-      "version": "1.170.44",
+      "version": "1.171.1",
       "file": "references/guides/tanstack-solid-router-bd6ae87e.md",
       "sourcePath": "solid-router",
-      "bytes": 11650,
+      "bytes": 11649,
       "prerequisites": [
         {
           "id": "tanstack-router-core",
@@ -940,7 +940,7 @@
         {
           "title": "Overview; Full Setup: File-Based Routing with Vite; Hooks Reference; Components Reference; Solid-Specific Patterns; Common Mistakes; Cross-References",
           "file": "references/guides/tanstack-solid-router-bd6ae87e.md",
-          "bytes": 11650
+          "bytes": 11649
         }
       ],
       "examples": []
@@ -953,16 +953,16 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/virtual-file-routes",
-      "version": "1.162.0",
+      "version": "1.162.1",
       "file": "references/guides/tanstack-virtual-file-routes-58d31d57.md",
       "sourcePath": "virtual-file-routes",
-      "bytes": 5311,
+      "bytes": 6116,
       "prerequisites": [],
       "sections": [
         {
-          "title": "Overview; Install; API Reference; Integration with Router Plugin; Full Example; Common Mistakes",
+          "title": "Overview; Install; API Reference; Integration with Router Plugin; Full Example; Common Mistakes; Refactor Audit",
           "file": "references/guides/tanstack-virtual-file-routes-58d31d57.md",
-          "bytes": 5311
+          "bytes": 6116
         }
       ],
       "examples": []
@@ -975,10 +975,10 @@
       "status": "Published skill",
       "frameworks": [],
       "package": "@tanstack/vue-router",
-      "version": "1.170.43",
+      "version": "1.171.1",
       "file": "references/guides/tanstack-vue-router-550286fd.md",
       "sourcePath": "vue-router",
-      "bytes": 9647,
+      "bytes": 9646,
       "prerequisites": [
         {
           "id": "tanstack-router-core",
@@ -989,7 +989,7 @@
         {
           "title": "Overview; Full Setup: File-Based Routing with Vite; Composables Reference; Components Reference; Vue-Specific Patterns; Common Mistakes; Cross-References",
           "file": "references/guides/tanstack-vue-router-550286fd.md",
-          "bytes": 9647
+          "bytes": 9646
         }
       ],
       "examples": []

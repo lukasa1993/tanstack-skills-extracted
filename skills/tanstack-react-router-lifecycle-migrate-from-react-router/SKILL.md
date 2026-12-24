@@ -7,7 +7,7 @@ metadata:
   tanstack-library: "tanstack-router"
   tanstack-library-version: "1.166.2"
   tanstack-package: "@tanstack/react-router"
-  tanstack-package-version: "1.171.0"
+  tanstack-package-version: "1.172.1"
   tanstack-requires: "[\"tanstack-router-core\",\"tanstack-react-router\"]"
   tanstack-source-skill: "migrate-from-react-router"
   tanstack-sources: "[\"TanStack/router:docs/router/how-to/migrate-from-react-router.md\",\"TanStack/router:docs/router/installation/migrate-from-react-router.md\"]"

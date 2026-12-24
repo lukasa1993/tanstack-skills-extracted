@@ -1,6 +1,6 @@
 # Ai Code Mode — Core Patterns: 2. Adding Persistent Snippets with codeModeWithSnippets()
 
-[Guide and prerequisites](./tanstack-ai-code-mode-e0b454df.md) · Published skill · `@tanstack/ai-code-mode@1.2.3`.
+[Guide and prerequisites](./tanstack-ai-code-mode-e0b454df.md) · Published skill · `@tanstack/ai-code-mode@1.2.4`.
 
 ## Core Patterns: 2. Adding Persistent Snippets with codeModeWithSnippets()
 

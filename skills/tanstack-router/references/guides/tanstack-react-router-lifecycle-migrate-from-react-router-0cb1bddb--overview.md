@@ -1,6 +1,6 @@
 # Migrate From React Router — Overview
 
-[Guide and prerequisites](./tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb.md) · Published skill · `@tanstack/react-router@1.171.0`.
+[Guide and prerequisites](./tanstack-react-router-lifecycle-migrate-from-react-router-0cb1bddb.md) · Published skill · `@tanstack/react-router@1.172.1`.
 
 # Migrate from React Router v7 to TanStack Router
 

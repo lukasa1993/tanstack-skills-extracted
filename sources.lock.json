@@ -3,7 +3,7 @@
   "requests": {
     "https://api.github.com/repos/TanStack/query/pulls/10879": {
       "status": 200,
-      "sha256": "c3578eaa95f0f91477ac4415aacd98454bbf615df1f3c2d27aafe0cec8dd97a5",
+      "sha256": "53a89844ea7597f33fe927a5c668a47dfd51eed0ecc51e1c554283fa78d30785",
       "bytes": 17127
     },
     "https://codeload.github.com/TanStack/charts/tar.gz/35cea296ad3ce1045cee1184235a47a13832e220": {
@@ -78,8 +78,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-acp/latest": {
       "status": 200,
-      "sha256": "07508e50aa8b57f2bba4663dba84be89d30f5044690bf413b1c68a40dea04b89",
-      "bytes": 2886
+      "sha256": "d17b3dd8bf6b7543e83fa676c49c5ba679fc3e721cfb9b9d43e48954fe931ccf",
+      "bytes": 2888
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-angular/latest": {
       "status": 200,
@@ -88,8 +88,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-anthropic/latest": {
       "status": 200,
-      "sha256": "c69334ecd65229f1386e091135c5f53b182d76bcfd17966a7f1004dbe70d708e",
-      "bytes": 3209
+      "sha256": "d7fcc55555bcff7281ad7aa2c70c865c9918bafa4f78f600d980c2dfcfdbf962",
+      "bytes": 3210
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-bedrock/latest": {
       "status": 200,
@@ -98,7 +98,7 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-byteplus/latest": {
       "status": 200,
-      "sha256": "344080d52e816bf741ba85edab0361a3bb244079bac06d5b700040294df8c07e",
+      "sha256": "36af0ca6338f03cf01316d23e296f063744fcc7c3b32ea0762c5da4b66b9ec51",
       "bytes": 2970
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-cartesia/latest": {
@@ -133,8 +133,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-code-mode/latest": {
       "status": 200,
-      "sha256": "842b10362bda91ef4ff39ad3508bafbb98e1244d3e8f49f0a87dcc27eef318a3",
-      "bytes": 3120
+      "sha256": "44f2ff3b906d6eb48e57959d5149991fbe3b220a39cc6eaa7804c33c98353715",
+      "bytes": 3123
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-codex/latest": {
       "status": 200,
@@ -168,13 +168,13 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-computer-use/latest": {
       "status": 200,
-      "sha256": "0540e8cb7c11e24469ceae16072def9946c1c2e410d6907302e57b6e6b7954a2",
-      "bytes": 2822
+      "sha256": "cffd71ded811be7833f9bfe34458c0cd77114a28b85c494f2795136f6b1f16cd",
+      "bytes": 2824
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-devtools-core/latest": {
       "status": 200,
-      "sha256": "9d4bc67bd61c8cbc8f4ec1f80ad02290f7aa103cc139c96292dd212b95c35be1",
-      "bytes": 3710
+      "sha256": "9183c53ecedb19ab0dc5ead57bd3f2b67e2dcabcb4e26ff8cdabb02ce0bbb294",
+      "bytes": 3686
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-durable-stream/latest": {
       "status": 200,
@@ -188,7 +188,7 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-elevenlabs/latest": {
       "status": 200,
-      "sha256": "46e38ecc94e734c1707bfebe34df9f4e9153677269efb7040dd1f57a74cbda8a",
+      "sha256": "b7d321dc543fe7ee81cb717832aa43170de5e69db7fa9fe80e3f3bc7e5d011ed",
       "bytes": 3022
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-event-client/latest": {
@@ -203,8 +203,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-gemini/latest": {
       "status": 200,
-      "sha256": "5cb5e4b6f86e4aef6d5819dd6464e0a340a648b20c33b9edc2eddbf871b91694",
-      "bytes": 3146
+      "sha256": "bd0e51f870d2bc97e9dd5f916e676c90bbd3ca6c2472d2ba4f7833c481489da4",
+      "bytes": 3145
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-grok-build/latest": {
       "status": 200,
@@ -223,13 +223,13 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-harness-cli/latest": {
       "status": 200,
-      "sha256": "d605039ece50fe390769cd2177756b02e8c6b90d22d02579fc2469da33448801",
-      "bytes": 3010
+      "sha256": "a9f8d099186f56d9d389e3c041eeef42c4b7ac10e5010b6043f4e5f13d07c57f",
+      "bytes": 3012
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-harness/latest": {
       "status": 200,
-      "sha256": "aa080785c438806b4be7248658c69fb8c1815430b90b5515d46f1671f39275f5",
-      "bytes": 3970
+      "sha256": "aa4b4a1372d1bd413f7223fd4ac3dca4936d65216b18da8a11630a1d6e40e55b",
+      "bytes": 3975
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-isolate-cloudflare/latest": {
       "status": 200,
@@ -273,8 +273,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-llmgateway/latest": {
       "status": 200,
-      "sha256": "e97a0cf2de5bf4000afacc141c345b0c091451fcf0bf5cd7f47f5cf0e7603b73",
-      "bytes": 2943
+      "sha256": "9764af174e694116b465b5e458c51a684b6efd7f5002bf5955c1c47c2a756c46",
+      "bytes": 2944
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-lovable/latest": {
       "status": 200,
@@ -288,8 +288,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-mcp/latest": {
       "status": 200,
-      "sha256": "79695137782f94fb91c77b69c8e1d7303c0eea777feba85e2b04cc8755e6b71a",
-      "bytes": 3748
+      "sha256": "35cdb627118a13f7edcba5fc268395950aeb07e5f49acded8e9b5104c27a5323",
+      "bytes": 3751
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-memory/latest": {
       "status": 200,
@@ -303,7 +303,7 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-mistral/latest": {
       "status": 200,
-      "sha256": "810a05f4ec519a45a145873c86a21497e4676ca4b2fb2416c4d8ed7399b4303f",
+      "sha256": "4576633c77ed7db1fcf2b6f64d7b89b8dc35fe311d63d79c6a0540597debd328",
       "bytes": 2976
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-muse/latest": {
@@ -313,8 +313,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-neon/latest": {
       "status": 200,
-      "sha256": "14dc4952e71e0e1ca346fd07fbf75e28124ce9603b5c07d454eaf5899a96ff4c",
-      "bytes": 2856
+      "sha256": "1d8db86019af8af27bf55c078c3065982b50a2f23d73ea5b4f6b9647ea1415b7",
+      "bytes": 2855
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-octane/latest": {
       "status": 200,
@@ -343,8 +343,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-openrouter/latest": {
       "status": 200,
-      "sha256": "2f7dd2619cfd17c7de1e79a3b694d100393c41592c25fe3e8d0ba8bd9bda89dc",
-      "bytes": 3207
+      "sha256": "d4c166ead8d221912236f9f05b8d7437fec8089407615172f67f6b483e8e6ecf",
+      "bytes": 3206
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-optimize/latest": {
       "status": 200,
@@ -453,8 +453,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-sandbox/latest": {
       "status": 200,
-      "sha256": "72738a928723b9f4a8c6c0aa1587b0b7255656b6ac722e97e10f616e78785618",
-      "bytes": 3718
+      "sha256": "fdd0a619896f64db7b362bcdd6112e4c69a7db4747584c55f17b9c6559ee71c8",
+      "bytes": 3720
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-secure-mcp/latest": {
       "status": 200,
@@ -463,8 +463,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-skills/latest": {
       "status": 200,
-      "sha256": "782e904bf3ca2333da78197fbc49ee979b386352888379303359ff963904f9a2",
-      "bytes": 3305
+      "sha256": "c9ed7b6bd91c38765a8a69962f92b95f33274b52d1737a9825145f0742702477",
+      "bytes": 3307
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-solid-ui/latest": {
       "status": 200,
@@ -508,7 +508,7 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-vercel-gateway/latest": {
       "status": 200,
-      "sha256": "aaf86b700c27aab32e8e26702e891b7c167557fc2febe276734f84ff2c59945f",
+      "sha256": "d324a593c6a305afc491b2a610b1a06fd663d0990c6611c871ea57a2d3b2e5a1",
       "bytes": 3096
     },
     "https://registry.npmjs.org/%40tanstack%2Fai-vertex/latest": {
@@ -648,8 +648,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Farktype-adapter/latest": {
       "status": 200,
-      "sha256": "7021db5472d903d8ce57b8587164728edec30d3d5d8e8da76eb0120f7cf17c5e",
-      "bytes": 3181
+      "sha256": "cdb5e3065c2a11ae5b9dd2b475027ef96c96dbf7cdf9650b3bcdb4035bfd236b",
+      "bytes": 2968
     },
     "https://registry.npmjs.org/%40tanstack%2Fbling/latest": {
       "status": 200,
@@ -678,7 +678,7 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fcli/latest": {
       "status": 200,
-      "sha256": "012ecb60285e4c4fa47bb19cc0e08cdf6a7889acfbec5f98852a549f6f9ad727",
+      "sha256": "7084e3d5d3d48646e687cd5996dd2a603be25bbde671aba254ef1e7f29c77706",
       "bytes": 3035
     },
     "https://registry.npmjs.org/%40tanstack%2Fcloudflare-durable-objects-db-sqlite-persistence/latest": {
@@ -703,8 +703,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fcreate-start/latest": {
       "status": 200,
-      "sha256": "babf4cb1997380a918f3fd8a43a1dd2f7936b51cb863bc45572d6cef9a19183d",
-      "bytes": 2148
+      "sha256": "458501f622b7467a69f4306ab7927a8af28ac53a244a4e43b3c7a1fb24e06185",
+      "bytes": 2149
     },
     "https://registry.npmjs.org/%40tanstack%2Fcreate-ui/latest": {
       "status": 200,
@@ -713,8 +713,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fcreate/latest": {
       "status": 200,
-      "sha256": "9a91089baf251f0fcae7f3575f16e6fde4d6327e5fcd5e2ca8a0aec6614b6eba",
-      "bytes": 3533
+      "sha256": "e9c0823b864d5034548a85a46a8e9d5012fa32ec66313d6aa7fd228878c3f5e8",
+      "bytes": 3534
     },
     "https://registry.npmjs.org/%40tanstack%2Fcta-cli/latest": {
       "status": 200,
@@ -918,13 +918,13 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Feslint-plugin-router/latest": {
       "status": 200,
-      "sha256": "532872c26da64f2f1df190c3a41f5ee8ef2bd240a3d698d7f21e76457b05fc3b",
-      "bytes": 3428
+      "sha256": "632143818cfa4b2b307a7b275065353f71207edafded05173f9650eea5079f0a",
+      "bytes": 3037
     },
     "https://registry.npmjs.org/%40tanstack%2Feslint-plugin-start/latest": {
       "status": 200,
-      "sha256": "fbf2618477640883cbfa4669a2803986fdfdbade6137ade8367c8d9d8bc40e40",
-      "bytes": 3020
+      "sha256": "db9a982658bd164ad448b5d14454beb9ee24e5e5b2c915cf7118fbc7b9d3f7e0",
+      "bytes": 2867
     },
     "https://registry.npmjs.org/%40tanstack%2Fexpo-db-sqlite-persistence/latest": {
       "status": 200,
@@ -948,8 +948,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fhistory/latest": {
       "status": 200,
-      "sha256": "167efe0c1b3afb89053a4bd4fbe79b6bc8dddc6d7e3d73e633be52ae1044ae28",
-      "bytes": 2965
+      "sha256": "e0432bf274f99f96d3cc8c9f6afffbf99e29483408323fb594a4574935fdf30b",
+      "bytes": 2548
     },
     "https://registry.npmjs.org/%40tanstack%2Fhotkeys-devtools/latest": {
       "status": 200,
@@ -1078,8 +1078,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fopenai-base/latest": {
       "status": 200,
-      "sha256": "9073ad7bfa80cc767b405c08cd818acf478ce19419fe06c082440b3fb07cf48c",
-      "bytes": 2833
+      "sha256": "81ae0d390b15280dbd7aefae3e80f4db865bf2d19e132e5ed3aa0639e4a9d2c2",
+      "bytes": 2834
     },
     "https://registry.npmjs.org/%40tanstack%2Foptimistic/latest": {
       "status": 200,
@@ -1088,8 +1088,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Foracles/latest": {
       "status": 200,
-      "sha256": "fdfd45eed74080c3a11c4730e2010aff455c7a93ad90d0391dfd87b77be9a53b",
-      "bytes": 4548
+      "sha256": "ce728d6a4396f2f481e284e600d8da3bf4d5940e0162c2d961c07ce72c79cfdf",
+      "bytes": 4677
     },
     "https://registry.npmjs.org/%40tanstack%2Foxfmt-config/latest": {
       "status": 200,
@@ -1443,8 +1443,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Freact-router-devtools/latest": {
       "status": 200,
-      "sha256": "bf5d99d1a50b6b2f1d3de45d18c7655e7f2270bf8dc3de83ed10a5448dd0d5e7",
-      "bytes": 3538
+      "sha256": "79fa777d5ee2263b3e10f8f16b0e8d9d06d5f13beaf65acf19ad7cec8a16ed5a",
+      "bytes": 3146
     },
     "https://registry.npmjs.org/%40tanstack%2Freact-router-server/latest": {
       "status": 200,
@@ -1453,8 +1453,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Freact-router-ssr-query/latest": {
       "status": 200,
-      "sha256": "289e3497ad8080199a7086624c70ce951ca15931630ee097322e0d76e46a3000",
-      "bytes": 3665
+      "sha256": "edb80818fe51ec6451463888fd1690980222a5235669582c22dd69adb3104c9b",
+      "bytes": 3243
     },
     "https://registry.npmjs.org/%40tanstack%2Freact-router-with-db/latest": {
       "status": 200,
@@ -1468,8 +1468,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Freact-router/latest": {
       "status": 200,
-      "sha256": "516e9141f5a2189220213486832f4aaa9606226d214c1700109c9a4664a1001e",
-      "bytes": 4416
+      "sha256": "2881e0949f56e1ddf77d093b75f7888829f34e99da9a7c024f3ea8a4f4cb331e",
+      "bytes": 3861
     },
     "https://registry.npmjs.org/%40tanstack%2Freact-search-state/latest": {
       "status": 200,
@@ -1483,8 +1483,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Freact-start-client/latest": {
       "status": 200,
-      "sha256": "b3ace0087f719ffd49963e54876cac2fd778a08804f687e2654d22e8e5f336d1",
-      "bytes": 3676
+      "sha256": "ccef6b2a5919c49afbcfe4fcfe3a059dcc9508d0389223e5bd473b89a2ac6b95",
+      "bytes": 3283
     },
     "https://registry.npmjs.org/%40tanstack%2Freact-start-config/latest": {
       "status": 200,
@@ -1503,8 +1503,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Freact-start-rsc/latest": {
       "status": 200,
-      "sha256": "354b7ac8d5545dbd328715d36ebe953ee2999ab87baea79abe20f3643953b980",
-      "bytes": 4753
+      "sha256": "ee149946031bf41685ca04ca00dddde4c60e5546486a4e7b865d1cf3a5cd5e0e",
+      "bytes": 4361
     },
     "https://registry.npmjs.org/%40tanstack%2Freact-start-server-functions-client/latest": {
       "status": 200,
@@ -1528,13 +1528,13 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Freact-start-server/latest": {
       "status": 200,
-      "sha256": "36deb5419829f74e1dac09873da15daf6b34586f4067231abd2cf8604dcc0265",
-      "bytes": 3496
+      "sha256": "32577d70d00114f4284154d9144319a37daa2e8ab15fb0f2257e2ebe1c3a8302",
+      "bytes": 3102
     },
     "https://registry.npmjs.org/%40tanstack%2Freact-start/latest": {
       "status": 200,
-      "sha256": "09bfc86e06ca79c9950d56a14f3e79ddc7f7c2f3a26b3149a413105b5b61cdde",
-      "bytes": 5310
+      "sha256": "019347defba88df10c4984bb93f0638d64ebc4c2899d83dd9097e7a592223d8c",
+      "bytes": 5228
     },
     "https://registry.npmjs.org/%40tanstack%2Freact-store/latest": {
       "status": 200,
@@ -1573,33 +1573,33 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Frouter-cli/latest": {
       "status": 200,
-      "sha256": "b9a3bdd4a365fe7fae71ae3c1db0937d0cb9fa5f103d4ce80e6a9ddee31f4c76",
-      "bytes": 3087
+      "sha256": "daa3e29758cd26205071d54a6b83abbafd6b5755ebfd5c06f9e938f37f61d774",
+      "bytes": 2696
     },
     "https://registry.npmjs.org/%40tanstack%2Frouter-core/latest": {
       "status": 200,
-      "sha256": "44bb72c92b598fce26e22bf52bc64290d41ae27605a93ea8df2b866672b9d467",
-      "bytes": 5763
+      "sha256": "0704eab23b6302ed09aadcbf372be10d46960534caca6c606254afb54a1f6613",
+      "bytes": 5389
     },
     "https://registry.npmjs.org/%40tanstack%2Frouter-devtools-core/latest": {
       "status": 200,
-      "sha256": "1eda997dea4efb26f390038f1cf596a65d4cc20060f110f47a8a936377d21d76",
-      "bytes": 3313
+      "sha256": "3b7ff5b282a2eefb66410f0f32179cd5dd8b555008e758071ff4c6ae9f6fd3e1",
+      "bytes": 2985
     },
     "https://registry.npmjs.org/%40tanstack%2Frouter-devtools/latest": {
       "status": 200,
-      "sha256": "88ea52f792a690936b757d109153b63350e33d6558927862d690aea2bf81839b",
-      "bytes": 3433
+      "sha256": "78c44a41f7c5bf064537c65414799a149d54271881fc9a2854e5c47fb80efa97",
+      "bytes": 3041
     },
     "https://registry.npmjs.org/%40tanstack%2Frouter-generator/latest": {
       "status": 200,
-      "sha256": "10903bfc8cb3f3bfcb21f5972a9fd0e3103fcc706ddf54c38c2172d0567b7d6a",
-      "bytes": 3817
+      "sha256": "270249c8ea644c35e3b778df1bd6e582c5e4c21ba59241531c5e3a274100080a",
+      "bytes": 3304
     },
     "https://registry.npmjs.org/%40tanstack%2Frouter-plugin/latest": {
       "status": 200,
-      "sha256": "1095d17e7876b733d69b92ecf24b57658989aeed5e7bf182c755192c8a968218",
-      "bytes": 4824
+      "sha256": "79affb298e2c5317fd6c8f0c50d2cdf4f1b7e363a8d04ce5b47acbe63f33c887",
+      "bytes": 4432
     },
     "https://registry.npmjs.org/%40tanstack%2Frouter-rank-routes/latest": {
       "status": 200,
@@ -1608,13 +1608,13 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Frouter-ssr-query-core/latest": {
       "status": 200,
-      "sha256": "cb7f64ea63fc7bf998ea2e3244b3cfd3d8e24fb214ca8c60b9b9f0b15d0fc794",
-      "bytes": 3377
+      "sha256": "67a14f6c151a892ce175644d2b4eb2443596fecc3aa4a9a0b6d1f67c33f156be",
+      "bytes": 2955
     },
     "https://registry.npmjs.org/%40tanstack%2Frouter-utils/latest": {
       "status": 200,
-      "sha256": "497e02f64222ed5fec07d0e60cf5d9b26e6744181687aca7a8e9c63a653c27f9",
-      "bytes": 3271
+      "sha256": "c1adbc3d6bb3386162db270e386053aab67c832ce10f9ce0a1c5c53f76f55dbb",
+      "bytes": 2854
     },
     "https://registry.npmjs.org/%40tanstack%2Frouter-valibot-adapter/latest": {
       "status": 200,
@@ -1623,8 +1623,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Frouter-vite-plugin/latest": {
       "status": 200,
-      "sha256": "ef0f81cd4ddd3c439cc7f1285487d6a427638b51a0ca967a5c61027ad34c7033",
-      "bytes": 3218
+      "sha256": "24a3b28e79d508cb1ce9446e628b5cd25e1150795143f071e6508d8c703905c3",
+      "bytes": 2825
     },
     "https://registry.npmjs.org/%40tanstack%2Frouter-zod-adapter/latest": {
       "status": 200,
@@ -1723,23 +1723,23 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fsolid-router-devtools/latest": {
       "status": 200,
-      "sha256": "57f8ca8e18c27c6223412e17a0d6778b82104678973308e7f326cdd5fe0284e7",
-      "bytes": 3434
+      "sha256": "2cef8bc19d93ef76d0162bae0cf710399ad50271ae1d21930693498368d44dd7",
+      "bytes": 3041
     },
     "https://registry.npmjs.org/%40tanstack%2Fsolid-router-ssr-query/latest": {
       "status": 200,
-      "sha256": "984c16e2aaf73a3d41a5f1948fe09ef1a6b475ec262438584a4e7042dfbe9ba2",
-      "bytes": 3501
+      "sha256": "d4336d4da6aece5e6d040b46a4ca139b7bd6e7efa3adea4bdec461085332ba09",
+      "bytes": 3079
     },
     "https://registry.npmjs.org/%40tanstack%2Fsolid-router/latest": {
       "status": 200,
-      "sha256": "07ee2119ba227f922434d578d7e6efd43872a0163f7d6934836bd7e2bbf3672b",
-      "bytes": 4487
+      "sha256": "211a786c08a81c56482ba9ed250e4219d54b4a993b1c1fdc483a70153bfc4fdb",
+      "bytes": 3928
     },
     "https://registry.npmjs.org/%40tanstack%2Fsolid-start-client/latest": {
       "status": 200,
-      "sha256": "f42565722de694f7fd78687e6ef55f04aa3ce89c573827d132a880f465540999",
-      "bytes": 3438
+      "sha256": "50a531fedc5f884797e0ac9a86bf1c70fd25d086be658be1ded7002ce7424042",
+      "bytes": 3045
     },
     "https://registry.npmjs.org/%40tanstack%2Fsolid-start-config/latest": {
       "status": 200,
@@ -1758,13 +1758,13 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fsolid-start-server/latest": {
       "status": 200,
-      "sha256": "fac45b3b30075a777117e2f22a6073c2807ef3cc0fa499281053b7fc4f990461",
-      "bytes": 3298
+      "sha256": "2522fc1e3f8b4f5c68859808b2ede6f145678f2b3ec9264c8bed7891122a02c4",
+      "bytes": 2904
     },
     "https://registry.npmjs.org/%40tanstack%2Fsolid-start/latest": {
       "status": 200,
-      "sha256": "c41ad20849e7ca961ca75594ecd69a7f589f310b84db0808cc0ca2a8857b4f41",
-      "bytes": 4237
+      "sha256": "342fc9055e9f822cf1149ef1547a9e5517dfbcb84a564a01d6f6a5c3e1a33c14",
+      "bytes": 4155
     },
     "https://registry.npmjs.org/%40tanstack%2Fsolid-store/latest": {
       "status": 200,
@@ -1793,8 +1793,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fstart-client-core/latest": {
       "status": 200,
-      "sha256": "866d9693513bbc4ed8d0ccb8e31711f34d78935ffba570ed18de349eaefa5e38",
-      "bytes": 4082
+      "sha256": "d6af5a4a03b8dd54163eb867eaa867f375d4d54e9f668f1197098ad75962abe7",
+      "bytes": 3691
     },
     "https://registry.npmjs.org/%40tanstack%2Fstart-client/latest": {
       "status": 200,
@@ -1808,13 +1808,13 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fstart-fn-stubs/latest": {
       "status": 200,
-      "sha256": "5d771e8a54792ce165f33d20f4fbf0502a0374ed1fe775fa7081b3b6740084a1",
-      "bytes": 2855
+      "sha256": "c7f446fc54554bad2e5ea32ec6bc60bc575a5da853787eccbc02020108df2a18",
+      "bytes": 2571
     },
     "https://registry.npmjs.org/%40tanstack%2Fstart-plugin-core/latest": {
       "status": 200,
-      "sha256": "71387b9f940210fe137dc15fc606d77d06a01c227357a18bb7f7637621018bd6",
-      "bytes": 4597
+      "sha256": "5b1166ee32913b7a81dc9e10c9f42c50e6d3d9ba5f0f10220b7ef6c2d01c8a41",
+      "bytes": 4202
     },
     "https://registry.npmjs.org/%40tanstack%2Fstart-plugin/latest": {
       "status": 200,
@@ -1828,8 +1828,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fstart-server-core/latest": {
       "status": 200,
-      "sha256": "16770b31f26e5250d43170829e6af5536ed8825a5b89b0d65813c69ca4dfcde0",
-      "bytes": 4175
+      "sha256": "2901ab182bcac0352fb4dec24dcc3873055599a99b52cb055ac3b93d99ac9a37",
+      "bytes": 3778
     },
     "https://registry.npmjs.org/%40tanstack%2Fstart-server-functions-client/latest": {
       "status": 200,
@@ -1863,13 +1863,13 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fstart-static-server-functions/latest": {
       "status": 200,
-      "sha256": "38c2b7151cc8c4448411330e27baec1da423f93da1e6f3667f0cd2b38ae70a2d",
-      "bytes": 3392
+      "sha256": "23d6f660dc39f3df96d2358fb612a6c706aee17f685b89da09f02c4dfc875952",
+      "bytes": 3000
     },
     "https://registry.npmjs.org/%40tanstack%2Fstart-storage-context/latest": {
       "status": 200,
-      "sha256": "9acb15f370837b3758f3e5ca17b2d1c95301eb031290a390ac595ee101fd4302",
-      "bytes": 3110
+      "sha256": "3d105c5df8086b1b52e644d6f56788fd35eef23a028ed08e07e61740748fcb01",
+      "bytes": 2718
     },
     "https://registry.npmjs.org/%40tanstack%2Fstart-vite-plugin/latest": {
       "status": 200,
@@ -1998,8 +1998,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fvalibot-adapter/latest": {
       "status": 200,
-      "sha256": "de48971a4ab535e0328f22c42d0f8530b3f753e55343bf961c3f8395be941612",
-      "bytes": 3211
+      "sha256": "1a0371379dcf8deb1bae598633733ae3ac0552f24fac0b62ff77e32d87e22103",
+      "bytes": 2999
     },
     "https://registry.npmjs.org/%40tanstack%2Fvalibot-form-adapter/latest": {
       "status": 200,
@@ -2013,8 +2013,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fvirtual-file-routes/latest": {
       "status": 200,
-      "sha256": "fb255deb529b894b37cdeb427e3d700aeb2098bb5a008ed5597130d389666009",
-      "bytes": 2465
+      "sha256": "f057d2762c69b6720fd56fa4d47070fbbc484828548278fbbbe6d41e36001cb8",
+      "bytes": 2598
     },
     "https://registry.npmjs.org/%40tanstack%2Fvite-config/latest": {
       "status": 200,
@@ -2073,33 +2073,33 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fvue-router-devtools/latest": {
       "status": 200,
-      "sha256": "8af5dc7020c966490b769f32a8c8e063b7c540efa8e83772e11c02dc39c6dcee",
-      "bytes": 3190
+      "sha256": "d706071e3426beee85a2380f50f78da196ecdfdbfb52f83f12647745fcf01c5d",
+      "bytes": 2798
     },
     "https://registry.npmjs.org/%40tanstack%2Fvue-router-ssr-query/latest": {
       "status": 200,
-      "sha256": "69dd3623a255725a0393c790580a26a413f692f4cee1f577b141eac16e4d2104",
-      "bytes": 3276
+      "sha256": "4d60c50dfca1384613d85943f8b2acdedb51284f7c1b954494d0ccffc6e9a60d",
+      "bytes": 2853
     },
     "https://registry.npmjs.org/%40tanstack%2Fvue-router/latest": {
       "status": 200,
-      "sha256": "7d538c464cb0c6eb8be2f56b922a465e5746bfb0c3eec07c6992708eda825f3c",
-      "bytes": 3418
+      "sha256": "cff0f3efb047d9fa1c5cf1d378faace46c72f3f27d6fd474fc179e791567b2a6",
+      "bytes": 3358
     },
     "https://registry.npmjs.org/%40tanstack%2Fvue-start-client/latest": {
       "status": 200,
-      "sha256": "cced15218a61140a5e8623a4bbcd80f327d8b2897df3b97412d6e7ed60a2c2d6",
-      "bytes": 3207
+      "sha256": "1fa24c5f35b4759b8ca8be01f3598bce72a1b9a3e454a9eec4d163983a8d4ab3",
+      "bytes": 2815
     },
     "https://registry.npmjs.org/%40tanstack%2Fvue-start-server/latest": {
       "status": 200,
-      "sha256": "12130d2af386fcf73d0c90335275be450ab5db3cc884104010e8107b8fe19d54",
-      "bytes": 3268
+      "sha256": "be7c52e3149183380cee810e090203648017acd265ede6c1740a314b76a5b24a",
+      "bytes": 2874
     },
     "https://registry.npmjs.org/%40tanstack%2Fvue-start/latest": {
       "status": 200,
-      "sha256": "b903f2fe242470f3b3369a51cd5337c6594211329ab4f2d358f54c811833dab2",
-      "bytes": 4056
+      "sha256": "b323ac71fe132e8186dcba31bd5edb46c242dd4da156d792274d0ff0b8ddee3f",
+      "bytes": 3973
     },
     "https://registry.npmjs.org/%40tanstack%2Fvue-store/latest": {
       "status": 200,
@@ -2168,8 +2168,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fzod-adapter/latest": {
       "status": 200,
-      "sha256": "9358025d6d3f04c3429b0adb9733c76310f8df33b8cf67ae98715ac5877b4825",
-      "bytes": 3140
+      "sha256": "db7d93cda7e82f012974183ceafac904a833ece2fd38bac8bca7ef76d5b10b93",
+      "bytes": 2928
     },
     "https://registry.npmjs.org/%40tanstack%2Fzod-form-adapter/latest": {
       "status": 200,
@@ -2316,30 +2316,30 @@
       "sha256": "1943bc158ffebb77c73c35e4a7a247046deec3d7e113519e51abebc70ce0141f",
       "bytes": 152302
     },
-    "https://registry.npmjs.org/@tanstack/ai-acp/-/ai-acp-1.2.2.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-acp/-/ai-acp-1.2.3.tgz": {
       "status": 200,
-      "sha256": "6b8d07f62655740d9c63d3c7d041601108d7629fbc175ac79134484a6c86a372",
-      "bytes": 113250
+      "sha256": "364f6d818c3a5091ba9bd5af968b70435e110117e522b02513751cd42ad58ad5",
+      "bytes": 113193
     },
     "https://registry.npmjs.org/@tanstack/ai-angular/-/ai-angular-1.6.0.tgz": {
       "status": 200,
       "sha256": "9637bf41f8fc809067960d0319cf0f0277b59115288c432c2bb563d29974d820",
       "bytes": 58261
     },
-    "https://registry.npmjs.org/@tanstack/ai-anthropic/-/ai-anthropic-1.4.1.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-anthropic/-/ai-anthropic-1.4.2.tgz": {
       "status": 200,
-      "sha256": "5181df16b64f9eb4efeba34dc1540235d0d6557da83cc00f1799296723423783",
-      "bytes": 174405
+      "sha256": "ee01c39e02e59514942b0d53da1ac90aa2bd17954bd2831b0e8407c8a371c8b4",
+      "bytes": 175064
     },
     "https://registry.npmjs.org/@tanstack/ai-bedrock/-/ai-bedrock-1.5.1.tgz": {
       "status": 200,
       "sha256": "8ce79da79a915b3bafb76b1ca3e2ab3802a8a66e6869634a99732e898b13db95",
       "bytes": 127722
     },
-    "https://registry.npmjs.org/@tanstack/ai-byteplus/-/ai-byteplus-1.4.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-byteplus/-/ai-byteplus-1.4.1.tgz": {
       "status": 200,
-      "sha256": "4f8a4ac4507243f4ef67e3643b45141324d632b5ff22c4fa6cfd2ad681fd8c2c",
-      "bytes": 210713
+      "sha256": "a0aa4eb082ab71bf41f8655247fb4016bb528c3e417ccd71d47d6758387e73d6",
+      "bytes": 211393
     },
     "https://registry.npmjs.org/@tanstack/ai-cartesia/-/ai-cartesia-0.0.0.tgz": {
       "status": 200,
@@ -2371,10 +2371,10 @@
       "sha256": "0653bb1f207ff5aa2070b96eb13300e97edc38c96a012d9afea1ebb7230a3439",
       "bytes": 54511
     },
-    "https://registry.npmjs.org/@tanstack/ai-code-mode/-/ai-code-mode-1.2.3.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-code-mode/-/ai-code-mode-1.2.4.tgz": {
       "status": 200,
-      "sha256": "0a667159e9c630bf1b705d9da14355a66f1bb57e9f29558c6cfa17a69ab4cba2",
-      "bytes": 79383
+      "sha256": "f9283f026aceeffc7004306a6d3d791936c276564137cd818d6bbd1b2b892604",
+      "bytes": 79385
     },
     "https://registry.npmjs.org/@tanstack/ai-codex/-/ai-codex-1.3.0.tgz": {
       "status": 200,
@@ -2406,15 +2406,15 @@
       "sha256": "d30d669efb0bdfd5e161388ae79f7af4d363abf30084c02bdb25e7620b49db16",
       "bytes": 18716
     },
-    "https://registry.npmjs.org/@tanstack/ai-computer-use/-/ai-computer-use-1.3.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-computer-use/-/ai-computer-use-1.3.1.tgz": {
       "status": 200,
-      "sha256": "adda82ae8b63a199d83f61b5479010b885ae60d0277c39018095c6290899f50d",
-      "bytes": 59830
+      "sha256": "7151635812a0a9135b7d504bd8e4cb6dde1aa7221add09ff724ba30aa5d82fab",
+      "bytes": 59832
     },
-    "https://registry.npmjs.org/@tanstack/ai-devtools-core/-/ai-devtools-core-1.1.1.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-devtools-core/-/ai-devtools-core-1.1.2.tgz": {
       "status": 200,
-      "sha256": "3532b3a5f9383b7823e21d9dc4a5ce8a68fd98d8e1fa03c987cc91e1a973b3c8",
-      "bytes": 505804
+      "sha256": "e4b37a7e9465b58c9373eabd04ca7fb9a0de60af3593a8fc2885bf8e5be4902b",
+      "bytes": 505793
     },
     "https://registry.npmjs.org/@tanstack/ai-durable-stream/-/ai-durable-stream-1.1.1.tgz": {
       "status": 200,
@@ -2426,10 +2426,10 @@
       "sha256": "18ce6e8cf9c82fb10733c249b8d3ce740291c6a9ccb21856e135ff99bfabed3a",
       "bytes": 14462
     },
-    "https://registry.npmjs.org/@tanstack/ai-elevenlabs/-/ai-elevenlabs-1.2.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-elevenlabs/-/ai-elevenlabs-1.2.1.tgz": {
       "status": 200,
-      "sha256": "1df6bece89f802084daa938ae3ddc21b6562938a79a73e213479f61614a3323e",
-      "bytes": 74652
+      "sha256": "cba0b0e362cd4e4542dea802bb9e76e818eceea15dfdfdf45bbd1d50ca0b825c",
+      "bytes": 74679
     },
     "https://registry.npmjs.org/@tanstack/ai-event-client/-/ai-event-client-1.2.0.tgz": {
       "status": 200,
@@ -2441,10 +2441,10 @@
       "sha256": "cb38c33878cb6957b2e0475dbad6e7fa44f33df9f4ba547c0653ff33575973d3",
       "bytes": 135096
     },
-    "https://registry.npmjs.org/@tanstack/ai-gemini/-/ai-gemini-1.7.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-gemini/-/ai-gemini-1.8.0.tgz": {
       "status": 200,
-      "sha256": "ac36f9201094e68bdd27fd3d3e9dbe9949b83ceca078e3a0cb375449296c0e79",
-      "bytes": 359753
+      "sha256": "b477f4cc8bf0653d065f531c28987f981938821940637afde9651b93ba237cbd",
+      "bytes": 360320
     },
     "https://registry.npmjs.org/@tanstack/ai-grok-build/-/ai-grok-build-1.3.1.tgz": {
       "status": 200,
@@ -2461,15 +2461,15 @@
       "sha256": "a108f6d9d574b0989049c36407d0966414de3f2604af7964fe26be134cef07e9",
       "bytes": 47728
     },
-    "https://registry.npmjs.org/@tanstack/ai-harness-cli/-/ai-harness-cli-0.1.8.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-harness-cli/-/ai-harness-cli-0.1.9.tgz": {
       "status": 200,
-      "sha256": "1c9277b67325582e7bf624130a9e60d2f4b4f224a04cc9dafeeae10e0e87e076",
-      "bytes": 67166
+      "sha256": "7d8ea7f959f7d50e8bfc712eee4f5e33c159b4d20db7b275b2c4825fa27c1f1d",
+      "bytes": 67157
     },
-    "https://registry.npmjs.org/@tanstack/ai-harness/-/ai-harness-0.9.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-harness/-/ai-harness-0.10.0.tgz": {
       "status": 200,
-      "sha256": "f156bb09ab10f96fbe6da0b9d2fdc2628fa357e7bb25208795723af175cc3e1b",
-      "bytes": 1835244
+      "sha256": "1620191e2a28a11e1c45b6e01eda3e6a19f58c2c82a393aee606471bd324254b",
+      "bytes": 1840930
     },
     "https://registry.npmjs.org/@tanstack/ai-isolate-cloudflare/-/ai-isolate-cloudflare-1.1.1.tgz": {
       "status": 200,
@@ -2511,10 +2511,10 @@
       "sha256": "4d63884cf79a703b65616b60308477f3168640b5fae5fa8f27a94d4cd4a20f08",
       "bytes": 362
     },
-    "https://registry.npmjs.org/@tanstack/ai-llmgateway/-/ai-llmgateway-1.1.1.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-llmgateway/-/ai-llmgateway-1.1.2.tgz": {
       "status": 200,
-      "sha256": "ab8fffba614dce7ad2b158d10178870e18df6a168de1b25f074c43450b35fd92",
-      "bytes": 35464
+      "sha256": "b0f8a06a7b4b7b725db0b6890be25c9640a31228e8f856e3bb09e9f996d4eb1b",
+      "bytes": 36333
     },
     "https://registry.npmjs.org/@tanstack/ai-lovable/-/ai-lovable-1.3.0.tgz": {
       "status": 200,
@@ -2526,10 +2526,10 @@
       "sha256": "8040fe94389d578d1596b8cb5a3953ff6114325e6077a65af2e78d95e525fd0d",
       "bytes": 346
     },
-    "https://registry.npmjs.org/@tanstack/ai-mcp/-/ai-mcp-1.5.1.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-mcp/-/ai-mcp-1.5.2.tgz": {
       "status": 200,
-      "sha256": "162baf976141c370eda5968a86cb2280a9fe59ec043d872c9ebf819669513d93",
-      "bytes": 1922242
+      "sha256": "1b7ae29e44006f3f58fc6d8fdd3de694920f95c7bf5387fed5b7a4e160c04952",
+      "bytes": 1922246
     },
     "https://registry.npmjs.org/@tanstack/ai-memory/-/ai-memory-1.1.0.tgz": {
       "status": 200,
@@ -2541,20 +2541,20 @@
       "sha256": "c784e499abc243baf0b58e1e7a86e59214af0d24eff78422dc1b97faf5a4633f",
       "bytes": 55234
     },
-    "https://registry.npmjs.org/@tanstack/ai-mistral/-/ai-mistral-1.2.3.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-mistral/-/ai-mistral-1.2.4.tgz": {
       "status": 200,
-      "sha256": "371e7a46ff769719f8599dc16c4f76e922377b0cf6be110329ea08b3937f0522",
-      "bytes": 97994
+      "sha256": "3facf0d80cf829512e112632e4b3a0ffdb5f1d09f951b0d5f5c28ef2c018a316",
+      "bytes": 98858
     },
     "https://registry.npmjs.org/@tanstack/ai-muse/-/ai-muse-0.2.0.tgz": {
       "status": 200,
       "sha256": "8053ec165d0762d1b431efe7c9593664260c7ccbd9aafde04a8cb82f1aec2411",
       "bytes": 14853
     },
-    "https://registry.npmjs.org/@tanstack/ai-neon/-/ai-neon-0.4.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-neon/-/ai-neon-0.4.1.tgz": {
       "status": 200,
-      "sha256": "3472feda5ae3f723c4de329345bf4c8cdf59f727aeb6aa3d0817be77db783292",
-      "bytes": 41192
+      "sha256": "7a7df4c65ce602f0460a54562383770b31e60f90f67255f8f65b6bb5fb81e164",
+      "bytes": 41827
     },
     "https://registry.npmjs.org/@tanstack/ai-octane/-/ai-octane-1.5.0.tgz": {
       "status": 200,
@@ -2581,10 +2581,10 @@
       "sha256": "f5d8423d249ebeb7bd1d87b6ea24b8163e1218a774265813961386d59e23bac1",
       "bytes": 74838
     },
-    "https://registry.npmjs.org/@tanstack/ai-openrouter/-/ai-openrouter-1.4.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-openrouter/-/ai-openrouter-1.4.1.tgz": {
       "status": 200,
-      "sha256": "92df0e8a538865ece0f47b7ea42fb4b5f8ac0b361f07cfe72bfdbe60171b4127",
-      "bytes": 451570
+      "sha256": "4a7fb99a03cea5ebb23deff36a9aca88e34eb6c04f26ad34d7801595f6f3d947",
+      "bytes": 462407
     },
     "https://registry.npmjs.org/@tanstack/ai-optimize/-/ai-optimize-0.0.0.tgz": {
       "status": 200,
@@ -2691,20 +2691,20 @@
       "sha256": "ed437c5b0955b1af334b853d5d369fef54654b26c9f26c8b5299a2523fb49a31",
       "bytes": 22372
     },
-    "https://registry.npmjs.org/@tanstack/ai-sandbox/-/ai-sandbox-1.7.3.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-sandbox/-/ai-sandbox-1.7.4.tgz": {
       "status": 200,
-      "sha256": "eed602cdb12ba2e5486236536c8d1ac61c91ba2bc9264f4c0c26e5521fc8dfb8",
-      "bytes": 753830
+      "sha256": "bfd82fe27382d73bc9c22ad72dab4a6487d92f68528ac6a25a9ef74d83ffda8d",
+      "bytes": 754305
     },
     "https://registry.npmjs.org/@tanstack/ai-secure-mcp/-/ai-secure-mcp-0.0.0.tgz": {
       "status": 200,
       "sha256": "5612032d233f32f230bd0c172b702abffefb01448b00c7bab3dd390c8707f4d1",
       "bytes": 364
     },
-    "https://registry.npmjs.org/@tanstack/ai-skills/-/ai-skills-1.0.8.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-skills/-/ai-skills-1.0.9.tgz": {
       "status": 200,
-      "sha256": "74d8425eb782c8a7c0bfb262f21fa575470561377336bf7c1845d21100c6c4db",
-      "bytes": 76198
+      "sha256": "ac85ef8f554d5c510456ef7d221707d87f67a6b95e71a26bcf99e0e48cf10d9c",
+      "bytes": 76160
     },
     "https://registry.npmjs.org/@tanstack/ai-solid-ui/-/ai-solid-ui-0.8.7.tgz": {
       "status": 200,
@@ -2746,10 +2746,10 @@
       "sha256": "edd818126bb77c548743104e400754ca32dd08cae6bad86e0dfe1a6202692571",
       "bytes": 67992
     },
-    "https://registry.npmjs.org/@tanstack/ai-vercel-gateway/-/ai-vercel-gateway-1.3.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/ai-vercel-gateway/-/ai-vercel-gateway-1.3.1.tgz": {
       "status": 200,
-      "sha256": "a1d30570c1d00653a004567ba15dfe8eb2cbd53f176ba974f049a2ac1570c719",
-      "bytes": 108414
+      "sha256": "965b5d731a85e747fed0a9022296bd8a3cd5c6f6eb27c88bf7d01827cc34f01b",
+      "bytes": 110058
     },
     "https://registry.npmjs.org/@tanstack/ai-vertex/-/ai-vertex-1.1.0.tgz": {
       "status": 200,
@@ -2886,10 +2886,10 @@
       "sha256": "632168280f93b1e0cf2b1542a500ad9fc77ff2e0286a7b9969b41ab515ec06f6",
       "bytes": 11294
     },
-    "https://registry.npmjs.org/@tanstack/arktype-adapter/-/arktype-adapter-1.167.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/arktype-adapter/-/arktype-adapter-1.167.1.tgz": {
       "status": 200,
-      "sha256": "48246108fa4305f4d8e9c106bbac47d0ad8d40d0942c86ab35b38cbfa546eea0",
-      "bytes": 2437
+      "sha256": "b60b0228061d2c0b7536629061e061fc5dd5440cb606721fe908bd1daf37072e",
+      "bytes": 2414
     },
     "https://registry.npmjs.org/@tanstack/bling/-/bling-0.5.0.tgz": {
       "status": 200,
@@ -2916,10 +2916,10 @@
       "sha256": "c8c2c4f19c7c87153f9ecb43a68c5cd7bc80f8bfb5a814785b7e7b0835c5d8e8",
       "bytes": 715418
     },
-    "https://registry.npmjs.org/@tanstack/cli/-/cli-0.73.4.tgz": {
+    "https://registry.npmjs.org/@tanstack/cli/-/cli-0.73.5.tgz": {
       "status": 200,
-      "sha256": "937e43b5f0c2ce9d235a11f8d41afa48abe2b7ead82b0a500da52f57cfb8a169",
-      "bytes": 46038
+      "sha256": "046c74f55ab23fe3de774ec80b348e6a8439a88c0a482000cb21ce41bcb84c6f",
+      "bytes": 46037
     },
     "https://registry.npmjs.org/@tanstack/cloudflare-durable-objects-db-sqlite-persistence/-/cloudflare-durable-objects-db-sqlite-persistence-1.0.0-rc.1.10.tgz": {
       "status": 200,
@@ -2941,20 +2941,20 @@
       "sha256": "a09661a66a4df9a27fe6f259125496c19bf03d3ec9f5eb6499a46eabcaee62e9",
       "bytes": 7061
     },
-    "https://registry.npmjs.org/@tanstack/create-start/-/create-start-0.59.66.tgz": {
+    "https://registry.npmjs.org/@tanstack/create-start/-/create-start-0.59.67.tgz": {
       "status": 200,
-      "sha256": "e8227dc5fd936967c95e0c84e2b9d20afe743acc2068dc71d0d839e11dfc4ddc",
-      "bytes": 10007
+      "sha256": "bfbfceae44fccb6c8ae6ea4ac48fbb8f27b79a756628dc20db06750019b62688",
+      "bytes": 10051
     },
     "https://registry.npmjs.org/@tanstack/create-ui/-/create-ui-0.59.8.tgz": {
       "status": 200,
       "sha256": "1712b5d379ecf6ddb6d90e0787857602de5414c42b95d49067227ede60c76563",
       "bytes": 1551177
     },
-    "https://registry.npmjs.org/@tanstack/create/-/create-0.72.4.tgz": {
+    "https://registry.npmjs.org/@tanstack/create/-/create-0.72.5.tgz": {
       "status": 200,
-      "sha256": "a587ad4c7737699de2d93b9bf3a1024231825767c0af3c828fcc2114e1f53acc",
-      "bytes": 19651105
+      "sha256": "05b7b472a17ceb25b85db92abf51eddcff96411ec0f8d341c40fa5e8d72e599f",
+      "bytes": 19651008
     },
     "https://registry.npmjs.org/@tanstack/cta-cli/-/cta-cli-0.48.2.tgz": {
       "status": 200,
@@ -3156,15 +3156,15 @@
       "sha256": "fef0d704542ecab54a07829b09a29f981ae58391fe71c9deb8aae8600f15f89f",
       "bytes": 176321
     },
-    "https://registry.npmjs.org/@tanstack/eslint-plugin-router/-/eslint-plugin-router-1.163.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/eslint-plugin-router/-/eslint-plugin-router-1.163.1.tgz": {
       "status": 200,
-      "sha256": "ff8ab2c55375eb84f6d7843bd228f56f1be18bbc9c25270c2930f40bd53b5cdc",
-      "bytes": 102212
+      "sha256": "cfa2aa2f5d3d675718524df70bf2684cc734302771d8a9f84d8ea2d5d6a6608d",
+      "bytes": 99285
     },
-    "https://registry.npmjs.org/@tanstack/eslint-plugin-start/-/eslint-plugin-start-0.1.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/eslint-plugin-start/-/eslint-plugin-start-0.1.1.tgz": {
       "status": 200,
-      "sha256": "8c1d2f8508bc0783238a424a792117a9e71a294722e640d72d4e5a29ffd0d674",
-      "bytes": 77472
+      "sha256": "e76f9df95bda46180d6de333d41bdf159ad6cbbd4c87e9f66b2006aa69a3decb",
+      "bytes": 76330
     },
     "https://registry.npmjs.org/@tanstack/expo-db-sqlite-persistence/-/expo-db-sqlite-persistence-1.0.0-rc.1.10.tgz": {
       "status": 200,
@@ -3186,10 +3186,10 @@
       "sha256": "0c90754335662f92a46c1b01eeaa9c04d3646979b37de96423c8d0915401cdb5",
       "bytes": 82120
     },
-    "https://registry.npmjs.org/@tanstack/history/-/history-1.162.5.tgz": {
+    "https://registry.npmjs.org/@tanstack/history/-/history-1.162.6.tgz": {
       "status": 200,
-      "sha256": "4976509ecbfa216337dc5b9bcbd05fe0e1c2fd6acbc9b25709495cac7cc1efc4",
-      "bytes": 19072
+      "sha256": "848918b2a6253340b3e6af1e205086bd4ba7e9f8b495c51fe4daac02048dbcde",
+      "bytes": 21283
     },
     "https://registry.npmjs.org/@tanstack/hotkeys-devtools/-/hotkeys-devtools-1.15.2.tgz": {
       "status": 200,
@@ -3316,20 +3316,20 @@
       "sha256": "5c57b017aba16545a660861a73d751d88a1e5ab59819c6880c1c615e8f683612",
       "bytes": 116606
     },
-    "https://registry.npmjs.org/@tanstack/openai-base/-/openai-base-1.4.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/openai-base/-/openai-base-1.5.0.tgz": {
       "status": 200,
-      "sha256": "28d8ac951d10091f73bf44a52eb06c2afe75dc150e47fccb365620ef154e7b5e",
-      "bytes": 271637
+      "sha256": "ae337f1c23ce0fe048c91b93774ae794a1e71a3222a7a330e4ef07d8e873d8f8",
+      "bytes": 271616
     },
     "https://registry.npmjs.org/@tanstack/optimistic/-/optimistic-0.0.3.tgz": {
       "status": 200,
       "sha256": "2a345a6a51ed8fd0ac8e9d0418c18f6d0d54bcf094c89c903866885150d2d346",
       "bytes": 184950
     },
-    "https://registry.npmjs.org/@tanstack/oracles/-/oracles-0.0.9.tgz": {
+    "https://registry.npmjs.org/@tanstack/oracles/-/oracles-0.0.11.tgz": {
       "status": 200,
-      "sha256": "a3bfe30460e0f21f7ed671c255f81640d34755d2ea3466a553712e43282c147c",
-      "bytes": 2562900
+      "sha256": "7a807c0634f70ff8996437bc2a9ca7971ec752e98cf2988723ffd5df46b58c8c",
+      "bytes": 2581803
     },
     "https://registry.npmjs.org/@tanstack/oxfmt-config/-/oxfmt-config-0.1.0.tgz": {
       "status": 200,
@@ -3681,20 +3681,20 @@
       "sha256": "a8b0e8cc190a7beadfe6abb78a11b2cf1a71b9deaa74da12e533c5be39c9009b",
       "bytes": 3111
     },
-    "https://registry.npmjs.org/@tanstack/react-router-devtools/-/react-router-devtools-1.167.5.tgz": {
+    "https://registry.npmjs.org/@tanstack/react-router-devtools/-/react-router-devtools-1.167.7.tgz": {
       "status": 200,
-      "sha256": "6649c892c8456f79b8d4fcefbb44ab4e098994ddb465243f624d68d52f8f4626",
-      "bytes": 8069
+      "sha256": "9b64e00f77173268e9e35d0a69e95c8815171bc80728ee4479250f84d7d90814",
+      "bytes": 7831
     },
     "https://registry.npmjs.org/@tanstack/react-router-server/-/react-router-server-1.31.24.tgz": {
       "status": 200,
       "sha256": "0076eb0d0f652445324d7f576bb4b8e56230f28c997065cf1269fb646491fe7f",
       "bytes": 38643
     },
-    "https://registry.npmjs.org/@tanstack/react-router-ssr-query/-/react-router-ssr-query-1.167.3.tgz": {
+    "https://registry.npmjs.org/@tanstack/react-router-ssr-query/-/react-router-ssr-query-1.167.4.tgz": {
       "status": 200,
-      "sha256": "85103833ac4423a3f1a12b8df48b40f826d8b49dd7122b9086477d8916a9080f",
-      "bytes": 3986
+      "sha256": "6e7772cb38bf43cb7a70ec44bbac49d1537f1389e408a3dca5f53d78b797d6f0",
+      "bytes": 3898
     },
     "https://registry.npmjs.org/@tanstack/react-router-with-db/-/react-router-with-db-1.0.0-rc.1.tgz": {
       "status": 200,
@@ -3706,10 +3706,10 @@
       "sha256": "cb3b84ea52dd96fd22846cb125c76787c89923b0b0c618806fe15d96dcc7f5da",
       "bytes": 7712
     },
-    "https://registry.npmjs.org/@tanstack/react-router/-/react-router-1.171.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/react-router/-/react-router-1.172.1.tgz": {
       "status": 200,
-      "sha256": "3e88e6fdbb87d11f23aba0a15cd8043a1cc5acff7d480550fbf712941dbff03c",
-      "bytes": 211912
+      "sha256": "a6c4b99a156793c6771b70213e4653a67f6089363d87377514f136b7268accc0",
+      "bytes": 216534
     },
     "https://registry.npmjs.org/@tanstack/react-search-state/-/react-search-state-0.0.1-beta.194.tgz": {
       "status": 200,
@@ -3721,10 +3721,10 @@
       "sha256": "31dfd1e8ce4ad9d8f5b4157f07d20c79ad4a660c25e6e72bdc9c4d49fb9edb93",
       "bytes": 9841
     },
-    "https://registry.npmjs.org/@tanstack/react-start-client/-/react-start-client-1.168.46.tgz": {
+    "https://registry.npmjs.org/@tanstack/react-start-client/-/react-start-client-1.168.48.tgz": {
       "status": 200,
-      "sha256": "079e6377644a6f70deb61e4f283788746fbfda219a2af4a279e375148e41561c",
-      "bytes": 25100
+      "sha256": "652bd7274e63b3cb5af5e8c48a0985a51028a7f7149ac9482a5e9c6d2eef6517",
+      "bytes": 27896
     },
     "https://registry.npmjs.org/@tanstack/react-start-config/-/react-start-config-1.120.20.tgz": {
       "status": 200,
@@ -3741,10 +3741,10 @@
       "sha256": "d517f9158d1275a8704a5c6d6a6150a3e11bba737b04d37959b692e97e9b4cc6",
       "bytes": 3641
     },
-    "https://registry.npmjs.org/@tanstack/react-start-rsc/-/react-start-rsc-0.1.70.tgz": {
+    "https://registry.npmjs.org/@tanstack/react-start-rsc/-/react-start-rsc-0.1.72.tgz": {
       "status": 200,
-      "sha256": "0b47aa3cb6697f1400e4387412f7e85921959d3593ac1625001556dd27c91b2b",
-      "bytes": 74702
+      "sha256": "91b3f1586373dfcbc58f794a7dafe8683ef12e79e41bfab7c391faa02c8b2c4d",
+      "bytes": 73814
     },
     "https://registry.npmjs.org/@tanstack/react-start-server-functions-client/-/react-start-server-functions-client-1.114.9.tgz": {
       "status": 200,
@@ -3766,15 +3766,15 @@
       "sha256": "8c948e7179d99eff1cd46def86140afe78394a6aee6959f857be2905d08b6894",
       "bytes": 3891
     },
-    "https://registry.npmjs.org/@tanstack/react-start-server/-/react-start-server-1.167.53.tgz": {
+    "https://registry.npmjs.org/@tanstack/react-start-server/-/react-start-server-1.167.55.tgz": {
       "status": 200,
-      "sha256": "fe4626a916467168b5d8eb9922f7288093cc7e7ea598b7e9b127e51f55421d01",
-      "bytes": 3512
+      "sha256": "7260d3b4cad1b8c693b8a24a8f93d1f8e6428abeaaece5f9664b4f2e71d3ad05",
+      "bytes": 3379
     },
-    "https://registry.npmjs.org/@tanstack/react-start/-/react-start-1.170.1.tgz": {
+    "https://registry.npmjs.org/@tanstack/react-start/-/react-start-1.170.3.tgz": {
       "status": 200,
-      "sha256": "24eaea8ae9eac94e7703ee5d896bb6a11f5154e77344218e0e834d947457f724",
-      "bytes": 32297
+      "sha256": "1ef27a1ad46f04a2e6cf246cfd98c89448166ee94727df8e2bb0da066965cb37",
+      "bytes": 32357
     },
     "https://registry.npmjs.org/@tanstack/react-store/-/react-store-0.11.4.tgz": {
       "status": 200,
@@ -3811,60 +3811,60 @@
       "sha256": "7b09b3fed4f9269c07a5cc693450b3df834550a779d7f23550a4c0d5d6dd7493",
       "bytes": 2192
     },
-    "https://registry.npmjs.org/@tanstack/router-cli/-/router-cli-1.168.2.tgz": {
+    "https://registry.npmjs.org/@tanstack/router-cli/-/router-cli-1.168.4.tgz": {
       "status": 200,
-      "sha256": "f9ecbb62655d30b51c6d7f1cac4130d3c3b07417f340e8233d664df0ff3e0ae6",
-      "bytes": 6095
+      "sha256": "b708051d5015b99bddd7ab73a103a73c91edefafbf03df2fcc7035dacb57e697",
+      "bytes": 5851
     },
-    "https://registry.npmjs.org/@tanstack/router-core/-/router-core-1.172.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/router-core/-/router-core-1.173.1.tgz": {
       "status": 200,
-      "sha256": "34da62071593200498af90a0cfd8158b6bfb7dd78617e4694f5fc5564fcce132",
-      "bytes": 687587
+      "sha256": "1ab86b33873d399f311422cecdb4d4b12d3cf721fea5f78aa1c9f4d4b64d8411",
+      "bytes": 717525
     },
-    "https://registry.npmjs.org/@tanstack/router-devtools-core/-/router-devtools-core-1.168.5.tgz": {
+    "https://registry.npmjs.org/@tanstack/router-devtools-core/-/router-devtools-core-1.168.7.tgz": {
       "status": 200,
-      "sha256": "61a189204dc1ec960d7f403e16bffd566e8f75636a4c76474c91240875f7e344",
-      "bytes": 675181
+      "sha256": "59c0359e4aa94241826afd97b04eed715e67c130df452125d4966b76d978f448",
+      "bytes": 655029
     },
-    "https://registry.npmjs.org/@tanstack/router-devtools/-/router-devtools-1.167.5.tgz": {
+    "https://registry.npmjs.org/@tanstack/router-devtools/-/router-devtools-1.167.7.tgz": {
       "status": 200,
-      "sha256": "4a4c0074f7ad51c4c592dff668bc05a37bf8de0e864e5bea905edf8586034d7b",
-      "bytes": 2502
+      "sha256": "0205f8e50777be3e694e7d2e75cb0aa39a028a52d7d1835cc8488d6afcb95a67",
+      "bytes": 2405
     },
-    "https://registry.npmjs.org/@tanstack/router-generator/-/router-generator-1.169.1.tgz": {
+    "https://registry.npmjs.org/@tanstack/router-generator/-/router-generator-1.169.3.tgz": {
       "status": 200,
-      "sha256": "2ce73f06b57334cdc1cfc15772f2ecbdafe58927a18c387c80ffdc5f511c1a10",
-      "bytes": 211631
+      "sha256": "9930635a0e5f3a85cc3f6dc147f473de52d4a5c4c5638d001925e62133d5595a",
+      "bytes": 207977
     },
-    "https://registry.npmjs.org/@tanstack/router-plugin/-/router-plugin-1.170.1.tgz": {
+    "https://registry.npmjs.org/@tanstack/router-plugin/-/router-plugin-1.170.3.tgz": {
       "status": 200,
-      "sha256": "2d3c65ea5f29b4d9ce7afc7874c747b28b2fb647a8985bda94ea97bc9975d52d",
-      "bytes": 139501
+      "sha256": "1742d73795f1de2dae8e16589f88aa541e7518db2269d3d6e8cec91f55633fb0",
+      "bytes": 134838
     },
     "https://registry.npmjs.org/@tanstack/router-rank-routes/-/router-rank-routes-0.0.1-alpha.0.tgz": {
       "status": 200,
       "sha256": "6a8ad64f1432e0e9a47478e5af7dd171b1a4c0a333eda556d0c4d4123727d156",
       "bytes": 40132
     },
-    "https://registry.npmjs.org/@tanstack/router-ssr-query-core/-/router-ssr-query-core-1.169.3.tgz": {
+    "https://registry.npmjs.org/@tanstack/router-ssr-query-core/-/router-ssr-query-core-1.169.4.tgz": {
       "status": 200,
-      "sha256": "7caa25d679ddf1c919f9822fbaa4d76090ba0d33a264aa98072c1523db14edae",
-      "bytes": 8010
+      "sha256": "9225d1f6b5e4a34d2e6c65a445d7a9ada831d777a90aa4043a783376049ea71d",
+      "bytes": 7860
     },
-    "https://registry.npmjs.org/@tanstack/router-utils/-/router-utils-1.163.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/router-utils/-/router-utils-1.163.1.tgz": {
       "status": 200,
-      "sha256": "86c0fe4642e593cd5d92267435dbdd0aa93315262b16d12f80200de32bb39e65",
-      "bytes": 42201
+      "sha256": "06076c23e4b890fc5f8f835de236a803fdf34755050730c7f1645b9392a0e7ab",
+      "bytes": 42198
     },
     "https://registry.npmjs.org/@tanstack/router-valibot-adapter/-/router-valibot-adapter-1.81.5.tgz": {
       "status": 200,
       "sha256": "33643ad9a0dff82f2023943142913aea370ba4b56890856f02df7843ae2dd76c",
       "bytes": 2199
     },
-    "https://registry.npmjs.org/@tanstack/router-vite-plugin/-/router-vite-plugin-1.167.51.tgz": {
+    "https://registry.npmjs.org/@tanstack/router-vite-plugin/-/router-vite-plugin-1.167.53.tgz": {
       "status": 200,
-      "sha256": "2fffea2d8939e8df5ff9931e7966b8736a77bfe608496c9318e8c3db22c7f55a",
-      "bytes": 2110
+      "sha256": "5a3d4a28be2d6df62fda0576a43ed3c4e08482ad8a5361fdd828fd4e17dfb9b2",
+      "bytes": 2012
     },
     "https://registry.npmjs.org/@tanstack/router-zod-adapter/-/router-zod-adapter-1.81.5.tgz": {
       "status": 200,
@@ -3961,25 +3961,25 @@
       "sha256": "2cc73326b69db93e193942d707d945bb8e8ed37b5b5bc43b02582cf5fc5c0897",
       "bytes": 89656
     },
-    "https://registry.npmjs.org/@tanstack/solid-router-devtools/-/solid-router-devtools-1.167.5.tgz": {
+    "https://registry.npmjs.org/@tanstack/solid-router-devtools/-/solid-router-devtools-1.167.7.tgz": {
       "status": 200,
-      "sha256": "85520936b1de6dc4bb079bc7b7a2e341d4f088cec9d60bdfc67175c249d2ef30",
-      "bytes": 8905
+      "sha256": "48ad5e00390ea9874f0500719fc221a3a37f1cf571e7103b5004b57b5124976c",
+      "bytes": 8931
     },
-    "https://registry.npmjs.org/@tanstack/solid-router-ssr-query/-/solid-router-ssr-query-1.167.3.tgz": {
+    "https://registry.npmjs.org/@tanstack/solid-router-ssr-query/-/solid-router-ssr-query-1.167.4.tgz": {
       "status": 200,
-      "sha256": "15ae0a54d5a875eb5279a0fa3f95cad8770c711491dd9b31340018318dd4a2b1",
-      "bytes": 3513
+      "sha256": "dfd5d651e145b213c6fe3b5c68aa55aa140170271f338b3ac2a16cabc6642add",
+      "bytes": 3370
     },
-    "https://registry.npmjs.org/@tanstack/solid-router/-/solid-router-1.170.44.tgz": {
+    "https://registry.npmjs.org/@tanstack/solid-router/-/solid-router-1.171.1.tgz": {
       "status": 200,
-      "sha256": "3a1ac219b8951b67f3141bd91cfce111351973e33115323a76b613c3054426e2",
-      "bytes": 226894
+      "sha256": "311ee0a48f4907e72928d0f00c603046b81a94e7300e974ba965d59fcff98ef8",
+      "bytes": 227498
     },
-    "https://registry.npmjs.org/@tanstack/solid-start-client/-/solid-start-client-1.168.43.tgz": {
+    "https://registry.npmjs.org/@tanstack/solid-start-client/-/solid-start-client-1.168.45.tgz": {
       "status": 200,
-      "sha256": "ed395d94409b03776f80c42a335e6fe419346c93c1543e4ad7bdabfab33e7e01",
-      "bytes": 17781
+      "sha256": "bfdb308631170ca0db77cdd2017ebd297d4b3bc45a2496fe1bd2dd693ba176ef",
+      "bytes": 17684
     },
     "https://registry.npmjs.org/@tanstack/solid-start-config/-/solid-start-config-1.120.20.tgz": {
       "status": 200,
@@ -3996,15 +3996,15 @@
       "sha256": "9f5091810a76ea41ff047b4d40206932b39da014af0318e6b1fd4ca243ee43fe",
       "bytes": 3503
     },
-    "https://registry.npmjs.org/@tanstack/solid-start-server/-/solid-start-server-1.167.51.tgz": {
+    "https://registry.npmjs.org/@tanstack/solid-start-server/-/solid-start-server-1.167.53.tgz": {
       "status": 200,
-      "sha256": "320e784b85ea5553f405fee418e09835d47a37b1707d9fc361af2c7106838df4",
-      "bytes": 3533
+      "sha256": "992f5b823d6e047696249d7b9da3a752ea8f28b99d22769f54e68eced096e12c",
+      "bytes": 3406
     },
-    "https://registry.npmjs.org/@tanstack/solid-start/-/solid-start-1.170.1.tgz": {
+    "https://registry.npmjs.org/@tanstack/solid-start/-/solid-start-1.170.3.tgz": {
       "status": 200,
-      "sha256": "3567650833be5fd4ee8e118cece628cada5653be063fe5a46883a25e75fd9cd3",
-      "bytes": 13353
+      "sha256": "46a1bc6be8bd993cd3c6f454b1dbd1249c994de4cfff4b67e912acdda2ca5588",
+      "bytes": 13368
     },
     "https://registry.npmjs.org/@tanstack/solid-store/-/solid-store-0.11.3.tgz": {
       "status": 200,
@@ -4031,10 +4031,10 @@
       "sha256": "1dd740304c831810da2e8488574d795482b9f9d52e063917344acc91ed18efea",
       "bytes": 9826
     },
-    "https://registry.npmjs.org/@tanstack/start-client-core/-/start-client-core-1.170.40.tgz": {
+    "https://registry.npmjs.org/@tanstack/start-client-core/-/start-client-core-1.170.42.tgz": {
       "status": 200,
-      "sha256": "09b7c67dff7636490f601f370adc92cde0725f8ca1f128b15a182e086d827088",
-      "bytes": 119758
+      "sha256": "796d6536662464b07c75cbbd218cad3fe89a99b0ae481ecf05f5bc1d77f0408e",
+      "bytes": 120266
     },
     "https://registry.npmjs.org/@tanstack/start-client/-/start-client-1.111.9.tgz": {
       "status": 200,
@@ -4046,15 +4046,15 @@
       "sha256": "ae700487d60808219331b1a02fc5ffa11639f65c17e6ea9c2eaff6f27722f426",
       "bytes": 16727
     },
-    "https://registry.npmjs.org/@tanstack/start-fn-stubs/-/start-fn-stubs-1.162.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/start-fn-stubs/-/start-fn-stubs-1.162.1.tgz": {
       "status": 200,
-      "sha256": "6e0dc7cb25de9b184d917c212c17a3348a6ebba644abff48a9540b60995e8f03",
-      "bytes": 3543
+      "sha256": "928d9ae37eaec740754b48fde3f66f18c76f667b7918da6949602e15e3290e95",
+      "bytes": 3462
     },
-    "https://registry.npmjs.org/@tanstack/start-plugin-core/-/start-plugin-core-1.173.1.tgz": {
+    "https://registry.npmjs.org/@tanstack/start-plugin-core/-/start-plugin-core-1.173.3.tgz": {
       "status": 200,
-      "sha256": "24f6cfcf47749fad1b35af1c090e0d36101fb26a60a8511437875d9c7e52ac05",
-      "bytes": 553558
+      "sha256": "e5c32a26d6ae8913af7f07ec096af9f4a5aeb168ea3f8e0670df0a702c6a9234",
+      "bytes": 538495
     },
     "https://registry.npmjs.org/@tanstack/start-plugin/-/start-plugin-1.111.2.tgz": {
       "status": 200,
@@ -4066,10 +4066,10 @@
       "sha256": "a3077c688bc710dc441c49e03033853c7e4aa35e9a59abd9f4c7ba02516f2045",
       "bytes": 3639
     },
-    "https://registry.npmjs.org/@tanstack/start-server-core/-/start-server-core-1.169.46.tgz": {
+    "https://registry.npmjs.org/@tanstack/start-server-core/-/start-server-core-1.170.1.tgz": {
       "status": 200,
-      "sha256": "e6aebab146916a212a79fc31456e0e3fbc6b11cbfcd8a48c987f3cb0fbca685a",
-      "bytes": 140232
+      "sha256": "a93002f1fa5a1431efcd6b69b42321c95e50e1a61ef7b0bf64c0e051edf8177d",
+      "bytes": 140961
     },
     "https://registry.npmjs.org/@tanstack/start-server-functions-client/-/start-server-functions-client-1.131.50.tgz": {
       "status": 200,
@@ -4101,15 +4101,15 @@
       "sha256": "a62781b3344b62bc3d6b3bc1e5d28457ca394f1b8de87e99ebe7fef211f27a04",
       "bytes": 52137
     },
-    "https://registry.npmjs.org/@tanstack/start-static-server-functions/-/start-static-server-functions-1.167.45.tgz": {
+    "https://registry.npmjs.org/@tanstack/start-static-server-functions/-/start-static-server-functions-1.167.47.tgz": {
       "status": 200,
-      "sha256": "78d97b91b619b3f2f3af50499399b8c49f30e8a92c2b8455ad8c3d6882a854e6",
-      "bytes": 5593
+      "sha256": "166ca5cf070b794577c880abdf04246739ceda88968b3ed64c846677eb1941f9",
+      "bytes": 5487
     },
-    "https://registry.npmjs.org/@tanstack/start-storage-context/-/start-storage-context-1.167.42.tgz": {
+    "https://registry.npmjs.org/@tanstack/start-storage-context/-/start-storage-context-1.167.44.tgz": {
       "status": 200,
-      "sha256": "bf3d6bc0a72b8bcef568cf9cb3f29f6e4cf6556a36a0a564897cd1aeef63b261",
-      "bytes": 3798
+      "sha256": "e837c2839ad8b710b9e5e6f77ad840a0c5d3b77609a017e6b15dd955a036f9eb",
+      "bytes": 3666
     },
     "https://registry.npmjs.org/@tanstack/start-vite-plugin/-/start-vite-plugin-1.91.1.tgz": {
       "status": 200,
@@ -4231,10 +4231,10 @@
       "sha256": "764be98e5af8d57f24a81b374ae3c026389e317943dfe3a3ee86318b32a1b62c",
       "bytes": 3781
     },
-    "https://registry.npmjs.org/@tanstack/valibot-adapter/-/valibot-adapter-1.167.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/valibot-adapter/-/valibot-adapter-1.167.1.tgz": {
       "status": 200,
-      "sha256": "528ca678a2ced246f5963dcec51409051d9d888d9878d9fd5050b2e5a76cf0c7",
-      "bytes": 2479
+      "sha256": "81101d2c81750720ef8dc170c4f17585b450600b84fddb17644a847ee2cddc8f",
+      "bytes": 2446
     },
     "https://registry.npmjs.org/@tanstack/valibot-form-adapter/-/valibot-form-adapter-0.42.1.tgz": {
       "status": 200,
@@ -4246,10 +4246,10 @@
       "sha256": "e4b308d236e3c52b24bf26bd0b1208ae35a948e6902995255706f67f1273bc12",
       "bytes": 222759
     },
-    "https://registry.npmjs.org/@tanstack/virtual-file-routes/-/virtual-file-routes-1.162.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/virtual-file-routes/-/virtual-file-routes-1.162.1.tgz": {
       "status": 200,
-      "sha256": "774fcd7a7db206ada894086fc9b7d7efbe5ee3b38ad85a59102c0245ad0a8c3e",
-      "bytes": 6751
+      "sha256": "d2b32ff85ac3a47ac71b4b05e53cc8218da043d7a99e05e1af1c9b58e4b308fb",
+      "bytes": 7318
     },
     "https://registry.npmjs.org/@tanstack/vite-config/-/vite-config-0.7.1.tgz": {
       "status": 200,
@@ -4306,35 +4306,35 @@
       "sha256": "4219d7d5d440ddc8dff6dc38d63acd4074ed19e0cb0290908ce23e02e0b1c9d3",
       "bytes": 184068
     },
-    "https://registry.npmjs.org/@tanstack/vue-router-devtools/-/vue-router-devtools-1.167.5.tgz": {
+    "https://registry.npmjs.org/@tanstack/vue-router-devtools/-/vue-router-devtools-1.167.7.tgz": {
       "status": 200,
-      "sha256": "42d8ce714b7784f70985d3effcddfad215a70c51018fc2775ba26234191752af",
-      "bytes": 7586
+      "sha256": "ac1af14d34329a6371ecf5050560b1f991fc5ac3c54ec2e06866c03435c0aa82",
+      "bytes": 6919
     },
-    "https://registry.npmjs.org/@tanstack/vue-router-ssr-query/-/vue-router-ssr-query-1.167.3.tgz": {
+    "https://registry.npmjs.org/@tanstack/vue-router-ssr-query/-/vue-router-ssr-query-1.167.4.tgz": {
       "status": 200,
-      "sha256": "8a4f7b0af541fa98fdcdac473584e9eef6c7bd8d6641813736204081a29b5452",
-      "bytes": 3331
+      "sha256": "c314a837d4494783f8e6dd5c2e22568a30dbb1a26e052f53a0a1f30b51e12a82",
+      "bytes": 3216
     },
-    "https://registry.npmjs.org/@tanstack/vue-router/-/vue-router-1.170.43.tgz": {
+    "https://registry.npmjs.org/@tanstack/vue-router/-/vue-router-1.171.1.tgz": {
       "status": 200,
-      "sha256": "c519581922c4c4c8620d478c0bce802014474842f76f433344e966c625bee995",
-      "bytes": 198808
+      "sha256": "a9349edf9126cb0c1cb8b81c2e6f349d5c9bfe3f34692203e82b3ee59ac465d0",
+      "bytes": 198994
     },
-    "https://registry.npmjs.org/@tanstack/vue-start-client/-/vue-start-client-1.167.46.tgz": {
+    "https://registry.npmjs.org/@tanstack/vue-start-client/-/vue-start-client-1.167.48.tgz": {
       "status": 200,
-      "sha256": "5313e5ad1f4e2227620657fd6891025879fa1df74106f2458ab0310586c46fc6",
-      "bytes": 5565
+      "sha256": "bc83584faa406c3e75da7a2833fecf225ed23a3286d154d994d77fcbb56c0313",
+      "bytes": 5420
     },
-    "https://registry.npmjs.org/@tanstack/vue-start-server/-/vue-start-server-1.167.51.tgz": {
+    "https://registry.npmjs.org/@tanstack/vue-start-server/-/vue-start-server-1.167.53.tgz": {
       "status": 200,
-      "sha256": "20bba6d5046fb94110abac61221645627bee839a8825ef0d87e6d00399ec7bc9",
-      "bytes": 3433
+      "sha256": "aafd473af2a8b3f7448b9d6e6e0e767b6a0d384108ca3dbb092d2e8b871991bf",
+      "bytes": 3311
     },
-    "https://registry.npmjs.org/@tanstack/vue-start/-/vue-start-1.170.1.tgz": {
+    "https://registry.npmjs.org/@tanstack/vue-start/-/vue-start-1.170.3.tgz": {
       "status": 200,
-      "sha256": "1c8163955811c86a04d210aefd7322e550108256b92904863e01b6941124f632",
-      "bytes": 10805
+      "sha256": "7201d498922bf97e4047f88d7a2334267a33de55c4844cb1f2929971c80682ff",
+      "bytes": 10726
     },
     "https://registry.npmjs.org/@tanstack/vue-store/-/vue-store-0.11.3.tgz": {
       "status": 200,
@@ -4401,10 +4401,10 @@
       "sha256": "df59bdbdf7f648563f22455f8516131353e146473d02102160ae2c69e84d868d",
       "bytes": 3840
     },
-    "https://registry.npmjs.org/@tanstack/zod-adapter/-/zod-adapter-1.167.0.tgz": {
+    "https://registry.npmjs.org/@tanstack/zod-adapter/-/zod-adapter-1.167.1.tgz": {
       "status": 200,
-      "sha256": "14be2ee410cc236a6e48a427d926aa0c4bc2514fcf7b130e9bdcab92ea0b2a51",
-      "bytes": 3363
+      "sha256": "71b13424136320b49b4b4438c29272cdd37912bdc9cb0c43565865780e75c9ee",
+      "bytes": 3311
     },
     "https://registry.npmjs.org/@tanstack/zod-form-adapter/-/zod-form-adapter-0.42.1.tgz": {
       "status": 200,

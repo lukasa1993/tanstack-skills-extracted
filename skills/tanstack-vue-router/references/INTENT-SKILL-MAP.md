@@ -1,6 +1,6 @@
 # TanStack Intent skill ID map
 
-Published package: @tanstack/vue-router@1.170.43
+Published package: @tanstack/vue-router@1.171.1
 
 | Original Intent ID | Exported Agent Skill |
 | --- | --- |

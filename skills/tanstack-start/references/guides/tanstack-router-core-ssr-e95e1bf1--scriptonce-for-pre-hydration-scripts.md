@@ -1,6 +1,6 @@
 # Ssr — ScriptOnce for Pre-Hydration Scripts
 
-[Guide and prerequisites](./tanstack-router-core-ssr-e95e1bf1.md) · Published skill · `@tanstack/router-core@1.172.0`.
+[Guide and prerequisites](./tanstack-router-core-ssr-e95e1bf1.md) · Published skill · `@tanstack/router-core@1.173.1`.
 
 ## ScriptOnce for Pre-Hydration Scripts
 

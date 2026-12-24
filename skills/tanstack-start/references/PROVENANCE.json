@@ -8,243 +8,243 @@
       "kind": "atomic",
       "theme": "foundations",
       "package": "@tanstack/start-client-core",
-      "version": "1.170.40",
+      "version": "1.170.42",
       "sourcePath": "start-core",
-      "sha256": "38c9b3bc340ab94d88094da00752de3ade2cd10ed7082b2f3482e6b2a2baf733"
+      "sha256": "4ee6d5f1c274c3c3dfeb48ef2d18d9346cf779722c33628f35a7ddc70ab6c1de"
     },
     {
       "id": "tanstack-start-client-core-start-core-execution-model",
       "kind": "atomic",
       "theme": "foundations",
       "package": "@tanstack/start-client-core",
-      "version": "1.170.40",
+      "version": "1.170.42",
       "sourcePath": "execution-model",
-      "sha256": "09a6cc62475ad94c8cfb94c69919bee6c417dca631940585e3eef2eec0f53ef8"
+      "sha256": "0b9b112b7db9eb2e2f7736b858b1e174e817b68f420f30cbfa460b0398efbf9a"
     },
     {
       "id": "tanstack-start-client-core-start-core-server-functions",
       "kind": "atomic",
       "theme": "server-runtime",
       "package": "@tanstack/start-client-core",
-      "version": "1.170.40",
+      "version": "1.170.42",
       "sourcePath": "server-functions",
-      "sha256": "6b4feffcf4f00128bb236eac57acf3962e49ef45d80af92e2b952f26e3f760a8"
+      "sha256": "b0c6715e59389c44d154d49b04afd97dbd34663836185df5c7544e3ee74b25b4"
     },
     {
       "id": "tanstack-start-client-core-start-core-server-routes",
       "kind": "atomic",
       "theme": "server-runtime",
       "package": "@tanstack/start-client-core",
-      "version": "1.170.40",
+      "version": "1.170.42",
       "sourcePath": "server-routes",
-      "sha256": "5fec6d51a98fa0b4342f2c20cb628763b5db14103c16640c21b566d0d12656e8"
+      "sha256": "0171fd7ccb5b39f7456eadabb38d2c11ef7abc1b7c2a6a9a8af5ee986d663cd9"
     },
     {
       "id": "tanstack-start-server-core",
       "kind": "atomic",
       "theme": "server-runtime",
       "package": "@tanstack/start-server-core",
-      "version": "1.169.46",
+      "version": "1.170.1",
       "sourcePath": "start-server-core",
-      "sha256": "3c9c1a49741ab3a0a730c03d4d2e195f8888e8716c7b0b83f0a8f5d365d5a2d6"
+      "sha256": "6a52d65ba9ef47fbba438936306691500a33cccc8517255a5a2bbd0ed747f787"
     },
     {
       "id": "tanstack-start-client-core-start-core-auth-server-primitives",
       "kind": "atomic",
       "theme": "middleware-auth",
       "package": "@tanstack/start-client-core",
-      "version": "1.170.40",
+      "version": "1.170.42",
       "sourcePath": "auth-server-primitives",
-      "sha256": "b499a0d64fc6c737ff22e4d7c080514d1bb71b27601e7ee0961d773f43d7a9f8"
+      "sha256": "851c3ddcffbb35f0614da4df791f7ab43932537e81443072fc43a90d6986f4d9"
     },
     {
       "id": "tanstack-start-client-core-start-core-middleware",
       "kind": "atomic",
       "theme": "middleware-auth",
       "package": "@tanstack/start-client-core",
-      "version": "1.170.40",
+      "version": "1.170.42",
       "sourcePath": "middleware",
-      "sha256": "d846ad3fbc0c9a92a5ed53ba12d5e1bf298cd665dbda7094f45808c927c8d2cc"
+      "sha256": "717528f125cb303591b58aa22cb61f6d93bcca3ba1bd15d7518f7155065312ad"
     },
     {
       "id": "tanstack-react-start-server-components",
       "kind": "atomic",
       "theme": "deployment-rendering",
       "package": "@tanstack/react-start",
-      "version": "1.170.1",
+      "version": "1.170.3",
       "sourcePath": "server-components",
-      "sha256": "d4172865ae1658c348e4e3fae80cc52171b60bca8599035e497baf1b66abebb8"
+      "sha256": "3b2c35b76c88bea9ecbc742aedaddd6e0644f80d4ac79d4517bf86bbe3de4d2b"
     },
     {
       "id": "tanstack-start-client-core-start-core-deployment",
       "kind": "atomic",
       "theme": "deployment-rendering",
       "package": "@tanstack/start-client-core",
-      "version": "1.170.40",
+      "version": "1.170.42",
       "sourcePath": "deployment",
-      "sha256": "d0edf467663855918bc65005af4eef495ccd0b5d321d40112913bf3435f22314"
+      "sha256": "81a488ad673d2f1399a6244f7fba21fcab7c847528b2af59943f8aff9bbe3c9d"
     },
     {
       "id": "tanstack-react-start",
       "kind": "atomic",
       "theme": "framework-react",
       "package": "@tanstack/react-start",
-      "version": "1.170.1",
+      "version": "1.170.3",
       "sourcePath": "react-start",
-      "sha256": "a9b346c394ee4aacc110886f116d7dac1b475c506508cae8c84e08543971c494"
+      "sha256": "e2babda140d1ff6abcbf23cf62f4e1ae5c62b91d3febd6d87e1b948804d16a74"
     },
     {
       "id": "tanstack-react-start-lifecycle-migrate-from-nextjs",
       "kind": "atomic",
       "theme": "framework-react",
       "package": "@tanstack/react-start",
-      "version": "1.170.1",
+      "version": "1.170.3",
       "sourcePath": "migrate-from-nextjs",
-      "sha256": "a834f47f96e2fa69526d9819a1297daef6cf30de247ace57e2cf9ada71a3c393"
+      "sha256": "6d3451d7808704865b5204dec6267629ba95774c54f13bf90405b4adb7e58b77"
     },
     {
       "id": "tanstack-solid-start",
       "kind": "atomic",
       "theme": "framework-solid",
       "package": "@tanstack/solid-start",
-      "version": "1.170.1",
+      "version": "1.170.3",
       "sourcePath": "solid-start",
-      "sha256": "062051a9364c2bc2010547c20753749119b0158cac57aba5329b9db536fb4a70"
+      "sha256": "eeee9c26b2893340c2a82c391e5442018c8c4f2154984dbaf89ffa8d5233b762"
     },
     {
       "id": "tanstack-vue-start",
       "kind": "atomic",
       "theme": "framework-vue",
       "package": "@tanstack/vue-start",
-      "version": "1.170.1",
+      "version": "1.170.3",
       "sourcePath": "vue-start",
-      "sha256": "56d193e65971f41a7e611c46fc5fa2321a26d086b28617cb4693b1b79e090186"
+      "sha256": "0891b63fce0657a2525b652e21e5d60cd2fa2c1a5bef56e10d9199636a7e22ac"
     },
     {
       "id": "tanstack-router-core",
       "kind": "atomic",
       "theme": "router-essentials",
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "sourcePath": "router-core",
-      "sha256": "f6a5c69133743e9204ed793c20eaa1ea15460425e51b83eff0a54b6a699df249"
+      "sha256": "656c4874ca2458fe69d4071402710b8e7afbf3d2e8d894827234bb55f1e63108"
     },
     {
       "id": "tanstack-router-core-auth-and-guards",
       "kind": "atomic",
       "theme": "router-essentials",
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "sourcePath": "auth-and-guards",
-      "sha256": "8a8c1b8645d407b99d0b15c5533054e76a3dc4c989d7e9e727a6265b550b176a"
+      "sha256": "f4cbd1446630dab054631b919613ad650809b5a3b781eee4a8c88cb22da35fd7"
     },
     {
       "id": "tanstack-router-core-data-loading",
       "kind": "atomic",
       "theme": "router-essentials",
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "sourcePath": "data-loading",
-      "sha256": "9f5879deb47e9c5d32c3f1359811297f386a164f027a7d2ee88c9cd7d04d5265"
+      "sha256": "4dfc3d8411a914e2de236af12c4c6c3e64c949f08dfaa93a726263063d82e3bc"
     },
     {
       "id": "tanstack-router-core-navigation",
       "kind": "atomic",
       "theme": "router-essentials",
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "sourcePath": "navigation",
-      "sha256": "706e4be659238493b6fe383be7d3b68c153a6383e0eca35aff34177a909a2d96"
+      "sha256": "1e51c18e0a4bd7cb3124c0673ca1cdcef7e7ed6a811aa19ab2bd0ce3b4efccc7"
     },
     {
       "id": "tanstack-router-core-not-found-and-errors",
       "kind": "atomic",
       "theme": "router-essentials",
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "sourcePath": "not-found-and-errors",
-      "sha256": "54dc2103b10985f7d77012d2b98977eb4d4137ff94107c08d4f039307c844627"
+      "sha256": "9cccf17d329d3e2e1edb3e96056092f747dfc405840f3082b7ea27bd77d24dbd"
     },
     {
       "id": "tanstack-router-core-path-params",
       "kind": "atomic",
       "theme": "router-essentials",
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "sourcePath": "path-params",
-      "sha256": "e94998879e0abc17c366bcaf8d2ab23b2af79fea7bb23a82e6fe6db12c32f5e8"
+      "sha256": "def55d921c7e130480f4d4afaf2f563f953fb388f58fb488d0f57557908182e2"
     },
     {
       "id": "tanstack-router-core-search-params",
       "kind": "atomic",
       "theme": "router-essentials",
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "sourcePath": "search-params",
-      "sha256": "56681754337f5c9b6ff0af5f50373afa9e9186efd2abd20c2fab67c6bd89141e"
+      "sha256": "736014712ad9726554efc33203d546e5dbe4175aa88ecc5191d51a67e0d20fd7"
     },
     {
       "id": "tanstack-router-core-type-safety",
       "kind": "atomic",
       "theme": "router-essentials",
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "sourcePath": "type-safety",
-      "sha256": "d150fe79ac1f8cce9a1475582fd854d56bdf157922baff7f7f62d9e9238bd3f1"
+      "sha256": "c8bfe7012b4e080fa665219ea00bad41fd44c73aa4f59a92c355ebff0965e9cf"
     },
     {
       "id": "tanstack-router-core-code-splitting",
       "kind": "atomic",
       "theme": "router-ssr-tooling-adapters",
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "sourcePath": "code-splitting",
-      "sha256": "54a7263d4e924d187983e69901fc72252580584e39cea1d372f6da5f0fec2258"
+      "sha256": "6f0cfc101a9d3e865c04e5ff814034242bfefe53633e95a0b7c6fb8dd54b5b13"
     },
     {
       "id": "tanstack-router-core-ssr",
       "kind": "atomic",
       "theme": "router-ssr-tooling-adapters",
       "package": "@tanstack/router-core",
-      "version": "1.172.0",
+      "version": "1.173.1",
       "sourcePath": "ssr",
-      "sha256": "3feb0a9f220c6af4d520abf01f79db1199ec2f354b2dd94a4aaa8827e90c022e"
+      "sha256": "0a977cc44c57958a0d85b7e50beadb1f53e89da07419cbb3ff878157d7a53129"
     },
     {
       "id": "tanstack-router-plugin",
       "kind": "atomic",
       "theme": "router-ssr-tooling-adapters",
       "package": "@tanstack/router-plugin",
-      "version": "1.170.1",
+      "version": "1.170.3",
       "sourcePath": "router-plugin",
-      "sha256": "2e2038f529c285ad0e33e559403bc0bb4e8e6947569373e6921f233709562369"
+      "sha256": "cb5c9aa578ce850a2018ebb5cdf7388f59cef822c6da27d283c6846e8471774d"
     },
     {
       "id": "tanstack-solid-router",
       "kind": "atomic",
       "theme": "router-ssr-tooling-adapters",
       "package": "@tanstack/solid-router",
-      "version": "1.170.44",
+      "version": "1.171.1",
       "sourcePath": "solid-router",
-      "sha256": "ba480362aeb34c9f093fd622795ddc83487af6b051a2a8d4b4b0a708f825a84e"
+      "sha256": "2e1b96c96b31b097899ab3e876efb5f5bf1e1cb44e9d21172c4006596266a467"
     },
     {
       "id": "tanstack-virtual-file-routes",
       "kind": "atomic",
       "theme": "router-ssr-tooling-adapters",
       "package": "@tanstack/virtual-file-routes",
-      "version": "1.162.0",
+      "version": "1.162.1",
       "sourcePath": "virtual-file-routes",
-      "sha256": "11cd85956bd96c865faf88dd583538b35a103ac3a2a8a2015aa1da41a3c1e7bb"
+      "sha256": "f7e328153f978305e935d8848b740cb4932ab576bd2fb554cd8f76bc26a76fa7"
     },
     {
       "id": "tanstack-vue-router",
       "kind": "atomic",
       "theme": "router-ssr-tooling-adapters",
       "package": "@tanstack/vue-router",
-      "version": "1.170.43",
+      "version": "1.171.1",
       "sourcePath": "vue-router",
-      "sha256": "bd6706bab61d9aec4c4a5146add4d18f9ce96a37e8cc637d4ebc34f7794bf86c"
+      "sha256": "6e29e2182ae36d8cbb7f6d3f73421e7b77627df6f7cfd980b800ebc3b597f1c0"
     }
   ],
   "duplicateDocuments": [],

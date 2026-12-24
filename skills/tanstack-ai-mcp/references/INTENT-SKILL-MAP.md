@@ -1,6 +1,6 @@
 # TanStack Intent skill ID map
 
-Published package: @tanstack/ai-mcp@1.5.1
+Published package: @tanstack/ai-mcp@1.5.2
 
 | Original Intent ID | Exported Agent Skill |
 | --- | --- |

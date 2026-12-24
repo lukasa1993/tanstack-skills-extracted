@@ -1,6 +1,6 @@
 # TanStack Intent skill ID map
 
-Published package: @tanstack/virtual-file-routes@1.162.0
+Published package: @tanstack/virtual-file-routes@1.162.1
 
 | Original Intent ID | Exported Agent Skill |
 | --- | --- |
