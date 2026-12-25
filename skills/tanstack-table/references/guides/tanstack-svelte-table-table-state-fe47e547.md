@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-svelte-table-table-state"></a>
 
-Published skill · `@tanstack/svelte-table@9.3.7`.
+Published skill · `@tanstack/svelte-table@9.3.8`.
 
 [Topic index](../framework-svelte.md) · [Source provenance](../SOURCES.md)
 

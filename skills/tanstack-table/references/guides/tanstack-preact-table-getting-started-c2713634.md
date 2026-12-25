@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-preact-table-getting-started"></a>
 
-Published skill · `@tanstack/preact-table@9.3.7`.
+Published skill · `@tanstack/preact-table@9.3.8`.
 
 [Topic index](../framework-preact.md) · [Source provenance](../SOURCES.md)
 

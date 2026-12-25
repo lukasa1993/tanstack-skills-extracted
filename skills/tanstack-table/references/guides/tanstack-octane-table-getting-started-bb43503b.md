@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-octane-table-getting-started"></a>
 
-Published skill · `@tanstack/octane-table@9.3.7`.
+Published skill · `@tanstack/octane-table@9.3.8`.
 
 [Topic index](../framework-octane.md) · [Source provenance](../SOURCES.md)
 

@@ -1,6 +1,6 @@
 # TanStack Intent skill ID map
 
-Published package: @tanstack/vue-table@9.3.7
+Published package: @tanstack/vue-table@9.3.8
 
 | Original Intent ID | Exported Agent Skill |
 | --- | --- |

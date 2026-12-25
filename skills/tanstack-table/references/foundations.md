@@ -6,5 +6,5 @@ Choose the guide for the task. Each guide records its source and package version
 
 | Guide | Source status | Package version |
 | --- | --- | --- |
-| [Core](./guides/tanstack-table-core-e5f4d128.md) | Published skill | `@tanstack/table-core@9.3.7` |
-| [Table Features](./guides/tanstack-table-core-table-features-d2215548.md) | Published skill | `@tanstack/table-core@9.3.7` |
+| [Core](./guides/tanstack-table-core-e5f4d128.md) | Published skill | `@tanstack/table-core@9.3.8` |
+| [Table Features](./guides/tanstack-table-core-table-features-d2215548.md) | Published skill | `@tanstack/table-core@9.3.8` |

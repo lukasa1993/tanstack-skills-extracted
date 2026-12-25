@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-table-core-migrate-v8-to-v9"></a>
 
-Published skill · `@tanstack/table-core@9.3.7`.
+Published skill · `@tanstack/table-core@9.3.8`.
 
 [Topic index](../advanced.md) · [Source provenance](../SOURCES.md)
 
