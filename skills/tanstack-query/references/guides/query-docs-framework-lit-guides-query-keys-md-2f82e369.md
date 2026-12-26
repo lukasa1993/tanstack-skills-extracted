@@ -2,7 +2,7 @@
 
 <a id="source-query-docs-framework-lit-guides-query-keys-md"></a>
 
-Release-matched documentation · `@tanstack/lit-query@0.3.1`.
+Release-matched documentation · `@tanstack/lit-query@0.3.2`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 

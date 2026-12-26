@@ -2,7 +2,7 @@
 
 <a id="source-query-docs-framework-svelte-installation-md"></a>
 
-Release-matched documentation · `@tanstack/svelte-query@6.4.12`.
+Release-matched documentation · `@tanstack/svelte-query@6.4.13`.
 
 [Topic index](../framework-svelte.md) · [Source provenance](../SOURCES.md)
 
@@ -34,4 +34,4 @@ bun add @tanstack/svelte-query
 
 Svelte Query is compatible with Svelte v5.25+.
 
-> Wanna give it a spin before you download? Try out the [basic](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/examples/svelte/basic-sveltekit/README.md) example!
+> Wanna give it a spin before you download? Try out the [basic](https://github.com/TanStack/query/blob/071a28ae39696eee3456ecb18bf438b6979645e0/examples/svelte/basic-sveltekit/README.md) example!

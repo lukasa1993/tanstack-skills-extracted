@@ -2,7 +2,7 @@
 
 <a id="source-query-docs-framework-vue-installation-md"></a>
 
-Release-matched documentation · `@tanstack/vue-query@5.108.9`.
+Release-matched documentation · `@tanstack/vue-query@5.108.10`.
 
 [Topic index](../framework-vue.md) · [Source provenance](../SOURCES.md)
 
@@ -36,7 +36,7 @@ Vue Query is compatible with Vue v2.6+ and v3.3+.
 
 > If you are using Vue 2.6, make sure to also setup [@vue/composition-api](https://github.com/vuejs/composition-api)
 
-> Wanna give it a spin before you download? Try out the [basic](https://github.com/TanStack/query/blob/40991b1632e48d50b43c0016fdf4253bd78bc62e/examples/vue/basic/README.md) example!
+> Wanna give it a spin before you download? Try out the [basic](https://github.com/TanStack/query/blob/071a28ae39696eee3456ecb18bf438b6979645e0/examples/vue/basic/README.md) example!
 
 ### Vue Query Initialization
 

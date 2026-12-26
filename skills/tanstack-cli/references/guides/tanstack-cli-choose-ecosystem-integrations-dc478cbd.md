@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-cli-choose-ecosystem-integrations"></a>
 
-Published skill · `@tanstack/cli@0.73.5`.
+Published skill · `@tanstack/cli@0.73.6`.
 
 [Topic index](../ecosystem-discovery.md) · [Source provenance](../SOURCES.md)
 

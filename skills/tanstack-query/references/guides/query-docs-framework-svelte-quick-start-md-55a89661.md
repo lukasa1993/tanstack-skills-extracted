@@ -2,7 +2,7 @@
 
 <a id="source-query-docs-framework-svelte-quick-start-md"></a>
 
-Release-matched documentation · `@tanstack/svelte-query@6.4.12`.
+Release-matched documentation · `@tanstack/svelte-query@6.4.13`.
 
 [Topic index](../framework-svelte.md) · [Source provenance](../SOURCES.md)
 

@@ -6,9 +6,9 @@ Choose the guide for the task. Each guide records its source and package version
 
 | Guide | Source status | Package version |
 | --- | --- | --- |
-| [Mutations](./guides/query-docs-framework-lit-guides-mutations-md-38f7fec7.md) | Release-matched documentation | `@tanstack/lit-query@0.3.1` |
-| [Queries](./guides/query-docs-framework-lit-guides-queries-md-7bbefb64.md) | Release-matched documentation | `@tanstack/lit-query@0.3.1` |
-| [Query Keys](./guides/query-docs-framework-lit-guides-query-keys-md-2f82e369.md) | Release-matched documentation | `@tanstack/lit-query@0.3.1` |
-| [Installation](./guides/query-docs-framework-lit-installation-md-e6a1af16.md) | Release-matched documentation | `@tanstack/lit-query@0.3.1` |
-| [Overview](./guides/query-docs-framework-lit-overview-md-bb5f419c.md) | Release-matched documentation | `@tanstack/lit-query@0.3.1` |
-| [Quick Start](./guides/query-docs-framework-lit-quick-start-md-2745312c.md) | Release-matched documentation | `@tanstack/lit-query@0.3.1` |
+| [Mutations](./guides/query-docs-framework-lit-guides-mutations-md-38f7fec7.md) | Release-matched documentation | `@tanstack/lit-query@0.3.2` |
+| [Queries](./guides/query-docs-framework-lit-guides-queries-md-7bbefb64.md) | Release-matched documentation | `@tanstack/lit-query@0.3.2` |
+| [Query Keys](./guides/query-docs-framework-lit-guides-query-keys-md-2f82e369.md) | Release-matched documentation | `@tanstack/lit-query@0.3.2` |
+| [Installation](./guides/query-docs-framework-lit-installation-md-e6a1af16.md) | Release-matched documentation | `@tanstack/lit-query@0.3.2` |
+| [Overview](./guides/query-docs-framework-lit-overview-md-bb5f419c.md) | Release-matched documentation | `@tanstack/lit-query@0.3.2` |
+| [Quick Start](./guides/query-docs-framework-lit-quick-start-md-2745312c.md) | Release-matched documentation | `@tanstack/lit-query@0.3.2` |

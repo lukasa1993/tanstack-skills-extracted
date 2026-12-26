@@ -8,14 +8,14 @@
       "kind": "document",
       "theme": "framework-react",
       "package": "@tanstack/react-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/react/guides/mutations.md",
-      "sha256": "7c25c6858379dcb42396a3209a257ee4744558dc3d2acbb375d2a998dd3c7aad",
+      "sha256": "2c2d96daff06325b89a16242e4e28d6b91e0451d4e82cc23e2cb8f0b481b3df5",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -23,14 +23,14 @@
       "kind": "document",
       "theme": "framework-react",
       "package": "@tanstack/react-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/react/guides/optimistic-updates.md",
       "sha256": "0c32fabbe875f00ac62e7e1f70156e95e27eca0a8446b09005ca5faf6ec1ecc7",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -38,14 +38,14 @@
       "kind": "document",
       "theme": "framework-react",
       "package": "@tanstack/react-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/react/guides/queries.md",
-      "sha256": "b30759686b9eb59d4783130ba31ee0ceaa757f3d5aa3556f244d1e618811b239",
+      "sha256": "142885f7d39af6e45a70ee00e84e489d7185abb7d9f0a39e6a48c5fb35e3d6d8",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -53,14 +53,14 @@
       "kind": "document",
       "theme": "framework-react",
       "package": "@tanstack/react-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/react/guides/query-keys.md",
-      "sha256": "f1d40380bdf0bd52426fecb5e9e8264785a76a9946e4d569b27237a1ef2e1d1b",
+      "sha256": "acceb38ab61a804946da5d5e7ff6318257bb2a0a7db2e8aef656ce1f285b1673",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -68,14 +68,14 @@
       "kind": "document",
       "theme": "framework-react",
       "package": "@tanstack/react-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/react/guides/query-options.md",
-      "sha256": "eebc6d9ce8ad74a394c223e712f1846e549d1fceb65a35b3461663364a9d2c7e",
+      "sha256": "401fe4c005cfed7e41072cdc7a7265bf29d32b7ed836014a5f0eb88b94319139",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -83,14 +83,14 @@
       "kind": "document",
       "theme": "framework-react",
       "package": "@tanstack/react-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/react/installation.md",
-      "sha256": "cfdcfd684ef52bfdc697ae8f57592d8aa21400522266518bf9b2543e6ea0ce25",
+      "sha256": "9ff38fa15656006200c93cecb1ecff92660b06b6bf4a8ba9ad9e8f2abdf56635",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -98,14 +98,14 @@
       "kind": "document",
       "theme": "framework-react",
       "package": "@tanstack/react-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/react/overview.md",
-      "sha256": "6a44cbe511a3cc54a59cc9bef65f9b0371fba93af6ca009e28055fb903bed2b9",
+      "sha256": "2cb8d01c8018437b2d560d0f44af3be6ade39120004ee59d098a9d8830352e4f",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -113,14 +113,14 @@
       "kind": "document",
       "theme": "framework-react",
       "package": "@tanstack/react-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/react/quick-start.md",
-      "sha256": "036492b276260d1fbebfefabbb311625e146d25d35759beb84ddef284f7efd96",
+      "sha256": "f910c72b1a5c4fa78ca0a5c77dcfd8544fa2b8c16e1e2ef0cf58ee6dab089715",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -128,14 +128,14 @@
       "kind": "document",
       "theme": "framework-preact",
       "package": "@tanstack/preact-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/preact/guides/mutations.md",
-      "sha256": "3fb2d4c9ee2f4358688a290a5a2ffe663980a1561f0276cd519aefa909013fa3",
+      "sha256": "e3c9e57526174a8d7fd06cdafc7a0d047899640021071631d72227f7c1478820",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -143,14 +143,14 @@
       "kind": "document",
       "theme": "framework-preact",
       "package": "@tanstack/preact-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/preact/guides/optimistic-updates.md",
       "sha256": "333ee83f940988ad6b58f37ac42a5a7f216865db11e4b5996fdb672ef4184cba",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -158,14 +158,14 @@
       "kind": "document",
       "theme": "framework-preact",
       "package": "@tanstack/preact-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/preact/guides/queries.md",
       "sha256": "fc959c6b8d57cf85676f1efb84762d29d322791888f87340c0d6c29db45a2b02",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ],
       "duplicateOf": "query:docs/framework/preact/guides/optimistic-updates.md"
     },
@@ -174,14 +174,14 @@
       "kind": "document",
       "theme": "framework-preact",
       "package": "@tanstack/preact-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/preact/guides/query-keys.md",
       "sha256": "6b5d895fb2b1bc7d020d9ec416f9082e639bea2058e7e1282617a4e9d9d51d89",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ],
       "duplicateOf": "query:docs/framework/preact/guides/optimistic-updates.md"
     },
@@ -190,14 +190,14 @@
       "kind": "document",
       "theme": "framework-preact",
       "package": "@tanstack/preact-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/preact/guides/query-options.md",
       "sha256": "228a036bdb67f428ca1bea01894cdc7999047a25688068b6dc3cc0c67890a3c3",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ],
       "duplicateOf": "query:docs/framework/preact/guides/optimistic-updates.md"
     },
@@ -206,14 +206,14 @@
       "kind": "document",
       "theme": "framework-preact",
       "package": "@tanstack/preact-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/preact/installation.md",
-      "sha256": "10caea3c9984c82e033e942040d1a15620b50f0b6e82b7ca33c99fd1f4200df5",
+      "sha256": "94fda28c456a90027223c3c6969f0c5fa5d3811485117b3edef8da878018a5f6",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -221,14 +221,14 @@
       "kind": "document",
       "theme": "framework-preact",
       "package": "@tanstack/preact-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/preact/overview.md",
       "sha256": "7c24d379e659c7bfd1312bf3731fc4799a6061c3f944885d6b26b3f60bc32883",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ],
       "duplicateOf": "query:docs/framework/preact/guides/optimistic-updates.md"
     },
@@ -237,14 +237,14 @@
       "kind": "document",
       "theme": "framework-preact",
       "package": "@tanstack/preact-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/preact/quick-start.md",
-      "sha256": "4337491aa7af5cc20a2b9d748e9a38eddbd6eacc127b1d9aaf12444bf2eba680",
+      "sha256": "a4b8fd6a95a511d01aa0160343579c356f572bae6a98e6703e8058356b5c1b83",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -252,14 +252,14 @@
       "kind": "document",
       "theme": "framework-vue",
       "package": "@tanstack/vue-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/vue/guides/mutations.md",
-      "sha256": "4b391da85ade9895344989975bf7127e9267760467313b891a0d31855318c0df",
+      "sha256": "9b95988b393dfb152aa63bd51ee61389eb05c120cdbdd8751f18c01f1dfa8142",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -267,14 +267,14 @@
       "kind": "document",
       "theme": "framework-vue",
       "package": "@tanstack/vue-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/vue/guides/optimistic-updates.md",
       "sha256": "9cff71fdc76ad4535425576d5149e02cee083f5303877bd6df318619e5c67783",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -282,14 +282,14 @@
       "kind": "document",
       "theme": "framework-vue",
       "package": "@tanstack/vue-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/vue/guides/queries.md",
       "sha256": "fe0800a08aa83c85fb04188b9e7c72b50fe816f66bbceaf7ab102274bf5d3932",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -297,14 +297,14 @@
       "kind": "document",
       "theme": "framework-vue",
       "package": "@tanstack/vue-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/vue/guides/query-keys.md",
       "sha256": "5a412bc3c1fb7d5b36054e370ce3026a1645e2519bdcbebc2fa56c34a394f65e",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -312,14 +312,14 @@
       "kind": "document",
       "theme": "framework-vue",
       "package": "@tanstack/vue-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/vue/guides/query-options.md",
       "sha256": "a7996c769eec0ea277d3c0a5da0385be1b0736e83a0c5b47856797fcb9bbd461",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ],
       "duplicateOf": "query:docs/framework/vue/guides/optimistic-updates.md"
     },
@@ -328,14 +328,14 @@
       "kind": "document",
       "theme": "framework-vue",
       "package": "@tanstack/vue-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/vue/installation.md",
-      "sha256": "acb55be48b47f5b5a54b0ac77d07b0ae6d31ceec01ad4361d60c36e870f0681f",
+      "sha256": "3fdb6c7aba2a1629db1ef613712b927fad5240c46b56c385ca8599956091023c",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -343,14 +343,14 @@
       "kind": "document",
       "theme": "framework-vue",
       "package": "@tanstack/vue-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/vue/overview.md",
-      "sha256": "70546805e2c6e9d4e9a74935116175a4137510fe39844841892a454ad707016e",
+      "sha256": "f1fd34baba01db79f385fa222d4610ab2e2c995d5ab2bfe14fa012e556cba65d",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -358,14 +358,14 @@
       "kind": "document",
       "theme": "framework-vue",
       "package": "@tanstack/vue-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/vue/quick-start.md",
-      "sha256": "55b96450b239964115cc857e4fa4704e3866953c84ae301d61ce1e22ee074829",
+      "sha256": "baa777706d8cd3096ccd8fa3f4b323acdd0403eb5722aae8d91c59267fbfb3f6",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -373,14 +373,14 @@
       "kind": "document",
       "theme": "framework-vue",
       "package": "@tanstack/vue-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/vue/reactivity.md",
-      "sha256": "4ba1da7aad68b45b4050e1d6637f6b8fd46f14e8af253e033bc72c0cbc324173",
+      "sha256": "6ce58b4fab8a65504f509ac323a964e5a33154be74982c614020ce6ec501b81a",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -388,14 +388,14 @@
       "kind": "document",
       "theme": "framework-solid",
       "package": "@tanstack/solid-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/solid/guides/mutations.md",
       "sha256": "2e7a5f8c03b2004f325468babe9bea09cacf773b6c31eba7737c3e58dc9dfc40",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -403,14 +403,14 @@
       "kind": "document",
       "theme": "framework-solid",
       "package": "@tanstack/solid-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/solid/guides/optimistic-updates.md",
       "sha256": "a04ee03618e7a8c393e9489d28285969b9337d1958ab87f6bb6961606364b1a7",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -418,14 +418,14 @@
       "kind": "document",
       "theme": "framework-solid",
       "package": "@tanstack/solid-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/solid/guides/queries.md",
       "sha256": "8e68f52b5bbda5d5bcd66fb9196d87a62012f1833386ab8b1e6b459ef62f4cd0",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -433,14 +433,14 @@
       "kind": "document",
       "theme": "framework-solid",
       "package": "@tanstack/solid-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/solid/guides/query-keys.md",
       "sha256": "783d7530cc93518bbbc56965b6f9e02171cac97a25661ed40a442d5e62a324df",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -448,14 +448,14 @@
       "kind": "document",
       "theme": "framework-solid",
       "package": "@tanstack/solid-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/solid/guides/query-options.md",
       "sha256": "f1cd472a7c8e37b7c9bc4fd63d1c272b7078eb16f316b14eee9729907e9b2013",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -463,14 +463,14 @@
       "kind": "document",
       "theme": "framework-solid",
       "package": "@tanstack/solid-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/solid/installation.md",
-      "sha256": "b1655aa4461bd2460a98e832bc176b1d24d596975181ff546817fb1ed11e81d8",
+      "sha256": "323719e5d1afe7e87e05328d52dd117fa8080f33f59794eef138ede1a72427cb",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -478,14 +478,14 @@
       "kind": "document",
       "theme": "framework-solid",
       "package": "@tanstack/solid-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/solid/overview.md",
       "sha256": "f60d397fb26c928bf820b6a2294d3c2f6699a7e2e53ca1f5982d3bf5bee58ba7",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -493,14 +493,14 @@
       "kind": "document",
       "theme": "framework-solid",
       "package": "@tanstack/solid-query",
-      "version": "5.108.9",
+      "version": "5.108.10",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/solid/quick-start.md",
       "sha256": "9f5345b4fe7f0e3d8754974a227714d86ead47dfc38710e6f70697b6a94985af",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -508,14 +508,14 @@
       "kind": "document",
       "theme": "framework-svelte",
       "package": "@tanstack/svelte-query",
-      "version": "6.4.12",
+      "version": "6.4.13",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/svelte/guides/mutations.md",
       "sha256": "0094bab9bd7b9a9b62b4ec4ff776d79f1f6b066e38b89e83eeb5544d44716d72",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -523,14 +523,14 @@
       "kind": "document",
       "theme": "framework-svelte",
       "package": "@tanstack/svelte-query",
-      "version": "6.4.12",
+      "version": "6.4.13",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/svelte/guides/optimistic-updates.md",
       "sha256": "97f2a3e243dff9eb4a84257e44ac84644dcb55b075b9a062e5fcff4e2f8f765d",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -538,14 +538,14 @@
       "kind": "document",
       "theme": "framework-svelte",
       "package": "@tanstack/svelte-query",
-      "version": "6.4.12",
+      "version": "6.4.13",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/svelte/guides/queries.md",
       "sha256": "ae7a9f0e5be9a5f990ae90e1cd068fbb5bb0dba2d2e17950c5d523e368b5e2e0",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -553,14 +553,14 @@
       "kind": "document",
       "theme": "framework-svelte",
       "package": "@tanstack/svelte-query",
-      "version": "6.4.12",
+      "version": "6.4.13",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/svelte/installation.md",
-      "sha256": "0458e5cb217fa57248a680d33e6c4892055fc873f8e5cdaae43caa3660ed5502",
+      "sha256": "6a09e9e4575df5397c57ea63d006bd6babe9bf3358a986ef73f2ab253b84c875",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -568,14 +568,14 @@
       "kind": "document",
       "theme": "framework-svelte",
       "package": "@tanstack/svelte-query",
-      "version": "6.4.12",
+      "version": "6.4.13",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/svelte/overview.md",
-      "sha256": "6383d312eca8b3d63faf36b34d953d932ebf2077c8c2a7150c44c60ba48d0d81",
+      "sha256": "73910efb01cb640d24cae26bbeac05630452fcc1c913ae2a57a40aa3495ccb8e",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -583,14 +583,14 @@
       "kind": "document",
       "theme": "framework-svelte",
       "package": "@tanstack/svelte-query",
-      "version": "6.4.12",
+      "version": "6.4.13",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/svelte/quick-start.md",
       "sha256": "4c8b184fcca63d12f5478b47b995e395e29f9b79a58cbe59ec41d817e5aa333a",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -718,14 +718,14 @@
       "kind": "document",
       "theme": "framework-lit",
       "package": "@tanstack/lit-query",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/lit/guides/mutations.md",
-      "sha256": "a9e1be6b58622ba34a570ca9a0fd8abcd20cf693f44bab65c8f7f8424dae4861",
+      "sha256": "0a26f7ca5e959c0aceb6fe7c8d3412b1d90a1ff709116d935f0a8e5d147cf538",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -733,14 +733,14 @@
       "kind": "document",
       "theme": "framework-lit",
       "package": "@tanstack/lit-query",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/lit/guides/queries.md",
-      "sha256": "32b0945b2a97f2dddae89e747273f6cf45877a932b3098bc74ec5ea66472b116",
+      "sha256": "7cb469f9fb42ef02133b73d06c15c0f4e74a4247f9c82fad689ac5764bb661bc",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -748,14 +748,14 @@
       "kind": "document",
       "theme": "framework-lit",
       "package": "@tanstack/lit-query",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/lit/guides/query-keys.md",
       "sha256": "330a777dff78ab97671cc519fea40291208d36f561dca5a51747ccddbfa52ac3",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -763,14 +763,14 @@
       "kind": "document",
       "theme": "framework-lit",
       "package": "@tanstack/lit-query",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/lit/installation.md",
-      "sha256": "33babb6fad5cdc61837ea3baf83938a20d43e6eac5a0c410d63fbc6397d6d61d",
+      "sha256": "1f14046fe9f09b1bf0db962237ee53a0a2156c12da5109f26edbc74e21b7a740",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -778,14 +778,14 @@
       "kind": "document",
       "theme": "framework-lit",
       "package": "@tanstack/lit-query",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/lit/overview.md",
-      "sha256": "2eaf9f4ea23803a25d8ed9eae5fc7e31809dca0f3f59b92a80bebda56e851791",
+      "sha256": "0ffd5f89f73e4e5dbcf2b9baacfd6f115bcadb56722e47600de18329c7e43fa6",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -793,14 +793,14 @@
       "kind": "document",
       "theme": "framework-lit",
       "package": "@tanstack/lit-query",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "repository": "TanStack/query",
-      "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
+      "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
       "sourcePath": "docs/framework/lit/quick-start.md",
-      "sha256": "e599db03f6d03ad05f0a9992e4a9d2b85ae01a895720fbf1eab21999324b5aa4",
+      "sha256": "66c298546de64eb1c42550b3e2e508bc8fe95daf5bd81ad122a22607fa474e47",
       "sourceKind": "github-release-archive",
       "verifiedCommits": [
-        "40991b1632e48d50b43c0016fdf4253bd78bc62e"
+        "071a28ae39696eee3456ecb18bf438b6979645e0"
       ]
     },
     {
@@ -1145,14 +1145,14 @@
     },
     "repositoryArchives": [
       {
+        "url": "https://codeload.github.com/TanStack/query/tar.gz/071a28ae39696eee3456ecb18bf438b6979645e0",
+        "commit": "071a28ae39696eee3456ecb18bf438b6979645e0",
+        "sha256": "6ac5f1c7a176b0263f07d44d0c06540e28a1f9fee6e55a92d1bb71667fb5586d"
+      },
+      {
         "url": "https://codeload.github.com/TanStack/query/tar.gz/3f5f87af342b2843e641e1805e9da4d56850240e",
         "commit": "3f5f87af342b2843e641e1805e9da4d56850240e",
         "sha256": "c507903b2f5c26f44184c4dbeb14ec1042a89fdf7ae3c49d089c2359c119a828"
-      },
-      {
-        "url": "https://codeload.github.com/TanStack/query/tar.gz/40991b1632e48d50b43c0016fdf4253bd78bc62e",
-        "commit": "40991b1632e48d50b43c0016fdf4253bd78bc62e",
-        "sha256": "80bdf4a02d71e7676de866f0f6c9c6e34c709d04b1c8034dce2c214c376dc001"
       }
     ],
     "linkValidation": {
