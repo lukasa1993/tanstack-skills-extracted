@@ -2,11 +2,11 @@
 
 <a id="source-query-docs-framework-lit-guides-mutations-md"></a>
 
-Release-matched documentation · `@tanstack/lit-query@0.3.2`.
+Release-matched documentation · `@tanstack/lit-query@0.3.3`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 
-Unlike queries, mutations are used to create, update, delete, or otherwise perform server side effects. In Lit, use [`createMutationController`](https://github.com/TanStack/query/blob/071a28ae39696eee3456ecb18bf438b6979645e0/docs/framework/lit/reference/functions/createMutationController.md).
+Unlike queries, mutations are used to create, update, delete, or otherwise perform server side effects. In Lit, use [`createMutationController`](https://github.com/TanStack/query/blob/06236232021d8a4214562d2ef8744c5d7641ff3e/docs/framework/lit/reference/functions/createMutationController.md).
 
 ```ts
 import {
@@ -164,7 +164,7 @@ private readonly favoriteMutation = createMutationController(
 )
 ```
 
-For the exact runnable flow, see the [Pagination example](https://github.com/TanStack/query/blob/071a28ae39696eee3456ecb18bf438b6979645e0/examples/lit/pagination/README.md).
+For the exact runnable flow, see the [Pagination example](https://github.com/TanStack/query/blob/06236232021d8a4214562d2ef8744c5d7641ff3e/examples/lit/pagination/README.md).
 
 ## Rendering
 

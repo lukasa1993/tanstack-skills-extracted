@@ -6,9 +6,9 @@ Choose the guide for the task. Each guide records its source and package version
 
 | Guide | Source status | Package version |
 | --- | --- | --- |
-| [Mutations](./guides/query-docs-framework-svelte-guides-mutations-md-f1b53653.md) | Release-matched documentation | `@tanstack/svelte-query@6.4.13` |
-| [Optimistic Updates](./guides/query-docs-framework-svelte-guides-optimistic-updates-md-72b3b9de.md) | Release-matched documentation | `@tanstack/svelte-query@6.4.13` |
-| [Queries](./guides/query-docs-framework-svelte-guides-queries-md-53696451.md) | Release-matched documentation | `@tanstack/svelte-query@6.4.13` |
-| [Installation](./guides/query-docs-framework-svelte-installation-md-6e75ce07.md) | Release-matched documentation | `@tanstack/svelte-query@6.4.13` |
-| [Overview](./guides/query-docs-framework-svelte-overview-md-c5e116c5.md) | Release-matched documentation | `@tanstack/svelte-query@6.4.13` |
-| [Quick Start](./guides/query-docs-framework-svelte-quick-start-md-55a89661.md) | Release-matched documentation | `@tanstack/svelte-query@6.4.13` |
+| [Mutations](./guides/query-docs-framework-svelte-guides-mutations-md-f1b53653.md) | Release-matched documentation | `@tanstack/svelte-query@6.4.14` |
+| [Optimistic Updates](./guides/query-docs-framework-svelte-guides-optimistic-updates-md-72b3b9de.md) | Release-matched documentation | `@tanstack/svelte-query@6.4.14` |
+| [Queries](./guides/query-docs-framework-svelte-guides-queries-md-53696451.md) | Release-matched documentation | `@tanstack/svelte-query@6.4.14` |
+| [Installation](./guides/query-docs-framework-svelte-installation-md-6e75ce07.md) | Release-matched documentation | `@tanstack/svelte-query@6.4.14` |
+| [Overview](./guides/query-docs-framework-svelte-overview-md-c5e116c5.md) | Release-matched documentation | `@tanstack/svelte-query@6.4.14` |
+| [Quick Start](./guides/query-docs-framework-svelte-quick-start-md-55a89661.md) | Release-matched documentation | `@tanstack/svelte-query@6.4.14` |

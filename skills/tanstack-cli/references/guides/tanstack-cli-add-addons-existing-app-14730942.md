@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-cli-add-addons-existing-app"></a>
 
-Published skill · `@tanstack/cli@0.73.6`.
+Published skill · `@tanstack/cli@0.73.7`.
 
 [Topic index](../projects-addons.md) · [Source provenance](../SOURCES.md)
 
