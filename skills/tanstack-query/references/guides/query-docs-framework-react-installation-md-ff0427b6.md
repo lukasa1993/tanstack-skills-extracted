@@ -2,7 +2,7 @@
 
 <a id="source-query-docs-framework-react-installation-md"></a>
 
-Release-matched documentation · `@tanstack/react-query@5.108.11`.
+Release-matched documentation · `@tanstack/react-query@5.109.0`.
 
 [Topic index](../framework-react.md) · [Source provenance](../SOURCES.md)
 
@@ -44,7 +44,7 @@ deno add @tanstack/react-query
 
 React Query is compatible with React v18+ and works with ReactDOM and React Native.
 
-> Wanna give it a spin before you download? Try out the [simple](https://github.com/TanStack/query/blob/06236232021d8a4214562d2ef8744c5d7641ff3e/examples/react/simple/README.md) or [basic](https://github.com/TanStack/query/blob/06236232021d8a4214562d2ef8744c5d7641ff3e/examples/react/basic/README.md) examples!
+> Wanna give it a spin before you download? Try out the [simple](https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/examples/react/simple/README.md) or [basic](https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/examples/react/basic/README.md) examples!
 
 [//]: # 'Compatibility'
 
@@ -83,7 +83,7 @@ Opera >= 77
 
 ### Recommendations
 
-It is recommended to also use our [ESLint Plugin Query](https://github.com/TanStack/query/blob/06236232021d8a4214562d2ef8744c5d7641ff3e/docs/eslint/eslint-plugin-query.md) to help you catch bugs and inconsistencies while you code. You can install it via:
+It is recommended to also use our [ESLint Plugin Query](https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/docs/eslint/eslint-plugin-query.md) to help you catch bugs and inconsistencies while you code. You can install it via:
 
 ```sh
 npm i -D @tanstack/eslint-plugin-query

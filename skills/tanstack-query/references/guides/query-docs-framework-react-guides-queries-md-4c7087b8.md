@@ -2,7 +2,7 @@
 
 <a id="source-query-docs-framework-react-guides-queries-md"></a>
 
-Release-matched documentation · `@tanstack/react-query@5.108.11`.
+Release-matched documentation · `@tanstack/react-query@5.109.0`.
 
 [Topic index](../framework-react.md) · [Source provenance](../SOURCES.md)
 
@@ -128,7 +128,7 @@ TypeScript will also narrow the type of `data` correctly if you've checked for `
 In addition to the `status` field, you will also get an additional `fetchStatus` property with the following options:
 
 - `fetchStatus === 'fetching'` - The query is currently fetching.
-- `fetchStatus === 'paused'` - The query wanted to fetch, but it is paused. Read more about this in the [Network Mode](https://github.com/TanStack/query/blob/06236232021d8a4214562d2ef8744c5d7641ff3e/docs/framework/react/guides/network-mode.md) guide.
+- `fetchStatus === 'paused'` - The query wanted to fetch, but it is paused. Read more about this in the [Network Mode](https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/docs/framework/react/guides/network-mode.md) guide.
 - `fetchStatus === 'idle'` - The query is not doing anything at the moment.
 
 ### Why two different states?
@@ -137,6 +137,7 @@ Background refetches and stale-while-revalidate logic make all combinations for 
 
 - a query in `success` status will usually be in `idle` fetchStatus, but it could also be in `fetching` if a background refetch is happening.
 - a query that mounts and has no data will usually be in `pending` status and `fetching` fetchStatus, but it could also be `paused` if there is no network connection.
+- a query that failed and has no data to fall back on goes back to `pending` status while it refetches, and its `error` is cleared for that time. If the query does have data, its `status` stays `error` and the previous `error` is kept.
 
 So keep in mind that a query can be in `pending` state without actually fetching data. As a rule of thumb:
 

@@ -2,7 +2,7 @@
 
 <a id="source-query-docs-framework-lit-quick-start-md"></a>
 
-Release-matched documentation · `@tanstack/lit-query@0.3.3`.
+Release-matched documentation · `@tanstack/lit-query@0.3.4`.
 
 [Topic index](../framework-lit.md) · [Source provenance](../SOURCES.md)
 
@@ -10,9 +10,9 @@ This snippet shows the three core Lit Query concepts:
 
 - [Queries](./query-docs-framework-lit-guides-queries-md-7bbefb64.md#source-query-docs-framework-lit-guides-queries-md)
 - [Mutations](./query-docs-framework-lit-guides-mutations-md-38f7fec7.md#source-query-docs-framework-lit-guides-mutations-md)
-- [Query Invalidation](https://github.com/TanStack/query/blob/06236232021d8a4214562d2ef8744c5d7641ff3e/docs/framework/lit/guides/query-invalidation.md)
+- [Query Invalidation](https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/docs/framework/lit/guides/query-invalidation.md)
 
-For complete runnable examples, see [Basic](https://github.com/TanStack/query/blob/06236232021d8a4214562d2ef8744c5d7641ff3e/examples/lit/basic/README.md), [Pagination](https://github.com/TanStack/query/blob/06236232021d8a4214562d2ef8744c5d7641ff3e/examples/lit/pagination/README.md), and [SSR](https://github.com/TanStack/query/blob/06236232021d8a4214562d2ef8744c5d7641ff3e/examples/lit/ssr/README.md).
+For complete runnable examples, see [Basic](https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/examples/lit/basic/README.md), [Pagination](https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/examples/lit/pagination/README.md), and [SSR](https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/examples/lit/ssr/README.md).
 
 ```ts
 import {
@@ -83,4 +83,4 @@ Mount the provider around your component:
 
 The controllers are created with `this` because a `LitElement` is a `ReactiveControllerHost`. Lit Query uses the host lifecycle to subscribe, request updates, and clean up when the element disconnects.
 
-Continue with [Reactive Controllers vs Hooks](https://github.com/TanStack/query/blob/06236232021d8a4214562d2ef8744c5d7641ff3e/docs/framework/lit/guides/reactive-controllers-vs-hooks.md) if you know React Query, or go straight to [Queries](./query-docs-framework-lit-guides-queries-md-7bbefb64.md#source-query-docs-framework-lit-guides-queries-md).
+Continue with [Reactive Controllers vs Hooks](https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/docs/framework/lit/guides/reactive-controllers-vs-hooks.md) if you know React Query, or go straight to [Queries](./query-docs-framework-lit-guides-queries-md-7bbefb64.md#source-query-docs-framework-lit-guides-queries-md).

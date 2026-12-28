@@ -2,7 +2,7 @@
 
 <a id="source-query-docs-framework-solid-installation-md"></a>
 
-Release-matched documentation · `@tanstack/solid-query@5.108.11`.
+Release-matched documentation · `@tanstack/solid-query@5.109.0`.
 
 [Topic index](../framework-solid.md) · [Source provenance](../SOURCES.md)
 
@@ -36,7 +36,7 @@ bun add @tanstack/solid-query
 
 Solid Query is compatible with Solid v1.6+.
 
-> Wanna give it a spin before you download? Try out the [simple](https://github.com/TanStack/query/blob/06236232021d8a4214562d2ef8744c5d7641ff3e/examples/solid/simple/README.md) or [basic](https://github.com/TanStack/query/blob/06236232021d8a4214562d2ef8744c5d7641ff3e/examples/solid/basic/README.md) examples!
+> Wanna give it a spin before you download? Try out the [simple](https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/examples/solid/simple/README.md) or [basic](https://github.com/TanStack/query/blob/9d9909666f9da3b25e944b85fac9c3d2d9255546/examples/solid/basic/README.md) examples!
 
 ### CDN
 
