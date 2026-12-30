@@ -2,7 +2,7 @@
 
 <a id="source-charts-docs-examples-interactive-charts-md"></a>
 
-Release-matched documentation · `@tanstack/charts@1.6.1`.
+Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 [Topic index](../examples-advanced.md) · [Source provenance](../SOURCES.md)
 

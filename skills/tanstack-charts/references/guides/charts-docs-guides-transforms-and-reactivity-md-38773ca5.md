@@ -2,7 +2,7 @@
 
 <a id="source-charts-docs-guides-transforms-and-reactivity-md"></a>
 
-Release-matched documentation · `@tanstack/charts@1.6.1`.
+Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 [Topic index](../composition.md) · [Source provenance](../SOURCES.md)
 

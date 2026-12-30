@@ -1,6 +1,6 @@
 # Index — Surface tiers
 
-[Guide and prerequisites](./charts-docs-reference-index-md-6fc2c6fc.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-reference-index-md-6fc2c6fc.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## Surface tiers
 

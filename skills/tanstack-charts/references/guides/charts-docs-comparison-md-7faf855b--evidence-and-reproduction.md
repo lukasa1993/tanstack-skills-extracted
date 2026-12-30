@@ -1,14 +1,14 @@
 # Comparison — Evidence and reproduction
 
-[Guide and prerequisites](./charts-docs-comparison-md-7faf855b.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-comparison-md-7faf855b.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## Evidence and reproduction
 
-- [Standard comparison protocol](https://github.com/TanStack/charts/blob/35cea296ad3ce1045cee1184235a47a13832e220/benchmarks/comparison/README.md)
-- [Current tracked bundle baseline](https://github.com/TanStack/charts/blob/35cea296ad3ce1045cee1184235a47a13832e220/benchmarks/comparison/bundle-baseline.json)
-- [Pinned release-source bundle baseline](https://github.com/TanStack/charts/blob/35cea296ad3ce1045cee1184235a47a13832e220/benchmarks/comparison/bundle-baseline.json)
-- [Stress protocol](https://github.com/TanStack/charts/blob/35cea296ad3ce1045cee1184235a47a13832e220/benchmarks/comparison/stress/README.md)
-- [Catalog conformance protocol](https://github.com/TanStack/charts/blob/35cea296ad3ce1045cee1184235a47a13832e220/benchmarks/conformance/README.md)
+- [Standard comparison protocol](https://github.com/TanStack/charts/blob/801f0c03dbbbefa144abe89e4ba0d3296bdb4deb/benchmarks/comparison/README.md)
+- [Current tracked bundle baseline](https://github.com/TanStack/charts/blob/801f0c03dbbbefa144abe89e4ba0d3296bdb4deb/benchmarks/comparison/bundle-baseline.json)
+- [Pinned release-source bundle baseline](https://github.com/TanStack/charts/blob/801f0c03dbbbefa144abe89e4ba0d3296bdb4deb/benchmarks/comparison/bundle-baseline.json)
+- [Stress protocol](https://github.com/TanStack/charts/blob/801f0c03dbbbefa144abe89e4ba0d3296bdb4deb/benchmarks/comparison/stress/README.md)
+- [Catalog conformance protocol](https://github.com/TanStack/charts/blob/801f0c03dbbbefa144abe89e4ba0d3296bdb4deb/benchmarks/conformance/README.md)
 
 ```sh
 pnpm benchmark:size

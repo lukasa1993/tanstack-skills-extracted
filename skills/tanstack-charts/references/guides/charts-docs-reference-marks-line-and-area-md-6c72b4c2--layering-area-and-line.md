@@ -1,6 +1,6 @@
 # Line And Area — Layering area and line
 
-[Guide and prerequisites](./charts-docs-reference-marks-line-and-area-md-6c72b4c2.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-reference-marks-line-and-area-md-6c72b4c2.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## Layering area and line
 

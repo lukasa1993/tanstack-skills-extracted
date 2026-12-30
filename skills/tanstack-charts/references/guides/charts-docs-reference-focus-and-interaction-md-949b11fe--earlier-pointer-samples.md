@@ -1,6 +1,6 @@
 # Focus And Interaction — Earlier pointer samples
 
-[Guide and prerequisites](./charts-docs-reference-focus-and-interaction-md-949b11fe.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-reference-focus-and-interaction-md-949b11fe.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## Earlier pointer samples
 

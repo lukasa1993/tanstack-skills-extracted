@@ -1,6 +1,6 @@
 # Custom Marks And Renderers — Group reusable child marks
 
-[Guide and prerequisites](./charts-docs-guides-custom-marks-and-renderers-md-88f45847.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-guides-custom-marks-and-renderers-md-88f45847.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## Group reusable child marks
 

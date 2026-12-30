@@ -1,6 +1,6 @@
 # Motion — `motion`
 
-[Guide and prerequisites](./charts-docs-reference-motion-md-125c7e38.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-reference-motion-md-125c7e38.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## `motion`
 
@@ -113,5 +113,6 @@ const host = mountChartRenderer(container, {
 ```
 
 React and Octane applications use their `/core` component entry and pass the
-same renderer. Other adapters start with their default SVG renderer, and a
-definition may still select Canvas for individual marks.
+same renderer. Vue's `Chart` takes it through its `renderer` prop. Other
+adapters start with their default SVG renderer, and a definition may still
+select Canvas for individual marks.

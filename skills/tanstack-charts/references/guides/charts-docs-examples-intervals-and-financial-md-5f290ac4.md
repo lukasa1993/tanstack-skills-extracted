@@ -2,7 +2,7 @@
 
 <a id="source-charts-docs-examples-intervals-and-financial-md"></a>
 
-Release-matched documentation · `@tanstack/charts@1.6.1`.
+Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 [Topic index](../examples-core.md) · [Source provenance](../SOURCES.md)
 

@@ -1,6 +1,6 @@
 # Dom Host — Basic use
 
-[Guide and prerequisites](./charts-docs-reference-dom-host-md-10380040.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-reference-dom-host-md-10380040.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## Basic use
 

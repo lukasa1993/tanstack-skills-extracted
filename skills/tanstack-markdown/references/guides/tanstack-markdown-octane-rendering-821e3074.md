@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-markdown-octane-rendering"></a>
 
-Published skill · `@tanstack/markdown@1.2.4`.
+Published skill · `@tanstack/markdown@1.2.5`.
 
 [Topic index](../framework-octane.md) · [Source provenance](../SOURCES.md)
 

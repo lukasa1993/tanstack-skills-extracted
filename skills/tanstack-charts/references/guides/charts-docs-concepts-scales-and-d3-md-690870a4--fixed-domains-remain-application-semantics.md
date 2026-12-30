@@ -1,6 +1,6 @@
 # Scales And D3 — Fixed domains remain application semantics
 
-[Guide and prerequisites](./charts-docs-concepts-scales-and-d3-md-690870a4.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-concepts-scales-and-d3-md-690870a4.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## Fixed domains remain application semantics
 

@@ -1,6 +1,6 @@
 # Polar — `radialGrid` and `angleGrid`
 
-[Guide and prerequisites](./charts-docs-reference-marks-polar-md-29a92849.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-reference-marks-polar-md-29a92849.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## `radialGrid` and `angleGrid`
 

@@ -1,6 +1,6 @@
 # Bundle Size And Performance — Measure the complete feature
 
-[Guide and prerequisites](./charts-docs-guides-bundle-size-and-performance-md-023dab9e.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-guides-bundle-size-and-performance-md-023dab9e.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## Measure the complete feature
 

@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-highlight-configure-selective-highlighting"></a>
 
-Published skill · `@tanstack/highlight@1.2.12`.
+Published skill · `@tanstack/highlight@1.2.14`.
 
 [Topic index](../languages-configuration.md) · [Source provenance](../SOURCES.md)
 

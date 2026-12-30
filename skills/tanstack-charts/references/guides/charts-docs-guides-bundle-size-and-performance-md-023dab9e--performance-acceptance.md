@@ -1,6 +1,6 @@
 # Bundle Size And Performance — Performance acceptance
 
-[Guide and prerequisites](./charts-docs-guides-bundle-size-and-performance-md-023dab9e.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-guides-bundle-size-and-performance-md-023dab9e.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## Performance acceptance
 

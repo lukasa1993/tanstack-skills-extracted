@@ -1,6 +1,6 @@
 # Rules Links Arrows Vectors And Ticks — Invalid rows and identity
 
-[Guide and prerequisites](./charts-docs-reference-marks-rules-links-arrows-vectors-and-ticks-md-364694cb.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-reference-marks-rules-links-arrows-vectors-and-ticks-md-364694cb.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## Invalid rows and identity
 

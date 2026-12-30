@@ -8,54 +8,54 @@
       "kind": "atomic",
       "theme": "parsing-extensions",
       "package": "@tanstack/markdown",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "sourcePath": "custom-extensions",
-      "sha256": "74acfd151eb40172d02828ec558198f34478995145bc355fa83442ead60cefbf"
+      "sha256": "e92a1e890346f7ee2e90be2f0bc0a3a4ff8a23f9ebaa159db07074b77940a2d1"
     },
     {
       "id": "tanstack-markdown-docs-features",
       "kind": "atomic",
       "theme": "parsing-extensions",
       "package": "@tanstack/markdown",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "sourcePath": "docs-features",
-      "sha256": "c067c98b695e2900e08f6e81a5413e9b012f1a87fa18f69f4ec3cb030d1a599f"
+      "sha256": "15d063f635a42c749a2f31a4c77dbc4579cfad0333bedb68b2f1ce67f4a35ad0"
     },
     {
       "id": "tanstack-markdown-render-markdown",
       "kind": "atomic",
       "theme": "parsing-extensions",
       "package": "@tanstack/markdown",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "sourcePath": "render-markdown",
-      "sha256": "c4b9c2cd44ff4d5ff7ba650c677d1fb07ddadd9f38186f10a1842b0227870051"
+      "sha256": "38ae889ab721b54b7f884b7e275bc6d85e289ac3b5944fb775536c97e4fda609"
     },
     {
       "id": "tanstack-markdown-production-pipelines",
       "kind": "atomic",
       "theme": "production",
       "package": "@tanstack/markdown",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "sourcePath": "production-pipelines",
-      "sha256": "e4e9cc352c59b71af0d47d8a5184af5b059a78205d4d1ee2557d132836bd27dc"
+      "sha256": "0f03b96b8f7a2f602ab5b8b38cedb3f34074d6c75b1f85777bc8a2b9b198ed61"
     },
     {
       "id": "tanstack-markdown-react-rendering",
       "kind": "atomic",
       "theme": "framework-react",
       "package": "@tanstack/markdown",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "sourcePath": "react-rendering",
-      "sha256": "78703fee8116333723784c31aff8195fabbfbffea79b199a7195f6946b2bbc78"
+      "sha256": "b00cafe0c06bff5226099be399a9d0debe017a736ed0a8ef75a63c28ede829b7"
     },
     {
       "id": "tanstack-markdown-octane-rendering",
       "kind": "atomic",
       "theme": "framework-octane",
       "package": "@tanstack/markdown",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "sourcePath": "octane-rendering",
-      "sha256": "9419869765b67e6e57a0252e7b72f87a4d7f4e407e63733387669cc893618c32"
+      "sha256": "2105448405e5fb90545dc259464409c9ea99dcf891dbb987229e26f7acfd7844"
     }
   ],
   "duplicateDocuments": [],

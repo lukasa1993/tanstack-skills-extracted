@@ -1,6 +1,6 @@
 # Networks And Hierarchies — Labels, direction, and weight
 
-[Guide and prerequisites](./charts-docs-examples-networks-and-hierarchies-md-d4abeb30.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-examples-networks-and-hierarchies-md-d4abeb30.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## Labels, direction, and weight
 

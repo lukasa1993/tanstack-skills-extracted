@@ -1,6 +1,6 @@
 # Custom Extensions — Distinct point and scale values
 
-[Guide and prerequisites](./charts-docs-reference-custom-extensions-md-9e8eefa0.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-reference-custom-extensions-md-9e8eefa0.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## Distinct point and scale values
 

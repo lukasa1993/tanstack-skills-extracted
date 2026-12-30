@@ -67,6 +67,6 @@ Typed chart grammar guidance for marks, scales, layouts, interaction, accessibil
 
 ## Source status
 
-Official documentation from `TanStack/charts`, matched to these verified release inputs: @tanstack/charts@1.6.1, @tanstack/react-native-charts@1.6.1.
+Official documentation from `TanStack/charts`, matched to these verified release inputs: @tanstack/charts@1.7.2, @tanstack/react-native-charts@1.7.2.
 
 See [source provenance](references/SOURCES.md) for exact upstream inputs and deduplication records.

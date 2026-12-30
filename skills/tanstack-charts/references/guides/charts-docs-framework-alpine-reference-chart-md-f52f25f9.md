@@ -2,7 +2,7 @@
 
 <a id="source-charts-docs-framework-alpine-reference-chart-md"></a>
 
-Release-matched documentation · `@tanstack/charts@1.6.1`.
+Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 [Topic index](../framework-alpine.md) · [Source provenance](../SOURCES.md)
 

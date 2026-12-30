@@ -1,6 +1,6 @@
 # Production Pipelines — Related Skills
 
-[Guide and prerequisites](./tanstack-markdown-production-pipelines-dc3fb9bc.md) · Published skill · `@tanstack/markdown@1.2.4`.
+[Guide and prerequisites](./tanstack-markdown-production-pipelines-dc3fb9bc.md) · Published skill · `@tanstack/markdown@1.2.5`.
 
 ## Related Skills
 

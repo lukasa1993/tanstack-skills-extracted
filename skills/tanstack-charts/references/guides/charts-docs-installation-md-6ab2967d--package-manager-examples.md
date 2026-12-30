@@ -1,6 +1,6 @@
 # Installation — Package-manager examples
 
-[Guide and prerequisites](./charts-docs-installation-md-6ab2967d.md) · Release-matched documentation · `@tanstack/charts@1.6.1`.
+[Guide and prerequisites](./charts-docs-installation-md-6ab2967d.md) · Release-matched documentation · `@tanstack/charts@1.7.2`.
 
 ## Package-manager examples
 

@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-charts-build-chart-interactions"></a>
 
-Published skill · `@tanstack/charts@1.6.1`.
+Published skill · `@tanstack/charts@1.7.2`.
 
 [Topic index](../other-guides.md) · [Source provenance](../SOURCES.md)
 
