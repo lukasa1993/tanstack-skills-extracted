@@ -2,7 +2,7 @@
 
 <a id="source-virtual-docs-testing-md"></a>
 
-Release-matched documentation · `@tanstack/virtual-core@3.22.3`.
+Release-matched documentation · `@tanstack/virtual-core@3.22.4`.
 
 [Topic index](../foundations.md) · [Source provenance](../SOURCES.md)
 
