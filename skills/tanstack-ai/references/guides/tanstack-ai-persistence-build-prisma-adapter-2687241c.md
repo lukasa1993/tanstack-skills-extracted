@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-ai-persistence-build-prisma-adapter"></a>
 
-Published skill · `@tanstack/ai-persistence@1.2.0`.
+Published skill · `@tanstack/ai-persistence@1.3.0`.
 
 [Topic index](../persistence-adapters.md) · [Source provenance](../SOURCES.md)
 

@@ -1,6 +1,6 @@
 # Media Generation — Common Mistakes
 
-[Guide and prerequisites](./tanstack-ai-core-media-generation-f3029c96.md) · Published skill · `@tanstack/ai@1.16.0`.
+[Guide and prerequisites](./tanstack-ai-core-media-generation-f3029c96.md) · Published skill · `@tanstack/ai@1.17.0`.
 
 ## Common Mistakes
 
@@ -57,7 +57,7 @@ export const generateImageStreamFn = createServerFn({ method: 'POST' })
     // BUG: returning raw stream -- client cannot parse this
     // (also a type error: an AsyncIterable is not a valid server-function return)
     return generateImage({
-      adapter: openaiImage('gpt-image-1'),
+      adapter: openaiImage('gpt-image-2.5-flare'),
       threadId: 'thread-1',
       prompt: data.prompt,
       stream: true,
@@ -77,7 +77,7 @@ export const generateImageStreamFn = createServerFn({ method: 'POST' })
   .handler(({ data }) => {
     return toServerSentEventsResponse(
       generateImage({
-        adapter: openaiImage('gpt-image-1'),
+        adapter: openaiImage('gpt-image-2.5-flare'),
         threadId: 'thread-1',
         prompt: data.prompt,
         stream: true,

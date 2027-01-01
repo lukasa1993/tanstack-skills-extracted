@@ -8,270 +8,270 @@
       "kind": "atomic",
       "theme": "chat-providers",
       "package": "@tanstack/ai",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "sourcePath": "ai-core",
-      "sha256": "f483716e115b80acbe9b435dd971813ff223ef9291bc3d6d1671bee35b22bb19"
+      "sha256": "a22d2cda34b2f6248a58d675a8cf378f9dbad3960c116019a51a0e1f4b90a426"
     },
     {
       "id": "tanstack-ai-core-adapter-configuration",
       "kind": "atomic",
       "theme": "chat-providers",
       "package": "@tanstack/ai",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "sourcePath": "ai-core/adapter-configuration",
-      "sha256": "0f176730dfd9ebe002eeed515632b5c72ede8712c5da14c0a99e58dd4ae06070"
+      "sha256": "3c200e092de2cb2a2db086eba73a4b0a4304e42219a0188d14fbe331ba02a816"
     },
     {
       "id": "tanstack-ai-core-ag-ui-protocol",
       "kind": "atomic",
       "theme": "chat-providers",
       "package": "@tanstack/ai",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "sourcePath": "ai-core/ag-ui-protocol",
-      "sha256": "aebae561db4735396f8d26321e7c9583c3e791256d0b24646bf031c984931faa"
+      "sha256": "5d52c28dd5bf1ad234523973a2903f016e384d7d41f8492a7070a2dd632e966b"
     },
     {
       "id": "tanstack-ai-core-chat-experience",
       "kind": "atomic",
       "theme": "chat-providers",
       "package": "@tanstack/ai",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "sourcePath": "ai-core/chat-experience",
-      "sha256": "58bbe749155718fd86bb78982008d4b5e4d067dfe362f62061bc8e28b26bc4d8"
+      "sha256": "d21fd753742927d87308efcd12fddf7b30204532b25c9fc82becbdf176d8349f"
     },
     {
       "id": "tanstack-ai-core-custom-backend-integration",
       "kind": "atomic",
       "theme": "chat-providers",
       "package": "@tanstack/ai",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "sourcePath": "ai-core/custom-backend-integration",
-      "sha256": "57480bdf46961af5935626aa1bc1e22467fb1032b0153b9cddb17b9fb07e164d"
+      "sha256": "ce1438023bb07eb69c33093572c73d86f5b7075006fee6fc80370855616df07b"
     },
     {
       "id": "tanstack-ai-core-debug-logging",
       "kind": "atomic",
       "theme": "chat-providers",
       "package": "@tanstack/ai",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "sourcePath": "ai-core/debug-logging",
-      "sha256": "90d4962042b0c2935dc28648f5da2131cb00bf8a91f3adc8a39aa9997f4fc73a"
+      "sha256": "574d6417e6c36ea85caf8ecfbaf0f229b5f1e9c89196fd3d69e8d910c63dcb90"
     },
     {
       "id": "tanstack-ai-core-middleware",
       "kind": "atomic",
       "theme": "tools-outputs-middleware",
       "package": "@tanstack/ai",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "sourcePath": "ai-core/middleware",
-      "sha256": "9b2d9404ced65f4fbe45fb12f40f66ecf11f0915bb17f5a8f7c8291b26118702"
+      "sha256": "1465db05552c43b33101a06bb477c7292deabd9b5f0427ab60856806037f1b27"
     },
     {
       "id": "tanstack-ai-core-structured-outputs",
       "kind": "atomic",
       "theme": "tools-outputs-middleware",
       "package": "@tanstack/ai",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "sourcePath": "ai-core/structured-outputs",
-      "sha256": "30b657ea2f6230f9cf1219b49f32804a5887dadd870f1aceca62157817472dc3"
+      "sha256": "63bc48cb56d4cbb39553b596c4b43d5d104833da5b9bd610e4fe59862282cd7f"
     },
     {
       "id": "tanstack-ai-core-tool-calling",
       "kind": "atomic",
       "theme": "tools-outputs-middleware",
       "package": "@tanstack/ai",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "sourcePath": "ai-core/tool-calling",
-      "sha256": "300ed7dbec7f4ff65cf648dda850a50aef2ba29704769e96dec829e00a9661ce"
+      "sha256": "e5bd0e28fda7b2a05cd0e01522ff4aee76f6adae9599ee71295b5bab5392e0d6"
     },
     {
       "id": "tanstack-ai-core-media-generation",
       "kind": "atomic",
       "theme": "media",
       "package": "@tanstack/ai",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "sourcePath": "ai-core/media-generation",
-      "sha256": "b413967f17c7ee9e8ccd0606ee29f9000b52f1890c927d3049ab5926e6117318"
+      "sha256": "e67ddef98857803203b4790df7bc17a05759e4730687a141195885d14f668e88"
     },
     {
       "id": "tanstack-ai-core-client-persistence",
       "kind": "atomic",
       "theme": "persistence-coordination",
       "package": "@tanstack/ai",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "sourcePath": "ai-core/client-persistence",
-      "sha256": "caca48beeb537e0e3cfa13b5fff68593b12ea77f718da78efa5283c0f01bcbbe"
+      "sha256": "e96e3a5a68975c7cd766a35b650ae35131510ae16d2ddef4b7a6b0f0a9861b43"
     },
     {
       "id": "tanstack-ai-core-locks",
       "kind": "atomic",
       "theme": "persistence-coordination",
       "package": "@tanstack/ai",
-      "version": "1.16.0",
+      "version": "1.17.0",
       "sourcePath": "ai-core/locks",
-      "sha256": "3dfa6bff2db1c0564c571cd22a6e28d101798521e908c9a33ca8088b9418b4d8"
+      "sha256": "18c2d7daaff9e1c2306a5847006e9aaad327948634704aa492f2bb4cf4c8134b"
     },
     {
       "id": "tanstack-ai-persistence",
       "kind": "atomic",
       "theme": "persistence-coordination",
       "package": "@tanstack/ai-persistence",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "sourcePath": "ai-persistence",
-      "sha256": "42c38a2848753bb7f44151a92b945db4586abe4525c8d9ae7e96f968d53be48a"
+      "sha256": "013e04e75fd5061072cf20efedb4baa00d59b8d9f4894c93c349376caccbb2ac"
     },
     {
       "id": "tanstack-ai-persistence-server",
       "kind": "atomic",
       "theme": "persistence-coordination",
       "package": "@tanstack/ai-persistence",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "sourcePath": "ai-persistence/server",
-      "sha256": "faa7472b8347bda4560aee958eb0bff858c49536d2ce4300acef6b5ef2769042"
+      "sha256": "7f3fa549f3c953be8c6decf2a596c874c35516232fbcbf9f838d0ab8b1943571"
     },
     {
       "id": "tanstack-ai-persistence-stores",
       "kind": "atomic",
       "theme": "persistence-coordination",
       "package": "@tanstack/ai-persistence",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "sourcePath": "ai-persistence/stores",
-      "sha256": "0b8e665364f21b55982d99216f8eec4e8833eee8734919d45520a3ff5d79e827"
+      "sha256": "dfba6ed537695bdd480284b5c95ffa723f81b8e61f1cf5a9609d2d9a280a1a41"
     },
     {
       "id": "tanstack-ai-persistence-build-custom-adapter",
       "kind": "atomic",
       "theme": "persistence-adapters",
       "package": "@tanstack/ai-persistence",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "sourcePath": "ai-persistence/build-custom-adapter",
-      "sha256": "e90d6ac701a3ca39bca8125ffd1e3bde2459722f45a411f84e36a8d07b439990"
+      "sha256": "30811737c54207fd816bcbe691e12a19fc7eeebefcd695fe8ff21c5ff2551929"
     },
     {
       "id": "tanstack-ai-persistence-build-drizzle-adapter",
       "kind": "atomic",
       "theme": "persistence-adapters",
       "package": "@tanstack/ai-persistence",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "sourcePath": "ai-persistence/build-drizzle-adapter",
-      "sha256": "66acc90a69b1e232a51073bdb081ea68309f7e13f237907689994c710cc40369"
+      "sha256": "1c0d0772e75d591f3b3c393c0530d88bac778da69a899122d62ef72eb0d21078"
     },
     {
       "id": "tanstack-ai-persistence-build-prisma-adapter",
       "kind": "atomic",
       "theme": "persistence-adapters",
       "package": "@tanstack/ai-persistence",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "sourcePath": "ai-persistence/build-prisma-adapter",
-      "sha256": "f2cbcabaaca1667e2074bd1ce8ef032592a58cb6b9370a15d4ae4e7bc4bc57da"
+      "sha256": "3171eb0c7b62b3987be2f230d47269da55bba69c4fdfd08e66a3abb1b4b9905f"
     },
     {
       "id": "tanstack-ai-persistence-build-cloudflare-adapter",
       "kind": "atomic",
       "theme": "persistence-cloudflare",
       "package": "@tanstack/ai-persistence",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "sourcePath": "ai-persistence/build-cloudflare-adapter",
-      "sha256": "afe13aaa022bd91d3b48862029805a2288a1a71371b9863377499ba5354e8cd5"
+      "sha256": "34dd0ee152d0ad00b97be3cf58f7787949bd634712c7f389dda904b4647a2c1b"
     },
     {
       "id": "tanstack-ai-persistence-build-cloudflare-artifact-store",
       "kind": "atomic",
       "theme": "persistence-cloudflare",
       "package": "@tanstack/ai-persistence",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "sourcePath": "ai-persistence/build-cloudflare-artifact-store",
-      "sha256": "7a2a41e378815bc5f1501ada45021321e905c27249d139d028a83119e1abe400"
+      "sha256": "c0a52f57327453c7f273aeff7ef0c2dea116551e05176d96ad4ff95aacaee160"
     },
     {
       "id": "tanstack-ai-memory",
       "kind": "atomic",
       "theme": "memory",
       "package": "@tanstack/ai-memory",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sourcePath": "tanstack-ai-memory",
-      "sha256": "2b5aca3664e612f6e217b6046996831bfd32dd7adbe63bfae3c667924a9442c3"
+      "sha256": "a4553d78c142800893260d41fdb627bb9c6f0f630f307e0ec32e0ff9d5235080"
     },
     {
       "id": "tanstack-ai-memory-hindsight",
       "kind": "atomic",
       "theme": "memory",
       "package": "@tanstack/ai-memory",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sourcePath": "tanstack-ai-memory-hindsight",
-      "sha256": "cb2dbf9043e4dbaeda8d4a42ca14a104f99be90258e539e91a2e87d404ba452d"
+      "sha256": "3f526f96be546919eb5b68fc6158629a8164170127de6521b0ec13f223f211d9"
     },
     {
       "id": "tanstack-ai-memory-honcho",
       "kind": "atomic",
       "theme": "memory",
       "package": "@tanstack/ai-memory",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sourcePath": "tanstack-ai-memory-honcho",
-      "sha256": "e273485b6d61a1100d492c3e7a60e8fbb94316126f865852d6b83749e370035e"
+      "sha256": "a148897376a2eeffe081e6cfaa552424208e4e534eb1f59e1c184047665c43c4"
     },
     {
       "id": "tanstack-ai-memory-in-memory",
       "kind": "atomic",
       "theme": "memory",
       "package": "@tanstack/ai-memory",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sourcePath": "tanstack-ai-memory-in-memory",
-      "sha256": "92e78ac24590ec715f474dcca9335ef8dfcef804962adeb95ed18cced7aff4a7"
+      "sha256": "3bfa3a96f866b1a2d4c6487703c34a2849e186d0b853a5ca3e15d7ad0fe91532"
     },
     {
       "id": "tanstack-ai-memory-mem0",
       "kind": "atomic",
       "theme": "memory",
       "package": "@tanstack/ai-memory",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sourcePath": "tanstack-ai-memory-mem0",
-      "sha256": "f032ca38efbeb7d383120b45c319aa34cf6ee4526818e4bc49c7856aedd85054"
+      "sha256": "5994e89fdd50ceb76cf4576c4ffcd61aeb41cabe69572ed5397b1b2cd5183605"
     },
     {
       "id": "tanstack-ai-memory-redis",
       "kind": "atomic",
       "theme": "memory",
       "package": "@tanstack/ai-memory",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "sourcePath": "tanstack-ai-memory-redis",
-      "sha256": "7bd4ecd56501d5756d3180ced6cb823e8696fcaebbcd69796b2ba8beddec5d9b"
+      "sha256": "aad28b1b29f8dae81956a5138f88dda716756727d02991d6a517f760c4ffc613"
     },
     {
       "id": "tanstack-ai-mcp",
       "kind": "atomic",
       "theme": "agent-runtimes",
       "package": "@tanstack/ai-mcp",
-      "version": "1.5.2",
+      "version": "1.6.0",
       "sourcePath": "ai-mcp",
-      "sha256": "58b7307ba741f4ab2e0adfdbf5eab2be571e93e9bfb8ab5248a087596a5c6c27"
+      "sha256": "cd11f530a8c3f324aa25dbc92e5723bd8b5c2347f145004c4fbbfa0ccba50ee5"
     },
     {
       "id": "tanstack-ai-skills",
       "kind": "atomic",
       "theme": "agent-runtimes",
       "package": "@tanstack/ai-skills",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "sourcePath": "ai-skills",
-      "sha256": "26aa3a321c0072ee655d228ffc04268c89c71fa31b591511216aecb7b6aac49d"
+      "sha256": "c35e1ea3c0c37968e05a531a1d751422337625cc5ba7c85a6d70776b5e28c270"
     },
     {
       "id": "tanstack-ai-code-mode",
       "kind": "atomic",
       "theme": "code-execution",
       "package": "@tanstack/ai-code-mode",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "sourcePath": "ai-code-mode",
-      "sha256": "60fa7459bb9381720b02c7496b6709dd3e7168f610c3e26823cd18fbca04921d"
+      "sha256": "da25dfd9658e6fddd8066247a15de4cfe57fdd58509b358701b5da961d8bc7f0"
     },
     {
       "id": "tanstack-ai-sandbox",
       "kind": "atomic",
       "theme": "code-execution",
       "package": "@tanstack/ai-sandbox",
-      "version": "1.7.4",
+      "version": "1.7.5",
       "sourcePath": "ai-sandbox",
-      "sha256": "e544f9fc3c4a489d8d66e257b71bcf6c0683454b1889fe8fd6aca8c9802618a7"
+      "sha256": "0366b00dbb815f79b82708f4346a1ef651135c8f5bf00a198aa3fde24374c205"
     }
   ],
   "duplicateDocuments": [],

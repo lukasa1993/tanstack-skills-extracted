@@ -1,6 +1,6 @@
 # Media Generation — Setup -- Image Generation End-to-End
 
-[Guide and prerequisites](./tanstack-ai-core-media-generation-f3029c96.md) · Published skill · `@tanstack/ai@1.16.0`.
+[Guide and prerequisites](./tanstack-ai-core-media-generation-f3029c96.md) · Published skill · `@tanstack/ai@1.17.0`.
 
 ## Setup -- Image Generation End-to-End
 
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
   }
 
   const stream = generateImage({
-    adapter: openaiImage('gpt-image-1'),
+    adapter: openaiImage('gpt-image-2.5-flare'),
     threadId,
     runId,
     prompt: input.prompt,
@@ -104,7 +104,7 @@ export const generateImageStreamFn = createServerFn({ method: 'POST' })
   .handler(({ data }) => {
     return toServerSentEventsResponse(
       generateImage({
-        adapter: openaiImage(data.model ?? 'gpt-image-1'),
+        adapter: openaiImage(data.model ?? 'gpt-image-2.5-flare'),
         threadId: data.threadId,
         prompt: data.prompt,
         stream: true,

@@ -1,6 +1,6 @@
 # Build Cloudflare Artifact Store — 4. Serve the bytes back
 
-[Guide and prerequisites](./tanstack-ai-persistence-build-cloudflare-artifact-store-60c47cfe.md) · Published skill · `@tanstack/ai-persistence@1.2.0`.
+[Guide and prerequisites](./tanstack-ai-persistence-build-cloudflare-artifact-store-60c47cfe.md) · Published skill · `@tanstack/ai-persistence@1.3.0`.
 
 ## 4. Serve the bytes back
 

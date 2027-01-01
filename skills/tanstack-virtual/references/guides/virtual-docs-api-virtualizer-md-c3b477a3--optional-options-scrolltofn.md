@@ -1,6 +1,6 @@
 # Virtualizer — Optional Options: `scrollToFn`
 
-[Guide and prerequisites](./virtual-docs-api-virtualizer-md-c3b477a3.md) · Release-matched documentation · `@tanstack/virtual-core@3.22.4`.
+[Guide and prerequisites](./virtual-docs-api-virtualizer-md-c3b477a3.md) · Release-matched documentation · `@tanstack/virtual-core@3.22.5`.
 
 ## Optional Options: `scrollToFn`
 
@@ -8,7 +8,7 @@
 ```tsx
 scrollToFn?: (
   offset: number,
-  options: { adjustments?: number; behavior?: 'auto' | 'smooth' },
+  options: { adjustments?: number; behavior?: 'auto' | 'smooth' | 'instant' },
   instance: Virtualizer<TScrollElement, TItemElement>,
 ) => void
 ```

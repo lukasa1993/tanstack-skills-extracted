@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-ai-persistence"></a>
 
-Published skill · `@tanstack/ai-persistence@1.2.0`.
+Published skill · `@tanstack/ai-persistence@1.3.0`.
 
 [Topic index](../persistence-coordination.md) · [Source provenance](../SOURCES.md)
 

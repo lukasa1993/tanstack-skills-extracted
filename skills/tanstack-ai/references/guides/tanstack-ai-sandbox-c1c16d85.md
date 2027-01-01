@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-ai-sandbox"></a>
 
-Published skill · `@tanstack/ai-sandbox@1.7.4`.
+Published skill · `@tanstack/ai-sandbox@1.7.5`.
 
 [Topic index](../code-execution.md) · [Source provenance](../SOURCES.md)
 

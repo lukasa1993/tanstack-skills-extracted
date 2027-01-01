@@ -1,6 +1,6 @@
 # Build Cloudflare Adapter — wrangler bindings
 
-[Guide and prerequisites](./tanstack-ai-persistence-build-cloudflare-adapter-64163c5a.md) · Published skill · `@tanstack/ai-persistence@1.2.0`.
+[Guide and prerequisites](./tanstack-ai-persistence-build-cloudflare-adapter-64163c5a.md) · Published skill · `@tanstack/ai-persistence@1.3.0`.
 
 ## wrangler bindings
 

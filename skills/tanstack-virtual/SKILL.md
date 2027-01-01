@@ -48,6 +48,6 @@ Use these separate product skills when the task crosses their boundary: `tanstac
 
 ## Source status
 
-Official documentation from `TanStack/virtual`, matched to these verified release inputs: @tanstack/virtual-core@3.22.4.
+Official documentation from `TanStack/virtual`, matched to these verified release inputs: @tanstack/virtual-core@3.22.5.
 
 See [source provenance](references/SOURCES.md) for exact upstream inputs and deduplication records.

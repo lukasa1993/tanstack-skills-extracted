@@ -1,6 +1,6 @@
 # Media Generation — Core Patterns: 6. Video Generation (async polling)
 
-[Guide and prerequisites](./tanstack-ai-core-media-generation-f3029c96.md) · Published skill · `@tanstack/ai@1.16.0`.
+[Guide and prerequisites](./tanstack-ai-core-media-generation-f3029c96.md) · Published skill · `@tanstack/ai@1.17.0`.
 
 ## Core Patterns: 6. Video Generation (async polling)
 
@@ -170,7 +170,7 @@ aspect-ratio size template like `'16:9_720p'`, durations 4-30s on the 2.5 series
 (`dreamina-seedance-2-5-260628` up to `4k`, `dreamina-seedance-2-5-flash-261115` up to `720p`), 4-15s on the 2.0 family,
 4-12s on 1.5-pro, 2-12s on the 1.0-pro models; reads `ARK_API_KEY`),
 `openRouterVideo(...)` (OpenRouter's dedicated `POST /api/v1/videos` gateway),
-and `falVideo(...)` (hosted models; `duration` typed from `@fal-ai/client`'s
+and `falVideo(...)` (hosted models; `duration` typed from the fal activity schemas'
 `EndpointTypeMap` — `'5' | '10'` on Kling 2.6, `'3'`…`'15'` on Kling 3,
 `'4s' | '6s' | '8s'` on Veo 3.1, `'5s' | '9s'` on Luma; `availableDurations()` /
 `snapDuration()` on the curated set; see cost tracking below).

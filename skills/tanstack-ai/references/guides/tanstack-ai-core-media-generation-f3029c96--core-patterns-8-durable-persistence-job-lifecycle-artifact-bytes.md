@@ -1,6 +1,6 @@
 # Media Generation — Core Patterns: 8. Durable persistence (job lifecycle + artifact bytes)
 
-[Guide and prerequisites](./tanstack-ai-core-media-generation-f3029c96.md) · Published skill · `@tanstack/ai@1.16.0`.
+[Guide and prerequisites](./tanstack-ai-core-media-generation-f3029c96.md) · Published skill · `@tanstack/ai@1.17.0`.
 
 ## Core Patterns: 8. Durable persistence (job lifecycle + artifact bytes)
 
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
   }
   return toServerSentEventsResponse(
     generateImage({
-      adapter: openaiImage('gpt-image-1'),
+      adapter: openaiImage('gpt-image-2.5-flare'),
       prompt: input.prompt,
       threadId, // the slot recorded on the job + artifacts
       runId,

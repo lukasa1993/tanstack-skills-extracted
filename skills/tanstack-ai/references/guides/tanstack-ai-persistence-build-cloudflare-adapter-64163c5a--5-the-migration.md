@@ -1,6 +1,6 @@
 # Build Cloudflare Adapter — 5. The migration
 
-[Guide and prerequisites](./tanstack-ai-persistence-build-cloudflare-adapter-64163c5a.md) · Published skill · `@tanstack/ai-persistence@1.2.0`.
+[Guide and prerequisites](./tanstack-ai-persistence-build-cloudflare-adapter-64163c5a.md) · Published skill · `@tanstack/ai-persistence@1.3.0`.
 
 ## 5. The migration
 
