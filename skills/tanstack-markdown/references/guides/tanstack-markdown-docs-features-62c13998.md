@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-markdown-docs-features"></a>
 
-Published skill · `@tanstack/markdown@1.2.5`.
+Published skill · `@tanstack/markdown@1.2.6`.
 
 [Topic index](../parsing-extensions.md) · [Source provenance](../SOURCES.md)
 

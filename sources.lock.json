@@ -3,7 +3,7 @@
   "requests": {
     "https://api.github.com/repos/TanStack/query/pulls/10879": {
       "status": 200,
-      "sha256": "e556b8586cf69549e4d7965c08b2f201203db74373340f7832edc1ac8d7b037e",
+      "sha256": "f371d870efcc1e15791fa24c6335cd1d90e0c10b78e9e59200216b6ff5d60a8a",
       "bytes": 17127
     },
     "https://codeload.github.com/TanStack/charts/tar.gz/801f0c03dbbbefa144abe89e4ba0d3296bdb4deb": {
@@ -943,8 +943,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fhighlight/latest": {
       "status": 200,
-      "sha256": "3c6043de094c7fcfaba6e2748c4962fff2fdd7ad21dd2891925cb9271ba20766",
-      "bytes": 4769
+      "sha256": "5f244db9537604a02cb32792cb1130e810c8d61175cfd92ca399d7b2358fc7c4",
+      "bytes": 4768
     },
     "https://registry.npmjs.org/%40tanstack%2Fhistory/latest": {
       "status": 200,
@@ -1018,7 +1018,7 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fmarkdown/latest": {
       "status": 200,
-      "sha256": "0ebfe5d6f1279e4458a04cec8bf6344fb875300358236fd60979910b89c3c040",
+      "sha256": "5ed68ff9d054d04686f91c5174cbc40f77ff294a202d15295e6a6088c4bf5d6c",
       "bytes": 5310
     },
     "https://registry.npmjs.org/%40tanstack%2Fmarko-store/latest": {
@@ -1563,8 +1563,8 @@
     },
     "https://registry.npmjs.org/%40tanstack%2Fredact/latest": {
       "status": 200,
-      "sha256": "03f0bc5900d22ebea5b7753a51d9690a0756104f0144ec602a1df742da0af28a",
-      "bytes": 4664
+      "sha256": "6c38edaeb0e64ff63f6f891b4f250acd9134134ad442cd0443b7c219d133f289",
+      "bytes": 4665
     },
     "https://registry.npmjs.org/%40tanstack%2Frouter-arktype-adapter/latest": {
       "status": 200,
@@ -3181,10 +3181,10 @@
       "sha256": "583e42fa8d0ed5ff9c66879e6cbdc5aa0c96717544c808122d0161a866a5ce1d",
       "bytes": 20932
     },
-    "https://registry.npmjs.org/@tanstack/highlight/-/highlight-1.2.17.tgz": {
+    "https://registry.npmjs.org/@tanstack/highlight/-/highlight-1.2.18.tgz": {
       "status": 200,
-      "sha256": "a4975c04a5a332dc483117d94772a3ee5a766eedcbe00afa4a94a2505a27b431",
-      "bytes": 83576
+      "sha256": "ac6d27527b53cf54e15d76d5a45e8afe55afb0d1574ec14c768716dd667bb57b",
+      "bytes": 83881
     },
     "https://registry.npmjs.org/@tanstack/history/-/history-1.162.6.tgz": {
       "status": 200,
@@ -3256,10 +3256,10 @@
       "sha256": "bb225a650f68166f680958a1311e18bd2ad798c78872c6748c98f60266ced926",
       "bytes": 210295
     },
-    "https://registry.npmjs.org/@tanstack/markdown/-/markdown-1.2.5.tgz": {
+    "https://registry.npmjs.org/@tanstack/markdown/-/markdown-1.2.6.tgz": {
       "status": 200,
-      "sha256": "66d1c35d601a50ab29f5411e4574fa7f1a0e6ab0617191f3d814754bd87cb2ce",
-      "bytes": 48305
+      "sha256": "fe8c7d453d22ebe90380f1fddd63b5c006969b0630daaa5f992d38ee140e88b4",
+      "bytes": 48452
     },
     "https://registry.npmjs.org/@tanstack/marko-store/-/marko-store-0.1.0.tgz": {
       "status": 200,
@@ -3801,10 +3801,10 @@
       "sha256": "a1b56d159f254889b3595f562c6849ff5d8e6c04458a4bc43f224e77f876203a",
       "bytes": 14262
     },
-    "https://registry.npmjs.org/@tanstack/redact/-/redact-0.5.13.tgz": {
+    "https://registry.npmjs.org/@tanstack/redact/-/redact-0.5.17.tgz": {
       "status": 200,
-      "sha256": "5e359d79bf4b13b9e877ccf6a53e609ffd0ba2ac9cc5a48e063ea8fdf569cb73",
-      "bytes": 1431778
+      "sha256": "0d7d481222cc959ba2928e00579b3c103aff0444213a6d8cb13045cc24f0f3b0",
+      "bytes": 1435384
     },
     "https://registry.npmjs.org/@tanstack/router-arktype-adapter/-/router-arktype-adapter-1.81.5.tgz": {
       "status": 200,

@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-highlight-extend-language-support"></a>
 
-Published skill · `@tanstack/highlight@1.2.17`.
+Published skill · `@tanstack/highlight@1.2.18`.
 
 [Topic index](../languages-configuration.md) · [Source provenance](../SOURCES.md)
 

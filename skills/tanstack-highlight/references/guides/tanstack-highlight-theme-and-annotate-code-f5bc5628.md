@@ -2,7 +2,7 @@
 
 <a id="source-tanstack-highlight-theme-and-annotate-code"></a>
 
-Published skill · `@tanstack/highlight@1.2.17`.
+Published skill · `@tanstack/highlight@1.2.18`.
 
 [Topic index](../themes-annotations.md) · [Source provenance](../SOURCES.md)
 

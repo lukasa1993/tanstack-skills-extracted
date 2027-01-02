@@ -8,45 +8,45 @@
       "kind": "atomic",
       "theme": "languages-configuration",
       "package": "@tanstack/highlight",
-      "version": "1.2.17",
+      "version": "1.2.18",
       "sourcePath": "configure-selective-highlighting",
-      "sha256": "505a2bce1ff430ec6c22829f1fccd14757ca45f7a77f3f5440d03d8a63daeb50"
+      "sha256": "1c822bb40b5031f55495174d875416349749ed396ac170829935c6a7c0c8b906"
     },
     {
       "id": "tanstack-highlight-extend-language-support",
       "kind": "atomic",
       "theme": "languages-configuration",
       "package": "@tanstack/highlight",
-      "version": "1.2.17",
+      "version": "1.2.18",
       "sourcePath": "extend-language-support",
-      "sha256": "e49674c2643c2307ef6f8a723b78c0739d4499e0ead09102e2be56895b454dcd"
+      "sha256": "86611346117ca4e03132d70013bd0026c6fe64bc90297f764081135dd15c3905"
     },
     {
       "id": "tanstack-highlight-integrate-framework-code-blocks",
       "kind": "atomic",
       "theme": "integrations",
       "package": "@tanstack/highlight",
-      "version": "1.2.17",
+      "version": "1.2.18",
       "sourcePath": "integrate-framework-code-blocks",
-      "sha256": "86c3b2e5c7da492a242df7919b177e69f6ebd9b7c3316891902b4bc040cc3859"
+      "sha256": "950ad1e05dbf581cca79ab8f217d6afb76b3ac81953e495802d5df48b74f662d"
     },
     {
       "id": "tanstack-highlight-integrate-markdown-pipelines",
       "kind": "atomic",
       "theme": "integrations",
       "package": "@tanstack/highlight",
-      "version": "1.2.17",
+      "version": "1.2.18",
       "sourcePath": "integrate-markdown-pipelines",
-      "sha256": "2c1e78238b95ad5c4aa626b3142949ab78e5fc63da697bc641dcf51502b24bed"
+      "sha256": "ae3c85223f26de37801a31d456fbe252bf85767b317344f1d446c20f74bdc184"
     },
     {
       "id": "tanstack-highlight-theme-and-annotate-code",
       "kind": "atomic",
       "theme": "themes-annotations",
       "package": "@tanstack/highlight",
-      "version": "1.2.17",
+      "version": "1.2.18",
       "sourcePath": "theme-and-annotate-code",
-      "sha256": "9f5ada54d86dd90f3136cf1e020326df6f57c20c137bcad70afce39e2e5d4cdf"
+      "sha256": "fb018d6c11503f33dea8b4558f276c73a6e0d6da961d6dc2fb64a012f9159b0f"
     }
   ],
   "duplicateDocuments": [],
